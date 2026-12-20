@@ -1,0 +1,1236 @@
+plugin-2/
+  plugin-5/
+    26.1120.50957/
+      .codex-plugin/
+        plugin.json  3432 bytes
+            | {
+            |   "version": "26.1120.50957",
+            |   "name": "plugin-5",
+            |   "hooks": {
+            |     "hooks": {
+            |       "Interrupt": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "server-15",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<name 2113>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ],
+            |       "SubagentStop": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "server-15",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<NAME 26>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ],
+            |       "Stop": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "server-15",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<name 2113>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ]
+            |     }
+            |   },
+            |   "description": "<text 133>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "homepage": "https://github.com/<path 5>",
+            |   "repository": "https://github.com/<path 5>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "plugin-5",
+            |     "string-192",
+            |     "<string 164>",
+            |     "<string 193>",
+            |     "<string 194>",
+            |     "string-195"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<string 196>",
+            |     "shortDescription": "<text 134>",
+            |     "longDescription": "<text 135>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 197>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "defaultPrompt": [
+            |       "<text 136>"
+            |     ],
+            |     "brandColor": "<string 199>",
+            |     "composerIcon": "./assets/dir-119",
+            |     "logo": "./assets/dir-120",
+            |     "screenshots": []
+            |   }
+            | }
+      assets/
+        dir-121  3733 bytes
+        dir-120  9692 bytes
+        dir-119  624 bytes
+        dir-122  113744 bytes
+        dir-123  4339 bytes
+        dir-124  488 bytes
+        dir-125  187 bytes
+      dir-33/
+        file-133.md  5989 bytes
+        file-134.md  3359 bytes
+        dir-1.json  76501 bytes
+        file-135.md  680 bytes
+        file-136.md  345 bytes
+        file-137.md  3319 bytes
+        file-138.md  928 bytes
+        name-2089/
+        file-139.md  696 bytes
+        file-140.md  5015 bytes
+        file-141.md  5812 bytes
+        plugin-8.json  4154 bytes
+        file-142.md  958 bytes
+        file-143.md  346 bytes
+        file-144.md  1217 bytes
+        file-145.md  852 bytes
+        file-146.md  274 bytes
+        file-147.md  1160 bytes
+        file-148.md  2170 bytes
+        file-149.md  1034 bytes
+        file-150.md  1319 bytes
+        file-151.md  601 bytes
+        file-152.md  1031 bytes
+      node_modules/
+        dir-126/
+        dir-127/
+        dir-127.mjs  182 bytes
+        dir-128/
+        dir-129/
+        dir-130/
+        dir-131/
+        dir-132/
+        dir-133/
+        dir-134/
+      scripts/
+        dir-135  1000000 bytes
+        string-195.mjs  177438 bytes
+        file-153.mjs  1000000 bytes
+        file-154.js  12769 bytes
+        file-155.js  11634 bytes
+        file-156.js  7345 bytes
+        dir-136  773 bytes
+        file-157.mjs  2581 bytes
+        file-158.json  11890 bytes
+        file-159.js  13953 bytes
+        file-160.js  12936 bytes
+        dir-137  1000000 bytes
+      skills/
+  plugin-4/
+    26.1120.50957/
+      .codex-plugin/
+        plugin.json  243 bytes
+            | {
+            |   "version": "26.1120.50957",
+            |   "name": "plugin-4",
+            |   "mcpServers": "./.mcp.json",
+            |   "description": "<text 137>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "license": "<string 191>"
+            | }
+      .mcp.json  1436 bytes
+          | {
+          |   "mcpServers": {
+          |     "server-16": {
+          |       "command": "~/.codex/plugins/cache/plugin-2/plugin-4/26.1120.50957/scripts/dir-138",
+          |       "cwd": "~/.codex/plugins/cache/plugin-2/plugin-4/26.1120.50957",
+          |       "omit_tools_from": [],
+          |       "args": [
+          |         "./server.mjs"
+          |       ],
+          |       "enabled": false,
+          |       "default_tools_approval_mode": "<string 200>",
+          |       "tools": {
+          |         "<name 2115>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2116>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2117>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2118>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2119>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2120>": {
+          |           "approval_mode": "prompt"
+          |         },
+          |         "<name 2121>": {
+          |           "approval_mode": "prompt"
+          |         }
+          |       },
+          |       "env_vars": [
+          |         "<NAME 27>",
+          |         "<NAME 28>",
+          |         "<NAME 29>",
+          |         "<NAME 30>",
+          |         "<NAME 23>",
+          |         "XDG_CACHE_HOME",
+          |         "HOME",
+          |         "USERPROFILE",
+          |         "LOCALAPPDATA",
+          |         "PATH"
+          |       ],
+          |       "startup_timeout_sec": 10,
+          |       "tool_timeout_sec": 3600,
+          |       "env": {
+          |         "<NAME 31>": "1"
+          |       }
+          |     }
+          |   }
+          | }
+      scripts/
+        dir-138  958 bytes
+        dir-138.cmd  1248 bytes
+      server.mjs  1000000 bytes
+  dir-31/
+    1.0.1002056/
+      .codex-plugin/
+        plugin.json  1502 bytes
+            | {
+            |   "name": "dir-31",
+            |   "version": "1.0.1002056",
+            |   "description": "<text 138>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "dir-31",
+            |     "<string 202>",
+            |     "<string 203>",
+            |     "string-192",
+            |     "file-133"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<text 139>",
+            |     "shortDescription": "<text 140>",
+            |     "longDescription": "<text 141>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "logo": "./assets/dir-139",
+            |     "defaultPrompt": [
+            |       "<text 142>",
+            |       "<text 143>",
+            |       "<text 144>"
+            |     ],
+            |     "brandColor": "<string 205>",
+            |     "screenshots": []
+            |   }
+            | }
+      assets/
+        dir-139  923463 bytes
+      skills/
+  plugin-6/
+    26.1120.50957/
+      .codex-plugin/
+        plugin.json  1398 bytes
+            | {
+            |   "version": "26.1120.50957",
+            |   "name": "plugin-6",
+            |   "hooks": {
+            |     "hooks": {
+            |       "Interrupt": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "string-206",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<name 2113>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ],
+            |       "SubagentStop": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "string-206",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<NAME 26>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ],
+            |       "Stop": [
+            |         {
+            |           "hooks": [
+            |             {
+            |               "type": "<string 104>",
+            |               "server": "string-206",
+            |               "tool": "<string 189>",
+            |               "input": {
+            |                 "<name 2112>": "${<name 2112>}",
+            |                 "<name 2113>": "${<name 2113>}",
+            |                 "<name 2114>": "${<name 2114>}"
+            |               }
+            |             }
+            |           ]
+            |         }
+            |       ]
+            |     }
+            |   },
+            |   "description": "<text 145>",
+            |   "mcpServers": "./.mcp.json"
+            | }
+      .mcp.json  11080 bytes
+          | {
+          |   "mcpServers": {
+          |     "string-206": {
+          |       "command": "/Applications/dir-82/dir-73/dir-83/dir-84/bin/server-15",
+          |       "args": [
+          |         "<string 207>"
+          |       ],
+          |       "enabled": true,
+          |       "enabled_tools": [
+          |         "<string 208>",
+          |         "<string 209>",
+          |         "<string 189>"
+          |       ],
+          |       "omit_tools_from": [
+          |         "<string 210>",
+          |         "<string 211>"
+          |       ],
+          |       "startup_timeout_sec": 120,
+          |       "tools": {
+          |         "<string 208>": {
+          |           "output_token_limit": 25000
+          |         }
+          |       },
+          |       "env_vars": [
+          |         "<NAME 6>",
+          |         "<NAME 7>",
+          |         "<NAME 8>"
+          |       ],
+          |       "env": {
+          |         "<NAME 10>": "1000",
+          |         "<NAME 11>": "/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules",
+          |         "<NAME 12>": "/Applications/dir-82/dir-73/dir-83/dir-84/bin/node",
+          |         "<NAME 13>": "~/dir-85/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules",
+          |         "CODEX_HOME": "~/.codex",
+          |         "<NAME 14>": "<string 187>",
+          |         "<NAME 15>": "1",
+          |         "<NAME 16>": "<text 146>",
+          |         "<NAME 17>": "<text 147>",
+          |         "<NAME 18>": "<text 148>",
+          |         "<NAME 19>": "<string 188>",
+          |         "<NAME 20>": "26.1120.50957",
+          |         "<NAME 21>": "<key 83>",
+          |         "<NAME 22>": "~/.codex/dir-31/dir-72",
+          |         "<NAME 23>": "/Applications/dir-82/dir-73/dir-83/dir-86/dir-87/dir-73/dir-76/codex",
+          |         "<NAME 24>": "0",
+          |         "<NAME 32>": "<text 149>",
+          |         "<NAME 33>": "<string 212>",
+          |         "<NAME 34>": "<key 84>",
+          |         "<NAME 35>": "<string 213>",
+          |         "<NAME 36>": "<text 150>",
+          |         "<NAME 37>": "<text 151>"
+          |       }
+          |     }
+          |   }
+          | }
+  plugin-7/
+    1.0.114/
+      .codex-plugin/
+        plugin.json  1767 bytes
+            | {
+            |   "name": "plugin-7",
+            |   "version": "1.0.114",
+            |   "description": "<text 152>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "plugin-7",
+            |     "<text 153>",
+            |     "<string 214>",
+            |     "<string 215>",
+            |     "<string 216>",
+            |     "<string 217>",
+            |     "<text 154>",
+            |     "<string 218>",
+            |     "<string 219>",
+            |     "<text 155>",
+            |     "<text 156>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<string 220>",
+            |     "shortDescription": "<text 157>",
+            |     "longDescription": "<text 158>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "composerIcon": "./assets/dir-140",
+            |     "logo": "./assets/dir-140",
+            |     "logoDark": "./assets/dir-141",
+            |     "defaultPrompt": [
+            |       "<text 159>",
+            |       "<text 160>",
+            |       "<text 161>"
+            |     ],
+            |     "brandColor": "<string 221>",
+            |     "screenshots": []
+            |   },
+            |   "bundledContentVariant": "<string 222>"
+            | }
+      assets/
+        file-161.js  22922 bytes
+        file-162.js  8560 bytes
+        file-163.js  8399 bytes
+        file-164.js  15020 bytes
+        dir-141  1754 bytes
+        dir-140  1752 bytes
+      skills/
+        plugin-7/
+plugin-12/
+  plugin-13/
+    file-165.json  104 bytes
+    0.1.1/
+      .app.json  126 bytes
+          | {
+          |   "apps": {
+          |     "<name 2122>": {
+          |       "id": "<key 85>",
+          |       "required": true
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1610 bytes
+            | {
+            |   "name": "plugin-13",
+            |   "version": "0.1.1",
+            |   "description": "<text 162>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://github.com/<path 8>",
+            |   "repository": "https://github.com/<path 8>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "<string 118>",
+            |     "string-223",
+            |     "<string 224>",
+            |     "<string 225>",
+            |     "<string 226>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "<text 163>",
+            |     "shortDescription": "<text 164>",
+            |     "longDescription": "<text 165>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "defaultPrompt": [
+            |       "<text 166>",
+            |       "<text 167>",
+            |       "<text 168>"
+            |     ],
+            |     "brandColor": "<string 227>",
+            |     "composerIcon": "./assets/dir-142",
+            |     "logo": "./assets/dir-142",
+            |     "screenshots": []
+            |   }
+            | }
+      README.md  1190 bytes
+      assets/
+        dir-142  1049 bytes
+      skills/
+        dir-143/
+        dir-144/
+        dir-145/
+        dir-146/
+        dir-147/
+        dir-148/
+        dir-149/
+        dir-150/
+        dir-151/
+        dir-152/
+        dir-153/
+        dir-154/
+        dir-155/
+        dir-156/
+        dir-157/
+        dir-158/
+        dir-159/
+        dir-160/
+        dir-161/
+        dir-162/
+      dir-118/
+        dir-163/
+        file-166.py  9266 bytes
+  plugin-14/
+    file-165.json  104 bytes
+    0.1.42/
+      .app.json  136 bytes
+          | {
+          |   "apps": {
+          |     "<name 2123>": {
+          |       "id": "<string 228>",
+          |       "required": true,
+          |       "category": "<string 204>"
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1097 bytes
+            | {
+            |   "name": "plugin-14",
+            |   "version": "0.1.42",
+            |   "description": "<text 169>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "plugin-14",
+            |     "<name 2123>",
+            |     "<string 229>",
+            |     "plugin-8",
+            |     "<string 230>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "<string 231>",
+            |     "shortDescription": "<text 170>",
+            |     "longDescription": "<text 171>",
+            |     "developerName": "<string 190>",
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "brandColor": "<string 232>",
+            |     "logo": "./assets/dir-164",
+            |     "logoDark": "./assets/dir-165",
+            |     "composerIcon": "./assets/dir-166",
+            |     "screenshots": []
+            |   }
+            | }
+      dir-167  34 bytes
+      assets/
+        dir-166  1549 bytes
+        dir-165  1546 bytes
+        dir-164  1546 bytes
+      skills/
+        dir-168/
+        dir-169/
+        dir-170/
+        dir-171/
+        dir-172/
+  plugin-15/
+    file-165.json  104 bytes
+    0.1.0/
+      .app.json  126 bytes
+          | {
+          |   "apps": {
+          |     "<name 2124>": {
+          |       "id": "<key 86>",
+          |       "required": true
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1538 bytes
+            | {
+            |   "name": "plugin-15",
+            |   "version": "0.1.0",
+            |   "description": "<text 172>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 9>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "name-135",
+            |     "<text 173>",
+            |     "<text 174>",
+            |     "<text 175>",
+            |     "<string 233>",
+            |     "<name 18>",
+            |     "<string 234>",
+            |     "<string 235>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "<text 176>",
+            |     "shortDescription": "<text 177>",
+            |     "longDescription": "<text 178>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "defaultPrompt": [
+            |       "<text 179>",
+            |       "<text 180>",
+            |       "<text 181>"
+            |     ],
+            |     "brandColor": "<string 236>",
+            |     "composerIcon": "./assets/dir-173",
+            |     "logo": "./assets/dir-173"
+            |   }
+            | }
+      assets/
+        dir-173  455 bytes
+      skills/
+        plugin-15/
+  plugin-16/
+    file-165.json  104 bytes
+    1.1.7/
+      .app.json  122 bytes
+          | {
+          |   "apps": {
+          |     "plugin-16": {
+          |       "id": "<key 87>",
+          |       "required": true
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1955 bytes
+            | {
+            |   "name": "plugin-16",
+            |   "version": "1.1.7",
+            |   "description": "<text 182>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "string-237",
+            |     "<string 238>",
+            |     "file-84",
+            |     "<text 183>",
+            |     "<text 184>",
+            |     "string-239",
+            |     "<string 240>",
+            |     "plugin-16",
+            |     "<string 241>",
+            |     "<text 185>",
+            |     "<string 242>",
+            |     "<string 219>",
+            |     "<text 186>",
+            |     "<string 243>",
+            |     "<string 244>",
+            |     "<string 245>",
+            |     "<text 187>",
+            |     "<string 246>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "<string 247>",
+            |     "shortDescription": "<text 188>",
+            |     "longDescription": "<text 189>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>/<path 10>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 11>",
+            |     "defaultPrompt": [
+            |       "<text 190>",
+            |       "<text 191>",
+            |       "<text 192>"
+            |     ],
+            |     "brandColor": "<string 248>",
+            |     "logo": "./assets/dir-164",
+            |     "composerIcon": "./assets/dir-142"
+            |   }
+            | }
+      dir-167  32 bytes
+      README.md  2631 bytes
+      file-167.yaml  2754 bytes
+      assets/
+        dir-142  742 bytes
+        dir-164  742 bytes
+        pnpm/
+      scripts/
+        file-168.mjs  3931 bytes
+        file-169.mjs  817 bytes
+        file-170.mjs  2335 bytes
+        file-171.mjs  3629 bytes
+        file-172.mjs  5961 bytes
+        file-173.mjs  5973 bytes
+        file-174.mjs  6198 bytes
+        file-175.mjs  17198 bytes
+        file-176.mjs  5478 bytes
+        file-177.mjs  2804 bytes
+        file-178.mjs  20905 bytes
+        file-179.mjs  5610 bytes
+        file-180.mjs  5553 bytes
+      skills/
+        plugin-16/
+        dir-174/
+  plugin-7/
+    file-165.json  104 bytes
+    1.0.109/
+      .app.json  110 bytes
+          | {
+          |   "apps": {
+          |     "plugin-7": {
+          |       "id": "<key 88>",
+          |       "required": true
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1748 bytes
+            | {
+            |   "name": "plugin-7",
+            |   "version": "1.0.109",
+            |   "description": "<text 152>",
+            |   "author": {
+            |     "name": "<string 190>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "plugin-7",
+            |     "<text 153>",
+            |     "<string 214>",
+            |     "<string 215>",
+            |     "<string 216>",
+            |     "<string 217>",
+            |     "<text 154>",
+            |     "<string 218>",
+            |     "<string 219>",
+            |     "<text 155>",
+            |     "<text 156>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<string 220>",
+            |     "shortDescription": "<text 157>",
+            |     "longDescription": "<text 158>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "composerIcon": "./assets/dir-140",
+            |     "logo": "./assets/dir-140",
+            |     "logoDark": "./assets/dir-141",
+            |     "defaultPrompt": [
+            |       "<text 159>",
+            |       "<text 160>",
+            |       "<text 161>"
+            |     ],
+            |     "brandColor": "<string 221>",
+            |     "screenshots": []
+            |   },
+            |   "apps": "./.app.json"
+            | }
+      assets/
+        file-161.js  24711 bytes
+        file-162.js  8221 bytes
+        file-163.js  8141 bytes
+        file-164.js  15020 bytes
+        dir-141  1754 bytes
+        dir-140  1752 bytes
+      skills/
+        plugin-7/
+  plugin-17/
+    file-165.json  104 bytes
+    0.1.6/
+      .app.json  116 bytes
+          | {
+          |   "apps": {
+          |     "<name 2125>": {
+          |       "id": "<key 89>",
+          |       "required": true
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  1837 bytes
+            | {
+            |   "name": "plugin-17",
+            |   "version": "0.1.6",
+            |   "description": "<text 193>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 12>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "<text 194>",
+            |     "<text 195>",
+            |     "<text 196>",
+            |     "<text 197>",
+            |     "<text 198>",
+            |     "<text 199>",
+            |     "<text 200>",
+            |     "<text 201>",
+            |     "<text 202>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "<string 249>",
+            |     "shortDescription": "<text 203>",
+            |     "longDescription": "<text 204>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Read",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "defaultPrompt": [
+            |       "<text 205>",
+            |       "<text 206>",
+            |       "<text 207>"
+            |     ],
+            |     "brandColor": "<string 227>",
+            |     "composerIcon": "./assets/dir-175",
+            |     "logo": "./assets/dir-175",
+            |     "screenshots": []
+            |   }
+            | }
+      assets/
+        dir-175  1440 bytes
+      references/
+        file-181.md  22252 bytes
+        file-182.md  1215 bytes
+      skills/
+        dir-176/
+        dir-177/
+        dir-178/
+plugin-3/
+  plugin-8/
+    26.1205.10035/
+      .codex-plugin/
+        plugin.json  1436 bytes
+            | {
+            |   "name": "plugin-8",
+            |   "version": "26.1205.10035",
+            |   "description": "<text 208>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 13>",
+            |   "license": "<string 250>",
+            |   "keywords": [
+            |     "<string 251>",
+            |     "dir-33",
+            |     "<string 224>",
+            |     "plugin-8",
+            |     "<string 252>",
+            |     "<string 253>",
+            |     "<string 254>",
+            |     "<string 255>",
+            |     "dir-34",
+            |     "<string 256>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<string 257>",
+            |     "shortDescription": "<text 209>",
+            |     "longDescription": "<text 210>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+            |     "composerIcon": "./assets/dir-179",
+            |     "logo": "./assets/dir-180",
+            |     "defaultPrompt": [
+            |       "<text 211>",
+            |       "<text 212>",
+            |       "<text 213>"
+            |     ],
+            |     "brandColor": "<string 258>",
+            |     "screenshots": []
+            |   }
+            | }
+      README.md  623 bytes
+      assets/
+        dir-179  42593 bytes
+        dir-180  32786 bytes
+      skills/
+        plugin-8/
+  string-148/
+    26.1205.10035/
+      .codex-plugin/
+        plugin.json  1532 bytes
+            | {
+            |   "name": "string-148",
+            |   "version": "26.1205.10035",
+            |   "description": "<text 214>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 13>",
+            |   "license": "<string 250>",
+            |   "keywords": [
+            |     "string-148",
+            |     "<string 259>",
+            |     "<string 224>",
+            |     "plugin-8",
+            |     "<string 260>",
+            |     "string-261",
+            |     "<string 262>",
+            |     "<string 263>",
+            |     "<string 264>",
+            |     "<string 265>",
+            |     "<string 266>",
+            |     "<string 267>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<string 268>",
+            |     "shortDescription": "<text 215>",
+            |     "longDescription": "<text 216>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+            |     "composerIcon": "./assets/dir-179",
+            |     "logo": "./assets/dir-180",
+            |     "defaultPrompt": [
+            |       "<text 217>",
+            |       "<text 218>",
+            |       "<text 219>"
+            |     ],
+            |     "brandColor": "<string 269>",
+            |     "screenshots": []
+            |   }
+            | }
+      README.md  588 bytes
+      assets/
+        dir-179  43826 bytes
+        dir-180  34155 bytes
+      skills/
+        string-148/
+  plugin-10/
+    26.1205.10035/
+      .codex-plugin/
+        plugin.json  2067 bytes
+            | {
+            |   "name": "plugin-10",
+            |   "version": "26.1205.10035",
+            |   "description": "<text 220>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 13>",
+            |   "license": "<string 250>",
+            |   "keywords": [
+            |     "file-11",
+            |     "<string 270>",
+            |     "<string 271>",
+            |     "<string 272>",
+            |     "<string 225>",
+            |     "plugin-10",
+            |     "<text 221>",
+            |     "<string 273>",
+            |     "<string 274>",
+            |     "string-157"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "string-275",
+            |     "shortDescription": "<text 222>",
+            |     "longDescription": "<text 223>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+            |     "composerIcon": "./assets/dir-179",
+            |     "logo": "./assets/dir-180",
+            |     "defaultPrompt": [
+            |       "<text 224>",
+            |       "<text 225>",
+            |       "<text 226>"
+            |     ],
+            |     "brandColor": "<string 276>",
+            |     "screenshots": []
+            |   }
+            | }
+      README.md  1569 bytes
+      assets/
+        dir-179  43234 bytes
+        dir-180  33744 bytes
+      skills/
+        plugin-10/
+  plugin-9/
+    26.1205.10035/
+      .app.json  109 bytes
+          | {
+          |   "apps": {
+          |     "<name 2126>": {
+          |       "id": "<key 90>"
+          |     }
+          |   }
+          | }
+      .codex-plugin/
+        plugin.json  2045 bytes
+            | {
+            |   "name": "plugin-9",
+            |   "version": "26.1205.10035",
+            |   "description": "<text 227>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 13>",
+            |   "license": "<string 250>",
+            |   "keywords": [
+            |     "<string 277>",
+            |     "file-10",
+            |     "<text 228>",
+            |     "<text 229>",
+            |     "<string 226>",
+            |     "plugin-9",
+            |     "<string 278>",
+            |     "<text 230>",
+            |     "<text 231>",
+            |     "<text 232>",
+            |     "<text 233>",
+            |     "<text 234>",
+            |     "<string 279>",
+            |     "string-156",
+            |     "<string 280>",
+            |     "<string 281>"
+            |   ],
+            |   "skills": "./skills/",
+            |   "apps": "./.app.json",
+            |   "interface": {
+            |     "displayName": "string-282",
+            |     "shortDescription": "<text 235>",
+            |     "longDescription": "<text 236>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "supportURL": "https://<host 16>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+            |     "composerIcon": "./assets/dir-179",
+            |     "logo": "./assets/dir-180",
+            |     "defaultPrompt": [
+            |       "<text 237>",
+            |       "<text 238>",
+            |       "<text 239>"
+            |     ],
+            |     "brandColor": "<string 283>",
+            |     "screenshots": []
+            |   }
+            | }
+      README.md  1012 bytes
+      assets/
+        dir-179  43114 bytes
+        dir-180  33375 bytes
+      skills/
+        dir-181/
+        plugin-9/
+  plugin-11/
+    26.1205.10035/
+      .codex-plugin/
+        plugin.json  2056 bytes
+            | {
+            |   "name": "plugin-11",
+            |   "version": "26.1205.10035",
+            |   "description": "<text 240>",
+            |   "author": {
+            |     "name": "<string 190>",
+            |     "email": "<string 201>",
+            |     "url": "https://<host 15>"
+            |   },
+            |   "homepage": "https://<host 15>",
+            |   "repository": "https://github.com/<path 13>",
+            |   "license": "<string 191>",
+            |   "keywords": [
+            |     "<string 118>",
+            |     "string-223",
+            |     "<string 224>",
+            |     "<string 225>",
+            |     "<string 226>",
+            |     "<text 241>",
+            |     "<text 242>",
+            |     "<text 221>",
+            |     "<text 229>",
+            |     "<string 284>",
+            |     "dir-105",
+            |     "<text 243>",
+            |     "<string 285>",
+            |     "server-11",
+            |     "plugin-16"
+            |   ],
+            |   "skills": "./skills/",
+            |   "interface": {
+            |     "displayName": "<text 244>",
+            |     "shortDescription": "<text 245>",
+            |     "longDescription": "<text 246>",
+            |     "developerName": "<string 190>",
+            |     "category": "<string 204>",
+            |     "capabilities": [
+            |       "<string 198>",
+            |       "Write"
+            |     ],
+            |     "websiteURL": "https://<host 15>",
+            |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+            |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+            |     "defaultPrompt": [
+            |       "<text 247>",
+            |       "<text 248>",
+            |       "<text 249>"
+            |     ],
+            |     "brandColor": "<string 227>",
+            |     "composerIcon": "./assets/dir-182",
+            |     "logo": "./assets/dir-164",
+            |     "screenshots": []
+            |   }
+            | }
+      assets/
+        dir-182  4219 bytes
+        dir-164  4214 bytes
+      skills/
+        plugin-11/

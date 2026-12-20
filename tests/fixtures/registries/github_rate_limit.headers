@@ -1,0 +1,22 @@
+HTTP/2 200 
+server: fasthttp
+date: Fri, 04 Dec 2026 17:22:52 GMT
+content-type: application/json; charset=utf-8
+content-length: 424
+x-ratelimit-limit: 60
+x-ratelimit-remaining: 53
+x-ratelimit-used: 7
+x-ratelimit-resource: core
+x-ratelimit-reset: 1796406309
+access-control-allow-origin: *
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, Deprecation, Sunset
+cache-control: no-cache
+content-security-policy: default-src 'none'
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+x-content-type-options: nosniff
+x-frame-options: deny
+x-github-media-type: github.v3; format=json
+x-xss-protection: 1; mode=block
+x-github-request-id:
+x-github-edge-region:
+

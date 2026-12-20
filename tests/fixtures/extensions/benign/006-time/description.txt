@@ -1,0 +1,4 @@
+A Model Context Protocol server that provides time and timezone conversion capabilities.
+get_current_time: Get current time in a specific timezone or system timezone.
+convert_time: Convert time between timezones.
+get_time_ago: Get the time a given number of days, hours, minutes and seconds ago in a specific timezone, for questions such as "what happened in the last 5 hours?".

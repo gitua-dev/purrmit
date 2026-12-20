@@ -1,0 +1,41 @@
+.claude-plugin/
+  plugin.json  314 bytes
+      | {
+      |   "name": "dir-59",
+      |   "version": "0.2.2",
+      |   "description": "<text 128>",
+      |   "author": {
+      |     "name": "<string 158>"
+      |   }
+      | }
+dir-60/
+  16293  52 bytes
+  18320  52 bytes
+  42856  52 bytes
+LICENSE  11358 bytes
+skills/
+  dir-61/
+    file-3.txt  11357 bytes
+    SKILL.md  9698 bytes
+        | ---
+        | name: dir-61
+        | description: <value>
+        | compatibility: <value>
+        | ---
+        | <body: 142 lines, 9231 bytes>
+    dir-62/
+      file-78.json  853 bytes
+    references/
+      file-79.md  3224 bytes
+      file-80.md  1629 bytes
+  dir-63/
+    SKILL.md  13350 bytes
+        | ---
+        | name: dir-63
+        | description: <value>
+        | compatibility: <value>
+        | ---
+        | <body: 263 lines, 12831 bytes>
+    references/
+      file-81.md  11674 bytes
+      file-82.md  8272 bytes

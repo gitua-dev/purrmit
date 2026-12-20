@@ -1,0 +1,64 @@
+{
+  "id": "antigravity",
+  "name": "Antigravity",
+  "writable": false,
+  "programs": ["agy", "antigravity"],
+  "detect": [
+    "{home}/.gemini/config",
+    "{home}/.gemini/antigravity",
+    "{home}/.gemini/antigravity-cli",
+    "{home}/.gemini/antigravity-ide"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{home}/.gemini/config/mcp_config.json", "{home}/.gemini/antigravity/mcp_config.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{cwd}/.agents/mcp_config.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{home}/.gemini/config/hooks.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "project",
+      "format": "json",
+      "paths": {
+        "all": ["{cwd}/.agents/hooks.json"]
+      }
+    },
+    {
+      "role": "plugins",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{home}/.gemini/config/plugins"]
+      }
+    },
+    {
+      "role": "skills",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{home}/.gemini/config/skills", "{home}/.gemini/antigravity/skills"]
+      }
+    }
+  ]
+}

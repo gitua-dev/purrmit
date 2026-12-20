@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "alpha": {
+      "type": "http",
+      "url": "https://alpha.acme.example/mcp"
+    },
+    "beta": {
+      "type": "sse",
+      "url": "https://beta.acme.example/sse"
+    }
+  }
+}

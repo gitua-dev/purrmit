@@ -1,0 +1,100 @@
+{
+  "id": "opencode",
+  "name": "OpenCode",
+  "writable": false,
+  "programs": ["opencode"],
+  "sayNoProgram": true,
+  "detect": [
+    "{xdg_config}/opencode",
+    "{home}/.local/share/opencode"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "jsonc",
+      "serversKey": "mcp",
+      "paths": {
+        "all": [
+          "{xdg_config}/opencode/opencode.json",
+          "{xdg_config}/opencode/opencode.jsonc"
+        ]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "jsonc",
+      "serversKey": "mcp",
+      "paths": {
+        "all": [
+          "{cwd}/opencode.json",
+          "{cwd}/opencode.jsonc",
+          "{cwd}/.opencode/opencode.json",
+          "{cwd}/.opencode/opencode.jsonc"
+        ]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "managed",
+      "format": "jsonc",
+      "serversKey": "mcp",
+      "paths": {
+        "linux": [
+          "{sysroot}/etc/opencode/opencode.json",
+          "{sysroot}/etc/opencode/opencode.jsonc"
+        ],
+        "darwin": [
+          "{sysroot}/Library/Application Support/opencode/opencode.json",
+          "{sysroot}/Library/Application Support/opencode/opencode.jsonc"
+        ],
+        "windows": [
+          "{env:ProgramData}/opencode/opencode.json || C:/ProgramData/opencode/opencode.json",
+          "{env:ProgramData}/opencode/opencode.jsonc || C:/ProgramData/opencode/opencode.jsonc"
+        ]
+      }
+    },
+    {
+      "role": "plugins",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": [
+          "{xdg_config}/opencode/plugin",
+          "{xdg_config}/opencode/plugins"
+        ]
+      }
+    },
+    {
+      "role": "plugins",
+      "scope": "project",
+      "format": "json",
+      "paths": {
+        "all": [
+          "{cwd}/.opencode/plugin",
+          "{cwd}/.opencode/plugins"
+        ]
+      }
+    },
+    {
+      "role": "plugins",
+      "scope": "managed",
+      "format": "json",
+      "paths": {
+        "linux": [
+          "{sysroot}/etc/opencode/plugin",
+          "{sysroot}/etc/opencode/plugins"
+        ],
+        "darwin": [
+          "{sysroot}/Library/Application Support/opencode/plugin",
+          "{sysroot}/Library/Application Support/opencode/plugins"
+        ],
+        "windows": [
+          "{env:ProgramData}/opencode/plugin || C:/ProgramData/opencode/plugin",
+          "{env:ProgramData}/opencode/plugins || C:/ProgramData/opencode/plugins"
+        ]
+      }
+    }
+  ]
+}

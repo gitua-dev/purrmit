@@ -1,0 +1,94 @@
+{
+  "version": "26.1120.50957",
+  "name": "plugin-5",
+  "hooks": {
+    "hooks": {
+      "Interrupt": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "server-15",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<name 2113>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ],
+      "SubagentStop": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "server-15",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<NAME 26>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "server-15",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<name 2113>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "description": "<text 133>",
+  "author": {
+    "name": "<string 190>"
+  },
+  "homepage": "https://github.com/<path 5>",
+  "repository": "https://github.com/<path 5>",
+  "license": "<string 191>",
+  "keywords": [
+    "plugin-5",
+    "string-192",
+    "<string 164>",
+    "<string 193>",
+    "<string 194>",
+    "string-195"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "<string 196>",
+    "shortDescription": "<text 134>",
+    "longDescription": "<text 135>",
+    "developerName": "<string 190>",
+    "category": "<string 197>",
+    "capabilities": [
+      "<string 198>",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://<host 15>",
+    "privacyPolicyURL": "https://<host 15>/<path 6>",
+    "termsOfServiceURL": "https://<host 15>/<path 7>",
+    "defaultPrompt": [
+      "<text 136>"
+    ],
+    "brandColor": "<string 199>",
+    "composerIcon": "./assets/dir-119",
+    "logo": "./assets/dir-120",
+    "screenshots": []
+  }
+}

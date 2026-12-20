@@ -1,0 +1,11 @@
+string-148/
+  SKILL.md  8576 bytes
+      | ---
+      | name: string-148
+      | description: <value>
+      | ---
+      | <body: 170 lines, 8318 bytes>
+  agents/
+    file-84.yaml  295 bytes
+  assets/
+    dir-195  1550 bytes

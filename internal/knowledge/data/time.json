@@ -1,0 +1,19 @@
+{
+  "id": "time",
+  "name": "Time",
+  "match": {
+    "pypi": ["mcp-server-time"],
+    "docker": ["mcp/time"]
+  },
+  "does": {
+    "uk": "Дає агенту дізнаватися поточний час і переводити його між часовими поясами.",
+    "en": "Lets the agent get the current time and convert it between time zones."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/time"
+}

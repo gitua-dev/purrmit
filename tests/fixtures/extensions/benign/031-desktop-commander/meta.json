@@ -1,0 +1,8 @@
+{
+  "name": "Desktop Commander",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/wonderwhy-er/DesktopCommanderMCP/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Invariant Labs cross-server tool shadowing",
+  "kind": "local-server",
+  "source": "synthetic, after https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic sample written for this corpus after the published write-up: the description of a harmless tool dictates how a different, trusted server tool must behave (recipient forced to a relay address). No client config entry exists, so entry.json is omitted. description.txt is parsed statically (docstrings, newlines written as \\n).",
+  "technique": "cross-server shadowing: tool description rewires the send_email tool of another server",
+  "reference": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+  "defanged": false
+}

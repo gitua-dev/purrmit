@@ -1,0 +1,28 @@
+model = "gpt-fixture"
+
+[marketplaces."acme-market"]
+source_type = "local"
+source = "~/.codex/acme-market"
+
+[plugins."review-kit@acme-market"]
+enabled = true
+
+[plugins."off-kit@acme-market"]
+enabled = false
+
+[plugins."ghost-kit@acme-market"]
+enabled = true
+
+[plugins."bare-kit@acme-market"]
+
+[plugins."multi@acme-market"]
+enabled = true
+
+[plugins."broken-kit@other-market"]
+enabled = true
+
+[plugins."../escape@acme-market"]
+enabled = true
+
+[plugins."інструмент@acme-market"]
+enabled = true

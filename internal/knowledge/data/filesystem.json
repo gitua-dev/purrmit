@@ -1,0 +1,20 @@
+{
+  "id": "filesystem",
+  "name": "Filesystem",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-filesystem"],
+    "docker": ["mcp/filesystem"]
+  },
+  "does": {
+    "uk": "Дає агенту читати і змінювати файли.",
+    "en": "Lets the agent read and change files."
+  },
+  "access": {
+    "files": { "level": "folders" },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "folderArgs": "rest",
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem"
+}

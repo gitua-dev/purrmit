@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 1,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "claude-desktop",
+      "name": "Claude Desktop",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "claude-desktop|user|~/.config/Claude/claude_desktop_config.json|filesystem",
+          "name": "filesystem",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Claude/claude_desktop_config.json",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "limited",
+              "source": "config",
+              "folders": [
+                "/Users/username/Desktop",
+                "/Users/username/Downloads"
+              ]
+            },
+            "internet": {
+              "level": "none",
+              "source": "reference"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-desktop|user|~/.config/Claude/claude_desktop_config.json|github",
+          "name": "github",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Claude/claude_desktop_config.json",
+          "access": {
+            "accounts": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "reference"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "GITHUB_PERSONAL_ACCESS_TOKEN"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            },
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "GITHUB_PERSONAL_ACCESS_TOKEN"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "claude-desktop|user|~/.config/Claude/claude_desktop_config.json|quick-notes",
+          "name": "quick-notes",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Claude/claude_desktop_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

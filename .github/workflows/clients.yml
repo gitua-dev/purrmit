@@ -1,0 +1,32 @@
+# Weekly contract check against the real Claude Code and Codex CLIs (scripts/client_contract.sh).
+# Also on a push to the branch `clients-check`, or by hand.
+name: Clients
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  push:
+    branches: [clients-check]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    # GitHub only, as in ci.yml.
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Latest Claude Code and Codex
+        run: npm install -g @anthropic-ai/claude-code @openai/codex
+      - run: go build -o "$RUNNER_TEMP/purrmit" ./cmd/purrmit
+      - run: scripts/client_contract.sh "$RUNNER_TEMP/purrmit"

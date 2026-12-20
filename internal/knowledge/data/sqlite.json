@@ -1,0 +1,22 @@
+{
+  "id": "sqlite",
+  "name": "SQLite",
+  "match": {
+    "pypi": ["mcp-server-sqlite"],
+    "docker": ["mcp/sqlite"]
+  },
+  "does": {
+    "uk": "Дає агенту читати й змінювати локальну базу даних SQLite.",
+    "en": "Lets the agent read and change a local SQLite database."
+  },
+  "access": {
+    "files": {
+      "level": "limited",
+      "detail": { "uk": "файл бази даних", "en": "the database file" }
+    },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/sqlite"
+}

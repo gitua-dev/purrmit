@@ -1,0 +1,22 @@
+{
+  "id": "context7",
+  "name": "Context7",
+  "match": {
+    "npm": ["@upstash/context7-mcp"],
+    "hosts": ["mcp.context7.com"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати актуальну документацію до бібліотек і програмних інтерфейсів.",
+    "en": "Lets the agent look up current documentation for libraries and APIs."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Context7", "en": "the Context7 service" }
+    },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/upstash/context7"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 1,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [
+        {
+          "id": "settings-unreadable",
+          "verdict": "worth-a-look"
+        }
+      ],
+      "problems": [
+        {
+          "file": "~/.claude.json",
+          "line": 5
+        }
+      ],
+      "extensions": []
+    }
+  ]
+}

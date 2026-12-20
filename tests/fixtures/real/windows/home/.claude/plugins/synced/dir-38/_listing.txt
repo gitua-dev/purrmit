@@ -1,0 +1,212 @@
+dir-39  37 bytes
+file-65.json  661 bytes
+dir-71/
+  .claude-plugin/
+    plugin.json  314 bytes
+        | {
+        |   "name": "dir-71",
+        |   "version": "0.2.2",
+        |   "description": "<text 69>",
+        |   "author": {
+        |     "name": "<string 165>"
+        |   }
+        | }
+  dir-72/
+    22428  48 bytes
+  LICENSE  11358 bytes
+  skills/
+    dir-73/
+      file-6.txt  11357 bytes
+      SKILL.md  9698 bytes
+          | ---
+          | name: dir-73
+          | description: <value>
+          | compatibility: <value>
+          | ---
+          | <body: 142 lines, 9231 bytes>
+      dir-74/
+        file-69.json  853 bytes
+      references/
+        file-70.md  3224 bytes
+        file-71.md  1629 bytes
+    dir-75/
+      SKILL.md  13350 bytes
+          | ---
+          | name: dir-75
+          | description: <value>
+          | compatibility: <value>
+          | ---
+          | <body: 263 lines, 12831 bytes>
+      references/
+        file-72.md  11674 bytes
+        file-73.md  8272 bytes
+file-66.json  175 bytes
+manifest.json  1088 bytes
+    | {
+    |   "lastUpdated": 1000000000000,
+    |   "plugins": [
+    |     {
+    |       "pluginId": "<key 44>",
+    |       "name": "plugin-1",
+    |       "description": "<text 70>",
+    |       "version": "0041",
+    |       "updatedAt": "<string 166>",
+    |       "marketplaceName": "<key 45>",
+    |       "installationPreference": "<string 167>",
+    |       "marketplaceKind": "<string 168>"
+    |     },
+    |     {
+    |       "pluginId": "<key 46>",
+    |       "name": "dir-71",
+    |       "description": "<text 69>",
+    |       "version": "0040",
+    |       "updatedAt": "<string 169>",
+    |       "marketplaceName": "<key 45>",
+    |       "installationPreference": "<string 167>",
+    |       "marketplaceKind": "<string 168>"
+    |     }
+    |   ]
+    | }
+plugin-1/
+  .claude-plugin/
+    plugin.json  277 bytes
+        | {
+        |   "name": "plugin-1",
+        |   "version": "1.2.0",
+        |   "description": "<text 70>",
+        |   "author": {
+        |     "name": "<string 165>"
+        |   }
+        | }
+  dir-72/
+    22428  48 bytes
+  .mcp.json  1260 bytes
+      | {
+      |   "mcpServers": {
+      |     "server-9": {
+      |       "type": "http",
+      |       "url": "https://<host 3>/mcp",
+      |       "oauth": {
+      |         "clientId": "<string 170>",
+      |         "callbackPort": 3118
+      |       }
+      |     },
+      |     "server-4": {
+      |       "type": "http",
+      |       "url": "https://<host 4>/mcp"
+      |     },
+      |     "server-5": {
+      |       "type": "http",
+      |       "url": "https://<host 5>/mcp"
+      |     },
+      |     "server-12": {
+      |       "type": "http",
+      |       "url": "https://<host 6>/<string 159>"
+      |     },
+      |     "server-2": {
+      |       "type": "http",
+      |       "url": "https://<host 7>/mcp"
+      |     },
+      |     "server-3": {
+      |       "type": "http",
+      |       "url": "https://<host 8>/mcp"
+      |     },
+      |     "server-7": {
+      |       "type": "http",
+      |       "url": "https://<host 9>/mcp"
+      |     },
+      |     "server-1": {
+      |       "type": "http",
+      |       "url": "https://<host 10>/mcp/mcp"
+      |     },
+      |     "server-8": {
+      |       "type": "http",
+      |       "url": "https://<host 11>"
+      |     },
+      |     "server-6": {
+      |       "type": "http",
+      |       "url": "https://<host 12>/mcp"
+      |     },
+      |     "server-10": {
+      |       "type": "http",
+      |       "url": "https://<host 13>/mcp"
+      |     },
+      |     "server-13": {
+      |       "type": "http",
+      |       "url": ""
+      |     },
+      |     "server-14": {
+      |       "type": "http",
+      |       "url": ""
+      |     }
+      |   }
+      | }
+  file-67.md  1260 bytes
+  LICENSE  11358 bytes
+  README.md  4531 bytes
+  skills/
+    dir-76/
+      SKILL.md  12936 bytes
+          | ---
+          | name: dir-76
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 272 lines, 12525 bytes>
+    dir-77/
+      SKILL.md  14153 bytes
+          | ---
+          | name: dir-77
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 304 lines, 13725 bytes>
+    dir-78/
+      SKILL.md  13150 bytes
+          | ---
+          | name: dir-78
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 327 lines, 12751 bytes>
+    dir-79/
+      SKILL.md  8830 bytes
+          | ---
+          | name: dir-79
+          | description: <value>
+          | user-invocable: <value>
+          | ---
+          | <body: 153 lines, 8485 bytes>
+    dir-80/
+      SKILL.md  4612 bytes
+          | ---
+          | name: dir-80
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 113 lines, 4205 bytes>
+    dir-81/
+      SKILL.md  10627 bytes
+          | ---
+          | name: dir-81
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 216 lines, 10208 bytes>
+    dir-82/
+      SKILL.md  19213 bytes
+          | ---
+          | name: dir-82
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 388 lines, 18791 bytes>
+    dir-83/
+      SKILL.md  9526 bytes
+          | ---
+          | name: dir-83
+          | description: <value>
+          | argument-hint: <value>
+          | ---
+          | <body: 186 lines, 9114 bytes>
+file-68.json  175 bytes

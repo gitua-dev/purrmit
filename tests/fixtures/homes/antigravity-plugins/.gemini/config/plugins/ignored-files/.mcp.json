@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ignored": {
+      "url": "https://ignored.acme.example/mcp"
+    }
+  }
+}

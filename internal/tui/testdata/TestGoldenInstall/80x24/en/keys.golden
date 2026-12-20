@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK › WHERE TO INSTALL? › KEY FOR NOTES-SYNC                     step 2 of 2
+ Without the key NOTES_TOKEN it will not work.
+ The author says: Create it at notes.example/settings/tokens
+
+ › Key  ▏
+
+ The key will be written only to the app's settings.
+ Claude Desktop keeps keys as plain text in its file, it has no other way.
+ VS Code will ask for the key itself at the first start and keep it protected.
+
+   Next
+   Install without the key
+
+
+
+
+
+
+
+
+
+
+  ↑↓ select   Enter confirm   Esc back

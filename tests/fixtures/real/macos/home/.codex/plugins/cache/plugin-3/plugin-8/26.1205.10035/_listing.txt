@@ -1,0 +1,155 @@
+.codex-plugin/
+  plugin.json  1436 bytes
+      | {
+      |   "name": "plugin-8",
+      |   "version": "26.1205.10035",
+      |   "description": "<text 208>",
+      |   "author": {
+      |     "name": "<string 190>",
+      |     "email": "<string 201>",
+      |     "url": "https://<host 15>"
+      |   },
+      |   "homepage": "https://<host 15>",
+      |   "repository": "https://github.com/<path 13>",
+      |   "license": "<string 250>",
+      |   "keywords": [
+      |     "<string 251>",
+      |     "dir-33",
+      |     "<string 224>",
+      |     "plugin-8",
+      |     "<string 252>",
+      |     "<string 253>",
+      |     "<string 254>",
+      |     "<string 255>",
+      |     "dir-34",
+      |     "<string 256>"
+      |   ],
+      |   "skills": "./skills/",
+      |   "interface": {
+      |     "displayName": "<string 257>",
+      |     "shortDescription": "<text 209>",
+      |     "longDescription": "<text 210>",
+      |     "developerName": "<string 190>",
+      |     "category": "<string 204>",
+      |     "capabilities": [
+      |       "<string 198>",
+      |       "Write"
+      |     ],
+      |     "websiteURL": "https://<host 15>",
+      |     "supportURL": "https://<host 16>",
+      |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+      |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+      |     "composerIcon": "./assets/dir-179",
+      |     "logo": "./assets/dir-180",
+      |     "defaultPrompt": [
+      |       "<text 211>",
+      |       "<text 212>",
+      |       "<text 213>"
+      |     ],
+      |     "brandColor": "<string 258>",
+      |     "screenshots": []
+      |   }
+      | }
+README.md  623 bytes
+assets/
+  dir-179  42593 bytes
+  dir-180  32786 bytes
+skills/
+  plugin-8/
+    file-3.txt  1418 bytes
+    SKILL.md  14589 bytes
+        | ---
+        | name: plugin-8
+        | description: <value>
+        | ---
+        | <body: 154 lines, 14407 bytes>
+    agents/
+      file-84.yaml  300 bytes
+    assets/
+      dir-195  10876 bytes
+    dir-62/
+      file-265.md  930 bytes
+    file-266.txt  2151 bytes
+    dir-196/
+      string-120.md  1879 bytes
+      file-267.md  2505 bytes
+      file-268.md  1381 bytes
+      file-269.md  1653 bytes
+    references/
+      file-270.md  2410 bytes
+      file-271.md  4077 bytes
+      file-272.md  1809 bytes
+      file-273.md  2359 bytes
+      file-274.md  1354 bytes
+    file-275.py  19702 bytes
+    scripts/
+      file-276.py  15271 bytes
+      file-277.py  5547 bytes
+      file-278.py  5861 bytes
+      file-279.py  4049 bytes
+      file-280.py  9678 bytes
+      file-281.py  8644 bytes
+      file-282.py  4926 bytes
+      file-283.py  5421 bytes
+      file-284.py  4856 bytes
+      file-285.py  11493 bytes
+      file-286.py  24264 bytes
+      file-287.py  2106 bytes
+      file-288.py  10494 bytes
+      file-289.py  5685 bytes
+      file-290.py  12052 bytes
+      file-291.py  4718 bytes
+      file-292.py  5214 bytes
+      file-293.py  24523 bytes
+      file-294.py  5839 bytes
+      file-295.py  13163 bytes
+      file-296.py  7114 bytes
+      file-297.py  5088 bytes
+      file-298.py  11970 bytes
+      file-299.py  8670 bytes
+      file-300.py  3842 bytes
+      file-301.py  5675 bytes
+      file-302.py  9508 bytes
+      file-303.py  4823 bytes
+      file-304.py  2706 bytes
+      file-305.py  4992 bytes
+      file-306.py  5416 bytes
+      file-307.py  5661 bytes
+      file-308.py  9776 bytes
+      file-309.py  5322 bytes
+      file-310.py  4668 bytes
+      file-311.py  5664 bytes
+    file-312.md  3289 bytes
+    dir-197/
+      file-313.md  1964 bytes
+      file-314.md  3803 bytes
+      file-315.md  1669 bytes
+      file-316.md  2949 bytes
+      file-317.md  1172 bytes
+      file-318.md  3196 bytes
+      file-319.md  4571 bytes
+      file-320.md  2363 bytes
+      file-321.md  1707 bytes
+      file-322.md  2877 bytes
+      file-323.md  2140 bytes
+      file-324.md  1858 bytes
+      file-325.md  1383 bytes
+      file-326.md  1506 bytes
+      file-327.md  2090 bytes
+      file-328.md  840 bytes
+      file-329.md  1196 bytes
+      file-330.md  2633 bytes
+      file-331.md  2364 bytes
+      file-332.md  2220 bytes
+      file-333.md  2715 bytes
+      file-334.md  4838 bytes
+      file-335.md  1539 bytes
+      file-336.md  1951 bytes
+      file-337.md  2866 bytes
+      file-338.md  1331 bytes
+    file-339.md  5407 bytes
+    file-340.md  4286 bytes
+    dir-198/
+      file-341.md  1625 bytes
+      file-342.md  821 bytes
+    file-343.md  2958 bytes

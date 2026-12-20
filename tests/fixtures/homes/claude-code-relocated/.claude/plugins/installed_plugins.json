@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "plugins": {
+    "decoy@acme-tools": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/decoy/1.0.0",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

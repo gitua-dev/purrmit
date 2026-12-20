@@ -1,0 +1,30 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW                                   27 extensions · 5 apps · lookups off · checked at 14:05
+ Hi. I found 27 extensions in 5 apps. Four are worth a look.
+
+ ✗ Found something bad: 1. And 4 more things worth a look.
+ ✓ Also fine: 23.
+ 6 packages                                                                               off. To
+ turn it on ╭──────────────────────────────────────────────────────────────────────────╮
+            │ Check packages online?                                                   │
+   [-] ✗ BA │                                                                          │          1
+ ────────── │ Some extensions are installed from npm or PyPI. A malicious package      │ ──────────
+ · ✗ pdf-to │ looks just like an ordinary one: only databases of known threats tell    │
+     Claude │ them apart.                                                              │ tions and…
+            │                                                                          │
+   [-] ▲ WO │ I recommend turning it on. Only the package name and version go to npm,  │          4
+ ────────── │ PyPI and OSV; your files and keys go nowhere.                            │ ──────────
+   ▲ agent- │                                                                          │
+     Claude │ › Yes, check online                                                      │
+   ▲ flow-m │   No, only on this computer                                              │
+     Claude │                                                                          │ out askin…
+   ▲ Claude │ You can change this in settings.                                         │
+     Claude ╰──────────────────────────────────────────────────────────────────────────╯ et to it …
+   ▲ web-cl
+     VS Code · There is no way to tell which program added it.
+
+   [+] ✓ FINE                                                                                    23
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+                                                                                                  ↓
+  ↑↓ select   Enter confirm

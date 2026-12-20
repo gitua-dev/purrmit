@@ -1,0 +1,36 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                  ✓ FINE
+  GitUA              │
+                     │   context7
+                     │   MCP server · Codex
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ✓ FINE
+                     │   ▌ Nothing bad was found. This is a known server from Context7.
+                     │   ▌
+                     │
+                     │   WORTH KNOWING
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │   - The version is not pinned: the latest runs each time. Installed through «Check», purrmit
+                     │     pins the exact version.
+                     │
+                     │   WHAT IT IS                        ✦ PURRPRINT                                  what it can do
+                     │   ──────────────────────────────    ───────────────────────────────────────────────────────────
+                     │   A program that Codex runs on      Files      · none                        from the reference
+                     │   your computer.                    Commands   · none                        from the reference
+                     │   Lets the agent look up current    Internet   ◐ limited   the Context7 s…   from the reference
+                     │   documentation for libraries       Accounts   · none                        from the reference
+                     │   and APIs.                         Secrets    ◐ limited   2 keys: LOCAL_…   from settings
+                     │
+                     │                                                                                               ↓
+                     │   ACTIONS
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+  checked at 14:05   │   Turned off. You can turn it on right here.
+  lookups on         │   If Codex is open now, restart it for it to see the change.
+  your computer      │     Turn on
+  test               │     Remove
+                     │
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

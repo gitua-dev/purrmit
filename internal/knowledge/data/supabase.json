@@ -1,0 +1,24 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "match": {
+    "hosts": ["mcp.supabase.com"]
+  },
+  "does": {
+    "uk": "Дає агенту керувати твоїми проєктами Supabase: таблицями, налаштуваннями та даними.",
+    "en": "Lets the agent manage your Supabase projects: tables, settings and data."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Supabase", "en": "the Supabase service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Supabase", "en": "your Supabase account" }
+    }
+  },
+  "source": "https://github.com/supabase-community/supabase-mcp"
+}

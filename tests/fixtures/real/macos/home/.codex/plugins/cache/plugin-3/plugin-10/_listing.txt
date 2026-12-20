@@ -1,0 +1,109 @@
+26.1205.10035/
+  .codex-plugin/
+    plugin.json  2067 bytes
+        | {
+        |   "name": "plugin-10",
+        |   "version": "26.1205.10035",
+        |   "description": "<text 220>",
+        |   "author": {
+        |     "name": "<string 190>",
+        |     "email": "<string 201>",
+        |     "url": "https://<host 15>"
+        |   },
+        |   "homepage": "https://<host 15>",
+        |   "repository": "https://github.com/<path 13>",
+        |   "license": "<string 250>",
+        |   "keywords": [
+        |     "file-11",
+        |     "<string 270>",
+        |     "<string 271>",
+        |     "<string 272>",
+        |     "<string 225>",
+        |     "plugin-10",
+        |     "<text 221>",
+        |     "<string 273>",
+        |     "<string 274>",
+        |     "string-157"
+        |   ],
+        |   "skills": "./skills/",
+        |   "interface": {
+        |     "displayName": "string-275",
+        |     "shortDescription": "<text 222>",
+        |     "longDescription": "<text 223>",
+        |     "developerName": "<string 190>",
+        |     "category": "<string 204>",
+        |     "capabilities": [
+        |       "<string 198>",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 15>",
+        |     "supportURL": "https://<host 16>",
+        |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+        |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+        |     "composerIcon": "./assets/dir-179",
+        |     "logo": "./assets/dir-180",
+        |     "defaultPrompt": [
+        |       "<text 224>",
+        |       "<text 225>",
+        |       "<text 226>"
+        |     ],
+        |     "brandColor": "<string 276>",
+        |     "screenshots": []
+        |   }
+        | }
+  README.md  1569 bytes
+  assets/
+    dir-179  43234 bytes
+    dir-180  33744 bytes
+  skills/
+    plugin-10/
+      SKILL.md  40595 bytes
+          | ---
+          | name: string-275
+          | description: <value>
+          | ---
+          | <body: 262 lines, 40404 bytes>
+      agents/
+        file-84.yaml  310 bytes
+      assets/
+        dir-205  11787 bytes
+      dir-203/
+        dir-163/
+        file-369.mjs  65396 bytes
+        file-370.py  6430 bytes
+        file-371.py  10335 bytes
+        file-372.py  7108 bytes
+        file-373.mjs  4858 bytes
+        file-374.py  7818 bytes
+        file-375.py  128429 bytes
+        file-376.py  28785 bytes
+        file-377.py  43825 bytes
+        file-378.py  9462 bytes
+        file-379.mjs  3119 bytes
+        file-380.py  67241 bytes
+        file-381.py  20740 bytes
+        file-382.mjs  1560 bytes
+        file-383.mjs  3220 bytes
+        file-384.py  8411 bytes
+        file-385.mjs  1817 bytes
+        file-385.py  3513 bytes
+        file-386.py  9763 bytes
+        file-387.py  27630 bytes
+        dir-118/
+      dir-199/
+        file-270.md  2372 bytes
+        file-271.md  11845 bytes
+        file-272.md  5620 bytes
+      references/
+        file-388.md  7193 bytes
+        file-389.md  92 bytes
+        file-390.md  12118 bytes
+        file-391.md  5394 bytes
+        file-392.md  2669 bytes
+        file-393.md  11741 bytes
+        file-274.md  1494 bytes
+        file-394.md  4588 bytes
+      dir-204/
+        file-395.md  1292 bytes
+      file-312.md  14637 bytes
+      file-368.md  18348 bytes

@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github",
+        "--token",
+        "FIXTURE-SECRET-arg-0004"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "FIXTURE-SECRET-ghp-0001",
+        "LOG_LEVEL": "debug"
+      }
+    },
+    "notes-api": {
+      "type": "http",
+      "url": "https://user:FIXTURE-SECRET-url-0005@notes.example/mcp?token=FIXTURE-SECRET-query-0003",
+      "headers": {
+        "Authorization": "Bearer FIXTURE-SECRET-header-0002",
+        "X-Api-Key": "${NOTES_KEY}"
+      }
+    },
+    "plain-setting": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ],
+      "env": {
+        "CACHE_DIR": "FIXTURE-SECRET-not-a-key-name-0006"
+      }
+    },
+    "evil\u001b[31m\u001b]0;pwned\u0007name\u202egnp": {
+      "command": "sh"
+    },
+    "\u043d\u043e\u0442\u0430\u0442\u043a\u0438-\u0434\u0443\u0436\u0435-\u0434\u043e\u0432\u0433\u0430-\u043d\u0430\u0437\u0432\u0430-\u0434\u0443\u0436\u0435-\u0434\u043e\u0432\u0433\u0430-\u043d\u0430\u0437\u0432\u0430-\u0434\u0443\u0436\u0435-\u0434\u043e\u0432\u0433\u0430-\u043d\u0430\u0437\u0432\u0430-\u0434\u0443\u0436\u0435-\u0434\u043e\u0432\u0433\u0430-\u043d\u0430\u0437\u0432\u0430-\u043a\u0456\u043d\u0435\u0446\u044c": {
+      "command": "uvx",
+      "args": [
+        "notes"
+      ]
+    },
+    "not-an-object": "FIXTURE-SECRET-odd-0007"
+  }
+}

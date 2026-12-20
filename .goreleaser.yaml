@@ -1,0 +1,80 @@
+# Release archives of purrmit for the six targets, with checksums.
+# Local check: goreleaser release --snapshot --clean  (writes only dist/release/).
+version: 2
+
+project_name: purrmit
+
+# Kept under dist/release so --clean touches nothing else in dist/.
+dist: dist/release
+
+builds:
+  - id: purrmit
+    main: ./cmd/purrmit
+    binary: purrmit
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X github.com/gitua-dev/purrmit/internal/cli.Version={{ .Version }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - id: purrmit
+    ids: [purrmit]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [LICENSE, NOTICE, THIRD_PARTY_LICENSES, README.md, README.uk.md]
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "0.1.0-snapshot+{{ .ShortCommit }}"
+
+changelog:
+  disable: true
+
+# The tap and the bucket are written at a release (not by --snapshot). The token reaches them
+# through the environment of the release job; it is never stored here.
+homebrew_casks:
+  - name: purrmit
+    ids: [purrmit]
+    repository:
+      owner: gitua-dev
+      name: homebrew-tap
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    directory: Casks
+    homepage: https://github.com/gitua-dev/purrmit
+    description: Plain-language permissions center for AI agent extensions
+    license: Apache-2.0
+    # The binary is not signed or notarized: without this, macOS refuses to start it.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/purrmit"]
+          end
+
+scoops:
+  - name: purrmit
+    ids: [purrmit]
+    repository:
+      owner: gitua-dev
+      name: scoop-bucket
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/gitua-dev/purrmit
+    description: Plain-language permissions center for AI agent extensions
+    license: Apache-2.0
+
+release:
+  github:
+    owner: gitua-dev
+    name: purrmit
+  draft: true

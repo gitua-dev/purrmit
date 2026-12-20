@@ -1,0 +1,280 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=echo git -C \"$HOME/.claude/shared\" pull --ff-only -q origin 2>&1 || true",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event SessionStart"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event UserPromptSubmit"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event Stop"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event PreToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event PostToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event PermissionRequest"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\.notes\\agent-hooks\\notes-hook.exe",
+              "hook",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook claude --event Notification"
+          }
+        ]
+      }
+    ]
+  },
+  "autoUpdatesChannel": "latest",
+  "theme": "dark",
+  "permissions": {
+    "allow": [
+      "mcp__flow-mcp",
+      "Bash(git status:*)"
+    ],
+    "deny": [
+      "Read(./.env)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "node ~/.claude/statusline.js"
+  }
+}

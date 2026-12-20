@@ -1,0 +1,16 @@
+plugin-11/
+  SKILL.md  19036 bytes
+      | ---
+      | name: plugin-11
+      | description: <value>
+      | ---
+      | <body: 203 lines, 18528 bytes>
+  agents/
+    file-84.yaml  520 bytes
+  assets/
+    dir-207  8136 bytes
+  dir-208/
+    file-399.mjs  9665 bytes
+    file-400.mjs  4450 bytes
+  scripts/
+    file-401.mjs  29968 bytes

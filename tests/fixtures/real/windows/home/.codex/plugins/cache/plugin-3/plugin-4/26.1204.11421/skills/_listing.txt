@@ -1,0 +1,98 @@
+plugin-4/
+  file-6.txt  1437 bytes
+  SKILL.md  14746 bytes
+      | ---
+      | name: plugin-4
+      | description: <value>
+      | ---
+      | <body: 154 lines, 14407 bytes>
+  agents/
+    file-82.yaml  307 bytes
+  assets/
+    dir-194  10876 bytes
+  dir-74/
+    file-159.md  962 bytes
+  file-160.txt  2232 bytes
+  dir-195/
+    string-118.md  1916 bytes
+    file-161.md  2574 bytes
+    file-162.md  1418 bytes
+    file-163.md  1694 bytes
+  references/
+    file-164.md  2433 bytes
+    file-165.md  4108 bytes
+    file-166.md  1824 bytes
+    file-167.md  2384 bytes
+    file-168.md  1363 bytes
+  file-169.py  20248 bytes
+  scripts/
+    file-170.py  15689 bytes
+    file-171.py  5727 bytes
+    file-172.py  6051 bytes
+    file-173.py  4180 bytes
+    file-174.py  9983 bytes
+    file-175.py  8904 bytes
+    file-176.py  5082 bytes
+    file-177.py  5589 bytes
+    file-178.py  5007 bytes
+    file-179.py  11851 bytes
+    file-180.py  24960 bytes
+    file-181.py  2178 bytes
+    file-182.py  10804 bytes
+    file-183.py  5867 bytes
+    file-184.py  12244 bytes
+    file-185.py  4872 bytes
+    file-186.py  5368 bytes
+    file-187.py  25080 bytes
+    file-188.py  6010 bytes
+    file-189.py  13518 bytes
+    file-190.py  7353 bytes
+    file-191.py  5242 bytes
+    file-192.py  12335 bytes
+    file-193.py  8928 bytes
+    file-194.py  3952 bytes
+    file-195.py  5851 bytes
+    file-196.py  9823 bytes
+    file-197.py  4989 bytes
+    file-198.py  2792 bytes
+    file-199.py  5141 bytes
+    file-200.py  5586 bytes
+    file-201.py  5848 bytes
+    file-202.py  10045 bytes
+    file-203.py  5492 bytes
+    file-204.py  4813 bytes
+    file-205.py  5843 bytes
+  file-206.md  3322 bytes
+  dir-196/
+    file-207.md  2019 bytes
+    file-208.md  3900 bytes
+    file-209.md  1713 bytes
+    file-210.md  3020 bytes
+    file-211.md  1204 bytes
+    file-212.md  3255 bytes
+    file-213.md  4674 bytes
+    file-214.md  2429 bytes
+    file-215.md  1749 bytes
+    file-216.md  2933 bytes
+    file-217.md  2189 bytes
+    file-218.md  1902 bytes
+    file-219.md  1418 bytes
+    file-220.md  1537 bytes
+    file-221.md  2152 bytes
+    file-222.md  864 bytes
+    file-223.md  1232 bytes
+    file-224.md  2693 bytes
+    file-225.md  2421 bytes
+    file-226.md  2282 bytes
+    file-227.md  2785 bytes
+    file-228.md  4894 bytes
+    file-229.md  1573 bytes
+    file-230.md  2012 bytes
+    file-231.md  2922 bytes
+    file-232.md  1366 bytes
+  file-233.md  5503 bytes
+  file-234.md  4375 bytes
+  dir-197/
+    file-235.md  1667 bytes
+    file-236.md  836 bytes
+  file-237.md  2993 bytes

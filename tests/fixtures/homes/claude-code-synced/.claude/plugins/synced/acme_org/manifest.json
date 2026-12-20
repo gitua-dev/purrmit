@@ -1,0 +1,22 @@
+{
+  "lastUpdated": 1000000000000,
+  "plugins": [
+    {
+      "pluginId": "plugin_fixture_1",
+      "name": "acme-tools",
+      "version": "1.2.0",
+      "marketplaceName": "acme",
+      "installationPreference": "available"
+    },
+    {
+      "pluginId": "plugin_fixture_2",
+      "name": "empty-listed",
+      "version": "0.0.1"
+    },
+    {
+      "pluginId": "plugin_fixture_3",
+      "name": "gone-listed",
+      "version": "0.0.1"
+    }
+  ]
+}

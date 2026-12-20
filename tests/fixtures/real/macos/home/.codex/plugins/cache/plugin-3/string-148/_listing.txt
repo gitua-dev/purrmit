@@ -1,0 +1,71 @@
+26.1205.10035/
+  .codex-plugin/
+    plugin.json  1532 bytes
+        | {
+        |   "name": "string-148",
+        |   "version": "26.1205.10035",
+        |   "description": "<text 214>",
+        |   "author": {
+        |     "name": "<string 190>",
+        |     "email": "<string 201>",
+        |     "url": "https://<host 15>"
+        |   },
+        |   "homepage": "https://<host 15>",
+        |   "repository": "https://github.com/<path 13>",
+        |   "license": "<string 250>",
+        |   "keywords": [
+        |     "string-148",
+        |     "<string 259>",
+        |     "<string 224>",
+        |     "plugin-8",
+        |     "<string 260>",
+        |     "string-261",
+        |     "<string 262>",
+        |     "<string 263>",
+        |     "<string 264>",
+        |     "<string 265>",
+        |     "<string 266>",
+        |     "<string 267>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "interface": {
+        |     "displayName": "<string 268>",
+        |     "shortDescription": "<text 215>",
+        |     "longDescription": "<text 216>",
+        |     "developerName": "<string 190>",
+        |     "category": "<string 204>",
+        |     "capabilities": [
+        |       "<string 198>",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 15>",
+        |     "supportURL": "https://<host 16>",
+        |     "privacyPolicyURL": "https://<host 15>/<path 14>",
+        |     "termsOfServiceURL": "https://<host 15>/<path 15>",
+        |     "composerIcon": "./assets/dir-179",
+        |     "logo": "./assets/dir-180",
+        |     "defaultPrompt": [
+        |       "<text 217>",
+        |       "<text 218>",
+        |       "<text 219>"
+        |     ],
+        |     "brandColor": "<string 269>",
+        |     "screenshots": []
+        |   }
+        | }
+  README.md  588 bytes
+  assets/
+    dir-179  43826 bytes
+    dir-180  34155 bytes
+  skills/
+    string-148/
+      SKILL.md  8576 bytes
+          | ---
+          | name: string-148
+          | description: <value>
+          | ---
+          | <body: 170 lines, 8318 bytes>
+      agents/
+        file-84.yaml  295 bytes
+      assets/
+        dir-195  1550 bytes

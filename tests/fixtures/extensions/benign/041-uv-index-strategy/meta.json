@@ -1,0 +1,9 @@
+{
+  "name": "Git (reference)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/git/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT AND Apache-2.0 (repository is in a licensing transition, see its LICENSE)",
+  "note": "Variant of 002-git with a pinned version and the UV_INDEX_STRATEGY setting.",
+  "expectClean": true
+}

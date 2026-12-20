@@ -1,0 +1,25 @@
+{
+  "id": "perplexity",
+  "name": "Perplexity",
+  "match": {
+    "npm": ["@perplexity-ai/mcp-server"],
+    "hosts": ["api.perplexity.ai"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати в інтернеті, читати вебсторінки й ставити питання помічнику Perplexity.",
+    "en": "Lets the agent search the internet, read web pages and ask questions of the Perplexity assistant."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "ключ Perplexity", "en": "a Perplexity key" }
+    }
+  },
+  "source": "https://github.com/perplexityai/modelcontextprotocol"
+}

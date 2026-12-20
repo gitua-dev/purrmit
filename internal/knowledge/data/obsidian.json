@@ -1,0 +1,24 @@
+{
+  "id": "obsidian",
+  "name": "Obsidian",
+  "match": {
+    "pypi": ["mcp-obsidian"]
+  },
+  "does": {
+    "uk": "Дає агенту читати, шукати, змінювати й видаляти нотатки у твоєму сховищі Obsidian.",
+    "en": "Lets the agent read, search, change and delete notes in your Obsidian vault."
+  },
+  "access": {
+    "files": {
+      "level": "limited",
+      "detail": { "uk": "сховище Obsidian", "en": "the Obsidian vault" }
+    },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "Obsidian за адресою з налаштувань", "en": "Obsidian at the address from the settings" }
+    },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/MarkusPfundstein/mcp-obsidian"
+}

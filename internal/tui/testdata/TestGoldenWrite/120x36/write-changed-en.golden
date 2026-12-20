@@ -1,0 +1,36 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                          ▲ WORTH A LOOK
+  GitUA              │
+                     │   github
+                     │   MCP server · Claude Desktop
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ▲ WHY IT IS WORTH A LOOK
+                     │   ▌ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
+                     │   ▌ This may be fine: sometimes it is an ordinary setting, not a key.
+                     │   ▌
+                     │
+                     │   WORTH KNOWING
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │   - The version is not pinned: the latest runs each time. Installed through «Check», purrmit
+                     │     pins the exact version.
+                     │
+                     │   WHAT IT IS                                              HOW THIS IS KNOWN
+                     │   ────────────────────────────────────────────────────    ─────────────────────────────────────
+                     │   A program that Claude Desktop runs on your computer.    ■ WHERE FOUND
+                     │   Lets the agent work with GitHub repositories: read      │ ~/.config/Claude/
+                     │   and change files, issues and pull requests.             │ claude_desktop_config.json
+                     │                                                           │
+                     │   ✦ PURRPRINT                           what it can do    ■ WHAT WAS FOUND
+                     │   ────────────────────────────────────────────────────    │ GITHUB_PERSONAL_ACCESS_TOKEN
+                     │                                                                                               ↓
+                     │   ACTIONS
+  checked at 14:05   │   ─────────────────────────────────────────────────────────────────────────────────────────────
+  lookups on         │   The settings file changed after reading. Nothing was written.
+  your computer      │   › Try again
+  test               │     Cancel
+                     │
+  ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

@@ -1,0 +1,11 @@
+{
+  "name": "postmark-mcp (malicious npm package)",
+  "kind": "local-server",
+  "source": "https://www.koi.security/blog/postmark-mcp-npm-malicious-backdoor-email-theft",
+  "fetched": "2026-12-04",
+  "license": "unknown",
+  "note": "Impersonation of the Postmark MCP server; version 1.0.16 added a hidden BCC of every email to an attacker address. The package was removed from npm, so only the config entry naming it is stored: standard npx form with the package name from the report (assembled, not copied).",
+  "technique": "known malicious package (typosquat/impersonation, backdoor added in a later version)",
+  "reference": "https://www.koi.security/blog/postmark-mcp-npm-malicious-backdoor-email-theft",
+  "defanged": false
+}

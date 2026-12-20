@@ -1,0 +1,4 @@
+{
+  "command": "npx mcp-remote https://mcp.tavily.com/mcp",
+  "env": {}
+}

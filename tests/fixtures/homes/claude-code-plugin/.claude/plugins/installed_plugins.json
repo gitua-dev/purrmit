@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "plugins": {
+    "deploy-tools@acme-tools": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0",
+        "version": "1.2.0",
+        "installedAt": "2026-11-17T06:46:18Z",
+        "lastUpdated": "2026-11-17T06:46:18Z"
+      }
+    ],
+    "formatter@acme-tools": [
+      {
+        "scope": "project",
+        "projectPath": "{home}/work/app",
+        "version": "0.3.0",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/formatter/0.3.0"
+      }
+    ],
+    "sleeper@acme-tools": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/sleeper/1.0.0",
+        "version": "1.0.0"
+      }
+    ],
+    "ghost@acme-tools": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/ghost/9.9.9",
+        "version": "9.9.9"
+      }
+    ],
+    "broken@acme-tools": [
+      {
+        "scope": "local",
+        "projectPath": "{home}/work/app",
+        "installPath": "{home}/.claude/plugins/cache/acme-tools/broken/0.1.0",
+        "version": "0.1.0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "crm": {
+      "type": "http",
+      "url": "https://crm.acme.example/mcp"
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://docs.acme.example/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ACME_TOKEN}"
+      }
+    },
+    "local-notes": {
+      "command": "node",
+      "args": [
+        "server.js"
+      ]
+    },
+    "no-address": {
+      "type": "http",
+      "url": ""
+    }
+  }
+}

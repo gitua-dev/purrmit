@@ -1,0 +1,27 @@
+npm_server-filesystem.json	200	GET	https://registry.npmjs.org/@modelcontextprotocol%2Fserver-filesystem	
+npm_server-github_deprecated.json	200	GET	https://registry.npmjs.org/@modelcontextprotocol%2Fserver-github	
+npm_missing_404.json	404	GET	https://registry.npmjs.org/@modelcontextprotocol%2Fserver-does-not-exist-zz	
+npm_downloads_server-filesystem.json	200	GET	https://api.npmjs.org/downloads/point/last-week/@modelcontextprotocol/server-filesystem	
+pypi_mcp-server-fetch.json	200	GET	https://pypi.org/pypi/mcp-server-fetch/json	
+pypi_missing_404.json	404	GET	https://pypi.org/pypi/mcp-server-does-not-exist-zz/json	
+osv_postmark-mcp_malicious.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"postmark-mcp","ecosystem":"npm"}}
+osv_server-filesystem_0.6.2_vulns.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"@modelcontextprotocol/server-filesystem","ecosystem":"npm"},"version":"0.6.2"}
+osv_clean_empty.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"mcp-server-fetch","ecosystem":"PyPI"},"version":"2025.1.17"}
+github_repo_mcp-servers.json	200	GET	https://api.github.com/repos/modelcontextprotocol/servers	
+github_repo_skills.json	200	GET	https://api.github.com/repos/anthropics/skills	
+github_repo_missing_404.json	404	GET	https://api.github.com/repos/modelcontextprotocol/does-not-exist-zz	
+mcp-registry_search_filesystem.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=filesystem&limit=3	
+github_rate_limit.json	200	GET	https://api.github.com/rate_limit	
+codeload_missing_repo_404.txt	404	GET	https://codeload.github.com/designcomputer/does-not-exist-zz/tar.gz/HEAD	
+codeload_missing_ref_404.txt	404	GET	https://codeload.github.com/designcomputer/mysql_mcp_server/tar.gz/no-such-ref-zz	
+mcp-registry_search_nomatch.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=zzqqxxnotaserver&limit=3	
+pypi_mcp-server-fetch_2025.1.17.json	200	GET	https://pypi.org/pypi/mcp-server-fetch/2025.1.17/json	
+npm_postmark-mcp_unpublished.json	200	GET	https://registry.npmjs.org/postmark-mcp	
+npm_mcp-server-github_security.json	200	GET	https://registry.npmjs.org/mcp-server-github	
+osv_mcp-server-github_malicious.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"mcp-server-github","ecosystem":"npm"}}
+osv_server-filesystem_2.4.1.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"@modelcontextprotocol/server-filesystem","ecosystem":"npm"},"version":"2.4.1"}
+osv_mcp-server-fetch_2026.11.27.json	200	POST	https://api.osv.dev/v1/query	{"package":{"name":"mcp-server-fetch","ecosystem":"PyPI"},"version":"2026.11.27"}
+mcp-registry_package_official-filesystem.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=io.github.modelcontextprotocol%2Fserver-filesystem&limit=50
+mcp-registry_package_server-filesystem.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=server-filesystem&limit=50
+mcp-registry_package_server-github.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=server-github&limit=50
+mcp-registry_package_mcp-server-fetch.json	200	GET	https://registry.modelcontextprotocol.io/v0/servers?search=mcp-server-fetch&limit=50

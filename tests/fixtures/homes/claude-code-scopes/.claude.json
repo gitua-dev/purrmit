@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "example": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "<MCP_SERVER_PACKAGE>"
+      ]
+    },
+    "slack": {
+      "type": "http",
+      "url": "https://mcp.slack.com/mcp",
+      "oauth": {
+        "scopes": "channels:read chat:write search:read"
+      }
+    }
+  },
+  "projects": {
+    "{home}/work/app": {
+      "mcpServers": {
+        "stripe": {
+          "type": "http",
+          "url": "https://mcp.stripe.com"
+        }
+      },
+      "disabledMcpServers": [
+        "slack",
+        "stripe"
+      ]
+    },
+    "{home}/work/other": {
+      "mcpServers": {
+        "local-weather": {
+          "type": "stdio",
+          "command": "/path/to/weather-cli",
+          "args": [
+            "--api-key",
+            "FIXTURE-SECRET-weather"
+          ],
+          "env": {
+            "CACHE_DIR": "/tmp"
+          }
+        }
+      }
+    },
+    "{home}/work/gone": {
+      "mcpServers": {
+        "company-internal": {
+          "type": "stdio",
+          "command": "/usr/local/bin/company-mcp-server",
+          "args": [
+            "--config",
+            "/etc/company/mcp-config.json"
+          ]
+        }
+      }
+    }
+  }
+}

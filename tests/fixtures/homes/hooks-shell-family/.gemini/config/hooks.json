@@ -1,0 +1,30 @@
+{
+  "orca agent hooks": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c '[ -x \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" antigravity PreInvocation'"
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c '[ -x \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" antigravity PostInvocation'"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c '[ -x \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/antigravity-hook.sh\" antigravity Stop'"
+      }
+    ]
+  },
+  "desktop notice": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "notify-send \"Antigravity finished\""
+      }
+    ]
+  }
+}

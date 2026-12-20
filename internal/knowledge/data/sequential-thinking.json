@@ -1,0 +1,19 @@
+{
+  "id": "sequential-thinking",
+  "name": "Sequential Thinking",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-sequential-thinking"],
+    "docker": ["mcp/sequentialthinking"]
+  },
+  "does": {
+    "uk": "Дає агенту розбирати складне завдання на кроки й переглядати їх по ходу роботи.",
+    "en": "Lets the agent break a hard task into steps and revise them as it works."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking"
+}

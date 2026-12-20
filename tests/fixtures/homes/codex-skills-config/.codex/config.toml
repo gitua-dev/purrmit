@@ -1,0 +1,40 @@
+# The shape seen on a real Mac: an array of [[skills.config]] tables.
+
+[[skills.config]]
+path = "~/.codex/skills/hatch-pet/SKILL.md"
+enabled = false
+
+# A path no skill has changes nothing.
+[[skills.config]]
+path = "~/.codex/skills/ghost/SKILL.md"
+enabled = false
+
+# Codex compares the path of SKILL.md only: the folder of a skill selects nothing.
+[[skills.config]]
+path = "~/.codex/skills/folder-only"
+enabled = false
+
+# By the frontmatter name, not the folder name.
+[[skills.config]]
+name = "renamed-skill"
+enabled = false
+
+# Off, then on again: the later entry wins.
+[[skills.config]]
+path = "~/.agents/skills/re-enabled/SKILL.md"
+enabled = false
+
+[[skills.config]]
+path = "~/.agents/skills/re-enabled/SKILL.md"
+enabled = true
+
+# Relative to the folder of this file.
+[[skills.config]]
+path = "../.agents/skills/relative/SKILL.md"
+enabled = false
+
+# Both selectors: Codex ignores the entry.
+[[skills.config]]
+path = "~/.codex/skills/folder-only/SKILL.md"
+name = "folder-only"
+enabled = false

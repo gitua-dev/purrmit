@@ -1,0 +1,127 @@
+file-141.json  104 bytes
+1.0.109/
+  .app.json  110 bytes
+      | {
+      |   "apps": {
+      |     "plugin-9": {
+      |       "id": "<key 89>",
+      |       "required": true
+      |     }
+      |   }
+      | }
+  .codex-plugin/
+    plugin.json  1748 bytes
+        | {
+        |   "name": "plugin-9",
+        |   "version": "1.0.109",
+        |   "description": "<text 133>",
+        |   "author": {
+        |     "name": "<string 200>"
+        |   },
+        |   "homepage": "https://<host 14>",
+        |   "license": "<string 201>",
+        |   "keywords": [
+        |     "plugin-9",
+        |     "<text 93>",
+        |     "<string 223>",
+        |     "<string 224>",
+        |     "<string 225>",
+        |     "<string 226>",
+        |     "<text 94>",
+        |     "<string 227>",
+        |     "<string 228>",
+        |     "<text 95>",
+        |     "<text 96>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "interface": {
+        |     "displayName": "<string 229>",
+        |     "shortDescription": "<text 97>",
+        |     "longDescription": "<text 98>",
+        |     "developerName": "<string 200>",
+        |     "category": "<string 213>",
+        |     "capabilities": [
+        |       "<string 208>",
+        |       "Read",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 14>",
+        |     "supportURL": "https://<host 15>",
+        |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+        |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+        |     "composerIcon": "./assets/dir-150",
+        |     "logo": "./assets/dir-150",
+        |     "logoDark": "./assets/dir-151",
+        |     "defaultPrompt": [
+        |       "<text 99>",
+        |       "<text 100>",
+        |       "<text 101>"
+        |     ],
+        |     "brandColor": "<string 230>",
+        |     "screenshots": []
+        |   },
+        |   "apps": "./.app.json"
+        | }
+  assets/
+    file-137.js  24711 bytes
+    file-138.js  8221 bytes
+    file-139.js  8141 bytes
+    file-140.js  15020 bytes
+    dir-151  1754 bytes
+    dir-150  1752 bytes
+  skills/
+    plugin-9/
+      SKILL.md  31059 bytes
+          | ---
+          | name: plugin-9
+          | description: <value>
+          | ---
+          | <body: 315 lines, 30710 bytes>
+      agents/
+        file-82.yaml  307 bytes
+      assets/
+        file-343.js  13497 bytes
+        file-344.js  15683 bytes
+        dir-217  7384 bytes
+        file-345.js  19404 bytes
+        file-346.js  12915 bytes
+        file-347.js  8725 bytes
+        dir-218  35806 bytes
+        dir-219  21231 bytes
+      file-19/
+        file-348.md  1916 bytes
+        file-349.md  1066 bytes
+        file-350.md  2721 bytes
+        file-351.md  1163 bytes
+        file-352.md  1540 bytes
+        file-353.md  657 bytes
+        file-354.md  1736 bytes
+        file-355.md  866 bytes
+        file-356.md  807 bytes
+        file-357.md  1271 bytes
+        file-358.md  1823 bytes
+        file-359.md  10540 bytes
+        file-360.md  1280 bytes
+        file-361.md  1488 bytes
+        file-362.ts  10390 bytes
+        file-363.md  643 bytes
+        file-364.md  1086 bytes
+        file-365.md  2099 bytes
+        file-366.md  610 bytes
+        file-367.md  740 bytes
+      file-368.md  1302 bytes
+      file-369.md  7700 bytes
+      scripts/
+        file-370.txt  47092 bytes
+        file-371.mjs  1000000 bytes
+        file-372.py  2200 bytes
+        file-373.py  16248 bytes
+        file-374.py  7617 bytes
+        string-269.py  39958 bytes
+      file-375.md  8871 bytes
+      file-140.md  5293 bytes
+      dir-220/
+        file-343.md  5260 bytes
+        file-376.md  2878 bytes
+        file-377.md  3112 bytes
+        file-367.md  3035 bytes

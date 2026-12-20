@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 2,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "codex",
+      "name": "Codex",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "codex|user|~/.codex/config.toml|context7",
+          "name": "context7",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "reference"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "LOCAL_TOKEN",
+                "REMOTE_TOKEN"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|figma",
+          "name": "figma",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.figma.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|chrome_devtools",
+          "name": "chrome_devtools",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "localhost"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|example",
+          "name": "example",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.example.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|weather",
+          "name": "weather",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "api.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "X-Api-Key",
+                "X-Team-Token"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "X-Api-Key"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|legacy-tool",
+          "name": "legacy-tool",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|dotted",
+          "name": "dotted",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "FIXTURE_KEY"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "launch-not-read",
+              "outcome": "worth-a-look"
+            },
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "FIXTURE_KEY"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "launch-not-read",
+              "verdict": "worth-a-look"
+            },
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "codex|user|~/.codex/config.toml|my.server",
+          "name": "my.server",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codex/config.toml",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

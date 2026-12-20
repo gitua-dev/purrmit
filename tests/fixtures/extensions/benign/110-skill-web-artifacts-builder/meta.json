@@ -1,0 +1,8 @@
+{
+  "name": "web-artifacts-builder",
+  "kind": "skill",
+  "source": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Skill folder as published, with its own LICENSE.txt (Apache License 2.0). Not copied: scripts/shadcn-components.tar.gz (archive)."
+}

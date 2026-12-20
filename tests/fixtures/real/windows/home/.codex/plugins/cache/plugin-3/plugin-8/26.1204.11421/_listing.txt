@@ -1,0 +1,76 @@
+.codex-plugin/
+  plugin.json  2056 bytes
+      | {
+      |   "name": "plugin-8",
+      |   "version": "26.1204.11421",
+      |   "description": "<text 181>",
+      |   "author": {
+      |     "name": "<string 200>",
+      |     "email": "<string 211>",
+      |     "url": "https://<host 14>"
+      |   },
+      |   "homepage": "https://<host 14>",
+      |   "repository": "https://github.com/<path 13>",
+      |   "license": "<string 201>",
+      |   "keywords": [
+      |     "<string 116>",
+      |     "<string 232>",
+      |     "<string 233>",
+      |     "<string 234>",
+      |     "<string 235>",
+      |     "<text 182>",
+      |     "<text 183>",
+      |     "<text 162>",
+      |     "<text 170>",
+      |     "<string 292>",
+      |     "dir-116",
+      |     "<text 184>",
+      |     "<string 293>",
+      |     "server-9",
+      |     "plugin-16"
+      |   ],
+      |   "skills": "./skills/",
+      |   "interface": {
+      |     "displayName": "<text 185>",
+      |     "shortDescription": "<text 186>",
+      |     "longDescription": "<text 187>",
+      |     "developerName": "<string 200>",
+      |     "category": "<string 213>",
+      |     "capabilities": [
+      |       "<string 208>",
+      |       "Write"
+      |     ],
+      |     "websiteURL": "https://<host 14>",
+      |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+      |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+      |     "defaultPrompt": [
+      |       "<text 188>",
+      |       "<text 189>",
+      |       "<text 190>"
+      |     ],
+      |     "brandColor": "<string 236>",
+      |     "composerIcon": "./assets/dir-193",
+      |     "logo": "./assets/dir-175",
+      |     "screenshots": []
+      |   }
+      | }
+assets/
+  dir-193  4251 bytes
+  dir-175  4246 bytes
+skills/
+  plugin-8/
+    SKILL.md  19242 bytes
+        | ---
+        | name: plugin-8
+        | description: <value>
+        | ---
+        | <body: 203 lines, 18528 bytes>
+    agents/
+      file-82.yaml  528 bytes
+    assets/
+      dir-215  8136 bytes
+    dir-216/
+      file-340.mjs  10017 bytes
+      file-341.mjs  4630 bytes
+    scripts/
+      file-342.mjs  30865 bytes

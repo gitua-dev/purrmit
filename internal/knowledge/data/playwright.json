@@ -1,0 +1,31 @@
+{
+  "id": "playwright",
+  "name": "Playwright",
+  "match": {
+    "npm": ["@playwright/mcp"],
+    "docker": ["mcr.microsoft.com/playwright/mcp"]
+  },
+  "does": {
+    "uk": "Дає агенту керувати справжнім браузером: відкривати сайти, натискати кнопки й заповнювати форми.",
+    "en": "Lets the agent drive a real browser: open sites, press buttons and fill in forms."
+  },
+  "access": {
+    "files": {
+      "level": "limited",
+      "detail": { "uk": "папки проєкту", "en": "project folders" }
+    },
+    "commands": {
+      "level": "wide",
+      "detail": { "uk": "будь-який код у процесі сервера", "en": "any code in the server process" }
+    },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "сайти, куди ти ввійшов у цьому браузері", "en": "sites you are signed in to in this browser" }
+    }
+  },
+  "source": "https://github.com/microsoft/playwright-mcp"
+}

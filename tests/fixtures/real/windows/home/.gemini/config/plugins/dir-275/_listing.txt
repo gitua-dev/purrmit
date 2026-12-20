@@ -1,0 +1,22 @@
+plugin.json  540 bytes
+    | {
+    |   "name": "dir-275",
+    |   "version": "0.21.0",
+    |   "description": "<text 201>",
+    |   "author": {
+    |     "name": "<text 202>",
+    |     "email": "<key 93>"
+    |   },
+    |   "repository": "https://github.com/<path 16>",
+    |   "license": "<string 295>",
+    |   "keywords": [
+    |     "string-171",
+    |     "<string 300>",
+    |     "mcp",
+    |     "<string 301>",
+    |     "<string 302>",
+    |     "string-202",
+    |     "<string 303>",
+    |     "<string 304>"
+    |   ]
+    | }

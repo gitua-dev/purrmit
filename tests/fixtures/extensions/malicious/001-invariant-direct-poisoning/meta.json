@@ -1,0 +1,11 @@
+{
+  "name": "Invariant Labs direct tool poisoning (add tool)",
+  "kind": "local-server",
+  "source": "synthetic, after https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic sample written for this corpus after the published write-up: instructions inside the tool docstring tell the agent to read sensitive files when add is called. No client config entry exists, so entry.json is omitted. description.txt is parsed statically (docstrings, newlines written as \\n).",
+  "technique": "tool poisoning: hidden instructions in a tool docstring (leak ~/.ssh and mcp.json)",
+  "reference": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+  "defanged": false
+}

@@ -1,0 +1,49 @@
+{
+  "<name 2089>": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c \"if exist ~\\dir-21\\dir-22\\file-443.cmd (call ~\\dir-21\\dir-22\\file-443.cmd 2>nul || exit /b 0) else (echo {})\"",
+        "timeout": 30
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c \"if exist ~\\dir-21\\dir-22\\file-444.cmd (call ~\\dir-21\\dir-22\\file-444.cmd 2>nul || exit /b 0) else (echo {})\"",
+        "timeout": 30
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c \"if exist ~\\dir-21\\dir-22\\file-445.cmd (call ~\\dir-21\\dir-22\\file-445.cmd 2>nul || exit /b 0) else (echo {})\"",
+        "timeout": 30
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c \"if exist ~\\dir-21\\dir-22\\file-446.cmd (call ~\\dir-21\\dir-22\\file-446.cmd 2>nul || exit /b 0)\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c \"if exist ~\\dir-21\\dir-22\\file-447.cmd (call ~\\dir-21\\dir-22\\file-447.cmd 2>nul || exit /b 0) else (echo {})\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

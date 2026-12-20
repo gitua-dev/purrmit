@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "workspace-notes": {
+      "command": "npx",
+      "args": ["-y", "@example/notes-mcp"],
+      "disabled": true
+    }
+  }
+}

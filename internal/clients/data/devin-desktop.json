@@ -1,0 +1,55 @@
+{
+  "id": "devin-desktop",
+  "name": "Devin Desktop",
+  "formerNames": ["Windsurf"],
+  "writable": false,
+  "programs": ["devin-desktop", "windsurf"],
+  "detect": [
+    "{home}/.config/devin",
+    "{appdata}/devin",
+    "{home}/.devin",
+    "{home}/.codeium/windsurf",
+    "{home}/.codeium/windsurf-next",
+    "{home}/.windsurf"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "linux": ["{home}/.config/devin/mcp_config.json"],
+        "darwin": ["{home}/.config/devin/mcp_config.json"],
+        "windows": ["{appdata}/devin/mcp_config.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{home}/.codeium/mcp_config.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{cwd}/.devin/mcp_config.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "local",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{cwd}/.devin/mcp_config.local.json"]
+      }
+    }
+  ]
+}

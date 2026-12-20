@@ -1,0 +1,82 @@
+{
+  "id": "codex",
+  "name": "Codex",
+  "formerNames": ["ChatGPT desktop app"],
+  "writable": true,
+  "programs": ["codex"],
+  "detect": [
+    "{env:CODEX_HOME} || {home}/.codex"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "toml",
+      "serversKey": "mcp_servers",
+      "paths": {
+        "all": ["{env:CODEX_HOME}/config.toml || {home}/.codex/config.toml"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "toml",
+      "serversKey": "mcp_servers",
+      "paths": {
+        "all": ["{cwd}/.codex/config.toml"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "managed",
+      "format": "toml",
+      "serversKey": "mcp_servers",
+      "paths": {
+        "linux": ["{sysroot}/etc/codex/config.toml"],
+        "darwin": ["{sysroot}/etc/codex/config.toml"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:CODEX_HOME}/hooks.json || {home}/.codex/hooks.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "project",
+      "format": "json",
+      "paths": {
+        "all": ["{cwd}/.codex/hooks.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "managed",
+      "format": "json",
+      "paths": {
+        "linux": ["{sysroot}/etc/codex/hooks.json"],
+        "darwin": ["{sysroot}/etc/codex/hooks.json"],
+        "windows": ["{env:ProgramData}/OpenAI/Codex/hooks.json || C:/ProgramData/OpenAI/Codex/hooks.json"]
+      }
+    },
+    {
+      "role": "skills",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:CODEX_HOME}/skills || {home}/.codex/skills"]
+      }
+    },
+    {
+      "role": "plugin-cache",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:CODEX_HOME}/plugins/cache || {home}/.codex/plugins/cache"]
+      }
+    }
+  ]
+}

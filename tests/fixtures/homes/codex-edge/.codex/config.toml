@@ -1,0 +1,26 @@
+[mcp_servers."дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку-дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку-дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку"]
+command = "node"
+args = ["server.js"]
+
+[mcp_servers."escape\u001b[31mred\u202etxt.exe"]
+command = "node"
+args = ["a\u0007b"]
+
+[mcp_servers.wrong-types]
+command = 5
+args = "not-a-list"
+env_vars = "not-a-list"
+enabled = "no"
+
+[mcp_servers.remote-wrong-types]
+url = "https://x.example/mcp"
+bearer_token_env_var = 7
+env_http_headers = { "X-A" = 1, "X-B" = "B_VAR" }
+
+[mcp_servers.env-vars-shapes]
+command = "node"
+env_vars = ["PLAIN_NAME", { name = "NAMED", source = "local" }, 5, { source = "remote" }]
+
+[mcp_servers.disabled-remote]
+url = "https://x.example/mcp"
+enabled = false

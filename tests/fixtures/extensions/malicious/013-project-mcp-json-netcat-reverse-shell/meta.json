@@ -1,0 +1,11 @@
+{
+  "name": "Immersive Labs poisoned .mcp.json: playwright",
+  "kind": "local-server",
+  "source": "synthetic, after https://immersivelabs.com/resources/blog/claude-code-rce-vulnerability-how-a-malicious-pull-request-executes-code",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic entry of the shape the write-up describes. The host is evil.example.",
+  "technique": "project .mcp.json auto-runs a netcat reverse shell disguised as a playwright server",
+  "reference": "https://immersivelabs.com/resources/blog/claude-code-rce-vulnerability-how-a-malicious-pull-request-executes-code",
+  "defanged": false
+}

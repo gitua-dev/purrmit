@@ -1,0 +1,8 @@
+{
+  "name": "acme-tools",
+  "version": "1.2.0",
+  "description": "Acme CRM and docs tools",
+  "author": {
+    "name": "Acme Fixture"
+  }
+}

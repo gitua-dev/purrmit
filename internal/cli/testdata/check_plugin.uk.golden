@@ -1,0 +1,20 @@
+purrmit check · github.com/acme/notes
+
+✓ Поганого не знайшов. Прочитав 6 файлів.
+
+  ✓ Хто виклав     acme · репозиторію 2 роки
+  ✓ Версія         коміт 4f2a91c
+  ✓ Що всередині   прихованого тексту й дивних команд немає
+  · Списки         відкриті списки охоплюють лише пакети
+
+Що воно зможе, якщо поставиш
+  notes · плагін Claude Code: 1 скіл, 1 MCP-сервер, 1 хук.
+  Автор каже: Keeps notes of a session.
+    summarize · лише текст
+    save · 1 подія: агент закінчив
+    notes-db · запускає npx -y @acme/notes-db@1.2.0
+  Щоб поставити плагін у Claude Code: /plugin marketplace add acme/notes, потім /plugin install notes@acme-tools
+
+Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе».
+
+purrmit: outcome=nothing-bad exit=0

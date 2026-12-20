@@ -1,0 +1,319 @@
+package tui
+
+import (
+	"strings"
+	"time"
+
+	tea "charm.land/bubbletea/v2"
+
+	"github.com/gitua-dev/purrmit/internal/i18n"
+	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/present"
+	"github.com/gitua-dev/purrmit/internal/sanitize"
+	"github.com/gitua-dev/purrmit/internal/store"
+)
+
+type history struct {
+	n          nav
+	rows       []store.HistoryRow
+	unreadable bool
+	// noCopy are the rows whose copy turned out gone or damaged: they lose «Повернути».
+	noCopy   map[string]bool
+	ask      *historyAsk
+	result   []Words
+	restored bool
+}
+
+type historyAsk struct {
+	n       nav
+	row     store.HistoryRow
+	replace bool
+	line    *i18n.Msg
+	yes     *i18n.Msg
+}
+
+func newHistory(m *Model) *history {
+	s := &history{}
+	s.load(m)
+	return s
+}
+
+func (s *history) load(m *Model) {
+	s.rows, s.unreadable = nil, false
+	w := m.in.Write
+	if w == nil || w.History == nil {
+		return
+	}
+	rows, err := w.History()
+	if err != nil {
+		s.unreadable = true
+		return
+	}
+	for i := len(rows) - 1; i >= 0; i-- {
+		row := rows[i]
+		if row.State != store.StatePending {
+			row.Name = sanitize.Line(row.Name)
+			s.rows = append(s.rows, row)
+		}
+	}
+}
+
+func (s *history) crumb(m *Model) string { return m.loc.T(i18n.SettingsHistory) }
+
+func (s *history) nav() *nav {
+	if s.ask != nil {
+		return &s.ask.n
+	}
+	return &s.n
+}
+
+func (s *history) key(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
+	switch k.String() {
+	case "enter":
+		if m.writing() {
+			return true, nil
+		}
+		// Enter acts on the row under the cursor even while a result is shown
+		// (after «Повернуто.» it only cleared the message); the next action replaces it.
+	case "esc", "left", "backspace", "h":
+		if s.ask != nil {
+			s.ask = nil
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
+func (s *history) canRestore(m *Model, row store.HistoryRow) bool {
+	return row.State == store.StateDone && row.Copy && !s.noCopy[row.ID] && m.in.Write != nil && m.in.Write.Undo != nil
+}
+
+func (s *history) activate(m *Model, i int) tea.Cmd {
+	if m.writing() {
+		return nil
+	}
+	if ask := s.ask; ask != nil {
+		s.ask = nil
+		if i == 0 {
+			return s.undo(m, ask.row, ask.replace)
+		}
+		return nil
+	}
+	if i < 0 || i >= len(s.rows) || !s.canRestore(m, s.rows[i]) {
+		return nil
+	}
+	return s.undo(m, s.rows[i], false)
+}
+
+func (s *history) undo(m *Model, row store.HistoryRow, replace bool) tea.Cmd {
+	s.result, s.restored = nil, false
+	plan, err := m.in.Write.Undo(row.ID, replace)
+	if err != nil {
+		s.failed(m, row, replace, err)
+		return nil
+	}
+	return m.write(plan, func(m *Model, err error) {
+		if err != nil {
+			s.failed(m, row, replace, err)
+			return
+		}
+		s.reload(m, row.ID)
+		s.restored = true
+		switch {
+		case plan.AlreadyBack && row.How == store.HowAdd:
+			s.result = []Words{Text(i18n.HistoryAlreadyGone)}
+		case plan.AlreadyBack:
+			s.result = []Words{Text(i18n.HistoryAlreadyBack)}
+		default:
+			s.result = []Words{Text(i18n.HistoryRestored)}
+			if line := restartOf(plan).line(); line != nil {
+				s.result = append(s.result, line)
+			}
+		}
+		if m.in.Write.Demo {
+			s.result = append(s.result, Text(i18n.DoneDemo))
+		}
+	})
+}
+
+// reload keeps the selected change when it is still listed and shows the result above the rows.
+func (s *history) reload(m *Model, id string) {
+	s.load(m)
+	for i, row := range s.rows {
+		if row.ID == id {
+			s.n.cursor = i
+			break
+		}
+	}
+	s.showResult()
+}
+
+func (s *history) showResult() {
+	s.n.scroll, s.n.follow = 0, false
+}
+
+func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error) {
+	fail, path := failOf(err)
+	switch fail {
+	case FailConflict:
+		s.ask = &historyAsk{row: row, replace: true, line: i18n.HistoryConflict, yes: i18n.HistoryReplace}
+		s.ask.n.to(askCursor(s.ask.yes))
+	case FailChanged, FailBusy, FailHeld:
+		// A retry reads the files again: an earlier «Замінити» was about what was there then, so
+		// a conflict found now is asked about again.
+		line := i18n.FailChanged
+		switch fail {
+		case FailBusy:
+			line = i18n.FailBusy
+		case FailHeld:
+			line = i18n.FailHeld
+		}
+		s.ask = &historyAsk{row: row, line: line, yes: i18n.GoRetry}
+	case FailNoCopy:
+		if s.noCopy == nil {
+			s.noCopy = map[string]bool{}
+		}
+		s.noCopy[row.ID] = true
+		s.result = []Words{Text(i18n.HistoryNoCopy)}
+	case FailBlocked:
+		s.result = []Words{Text(i18n.HistoryBlocked, s.nameArgs(m, row))}
+	case FailUndone:
+		s.reload(m, row.ID)
+		s.result = []Words{Text(i18n.HistoryAlready)}
+	case FailHistory:
+		s.rows, s.unreadable = nil, true
+	default:
+		s.result = failLines(fail, path, err)
+	}
+	if s.ask == nil {
+		s.showResult()
+	}
+}
+
+func (s *history) nameArgs(m *Model, row store.HistoryRow) i18n.Args {
+	return i18n.Args{"name": m.th.truncate(row.Name, min(m.contentWidth(), textWidthMax)-2)}
+}
+
+func (s *history) render(m *Model) page {
+	loc, th := m.loc, m.th
+	width := m.contentWidth()
+	pg := page{keys: []hint{{keyArrows, i18n.KeySelect}, {keyEnter, i18n.KeyRun}, {keyEsc, i18n.KeyBack}}}
+	pg.add(wrap(th.paint(stDim, loc.T(i18n.HistoryCopies)), width)...)
+	pg.add("")
+	if ask := s.ask; ask != nil {
+		pg.add(wrap(th.paint(stLook, loc.T(ask.line, s.nameArgs(m, ask.row))), width)...)
+		pg.item(m.button(loc.T(ask.yes), ask.n.cursor == 0))
+		pg.item(m.button(loc.T(i18n.GoCancel), ask.n.cursor == 1))
+		pg.add("")
+	}
+	for i, line := range s.result {
+		text := line(loc)
+		if i == 0 {
+			style := stLook
+			if s.restored {
+				style = stOK
+			}
+			text = th.paint(style, text)
+		}
+		pg.add(wrap(text, width)...)
+	}
+	if len(s.result) > 0 {
+		pg.add("")
+	}
+	switch {
+	case s.unreadable:
+		pg.add(wrap(loc.T(i18n.HistoryReadError), width)...)
+	case len(s.rows) == 0:
+		pg.add(loc.T(i18n.HistoryEmpty))
+	default:
+		s.renderRows(m, &pg)
+	}
+	return pg
+}
+
+func (s *history) renderRows(m *Model, pg *page) {
+	now := m.scannedAt
+	if m.in.Env != nil {
+		now = m.in.Env.Now()
+	}
+	dateWidth := 0
+	dates := make([]string, len(s.rows))
+	for i, row := range s.rows {
+		dates[i] = present.Date(m.loc, row.Time, now)
+		dateWidth = max(dateWidth, present.Width(dates[i]))
+	}
+	for i, row := range s.rows {
+		date := m.th.pad(dates[i], dateWidth)
+		right := s.rowRight(m, row, now)
+		gap := "   "
+		width := m.contentWidth() - 2
+		whatWidth := width - dateWidth - len(gap)
+		if right != "" {
+			rightWidth := present.Width(right)
+			whatWidth -= len(gap) + rightWidth
+			// Use less spacing when it lets the whole name fit on one line.
+			compactWidth := width - present.Width(dates[i]) - rightWidth - 2
+			if fullWidth := present.Width(historyWhat(m, row, width)); fullWidth > whatWidth && fullWidth <= compactWidth {
+				date, gap, whatWidth = dates[i], " ", compactWidth
+			}
+			right = gap + right
+		}
+		what := historyWhat(m, row, whatWidth)
+		line := date + gap + m.th.pad(what, whatWidth)
+		if s.ask == nil {
+			pg.item(m.button(line, i == s.n.cursor) + right)
+		} else {
+			pg.add("  " + line + right)
+		}
+	}
+}
+
+func (s *history) rowRight(m *Model, row store.HistoryRow, now time.Time) string {
+	if s.canRestore(m, row) {
+		return m.loc.T(i18n.HistoryRestore)
+	}
+	if row.State == store.StateUndone {
+		when := ""
+		if row.UndoneAt != nil {
+			when = present.Date(m.loc, *row.UndoneAt, now)
+		}
+		label := strings.TrimSpace(m.loc.T(i18n.HistoryUndone, i18n.Args{"when": when}))
+		return m.th.paint(stDim, label)
+	}
+	if s.noCopy[row.ID] {
+		return m.th.paint(stDim, m.loc.T(i18n.HistoryGone))
+	}
+	return ""
+}
+
+func historyWhat(m *Model, row store.HistoryRow, width int) string {
+	app := sanitize.Line(present.AppName(model.ClientID(row.App)))
+	var msg *i18n.Msg
+	switch row.Action {
+	case store.ActionOff:
+		msg = i18n.HistoryOff
+	case store.ActionOn:
+		msg = i18n.HistoryOn
+	case store.ActionRemove:
+		msg = i18n.HistoryRemoved
+	case store.ActionNarrow:
+		msg = i18n.HistoryNarrowed
+	case store.ActionInstall:
+		// One row per app of an install; «Повернути» takes it out of that app.
+		msg = i18n.HistoryInstalled
+	default:
+		return plain(row.Name)(m.loc)
+	}
+	args := i18n.Args{"name": "", "app": app}
+	if row.Action == store.ActionNarrow && row.Folder != "" {
+		// The folder is cut in the middle, the name keeps what is left.
+		msg = i18n.HistoryNarrowedTo
+		args["folder"] = ""
+		room := width - present.Width(m.loc.T(msg, args))
+		name := sanitize.Line(row.Name)
+		args["folder"] = m.th.midCut(sanitize.Line(row.Folder), max(room-min(present.Width(name), room/2), 1))
+	}
+	fixedWidth := present.Width(m.loc.T(msg, args))
+	args["name"] = m.th.truncate(row.Name, width-fixedWidth)
+	return m.loc.T(msg, args)
+}

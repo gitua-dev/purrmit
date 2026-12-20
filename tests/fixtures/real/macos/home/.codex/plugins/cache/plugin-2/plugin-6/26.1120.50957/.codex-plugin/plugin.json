@@ -1,0 +1,58 @@
+{
+  "version": "26.1120.50957",
+  "name": "plugin-6",
+  "hooks": {
+    "hooks": {
+      "Interrupt": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "string-206",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<name 2113>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ],
+      "SubagentStop": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "string-206",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<NAME 26>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ],
+      "Stop": [
+        {
+          "hooks": [
+            {
+              "type": "<string 104>",
+              "server": "string-206",
+              "tool": "<string 189>",
+              "input": {
+                "<name 2112>": "${<name 2112>}",
+                "<name 2113>": "${<name 2113>}",
+                "<name 2114>": "${<name 2114>}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "description": "<text 145>",
+  "mcpServers": "./.mcp.json"
+}

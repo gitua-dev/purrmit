@@ -1,0 +1,40 @@
+
+  ◢●●◣ PURRMIT           OVERVIEW                                                                             26 extensions · 5 apps
+  GitUA
+                         ▲ Nothing bad found. There are 4 things worth a look.
+                         ✓ Also fine: 23.
+ ▌ 1 Overview
+   2 Apps                  ▾ ▲ WORTH A LOOK                                           4
+   3 Check               ──────────────────────────────────────────────────────────────     agent-hub
+   4 Settings            ▌ ▲ agent-hub: appeared yesterday, not installed by purrmit        hook · Claude Code, Codex
+   5 Help                ▌   Claude Code, Codex · There is no way to tell which progra…
+                                                                                             ▲ WORTH A LOOK
+                           ▲ flow-mcp: the server is gone, the permission without aski…
+                             Claude Code · flow-mcp is configured nowhere, and its act…     There is no way to tell which program
+                                                                                            added it.
+                           ▲ Claude Desktop: the mode without questions is allowed
+                             Claude Desktop · Claude Desktop allows the "Bypass permis…     ■ WHERE FOUND
+                                                                                            │ ~/.claude/settings.json
+                           ▲ web-clipper: appeared yesterday, not installed by purrmit      │ ~/.codex/hooks.json
+                             VS Code · There is no way to tell which program added it.      │
+                                                                                            ■ WHAT TO DO
+                           ▸ ✓ FINE                                                  23     │ If it is yours, say so and purrmit
+                         ──────────────────────────────────────────────────────────────     │ will remember.
+                           ▾ YOUR APPS                                                5
+                         ──────────────────────────────────────────────────────────────     Enter open the card with actions
+                           Claude Code     15 extensions  ▲ worth a look: 2
+                           Claude Desktop  3 extensions   ▲ worth a look: 1
+                           VS Code         3 extensions   ▲ worth a look: 1
+                           Codex           4 extensions   ▲ worth a look: 1
+                           Antigravity     2 extensions   ✓ fine              view only
+
+                           ▾ TIP                                                      1
+                         ──────────────────────────────────────────────────────────────
+                           Skill for agents  check before install
+
+  checked at 14:05       ▌
+  lookups on             ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
+  made-up computer       ▌
+  test
+
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

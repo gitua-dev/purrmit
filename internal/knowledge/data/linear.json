@@ -1,0 +1,24 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "match": {
+    "hosts": ["mcp.linear.app"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати, створювати й змінювати задачі, проєкти та коментарі в Linear.",
+    "en": "Lets the agent find, create and update issues, projects and comments in Linear."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Linear", "en": "the Linear service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Linear", "en": "your Linear account" }
+    }
+  },
+  "source": "https://linear.app/docs/mcp"
+}

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "decoy-server": {
+      "command": "decoy"
+    }
+  }
+}

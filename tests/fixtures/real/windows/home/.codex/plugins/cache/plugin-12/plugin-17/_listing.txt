@@ -1,0 +1,117 @@
+file-141.json  104 bytes
+0.1.6/
+  .app.json  116 bytes
+      | {
+      |   "apps": {
+      |     "<name 2087>": {
+      |       "id": "<key 90>",
+      |       "required": true
+      |     }
+      |   }
+      | }
+  .codex-plugin/
+    plugin.json  1837 bytes
+        | {
+        |   "name": "plugin-17",
+        |   "version": "0.1.6",
+        |   "description": "<text 134>",
+        |   "author": {
+        |     "name": "<string 200>",
+        |     "email": "<string 211>",
+        |     "url": "https://<host 14>"
+        |   },
+        |   "homepage": "https://<host 14>",
+        |   "repository": "https://github.com/<path 12>",
+        |   "license": "<string 201>",
+        |   "keywords": [
+        |     "<text 135>",
+        |     "<text 136>",
+        |     "<text 137>",
+        |     "<text 138>",
+        |     "<text 139>",
+        |     "<text 140>",
+        |     "<text 141>",
+        |     "<text 142>",
+        |     "<text 143>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "apps": "./.app.json",
+        |   "interface": {
+        |     "displayName": "<string 258>",
+        |     "shortDescription": "<text 144>",
+        |     "longDescription": "<text 145>",
+        |     "developerName": "<string 200>",
+        |     "category": "<string 213>",
+        |     "capabilities": [
+        |       "<string 208>",
+        |       "Read",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 14>",
+        |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+        |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+        |     "defaultPrompt": [
+        |       "<text 146>",
+        |       "<text 147>",
+        |       "<text 148>"
+        |     ],
+        |     "brandColor": "<string 236>",
+        |     "composerIcon": "./assets/dir-186",
+        |     "logo": "./assets/dir-186",
+        |     "screenshots": []
+        |   }
+        | }
+  assets/
+    dir-186  1440 bytes
+  references/
+    file-157.md  22252 bytes
+    file-158.md  1215 bytes
+  skills/
+    dir-187/
+      SKILL.md  17353 bytes
+          | ---
+          | name: dir-187
+          | description: <value>
+          | ---
+          | <body: 168 lines, 16870 bytes>
+      agents/
+        file-82.yaml  219 bytes
+      references/
+        file-424.md  2583 bytes
+      scripts/
+        file-425.py  21681 bytes
+        file-426.py  1962 bytes
+        file-427.py  5756 bytes
+        file-428.py  1401 bytes
+        file-429.py  5183 bytes
+        file-430.py  10839 bytes
+        file-431.py  5006 bytes
+        file-432.py  14090 bytes
+        file-433.py  9456 bytes
+        file-434.py  3450 bytes
+        file-435.py  5370 bytes
+        file-436.py  4929 bytes
+        file-437.py  6706 bytes
+        file-438.py  51327 bytes
+        file-439.py  2549 bytes
+        file-440.py  10678 bytes
+        file-441.py  3836 bytes
+        file-442.py  12965 bytes
+    dir-188/
+      SKILL.md  3552 bytes
+          | ---
+          | name: dir-188
+          | description: <value>
+          | ---
+          | <body: 46 lines, 3303 bytes>
+      agents/
+        file-82.yaml  204 bytes
+    dir-189/
+      SKILL.md  4272 bytes
+          | ---
+          | name: dir-189
+          | description: <value>
+          | ---
+          | <body: 40 lines, 3975 bytes>
+      agents/
+        file-82.yaml  220 bytes

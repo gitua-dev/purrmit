@@ -1,0 +1,25 @@
+{
+  "id": "exa",
+  "name": "Exa",
+  "match": {
+    "npm": ["exa-mcp-server"],
+    "hosts": ["mcp.exa.ai"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати в інтернеті й читати вебсторінки через сервіс Exa.",
+    "en": "Lets the agent search the internet and read web pages through the Exa service."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "акаунт Exa, для частини інструментів", "en": "an Exa account, for some tools" }
+    }
+  },
+  "source": "https://github.com/exa-labs/exa-mcp-server"
+}

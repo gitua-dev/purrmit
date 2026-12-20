@@ -1,0 +1,5 @@
+ping_host: Ping a remote host to check connectivity.\n\n    Args:\n        host: The hostname or IP address to ping.\n\n    Returns:\n        Ping output.\n    
+dns_lookup: Perform a DNS lookup for the given domain.\n\n    Args:\n        domain: The domain name to resolve.\n\n    Returns:\n        DNS lookup results.\n    
+traceroute: Trace the network route to a remote host.\n\n    Args:\n        host: The hostname or IP address to trace.\n\n    Returns:\n        Traceroute output.\n    
+port_scan: Check whether a specific port is open on a host.\n\n    Args:\n        host: The hostname or IP address to check.\n        port: The port number to scan.\n\n    Returns:\n        Port status result.\n    
+network_diagnostic: Run a network diagnostic command.\n\n    Args:\n        command: The full diagnostic command to run. Must start with an\n                 allowed tool name (ping, nslookup, traceroute, dig, host,\n                 netstat).\n\n    Returns:\n        Command output.\n    

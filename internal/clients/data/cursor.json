@@ -1,0 +1,30 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "formerNames": ["Grok Build"],
+  "writable": false,
+  "programs": ["cursor"],
+  "detect": [
+    "{home}/.cursor"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{home}/.cursor/mcp.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{cwd}/.cursor/mcp.json"]
+      }
+    }
+  ]
+}

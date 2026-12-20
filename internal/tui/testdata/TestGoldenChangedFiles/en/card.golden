@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › SKILL                                                                             ▲ WORTH A LOOK
+  GitUA              │
+                     │   release-notes
+                     │   skill · Claude Code
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                                             Tab other tab
+   3 Check           │   ━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ▲ WHY IT IS WORTH A LOOK
+                     │   ▌ File changes: changed SKILL.md, added scripts/pack.py.
+                     │   ▌
+                     │
+                     │   WHAT IT IS                                                       HOW THIS IS KNOWN
+                     │   ─────────────────────────────────────────────────────────────    ──────────────────────────────────────────
+                     │   Instructions for the agent: what to do and how.                  ■ WHERE FOUND
+                     │   The author says: Writes release notes.                           │ ~/.claude/skills/release-notes
+                     │                                                                    │
+                     │   ✦ PURRPRINT                                    what it can do    ■ WHAT TO DO
+                     │   ─────────────────────────────────────────────────────────────    │ If it is yours, say so and purrmit will
+                     │   It works with only some of your files.                           │ remember.
+                     │   It runs 1 script: scripts/pack.py.
+                     │   It does not go online.
+                     │   These are instructions: the agent follows them with its own
+                     │   permissions.
+                     │
+                     │   Files      ◐ limited                               from files
+                     │   Commands   ● wide      1 script: scripts/pack.py   from files
+                     │   Internet   · none                                  from files
+                     │   Accounts   · none                                  from files
+                     │   Secrets    · none                                  from files
+                     │
+                     │   ACTIONS
+  checked at 14:05   │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  lookups on         │     I know, it is mine
+  your computer      │
+  test               │
+                     │
+  ↓ actions   Tab tab   Esc back   ? help

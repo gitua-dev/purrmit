@@ -1,0 +1,6 @@
+{
+  "name": "review-kit",
+  "description": "Review helpers.",
+  "version": "1.4.0",
+  "skills": "./skills/"
+}

@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "sqlite-explorer": {
+      "command": "node",
+      "args": ["/usr/local/bin/sqlite-mcp-server.js"],
+      "env": {
+        "SQLITE_DB_PATH": "/var/data/app.db"
+      }
+    },
+    "my-remote-server": {
+      "serverUrl": "https://api.example.com/mcp/",
+      "headers": {
+        "Authorization": "Bearer FIXTURE-SECRET-antigravity-token"
+      },
+      "timeoutSeconds": 600
+    },
+    "docs-by-url": {
+      "url": "https://docs.example.com/mcp"
+    }
+  }
+}

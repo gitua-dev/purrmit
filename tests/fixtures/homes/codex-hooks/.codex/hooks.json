@@ -1,0 +1,97 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/tools/notes-sync.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "guardian",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/vendor/guardian/bin/1.0.23/guardian.cmd\" run \"session\" --event \"SessionStart\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/tools/notes-sync.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "guardian",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/vendor/guardian/bin/1.0.23/guardian.cmd\" run \"session\" --event \"PreToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/tools/bash-audit.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "name": "guardian",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/vendor/guardian/bin/1.0.23/guardian.cmd\" run \"session\" --event \"PostToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "notes",
+            "tool": "log_prompt"
+          },
+          {
+            "type": "prompt",
+            "prompt": "Is this fine?"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/tools/notes-sync.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

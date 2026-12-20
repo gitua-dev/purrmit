@@ -1,0 +1,58 @@
+{
+  "name": "plugin-16",
+  "version": "1.1.7",
+  "description": "<text 122>",
+  "author": {
+    "name": "<string 200>",
+    "email": "<string 211>",
+    "url": "https://<host 14>"
+  },
+  "homepage": "https://<host 14>",
+  "license": "<string 201>",
+  "keywords": [
+    "string-246",
+    "<string 247>",
+    "file-82",
+    "<text 123>",
+    "<text 124>",
+    "string-248",
+    "<string 249>",
+    "plugin-16",
+    "<string 250>",
+    "<text 125>",
+    "<string 251>",
+    "<string 228>",
+    "<text 126>",
+    "<string 252>",
+    "<string 253>",
+    "<string 254>",
+    "<text 127>",
+    "<string 255>"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "<string 256>",
+    "shortDescription": "<text 128>",
+    "longDescription": "<text 129>",
+    "developerName": "<string 200>",
+    "category": "<string 213>",
+    "capabilities": [
+      "<string 208>",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://<host 14>",
+    "supportURL": "https://<host 15>/<path 10>",
+    "privacyPolicyURL": "https://<host 14>/<path 5>",
+    "termsOfServiceURL": "https://<host 14>/<path 11>",
+    "defaultPrompt": [
+      "<text 130>",
+      "<text 131>",
+      "<text 132>"
+    ],
+    "brandColor": "<string 257>",
+    "logo": "./assets/dir-175",
+    "composerIcon": "./assets/dir-152"
+  }
+}

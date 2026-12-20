@@ -1,0 +1,163 @@
+.app.json  122 bytes
+    | {
+    |   "apps": {
+    |     "plugin-16": {
+    |       "id": "<key 87>",
+    |       "required": true
+    |     }
+    |   }
+    | }
+.codex-plugin/
+  plugin.json  1955 bytes
+      | {
+      |   "name": "plugin-16",
+      |   "version": "1.1.7",
+      |   "description": "<text 182>",
+      |   "author": {
+      |     "name": "<string 190>",
+      |     "email": "<string 201>",
+      |     "url": "https://<host 15>"
+      |   },
+      |   "homepage": "https://<host 15>",
+      |   "license": "<string 191>",
+      |   "keywords": [
+      |     "string-237",
+      |     "<string 238>",
+      |     "file-84",
+      |     "<text 183>",
+      |     "<text 184>",
+      |     "string-239",
+      |     "<string 240>",
+      |     "plugin-16",
+      |     "<string 241>",
+      |     "<text 185>",
+      |     "<string 242>",
+      |     "<string 219>",
+      |     "<text 186>",
+      |     "<string 243>",
+      |     "<string 244>",
+      |     "<string 245>",
+      |     "<text 187>",
+      |     "<string 246>"
+      |   ],
+      |   "skills": "./skills/",
+      |   "apps": "./.app.json",
+      |   "interface": {
+      |     "displayName": "<string 247>",
+      |     "shortDescription": "<text 188>",
+      |     "longDescription": "<text 189>",
+      |     "developerName": "<string 190>",
+      |     "category": "<string 204>",
+      |     "capabilities": [
+      |       "<string 198>",
+      |       "Read",
+      |       "Write"
+      |     ],
+      |     "websiteURL": "https://<host 15>",
+      |     "supportURL": "https://<host 16>/<path 10>",
+      |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+      |     "termsOfServiceURL": "https://<host 15>/<path 11>",
+      |     "defaultPrompt": [
+      |       "<text 190>",
+      |       "<text 191>",
+      |       "<text 192>"
+      |     ],
+      |     "brandColor": "<string 248>",
+      |     "logo": "./assets/dir-164",
+      |     "composerIcon": "./assets/dir-142"
+      |   }
+      | }
+dir-167  32 bytes
+README.md  2631 bytes
+file-167.yaml  2754 bytes
+assets/
+  dir-142  742 bytes
+  dir-164  742 bytes
+  pnpm/
+    README.md  7045 bytes
+    dir-210/
+      file-411.json  514 bytes
+      file-412.yaml  345021 bytes
+      file-413.yaml  680 bytes
+scripts/
+  file-168.mjs  3931 bytes
+  file-169.mjs  817 bytes
+  file-170.mjs  2335 bytes
+  file-171.mjs  3629 bytes
+  file-172.mjs  5961 bytes
+  file-173.mjs  5973 bytes
+  file-174.mjs  6198 bytes
+  file-175.mjs  17198 bytes
+  file-176.mjs  5478 bytes
+  file-177.mjs  2804 bytes
+  file-178.mjs  20905 bytes
+  file-179.mjs  5610 bytes
+  file-180.mjs  5553 bytes
+skills/
+  plugin-16/
+    SKILL.md  13743 bytes
+        | ---
+        | name: plugin-16
+        | description: <value>
+        | ---
+        | <body: 168 lines, 13419 bytes>
+    agents/
+      file-84.yaml  32 bytes
+    references/
+      file-414.md  9147 bytes
+      file-415.md  3505 bytes
+      dir-215/
+        file-421.md  985 bytes
+      file-416.md  3714 bytes
+      dir-216/
+        file-422.md  878 bytes
+        file-423.md  1071 bytes
+      file-417.md  3411 bytes
+      file-418.md  2375 bytes
+      file-419.md  1885 bytes
+      dir-198.md  1982 bytes
+    scripts/
+      file-420.cjs  6809 bytes
+    dir-36/
+      dir-217/
+        dir-219  614 bytes
+        dir-220  45 bytes
+        dir-221/
+        README.md  10934 bytes
+        dir-222/
+        file-425.ts  99 bytes
+        dir-226/
+        dir-226.json  420 bytes
+        string-121/
+        dir-229/
+        file-427.ts  148 bytes
+        file-428.mjs  791 bytes
+        dir-62/
+        hooks/
+        lib/
+        file-433.ts  133 bytes
+        file-434.json  504152 bytes
+        package.json  2102 bytes
+        file-435.mjs  94 bytes
+        dir-234/
+        scripts/
+        file-445.json  893 bytes
+        dir-238/
+        file-447.ts  2673 bytes
+        dir-240/
+      dir-218/
+        dir-219  18 bytes
+        dir-221/
+        README.md  954 bytes
+        package.json  191 bytes
+        scripts/
+        dir-240/
+  dir-174/
+    SKILL.md  7348 bytes
+        | ---
+        | name: dir-174
+        | description: <value>
+        | ---
+        | <body: 48 lines, 7180 bytes>
+    agents/
+      file-84.yaml  32 bytes

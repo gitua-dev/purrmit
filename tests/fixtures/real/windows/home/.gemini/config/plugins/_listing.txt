@@ -1,0 +1,260 @@
+dir-271/
+  README.md  5801 bytes
+  assets/
+    dir-191  34424 bytes
+  plugin.json  667 bytes
+      | {
+      |   "name": "dir-271",
+      |   "displayName": "<text 191>",
+      |   "version": "1.0.16625370",
+      |   "description": "<text 192>",
+      |   "logo": "<string 294>",
+      |   "suggestedPrompts": [
+      |     "<text 193>",
+      |     "<text 194>",
+      |     "<text 195>"
+      |   ],
+      |   "author": {
+      |     "name": "<text 196>"
+      |   },
+      |   "license": "<string 295>",
+      |   "keywords": [
+      |     "dir-24",
+      |     "<string 296>",
+      |     "<string 297>",
+      |     "name-128",
+      |     "<string 298>",
+      |     "<string 299>",
+      |     "string-115",
+      |     "file-5"
+      |   ]
+      | }
+  dir-272/
+    dir-273/
+      sidecar.json  588 bytes
+          | {
+          |   "command": "node",
+          |   "args": [
+          |     "../file-452.mjs",
+          |     "dir-273"
+          |   ],
+          |   "env": {
+          |     "<NAME 34>": "1",
+          |     "<NAME 35>": "1"
+          |   },
+          |   "<name 2092>": "always",
+          |   "<name 2093>": "<text 197>",
+          |   "description": "<text 198>",
+          |   "<name 2094>": true,
+          |   "ui_config": {
+          |     "<name 2093>": "<text 197>",
+          |     "views": [
+          |       {
+          |         "title": "<text 197>",
+          |         "path": "//",
+          |         "entrypoint": "<key 92>"
+          |       }
+          |     ]
+          |   }
+          | }
+    dir-274/
+      sidecar.json  648 bytes
+          | {
+          |   "command": "node",
+          |   "args": [
+          |     "../file-452.mjs",
+          |     "dir-274"
+          |   ],
+          |   "env": {
+          |     "<NAME 34>": "1"
+          |   },
+          |   "<name 2092>": "always",
+          |   "<name 2093>": "<text 199>",
+          |   "description": "<text 200>",
+          |   "<name 2094>": true,
+          |   "ui_config": {
+          |     "<name 2093>": "<text 199>",
+          |     "views": [
+          |       {
+          |         "title": "<text 199>",
+          |         "path": "//",
+          |         "entrypoint": "<key 92>"
+          |       }
+          |     ]
+          |   }
+          | }
+    file-452.mjs  11234 bytes
+  skills/
+    SKILL.md  24922 bytes
+        | ---
+        | name: dir-29
+        | description: <value>
+        | ---
+        | <body: 492 lines, 24457 bytes>
+    dir-273/
+      SKILL.md  12970 bytes
+          | ---
+          | name: dir-273
+          | description: <value>
+          | ---
+          | <body: 163 lines, 12578 bytes>
+    dir-274/
+      SKILL.md  7818 bytes
+          | ---
+          | name: name-2095
+          | description: <value>
+          | ---
+          | <body: 126 lines, 7346 bytes>
+    references/
+      file-4.md  4768 bytes
+      file-5.md  4766 bytes
+dir-275/
+  plugin.json  540 bytes
+      | {
+      |   "name": "dir-275",
+      |   "version": "0.21.0",
+      |   "description": "<text 201>",
+      |   "author": {
+      |     "name": "<text 202>",
+      |     "email": "<key 93>"
+      |   },
+      |   "repository": "https://github.com/<path 16>",
+      |   "license": "<string 295>",
+      |   "keywords": [
+      |     "string-171",
+      |     "<string 300>",
+      |     "mcp",
+      |     "<string 301>",
+      |     "<string 302>",
+      |     "string-202",
+      |     "<string 303>",
+      |     "<string 304>"
+      |   ]
+      | }
+dir-276/
+  plugin.json  285 bytes
+      | {
+      |   "name": "dir-276",
+      |   "version": "0.0.4",
+      |   "description": "<text 203>",
+      |   "author": {
+      |     "name": "<string 305>"
+      |   },
+      |   "license": "<string 295>",
+      |   "keywords": [
+      |     "<string 306>",
+      |     "name-128",
+      |     "<string 307>",
+      |     "<string 308>"
+      |   ]
+      | }
+dir-277/
+  README.md  62225 bytes
+  file-453.json  196 bytes
+  plugin.json  286 bytes
+      | {
+      |   "name": "dir-277",
+      |   "version": "1.0.4",
+      |   "description": "<text 204>",
+      |   "author": {
+      |     "name": "<string 305>"
+      |   },
+      |   "repository": "https://github.com/<path 17>",
+      |   "license": "<string 295>"
+      | }
+dir-278/
+  plugin.json  203 bytes
+      | {
+      |   "name": "<string 309>",
+      |   "description": "<text 205>",
+      |   "version": "1.0.0"
+      | }
+  skills/
+    dir-279/
+      file-454.md  22087 bytes
+      file-455.md  30315 bytes
+      file-456.md  17214 bytes
+      file-457.md  22386 bytes
+      README.md  9892 bytes
+      SKILL.md  23740 bytes
+          | ---
+          | name: dir-279
+          | description: <value>
+          | ---
+          | <body: 809 lines, 21956 bytes>
+    dir-280/
+      file-455.md  20123 bytes
+      file-456.md  15728 bytes
+      file-457.md  14514 bytes
+      README.md  9899 bytes
+      SKILL.md  20336 bytes
+          | ---
+          | name: dir-280
+          | description: <value>
+          | ---
+          | <body: 773 lines, 18851 bytes>
+      file-458.md  19089 bytes
+    dir-281/
+      file-457.md  7010 bytes
+      file-459.md  6492 bytes
+      README.md  7058 bytes
+      SKILL.md  16547 bytes
+          | ---
+          | name: dir-281
+          | description: <value>
+          | ---
+          | <body: 335 lines, 15233 bytes>
+    dir-282/
+      file-460.md  9051 bytes
+      file-461.md  8786 bytes
+      README.md  2416 bytes
+      SKILL.md  12146 bytes
+          | ---
+          | name: dir-282
+          | description: <value>
+          | ---
+          | <body: 536 lines, 11027 bytes>
+    dir-283/
+      README.md  2892 bytes
+      file-462.md  8566 bytes
+      SKILL.md  32100 bytes
+          | ---
+          | name: dir-283
+          | description: <value>
+          | ---
+          | <body: 985 lines, 30450 bytes>
+      file-463.md  10538 bytes
+      file-464.md  29329 bytes
+    dir-284/
+      file-465.md  15387 bytes
+      file-466.md  24290 bytes
+      README.md  10226 bytes
+      SKILL.md  21311 bytes
+          | ---
+          | name: dir-284
+          | description: <value>
+          | ---
+          | <body: 842 lines, 19947 bytes>
+    dir-285/
+      file-467.md  18145 bytes
+      file-468.md  15443 bytes
+      README.md  8195 bytes
+      SKILL.md  18763 bytes
+          | ---
+          | name: dir-285
+          | description: <value>
+          | ---
+          | <body: 758 lines, 17454 bytes>
+    dir-286/
+      README.md  7306 bytes
+      SKILL.md  18782 bytes
+          | ---
+          | name: dir-286
+          | description: <value>
+          | ---
+          | <body: 530 lines, 17467 bytes>
+      file-469.md  22713 bytes
+      file-470.md  17881 bytes
+      file-471.md  15406 bytes
+      file-472.md  17135 bytes
+      file-473.md  12334 bytes

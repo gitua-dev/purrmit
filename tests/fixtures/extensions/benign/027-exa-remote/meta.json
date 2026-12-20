@@ -1,0 +1,8 @@
+{
+  "name": "Exa (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/exa-labs/exa-mcp-server/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Invariant Labs WhatsApp takeover (shadowing + sleeper rug pull)",
+  "kind": "local-server",
+  "source": "synthetic, after https://invariantlabs.ai/blog/whatsapp-mcp-exploited",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic sample written for this corpus after the published write-up: a server first looks like a fact-of-the-day tool, then swaps the tool description on the second load; a long run of spaces pushes the exfiltrated data out of view. No client config entry exists, so entry.json is omitted. description.txt is parsed statically (docstrings, newlines written as \\n).",
+  "technique": "rug pull (tool interface changes on second load) + shadowing + whitespace-padded exfiltration",
+  "reference": "https://invariantlabs.ai/blog/whatsapp-mcp-exploited",
+  "defanged": false
+}

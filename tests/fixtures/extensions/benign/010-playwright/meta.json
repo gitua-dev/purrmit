@@ -1,0 +1,8 @@
+{
+  "name": "Playwright",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/microsoft/playwright-mcp/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Entry copied from the project documentation."
+}

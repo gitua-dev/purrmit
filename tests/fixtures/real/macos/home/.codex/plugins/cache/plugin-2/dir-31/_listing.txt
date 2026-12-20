@@ -1,0 +1,44 @@
+1.0.1002056/
+  .codex-plugin/
+    plugin.json  1502 bytes
+        | {
+        |   "name": "dir-31",
+        |   "version": "1.0.1002056",
+        |   "description": "<text 138>",
+        |   "author": {
+        |     "name": "<string 190>",
+        |     "email": "<string 201>",
+        |     "url": "https://<host 15>"
+        |   },
+        |   "homepage": "https://<host 15>",
+        |   "license": "<string 191>",
+        |   "keywords": [
+        |     "dir-31",
+        |     "<string 202>",
+        |     "<string 203>",
+        |     "string-192",
+        |     "file-133"
+        |   ],
+        |   "skills": "./skills/",
+        |   "interface": {
+        |     "displayName": "<text 139>",
+        |     "shortDescription": "<text 140>",
+        |     "longDescription": "<text 141>",
+        |     "developerName": "<string 190>",
+        |     "category": "<string 204>",
+        |     "websiteURL": "https://<host 15>",
+        |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+        |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+        |     "logo": "./assets/dir-139",
+        |     "defaultPrompt": [
+        |       "<text 142>",
+        |       "<text 143>",
+        |       "<text 144>"
+        |     ],
+        |     "brandColor": "<string 205>",
+        |     "screenshots": []
+        |   }
+        | }
+  assets/
+    dir-139  923463 bytes
+  skills/

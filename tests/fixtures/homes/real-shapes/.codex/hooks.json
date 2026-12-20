@@ -1,0 +1,169 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"SessionStart\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"UserPromptSubmit\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"PreToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"PermissionRequest\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"PostToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "agent-hub",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/agent-hub/client/bin/1.0.23/agent-hub.cmd\" hook \"codex\" --event \"Stop\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/notes-codex.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

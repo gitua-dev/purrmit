@@ -1,0 +1,133 @@
+dir-23/
+  SKILL.md  12614 bytes
+      | ---
+      | name: dir-23
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | license: <value>
+      | metadata: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 244 lines, 11806 bytes>
+  references/
+    dir-24/
+      dir-25/
+        dir-26/
+      dir-27/
+        dir-28/
+dir-29/
+  SKILL.md  10413 bytes
+      | ---
+      | name: dir-29
+      | description: <value>
+      | ---
+      | <body: 218 lines, 9991 bytes>
+  references/
+    file-4.md  4285 bytes
+    file-5.md  4560 bytes
+dir-34/
+  SKILL.md  14518 bytes
+      | ---
+      | name: dir-34
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | license: <value>
+      | metadata: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 397 lines, 13968 bytes>
+string-10/
+  file-6.txt  10351 bytes
+  SKILL.md  9461 bytes
+      | ---
+      | name: string-10
+      | description: <value>
+      | license: <value>
+      | ---
+      | <body: 67 lines, 9103 bytes>
+dir-110/
+  SKILL.md  10659 bytes
+      | ---
+      | name: dir-110
+      | description: <value>
+      | ---
+      | <body: 95 lines, 10276 bytes>
+dir-111/
+  SKILL.md  5658 bytes
+      | ---
+      | name: dir-111
+      | description: <value>
+      | ---
+      | <body: 144 lines, 4988 bytes>
+  references/
+    file-76.md  15338 bytes
+dir-36/
+  SKILL.md  9061 bytes
+      | ---
+      | name: dir-36
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | license: <value>
+      | metadata: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 211 lines, 8396 bytes>
+  references/
+    dir-24/
+      dir-25/
+        dir-26/
+dir-112/
+  SKILL.md  5476 bytes
+      | ---
+      | name: dir-112
+      | description: <value>
+      | ---
+      | <body: 183 lines, 5029 bytes>
+  references/
+    file-77.md  8427 bytes
+    file-76.md  11064 bytes
+dir-113/
+  SKILL.md  7536 bytes
+      | ---
+      | name: dir-113
+      | description: <value>
+      | ---
+      | <body: 315 lines, 6947 bytes>
+  references/
+    file-78.md  11161 bytes
+    file-79.md  11116 bytes
+    file-80.md  9327 bytes

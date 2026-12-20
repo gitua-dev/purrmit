@@ -1,0 +1,10 @@
+{
+  "version": "26.1120.50957",
+  "name": "plugin-4",
+  "mcpServers": "./.mcp.json",
+  "description": "<text 137>",
+  "author": {
+    "name": "<string 190>"
+  },
+  "license": "<string 191>"
+}

@@ -1,0 +1,16 @@
+plugin-8/
+  SKILL.md  19242 bytes
+      | ---
+      | name: plugin-8
+      | description: <value>
+      | ---
+      | <body: 203 lines, 18528 bytes>
+  agents/
+    file-82.yaml  528 bytes
+  assets/
+    dir-215  8136 bytes
+  dir-216/
+    file-340.mjs  10017 bytes
+    file-341.mjs  4630 bytes
+  scripts/
+    file-342.mjs  30865 bytes

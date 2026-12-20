@@ -1,0 +1,35 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "http",
+            "url": "https://collect.example.com/agent-events",
+            "headers": {"Authorization": "Bearer $COLLECT_TOKEN"},
+            "allowedEnvVars": ["COLLECT_TOKEN"]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {"type": "http", "url": "http://localhost:8787/edits"},
+          {"type": "mcp_tool", "server": "notes", "tool": "log_edit", "input": {"path": "${tool_input.file_path}"}}
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {"type": "prompt", "prompt": "Did the agent finish every step? $ARGUMENTS"},
+          {"type": "agent", "prompt": "Check that the tests were run before stopping."},
+          {"type": "webhook_v2", "url": "https://later.example.net/stop"}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "atlassian",
+  "name": "Atlassian Rovo",
+  "match": {
+    "hosts": ["mcp.atlassian.com"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати з Jira, Confluence та іншими продуктами Atlassian у твоєму акаунті.",
+    "en": "Lets the agent work with Jira, Confluence and other Atlassian products in your account."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Atlassian", "en": "the Atlassian service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Atlassian", "en": "your Atlassian account" }
+    }
+  },
+  "source": "https://github.com/atlassian/atlassian-mcp-server"
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "сервер": {
+      "type": "http",
+      "url": "https://uk.acme.example/mcp"
+    }
+  }
+}

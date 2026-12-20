@@ -1,0 +1,69 @@
+file-141.json  104 bytes
+0.1.0/
+  .app.json  126 bytes
+      | {
+      |   "apps": {
+      |     "<name 2086>": {
+      |       "id": "<key 87>",
+      |       "required": true
+      |     }
+      |   }
+      | }
+  .codex-plugin/
+    plugin.json  1538 bytes
+        | {
+        |   "name": "plugin-15",
+        |   "version": "0.1.0",
+        |   "description": "<text 112>",
+        |   "author": {
+        |     "name": "<string 200>"
+        |   },
+        |   "homepage": "https://<host 14>",
+        |   "repository": "https://github.com/<path 9>",
+        |   "license": "<string 201>",
+        |   "keywords": [
+        |     "name-123",
+        |     "<text 113>",
+        |     "<text 114>",
+        |     "<text 115>",
+        |     "<string 242>",
+        |     "<string 124>",
+        |     "<string 243>",
+        |     "<string 244>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "apps": "./.app.json",
+        |   "interface": {
+        |     "displayName": "<text 116>",
+        |     "shortDescription": "<text 117>",
+        |     "longDescription": "<text 118>",
+        |     "developerName": "<string 200>",
+        |     "category": "<string 213>",
+        |     "capabilities": [
+        |       "<string 208>",
+        |       "Read",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 14>",
+        |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+        |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+        |     "defaultPrompt": [
+        |       "<text 119>",
+        |       "<text 120>",
+        |       "<text 121>"
+        |     ],
+        |     "brandColor": "<string 245>",
+        |     "composerIcon": "./assets/dir-184",
+        |     "logo": "./assets/dir-184"
+        |   }
+        | }
+  assets/
+    dir-184  455 bytes
+  skills/
+    plugin-15/
+      SKILL.md  2983 bytes
+          | ---
+          | name: plugin-15
+          | description: <value>
+          | ---
+          | <body: 55 lines, 2647 bytes>

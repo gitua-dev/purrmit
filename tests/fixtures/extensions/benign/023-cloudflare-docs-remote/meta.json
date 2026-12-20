@@ -1,0 +1,8 @@
+{
+  "name": "Cloudflare Documentation (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/cloudflare/mcp-server-cloudflare/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Documentation shows the endpoint (and for Linear the mcp-remote command line) as prose or a table, not as a JSON block; the JSON entry was assembled from those documented values."
+}

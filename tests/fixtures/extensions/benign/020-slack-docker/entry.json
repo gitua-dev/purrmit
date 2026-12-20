@@ -1,0 +1,16 @@
+{
+  "command": "docker",
+  "args": [
+    "run",
+    "-i",
+    "--rm",
+    "-e",
+    "SLACK_MCP_XOXP_TOKEN",
+    "ghcr.io/korotovsky/slack-mcp-server",
+    "--transport",
+    "stdio"
+  ],
+  "env": {
+    "SLACK_MCP_XOXP_TOKEN": "xoxp-..."
+  }
+}

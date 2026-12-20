@@ -1,0 +1,25 @@
+{
+  "id": "brave-search",
+  "name": "Brave Search",
+  "match": {
+    "npm": ["@brave/brave-search-mcp-server"],
+    "docker": ["mcp/brave-search", "docker.io/mcp/brave-search"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати в інтернеті через Brave Search: сторінки, новини, зображення, відео і місця.",
+    "en": "Lets the agent search the internet through Brave Search: web pages, news, images, videos and places."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "пошук по всьому інтернету", "en": "search across the whole internet" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "ключ Brave Search", "en": "a Brave Search key" }
+    }
+  },
+  "source": "https://github.com/brave/brave-search-mcp-server"
+}

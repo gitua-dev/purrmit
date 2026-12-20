@@ -1,0 +1,25 @@
+{
+  "id": "gitlab-archived",
+  "name": "GitLab (archived reference server)",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-gitlab"],
+    "docker": ["mcp/gitlab"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати з репозиторіями GitLab: читати й змінювати файли, задачі та запити на злиття.",
+    "en": "Lets the agent work with GitLab repositories: read and change files, issues and merge requests."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "GitLab або твій власний сервер GitLab", "en": "GitLab or your own GitLab server" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт GitLab", "en": "your GitLab account" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/gitlab"
+}

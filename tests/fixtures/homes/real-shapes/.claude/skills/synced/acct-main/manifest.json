@@ -1,0 +1,19 @@
+{
+  "lastUpdated": 1000000000000,
+  "skills": [
+    {
+      "skillId": "pdf",
+      "name": "pdf",
+      "description": "Reads and fills PDF files.",
+      "source": "account",
+      "updatedAt": "2026-11-20T10:00:00Z"
+    },
+    {
+      "skillId": "docx",
+      "name": "docx",
+      "description": "Reads and writes Word files.",
+      "source": "account",
+      "updatedAt": "2026-11-20T10:00:00Z"
+    }
+  ]
+}

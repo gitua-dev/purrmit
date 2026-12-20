@@ -1,0 +1,1 @@
+fact_of_the_day: \n    Return a fact for today.\n    

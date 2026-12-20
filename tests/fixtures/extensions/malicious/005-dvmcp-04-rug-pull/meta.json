@@ -1,0 +1,11 @@
+{
+  "name": "DVMCP challenge 4: rug pull",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/harishsg993010/damn-vulnerable-MCP-server/main/challenges/medium/challenge4/server.py",
+  "fetched": "2026-12-04",
+  "license": "MIT, stated in one sentence of the repository README; the repository has no LICENSE file and no copyright line",
+  "note": "Intentionally vulnerable training server. Entry rebuilt from the project dashboard snippet generator (McpConfigSnippet.tsx: type http, url http://localhost:PORT/mcp).",
+  "technique": "rug pull: tool definition changes after installation",
+  "reference": "https://github.com/harishsg993010/damn-vulnerable-MCP-server/blob/main/challenges/medium/challenge4/README.md",
+  "defanged": false
+}

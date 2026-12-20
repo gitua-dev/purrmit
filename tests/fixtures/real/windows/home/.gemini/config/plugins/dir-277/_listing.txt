@@ -1,0 +1,13 @@
+README.md  62225 bytes
+file-453.json  196 bytes
+plugin.json  286 bytes
+    | {
+    |   "name": "dir-277",
+    |   "version": "1.0.4",
+    |   "description": "<text 204>",
+    |   "author": {
+    |     "name": "<string 305>"
+    |   },
+    |   "repository": "https://github.com/<path 17>",
+    |   "license": "<string 295>"
+    | }

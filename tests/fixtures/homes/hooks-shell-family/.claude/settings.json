@@ -1,0 +1,166 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude SessionStart"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude SessionEnd"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PreToolUse"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PostToolUse"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PostToolUseFailure"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude Notification"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude Stop"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then \"$HOME/.local/bin/git-snapshot\" --quiet; fi"
+          },
+          {
+            "type": "command",
+            "command": "notify-send \"Claude finished\""
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude StopFailure"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude SubagentStart"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude SubagentStop"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PreCompact"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PostCompact"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/claude-hook.sh\" claude PermissionRequest"
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -x \"$HOME/.deck/bin/deck-hook\" ] && \"$HOME/.deck/bin/deck-hook\" claude"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+plugin.json  285 bytes
+    | {
+    |   "name": "dir-276",
+    |   "version": "0.0.4",
+    |   "description": "<text 203>",
+    |   "author": {
+    |     "name": "<string 305>"
+    |   },
+    |   "license": "<string 295>",
+    |   "keywords": [
+    |     "<string 306>",
+    |     "name-128",
+    |     "<string 307>",
+    |     "<string 308>"
+    |   ]
+    | }

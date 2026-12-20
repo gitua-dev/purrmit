@@ -1,0 +1,8 @@
+purrmit check · npmjs.com/package/postmark-mcp
+
+✗ I would not install this. npm has already taken this package down, so there are no files to check. If you have it installed, remove it.
+
+  ✗ Lists   This package is on a public list of malicious packages: MAL-2025-47604.
+            It has already been caught doing harm.
+
+purrmit: outcome=bad exit=2

@@ -1,0 +1,16 @@
+git_status: Shows the working tree status
+git_diff_unstaged: Shows changes in working directory not yet staged
+git_diff_staged: Shows changes that are staged for commit
+git_diff: Shows differences between branches or commits, or across a revision range
+git_commit: Records changes to the repository
+git_add: Adds file contents to the staging area
+git_reset: Unstages all staged changes
+git_log: Shows the commit log, newest commit first. With only `repo_path` it returns the latest commits; the two timestamps are optional filters for a date range
+git_create_branch: Creates a new branch
+git_checkout: Switches branches
+git_merge: Merges a branch into the current branch, or changes nothing
+git_show: Shows the contents of a commit, or of a file or directory at a revision
+git_branch: List Git branches
+git_remote: Lists the repository's remotes with their fetch and push URLs, like `git remote -v`
+git_commit_message: Asks the model for a commit message for the staged changes
+git_summarize_changes: Asks the model to summarize the working tree's changes, or the diff against a branch or commit

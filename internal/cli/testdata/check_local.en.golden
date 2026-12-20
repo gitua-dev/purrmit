@@ -1,0 +1,18 @@
+purrmit check · ~/work/pdf
+
+✓ I found nothing bad. Read 2 files.
+
+  ✓ Inside   no hidden text, no strange commands
+  · Lists    there are no public lists for skills
+
+What it will be able to do if you install it
+  pdf · skill: instructions for the agent, what to do and how. Text and 1 script.
+  The author says: Fills PDF forms.
+  It works with only some of your files.
+  It runs 1 script: scripts/fill.py.
+  It does not go online.
+  These are instructions: the agent follows them with its own permissions.
+
+I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+
+purrmit: outcome=nothing-bad exit=0

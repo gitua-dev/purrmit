@@ -1,0 +1,60 @@
+model = "gpt-5"
+
+# A program Codex starts after every turn (the real config has one).
+notify = ["~/Programs/Deck/bin/deck-notify", "turn-done"]
+
+# The marketplace of the configured plugin is a local one; "account-market" in the cache is named
+# nowhere here: its plugin came from the account.
+[marketplaces."team-market"]
+source_type = "local"
+source = "{home}/.codex/markets/team-market"
+
+[mcp_servers.github]
+command = "docker"
+args = ["run", "-i", "--rm", "-e", "GITHUB_TOKEN", "ghcr.io/github/github-mcp-server:v0.20.1"]
+env_vars = ["GITHUB_TOKEN"]
+
+[plugins."review-kit@team-market"]
+enabled = true
+
+[features]
+hooks = true
+
+# As on a real Windows machine: the hooks of one program were reviewed in Codex, those
+# of the other never were and have no entry.
+
+[hooks.state.'{home}/.codex/hooks.json:session_start:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:user_prompt_submit:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:pre_tool_use:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:permission_request:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:post_tool_use:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:stop:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:subagent_start:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:subagent_stop:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:interrupt:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"

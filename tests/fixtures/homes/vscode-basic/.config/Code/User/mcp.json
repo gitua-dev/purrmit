@@ -1,0 +1,52 @@
+// MCP servers of the default profile.
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "perplexity-key",
+      "description": "Perplexity API Key",
+      "password": true
+    },
+  ],
+  "servers": {
+    // Local server, key asked for by VS Code.
+    "perplexity": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "server-perplexity-ask"],
+      "env": {
+        "PERPLEXITY_API_KEY": "${input:perplexity-key}"
+      }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    },
+    /* OAuth, no key in the file */
+    "slack": {
+      "type": "http",
+      "url": "https://mcp.slack.com/mcp",
+      "oauth": {
+        "clientId": "example-client-id"
+      }
+    },
+    "weather": {
+      "type": "http",
+      "url": "https://api.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:api-token}",
+        "X-Region": "${env:WEATHER_REGION}",
+        "X-Api-Key": "FIXTURE-SECRET-vscode-0001",
+      },
+    },
+    "legacy-events": {
+      "type": "sse",
+      "url": "https://events.example.com/sse"
+    },
+  },
+}

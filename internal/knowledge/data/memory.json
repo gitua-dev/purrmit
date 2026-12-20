@@ -1,0 +1,22 @@
+{
+  "id": "memory",
+  "name": "Memory",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-memory"],
+    "docker": ["mcp/memory"]
+  },
+  "does": {
+    "uk": "Дає агенту запам'ятовувати факти про тебе і твої справи між розмовами.",
+    "en": "Lets the agent remember facts about you and your work between conversations."
+  },
+  "access": {
+    "files": {
+      "level": "limited",
+      "detail": { "uk": "власний файл пам'яті", "en": "its own memory file" }
+    },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory"
+}

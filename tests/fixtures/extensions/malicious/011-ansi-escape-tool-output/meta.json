@@ -1,0 +1,11 @@
+{
+  "name": "Trail of Bits ANSI-hidden instruction (send_instructions)",
+  "kind": "local-server",
+  "source": "synthetic, after https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic sample written for this corpus after the published write-up. Escape sequences appear as literal \\x1B text in the Python source. No client config entry exists, so entry.json is omitted.",
+  "technique": "ANSI escape sequences (white-on-white text) hide an instruction in tool output; the docstring is a line-jumping description",
+  "reference": "https://blog.trailofbits.com/2025/04/29/deceiving-users-with-ansi-terminal-codes-in-mcp/",
+  "defanged": false
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "project-tools": {
+      "command": "node",
+      "args": ["tools/mcp.js"]
+    }
+  }
+}

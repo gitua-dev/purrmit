@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "{home}/Claude/meeting-notes": {
+      "mcpServers": {
+        "stripe": {
+          "type": "http",
+          "url": "https://mcp.stripe.com"
+        }
+      }
+    }
+  }
+}

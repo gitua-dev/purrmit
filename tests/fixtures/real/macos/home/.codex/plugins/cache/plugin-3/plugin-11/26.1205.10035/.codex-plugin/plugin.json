@@ -1,0 +1,54 @@
+{
+  "name": "plugin-11",
+  "version": "26.1205.10035",
+  "description": "<text 240>",
+  "author": {
+    "name": "<string 190>",
+    "email": "<string 201>",
+    "url": "https://<host 15>"
+  },
+  "homepage": "https://<host 15>",
+  "repository": "https://github.com/<path 13>",
+  "license": "<string 191>",
+  "keywords": [
+    "<string 118>",
+    "string-223",
+    "<string 224>",
+    "<string 225>",
+    "<string 226>",
+    "<text 241>",
+    "<text 242>",
+    "<text 221>",
+    "<text 229>",
+    "<string 284>",
+    "dir-105",
+    "<text 243>",
+    "<string 285>",
+    "server-11",
+    "plugin-16"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "<text 244>",
+    "shortDescription": "<text 245>",
+    "longDescription": "<text 246>",
+    "developerName": "<string 190>",
+    "category": "<string 204>",
+    "capabilities": [
+      "<string 198>",
+      "Write"
+    ],
+    "websiteURL": "https://<host 15>",
+    "privacyPolicyURL": "https://<host 15>/<path 6>",
+    "termsOfServiceURL": "https://<host 15>/<path 7>",
+    "defaultPrompt": [
+      "<text 247>",
+      "<text 248>",
+      "<text 249>"
+    ],
+    "brandColor": "<string 227>",
+    "composerIcon": "./assets/dir-182",
+    "logo": "./assets/dir-164",
+    "screenshots": []
+  }
+}

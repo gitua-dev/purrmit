@@ -1,0 +1,31 @@
+purrmit · 5 розширень · 1 застосунок
+
+▲ Поганого не знайдено. Є 1 річ, на яку варто глянути.
+
+  ▲ Claude Code: не вдалося прочитати файл плагіна broken
+    ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
+
+✓ Решта 5 у порядку.
+
+Claude Code · 5 розширень · ▲ варто глянути: 1
+  Claude Code: у файлі плагіна broken помилка в рядку 3.
+  ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
+    deploy-tools          плагін       2 скіли, 2 MCP-сервери, 2 хуки
+      summarize-changes   скіл         лише текст
+      release-notes       скіл         лише текст
+      format              хук          1 подія: після дії агента (Write|Edit)
+      check-command       хук          1 подія: перед дією агента (Bash)
+      database-tools      MCP-сервер   запускає ${CLAUDE_PLUGIN_ROOT}/servers/db-server --config ${CLAUDE_PLUG…
+      deploy-api          MCP-сервер   запускає node ${CLAUDE_PLUGIN_ROOT}/server.js
+    formatter             плагін       1 скіл, 1 MCP-сервер, 2 хуки
+      format-code         скіл         лише текст
+      check-command       хук          1 подія: перед дією агента (Bash)
+      format              хук          1 подія: після дії агента (Write|Edit)
+      plugin-api          MCP-сервер   запускає ${CLAUDE_PLUGIN_ROOT}/servers/api-server --port 8080
+    sleeper               плагін       1 скіл, 1 MCP-сервер, 1 хук                                                вимкнено
+      summarize-changes   скіл         лише текст                                                                 вимкнено
+      format              хук          1 подія: після дії агента (Write|Edit)                                     вимкнено
+      database-tools      MCP-сервер   запускає ${CLAUDE_PLUGIN_ROOT}/servers/db-server --config ${CLAUDE_PLUG…   вимкнено
+    ghost                 плагін       частин не знайдено
+    broken                плагін       1 скіл
+      summarize-changes   скіл         лише текст

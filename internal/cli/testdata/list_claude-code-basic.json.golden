@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 1,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "claude-code|user|~/.claude.json|example",
+          "name": "example",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|local-weather",
+          "name": "local-weather",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-plaintext",
+              "outcome": "worth-a-look",
+              "params": {
+                "file": ".claude.json",
+                "name": "api-key"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-plaintext",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|weather-api",
+          "name": "weather-api",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "api.weather.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.weather.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|api-server",
+          "name": "api-server",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|events-server",
+          "name": "events-server",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "mcp.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|company-internal",
+          "name": "company-internal",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude.json|slack",
+          "name": "slack",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.slack.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|local|~/.claude.json#~/your-project|stripe",
+          "name": "stripe",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "local",
+          "project": "~/your-project",
+          "file": "~/.claude.json",
+          "access": {
+            "accounts": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.stripe.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

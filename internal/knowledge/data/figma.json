@@ -1,0 +1,24 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "match": {
+    "hosts": ["mcp.figma.com"]
+  },
+  "does": {
+    "uk": "Дає агенту читати твої макети у Figma, щоб писати код, і вносити в них зміни.",
+    "en": "Lets the agent read your Figma designs to write code and make changes to them."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Figma", "en": "the Figma service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Figma", "en": "your Figma account" }
+    }
+  },
+  "source": "https://github.com/figma/mcp-server-guide"
+}

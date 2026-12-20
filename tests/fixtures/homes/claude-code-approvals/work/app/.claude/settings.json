@@ -1,0 +1,7 @@
+{
+  "enabledMcpjsonServers": [
+    "memory",
+    "github",
+    "filesystem"
+  ]
+}

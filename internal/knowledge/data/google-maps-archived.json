@@ -1,0 +1,25 @@
+{
+  "id": "google-maps-archived",
+  "name": "Google Maps (archived reference server)",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-google-maps"],
+    "docker": ["mcp/google-maps"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати місця, визначати адреси та прокладати маршрути через Google Maps.",
+    "en": "Lets the agent look up places, find addresses and plan routes through Google Maps."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Google Maps", "en": "the Google Maps service" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "ключ Google Maps", "en": "a Google Maps key" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/google-maps"
+}

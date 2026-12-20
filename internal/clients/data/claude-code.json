@@ -1,0 +1,58 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code",
+  "writable": true,
+  "programs": ["claude"],
+  "detect": [
+    "{env:CLAUDE_CONFIG_DIR}/.claude.json || {home}/.claude.json",
+    "{env:CLAUDE_CONFIG_DIR} || {home}/.claude"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{env:CLAUDE_CONFIG_DIR}/.claude.json || {home}/.claude.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "managed",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "linux": ["{sysroot}/etc/claude-code/managed-mcp.json"],
+        "darwin": ["{sysroot}/Library/Application Support/ClaudeCode/managed-mcp.json"],
+        "windows": ["{env:ProgramFiles}/ClaudeCode/managed-mcp.json || C:/Program Files/ClaudeCode/managed-mcp.json"]
+      }
+    },
+    {
+      "role": "settings",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:CLAUDE_CONFIG_DIR}/settings.json || {home}/.claude/settings.json"]
+      }
+    },
+    {
+      "role": "plugins",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": [
+          "{env:CLAUDE_CODE_PLUGIN_CACHE_DIR}/installed_plugins.json || {env:CLAUDE_CONFIG_DIR}/plugins/installed_plugins.json || {home}/.claude/plugins/installed_plugins.json"
+        ]
+      }
+    },
+    {
+      "role": "synced",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:CLAUDE_CONFIG_DIR}/plugins/synced || {home}/.claude/plugins/synced"]
+      }
+    }
+  ]
+}

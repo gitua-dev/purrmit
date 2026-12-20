@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "my-server": {
+        "type": "local"
+        "command": ["npx", "-y", "example-mcp-server"]
+      }
+    }
+  }
+}

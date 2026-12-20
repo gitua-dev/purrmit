@@ -1,0 +1,63 @@
+{
+  "dev companion": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "~/hooks/companion-pre.cmd",
+        "timeout": 30
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "~/hooks/companion-post.cmd",
+        "timeout": 30
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "~/hooks/companion-stop.cmd",
+        "timeout": 30
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/hooks/companion-tool.cmd",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/hooks/companion-tool.cmd --after",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  },
+  "gate keeper": {
+    "enabled": false,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/hooks/gate.cmd"
+          }
+        ]
+      }
+    ]
+  }
+}

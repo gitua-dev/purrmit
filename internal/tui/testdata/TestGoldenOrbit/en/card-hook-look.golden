@@ -1,0 +1,40 @@
+
+  ◢●●◣ PURRMIT           OVERVIEW › HOOK                                                                             ▲ WORTH A LOOK
+  GitUA
+                         agent-hub
+                         hook · Claude Code, Codex
+ ▌ 1 Overview
+   2 Apps                Summary    Source                                                                             Tab other tab
+   3 Check               ━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 Settings
+   5 Help                ▌
+                         ▌ ▲ WHY IT IS WORTH A LOOK
+                         ▌ There is no way to tell which program added it.
+                         ▌
+
+                         WORTH KNOWING
+                         ────────────────────────────────────────────────────────────────────────────────────────────────
+                         - It runs on every action of the agent, so it sees everything the agent does.
+
+                         WHAT IT IS                                                       HOW THIS IS KNOWN
+                         ─────────────────────────────────────────────────────────────    ──────────────────────────────────────────
+                         A command that Claude Code runs by itself on certain events.     ■ WHERE FOUND
+                         It fires on 26 events: session start, session end, before        │ ~/.claude/settings.json
+                         every action of the agent, after every action of the agent, a    │ ~/.codex/hooks.json
+                         permission request, your message and 20 more.                    │
+                                                                                          ■ WHAT TO DO
+                         ✦ PURRPRINT                                    what it can do    │ If it is yours, say so and purrmit will
+                         ─────────────────────────────────────────────────────────────    │ remember.
+                         This is a program: technically it can do anything you can.
+                                                                                                                                   ↓
+                         ACTIONS
+                         ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+                         Launch   [new] ~/.agent-hub/hooks/agent-hub-hook claude
+                                  [new] ~/.agent-hub/hooks/agent-hub-hook codex
+
+  checked at 14:05         I know, it is mine
+  lookups on               Turn off in Claude Code
+  made-up computer         Remove in Claude Code
+  test                     Turn off in Codex
+
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

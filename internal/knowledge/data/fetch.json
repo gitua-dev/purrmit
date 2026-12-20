@@ -1,0 +1,22 @@
+{
+  "id": "fetch",
+  "name": "Fetch",
+  "match": {
+    "pypi": ["mcp-server-fetch"],
+    "docker": ["mcp/fetch"]
+  },
+  "does": {
+    "uk": "Дає агенту відкривати вебсторінки й читати їхній вміст.",
+    "en": "Lets the agent open web pages and read their content."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch"
+}

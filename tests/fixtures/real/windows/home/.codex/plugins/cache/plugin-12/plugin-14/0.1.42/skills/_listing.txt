@@ -1,0 +1,53 @@
+dir-179/
+  SKILL.md  7933 bytes
+      | ---
+      | name: dir-179
+      | description: <value>
+      | ---
+      | <body: 54 lines, 7627 bytes>
+  agents/
+    file-82.yaml  239 bytes
+  file-379.md  2255 bytes
+dir-180/
+  SKILL.md  8106 bytes
+      | ---
+      | name: dir-180
+      | description: <value>
+      | ---
+      | <body: 93 lines, 7929 bytes>
+  agents/
+    file-82.yaml  201 bytes
+dir-181/
+  SKILL.md  8959 bytes
+      | ---
+      | name: dir-181
+      | description: <value>
+      | ---
+      | <body: 48 lines, 8663 bytes>
+  agents/
+    file-82.yaml  235 bytes
+dir-182/
+  SKILL.md  3399 bytes
+      | ---
+      | name: dir-182
+      | description: <value>
+      | ---
+      | <body: 47 lines, 3095 bytes>
+dir-183/
+  SKILL.md  3386 bytes
+      | ---
+      | name: dir-183
+      | description: <value>
+      | ---
+      | <body: 35 lines, 2843 bytes>
+  agents/
+    file-82.yaml  252 bytes
+  file-380.md  14596 bytes
+  references/
+    file-381.md  4446 bytes
+    file-382.md  3687 bytes
+    file-383.md  2882 bytes
+    file-384.md  13289 bytes
+    file-385.md  1714 bytes
+    file-386.md  22153 bytes
+  file-237.md  7759 bytes

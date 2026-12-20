@@ -1,0 +1,11 @@
+{
+  "command": "uvx",
+  "args": [
+    "mcp-server-git==2026.1.14",
+    "--repository",
+    "path/to/git/repo"
+  ],
+  "env": {
+    "PYTHONPATH": "/home/oleh/proj/src"
+  }
+}

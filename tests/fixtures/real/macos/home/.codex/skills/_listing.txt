@@ -1,0 +1,150 @@
+.system/
+  dir-103  16 bytes
+  dir-104/
+    SKILL.md  2781 bytes
+        | ---
+        | name: dir-104
+        | description: <value>
+        | ---
+        | <body: 17 lines, 2592 bytes>
+    agents/
+      file-84.yaml  43 bytes
+    assets/
+      name-1993.py  3329 bytes
+    references/
+      file-85.ts  5391 bytes
+  dir-105/
+    file-3.txt  10776 bytes
+    SKILL.md  19201 bytes
+        | ---
+        | name: dir-105
+        | description: <value>
+        | ---
+        | <body: 312 lines, 18590 bytes>
+    agents/
+      file-84.yaml  275 bytes
+    assets/
+      dir-106  2889 bytes
+      dir-107  1711 bytes
+    references/
+      string-117.md  9655 bytes
+      file-86.md  1779 bytes
+      file-87.md  6072 bytes
+      file-88.md  8282 bytes
+      file-89.md  17617 bytes
+    scripts/
+      file-90.py  34667 bytes
+      file-91.py  13905 bytes
+  dir-108/
+    file-3.txt  10776 bytes
+    SKILL.md  2652 bytes
+        | ---
+        | name: dir-108
+        | description: <value>
+        | ---
+        | <body: 17 lines, 1988 bytes>
+    agents/
+      file-84.yaml  361 bytes
+    assets/
+      dir-109  1091 bytes
+      dir-110  1429 bytes
+    references/
+      file-92.md  7417 bytes
+      file-93.md  1339 bytes
+      file-94.md  2318 bytes
+      file-95.md  5930 bytes
+      file-96.md  1344 bytes
+      file-97.md  3337 bytes
+      file-98.md  10128 bytes
+      file-99.md  1503 bytes
+      file-100.md  19676 bytes
+    scripts/
+      file-101.mjs  15668 bytes
+      dir-111  1038 bytes
+      dir-111.cjs  3916 bytes
+  dir-112/
+    SKILL.md  2661 bytes
+        | ---
+        | name: dir-112
+        | description: <value>
+        | ---
+        | <body: 54 lines, 2391 bytes>
+    agents/
+      file-84.yaml  252 bytes
+  string-12/
+    SKILL.md  15311 bytes
+        | ---
+        | name: string-12
+        | description: <value>
+        | metadata: <value>
+        |   <more>
+        | ---
+        | <body: 224 lines, 15107 bytes>
+    agents/
+      file-84.yaml  183 bytes
+    assets/
+      dir-113  1319 bytes
+      dir-114  1563 bytes
+    file-102.txt  11358 bytes
+    references/
+      file-103.md  2356 bytes
+    scripts/
+      file-104.py  6669 bytes
+      file-105.py  10314 bytes
+      file-40.py  4249 bytes
+  dir-115/
+    file-3.txt  11358 bytes
+    SKILL.md  3367 bytes
+        | ---
+        | name: dir-115
+        | description: <value>
+        | metadata: <value>
+        |   <more>
+        | ---
+        | <body: 53 lines, 3010 bytes>
+    agents/
+      file-84.yaml  221 bytes
+    assets/
+      dir-116  923 bytes
+      dir-117  1086 bytes
+    scripts/
+      file-106.py  659 bytes
+      file-107.py  11917 bytes
+      file-108.py  2948 bytes
+dir-98/
+  file-3.txt  10776 bytes
+  SKILL.md  85522 bytes
+      | ---
+      | name: dir-98
+      | description: <value>
+      | ---
+      | <body: 920 lines, 85039 bytes>
+  agents/
+    file-84.yaml  218 bytes
+  references/
+    file-109.md  2583 bytes
+    file-110.md  1294 bytes
+    file-111.md  2579 bytes
+  scripts/
+    file-112.py  21877 bytes
+    file-113.py  1962 bytes
+    file-114.py  5750 bytes
+    file-115.py  1401 bytes
+    file-116.py  5183 bytes
+    file-117.py  10839 bytes
+    file-118.py  5006 bytes
+    file-119.py  13923 bytes
+    file-120.py  9454 bytes
+    file-121.py  3652 bytes
+    file-122.py  5370 bytes
+    file-123.py  4929 bytes
+    file-124.py  6706 bytes
+    file-125.py  51294 bytes
+    file-126.py  2547 bytes
+    file-127.py  10689 bytes
+    file-128.py  3836 bytes
+  dir-118/
+    file-129.py  9646 bytes
+    file-130.py  7223 bytes
+    file-131.py  7826 bytes
+    file-132.py  1502 bytes

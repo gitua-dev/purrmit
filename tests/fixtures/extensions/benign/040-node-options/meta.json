@@ -1,0 +1,9 @@
+{
+  "name": "Filesystem (reference)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/modelcontextprotocol/servers/main/src/filesystem/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT AND Apache-2.0 (repository is in a licensing transition, see its LICENSE)",
+  "note": "Variant of 001-filesystem with a pinned version and the NODE_OPTIONS setting.",
+  "expectClean": true
+}

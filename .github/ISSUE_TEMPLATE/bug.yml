@@ -1,0 +1,36 @@
+name: Bug
+description: purrmit crashed, showed something wrong, or missed something it should list.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Ukrainian, both are fine. Do not paste real settings files: they hold tokens.
+        Replace keys, names and paths you would not post publicly.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `purrmit --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: System
+      options: [Windows, macOS, Linux, WSL]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what purrmit showed, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: purrmit doctor
+      description: For a missing or wrong app or extension, the output of `purrmit doctor` (it lists paths, not contents, and shows your user name as `<user>`). Read it before you paste it.
+      render: text

@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT   ·1 Огляд  2 Застосунки  3 Перевірка  4 Налаштування  5 Довідка
+ ОГЛЯД › ХУК                                                    ▲ ВАРТО ГЛЯНУТИ
+ agent-hub
+ хук · Claude Code, Codex
+
+ Суть    Джерело                                               Tab інша вкладка
+ ────────━━━━━━━───────────────────────────────────────────────────────────────
+
+ Запуск   ~/.agent-hub/hooks/agent-hub-hook claude
+          ~/.agent-hub/hooks/agent-hub-hook codex
+ Файли    ~/.claude/settings.json · ~/.codex/hooks.json
+
+                                                                              ↓
+ ЩО ЗРОБИТИ
+ ──────────────────────────────────────────────────────────────────────────────
+ Запуск   [нове] ~/.agent-hub/hooks/agent-hub-hook claude
+          [нове] ~/.agent-hub/hooks/agent-hub-hook codex
+
+   Знаю, це моє
+   Вимкнути в Claude Code
+   Прибрати в Claude Code
+   Вимкнути в Codex
+
+  ↓ дії   PgDn гортати   Tab вкладка   Esc назад   ? довідка

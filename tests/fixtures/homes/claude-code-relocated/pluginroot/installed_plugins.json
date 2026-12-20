@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "plugins": {
+    "moved@acme-tools": [
+      {
+        "scope": "user",
+        "version": "1.0.0",
+        "installPath": "{home}/pluginroot/cache/acme-tools/moved/1.0.0"
+      }
+    ]
+  }
+}

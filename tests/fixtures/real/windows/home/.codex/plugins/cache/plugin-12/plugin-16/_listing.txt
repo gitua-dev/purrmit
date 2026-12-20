@@ -1,0 +1,131 @@
+file-141.json  104 bytes
+1.1.7/
+  .app.json  122 bytes
+      | {
+      |   "apps": {
+      |     "plugin-16": {
+      |       "id": "<key 88>",
+      |       "required": true
+      |     }
+      |   }
+      | }
+  .codex-plugin/
+    plugin.json  1955 bytes
+        | {
+        |   "name": "plugin-16",
+        |   "version": "1.1.7",
+        |   "description": "<text 122>",
+        |   "author": {
+        |     "name": "<string 200>",
+        |     "email": "<string 211>",
+        |     "url": "https://<host 14>"
+        |   },
+        |   "homepage": "https://<host 14>",
+        |   "license": "<string 201>",
+        |   "keywords": [
+        |     "string-246",
+        |     "<string 247>",
+        |     "file-82",
+        |     "<text 123>",
+        |     "<text 124>",
+        |     "string-248",
+        |     "<string 249>",
+        |     "plugin-16",
+        |     "<string 250>",
+        |     "<text 125>",
+        |     "<string 251>",
+        |     "<string 228>",
+        |     "<text 126>",
+        |     "<string 252>",
+        |     "<string 253>",
+        |     "<string 254>",
+        |     "<text 127>",
+        |     "<string 255>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "apps": "./.app.json",
+        |   "interface": {
+        |     "displayName": "<string 256>",
+        |     "shortDescription": "<text 128>",
+        |     "longDescription": "<text 129>",
+        |     "developerName": "<string 200>",
+        |     "category": "<string 213>",
+        |     "capabilities": [
+        |       "<string 208>",
+        |       "Read",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 14>",
+        |     "supportURL": "https://<host 15>/<path 10>",
+        |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+        |     "termsOfServiceURL": "https://<host 14>/<path 11>",
+        |     "defaultPrompt": [
+        |       "<text 130>",
+        |       "<text 131>",
+        |       "<text 132>"
+        |     ],
+        |     "brandColor": "<string 257>",
+        |     "logo": "./assets/dir-175",
+        |     "composerIcon": "./assets/dir-152"
+        |   }
+        | }
+  dir-178  32 bytes
+  README.md  2631 bytes
+  file-143.yaml  2754 bytes
+  assets/
+    dir-152  742 bytes
+    dir-175  742 bytes
+    pnpm/
+      README.md  7045 bytes
+      dir-222/
+        file-10.json  514 bytes
+        file-387.yaml  345021 bytes
+        file-388.yaml  680 bytes
+  scripts/
+    file-144.mjs  3931 bytes
+    file-145.mjs  817 bytes
+    file-146.mjs  2335 bytes
+    file-147.mjs  3629 bytes
+    file-148.mjs  5961 bytes
+    file-149.mjs  5973 bytes
+    file-150.mjs  6198 bytes
+    file-151.mjs  17198 bytes
+    file-152.mjs  5478 bytes
+    file-153.mjs  2804 bytes
+    file-154.mjs  20905 bytes
+    file-155.mjs  5610 bytes
+    file-156.mjs  5553 bytes
+  skills/
+    plugin-16/
+      SKILL.md  13743 bytes
+          | ---
+          | name: plugin-16
+          | description: <value>
+          | ---
+          | <body: 168 lines, 13419 bytes>
+      agents/
+        file-82.yaml  32 bytes
+      references/
+        file-389.md  9147 bytes
+        file-390.md  3505 bytes
+        dir-227/
+        file-391.md  3714 bytes
+        dir-228/
+        file-392.md  3411 bytes
+        file-393.md  2375 bytes
+        file-394.md  1885 bytes
+        dir-197.md  1982 bytes
+      scripts/
+        file-395.cjs  6809 bytes
+      dir-51/
+        dir-229/
+        dir-230/
+    dir-185/
+      SKILL.md  7348 bytes
+          | ---
+          | name: dir-185
+          | description: <value>
+          | ---
+          | <body: 48 lines, 7180 bytes>
+      agents/
+        file-82.yaml  32 bytes

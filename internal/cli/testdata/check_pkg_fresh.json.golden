@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "address": "npmjs.com/package/@modelcontextprotocol/server-filesystem",
+  "verdict": "worth-a-look",
+  "files_read": 14,
+  "truncated": false,
+  "facts": {
+    "publisher": {
+      "owner": "@modelcontextprotocol",
+      "archived": false,
+      "package_created": "2024-11-21T19:14:54Z",
+      "weekly_downloads": 1311433,
+      "ci": "github"
+    },
+    "lists": "clean"
+  },
+  "package": {
+    "registry": "npm",
+    "name": "@modelcontextprotocol/server-filesystem",
+    "version": "2.4.1",
+    "published": "2026-11-27T09:55:29Z",
+    "looks_like_mcp_server": true
+  },
+  "missing": [],
+  "extension": {
+    "id": "check:npm:@modelcontextprotocol/server-filesystem@2.4.1",
+    "name": "@modelcontextprotocol/server-filesystem",
+    "kind": "local-server",
+    "state": "unknown",
+    "scope": "unknown",
+    "file": "",
+    "access": {
+      "accounts": {
+        "level": "none",
+        "source": "reference"
+      },
+      "commands": {
+        "level": "none",
+        "source": "reference"
+      },
+      "files": {
+        "level": "unknown"
+      },
+      "internet": {
+        "level": "none",
+        "source": "reference"
+      },
+      "secrets": {
+        "level": "none",
+        "source": "config"
+      }
+    },
+    "outcome": "worth-a-look",
+    "findings": [
+      {
+        "id": "fresh-release",
+        "outcome": "worth-a-look",
+        "params": {
+          "hours": "4",
+          "previous": "2.4.0",
+          "previous_date": "2026-11-18T09:19:39Z"
+        }
+      }
+    ],
+    "verdict": "worth-a-look",
+    "reasons": [
+      {
+        "id": "fresh-release",
+        "verdict": "worth-a-look"
+      }
+    ]
+  },
+  "checked_at": "2026-11-27T14:55:29Z"
+}

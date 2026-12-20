@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW › HOOK                                                 ▲ WORTH A LOOK
+ agent-hub
+ hook · Claude Code, Codex
+
+ Summary    Source                                                Tab other tab
+ ━━━━━━━───────────────────────────────────────────────────────────────────────
+
+ ▌
+ ▌ ▲ WHY IT IS WORTH A LOOK
+ ▌ There is no way to tell which program added it.
+ ▌
+                                                                              ↓
+ ACTIONS
+ ──────────────────────────────────────────────────────────────────────────────
+ Launch   [new] ~/.agent-hub/hooks/agent-hub-hook claude
+          [new] ~/.agent-hub/hooks/agent-hub-hook codex
+
+   I know, it is mine
+   Turn off in Claude Code
+   Remove in Claude Code
+   Turn off in Codex
+
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

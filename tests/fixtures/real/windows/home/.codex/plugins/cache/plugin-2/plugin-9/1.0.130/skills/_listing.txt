@@ -1,0 +1,55 @@
+plugin-9/
+  SKILL.md  31377 bytes
+      | ---
+      | name: plugin-9
+      | description: <value>
+      | ---
+      | <body: 315 lines, 30710 bytes>
+  agents/
+    file-82.yaml  311 bytes
+  assets/
+    file-343.js  14535 bytes
+    file-344.js  16062 bytes
+    dir-217  7692 bytes
+    file-345.js  19663 bytes
+    file-346.js  13277 bytes
+    file-347.js  9002 bytes
+    dir-218  40024 bytes
+    dir-219  21849 bytes
+  file-19/
+    file-348.md  1922 bytes
+    file-349.md  1088 bytes
+    file-350.md  2769 bytes
+    file-351.md  1178 bytes
+    file-352.md  1549 bytes
+    file-353.md  660 bytes
+    file-354.md  1749 bytes
+    file-355.md  869 bytes
+    file-356.md  820 bytes
+    file-357.md  1294 bytes
+    file-358.md  1851 bytes
+    file-359.md  10709 bytes
+    file-360.md  1302 bytes
+    file-361.md  1511 bytes
+    file-362.ts  10719 bytes
+    file-363.md  657 bytes
+    file-364.md  1102 bytes
+    file-365.md  2129 bytes
+    file-366.md  622 bytes
+    file-367.md  755 bytes
+  file-368.md  1310 bytes
+  file-369.md  7773 bytes
+  scripts/
+    file-370.txt  47092 bytes
+    file-371.mjs  1000000 bytes
+    file-372.py  2464 bytes
+    file-373.py  16934 bytes
+    file-374.py  9966 bytes
+    string-269.py  42066 bytes
+  file-375.md  8934 bytes
+  file-140.md  5355 bytes
+  dir-220/
+    file-343.md  5405 bytes
+    file-376.md  2993 bytes
+    file-377.md  3224 bytes
+    file-367.md  3147 bytes

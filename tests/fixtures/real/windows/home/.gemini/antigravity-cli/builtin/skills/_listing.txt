@@ -1,0 +1,174 @@
+dir-257/
+  SKILL.md  5598 bytes
+      | ---
+      | name: dir-257
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 103 lines, 5304 bytes>
+  dir-49/
+    file-315.md  16037 bytes
+    file-448.md  4904 bytes
+    file-449.md  3378 bytes
+    name-123.md  4714 bytes
+    file-450.md  1849 bytes
+    file-451.md  2650 bytes
+dir-258/
+  SKILL.md  3742 bytes
+      | ---
+      | name: name-2090
+      | description: <value>
+      | ---
+      | <body: 62 lines, 3280 bytes>
+  references/
+    dir-86.md  3733 bytes
+    string-115.md  1756 bytes
+    name-1603.md  3399 bytes
+    name-128.md  3130 bytes
+string-202/
+  SKILL.md  13225 bytes
+      | ---
+      | name: string-202
+      | description: <value>
+      | metadata: <value>
+      |   <more>
+      | ---
+      | <body: 263 lines, 12870 bytes>
+dir-259/
+  SKILL.md  7559 bytes
+      | ---
+      | name: dir-259
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | <key>: <value>
+      | ---
+      | <body: 183 lines, 6974 bytes>
+dir-260/
+  SKILL.md  7999 bytes
+      | ---
+      | name: dir-260
+      | description: <value>
+      | ---
+      | <body: 152 lines, 7683 bytes>
+dir-261/
+  SKILL.md  13328 bytes
+      | ---
+      | name: dir-261
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | metadata: <value>
+      |   <more>
+      | ---
+      | <body: 270 lines, 12901 bytes>
+dir-262/
+  SKILL.md  10476 bytes
+      | ---
+      | name: dir-262
+      | description: <value>
+      | ---
+      | <body: 194 lines, 10021 bytes>
+dir-263/
+  SKILL.md  6039 bytes
+      | ---
+      | name: dir-263
+      | description: <value>
+      | ---
+      | <body: 129 lines, 5793 bytes>
+dir-264/
+  SKILL.md  20850 bytes
+      | ---
+      | name: name-2091
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | disable-model-invocation: <value>
+      | metadata: <value>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 364 lines, 20437 bytes>
+  dir-175  9427 bytes
+dir-265/
+  SKILL.md  8293 bytes
+      | ---
+      | name: dir-265
+      | description: <value>
+      | ---
+      | <body: 184 lines, 8104 bytes>
+plugin/
+  SKILL.md  17208 bytes
+      | ---
+      | name: name-744
+      | description: <value>
+      | ---
+      | <body: 306 lines, 16539 bytes>
+dir-266/
+  SKILL.md  10315 bytes
+      | ---
+      | name: dir-266
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 188 lines, 9790 bytes>
+dir-267/
+  SKILL.md  5897 bytes
+      | ---
+      | name: dir-267
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | <key>: <value>
+      | ---
+      | <body: 110 lines, 5594 bytes>
+dir-268/
+  SKILL.md  11674 bytes
+      | ---
+      | name: dir-268
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | <key>: <value>
+      | ---
+      | <body: 222 lines, 11386 bytes>
+dir-269/
+  SKILL.md  2066 bytes
+      | ---
+      | name: dir-269
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | <key>: <value>
+      | ---
+      | <body: 44 lines, 1721 bytes>
+dir-270/
+  SKILL.md  3753 bytes
+      | ---
+      | name: dir-270
+      | description: <value>
+      | <key>: <value>
+      | ---
+      | <body: 81 lines, 3379 bytes>

@@ -1,0 +1,169 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"SessionStart\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"UserPromptSubmit\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"PreToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"string-137\"\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"PostToolUse\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cmd /d /s /c \"\"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 \"file-75\" --event \"Stop\"\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/dir-21/dir-22/file-81.cmd",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

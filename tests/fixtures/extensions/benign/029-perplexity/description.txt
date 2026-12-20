@@ -1,0 +1,1 @@
+The official MCP server implementation for the Perplexity API Platform, providing AI assistants with real-time web search, reasoning, and research capabilities through the Agent API, the Search API, and the Context API.

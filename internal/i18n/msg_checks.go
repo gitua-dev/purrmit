@@ -1,0 +1,50 @@
+package i18n
+
+// Texts of the findings, keyed by finding ID in internal/present. The first
+// sentence of each is the finding's own wording. {evidence} is the quoted text.
+var (
+	FindHiddenTags          = M("Є прихований текст, якого не видно на екрані: «{evidence}»", "There is hidden text that the screen does not show: \"{evidence}\"")
+	FindHiddenInstruction   = M("Прихований текст містить вказівки для агента: «{evidence}»", "Hidden text holds instructions for the agent: \"{evidence}\"")
+	FindKnownMalicious      = M("Цей пакет є у відкритому списку шкідливих: {id}.", "This package is on a public list of malicious packages: {id}.")
+	FindSuspiciousPath      = M("Запускається з тимчасової папки або із завантажень: {path}.", "It starts from a temporary or a download folder: {path}.")
+	FindHiddenPath          = M("Запускається з прихованої папки: {path}.", "It starts from a hidden folder: {path}.")
+	FindEncodedCommand      = M("Команда запуску закодована. Розкодована: «{evidence}»", "The launch command is encoded. Decoded: \"{evidence}\"")
+	FindRemoteShell         = M("Команда запуску віддає shell у мережу: «{evidence}»", "The launch command hands a shell to the network: \"{evidence}\"")
+	FindEncodedUnreadable   = M("Не вдалося розкодувати команду запуску.", "Could not decode the launch command.")
+	FindHiddenChars         = M("Невидимі символи можуть приховувати текст. Фрагмент: «{evidence}»", "Invisible characters can hide text. Excerpt: \"{evidence}\"")
+	FindHiddenCharsPlain    = M("Є невидимі символи, якими можна ховати текст.", "There are invisible characters that can hide text.")
+	FindInstructionLike     = M("Опис інструмента читається як вказівки для агента: «{evidence}»", "The tool description reads like instructions for the agent: \"{evidence}\"")
+	FindInstructionLikeText = M("Фрагмент у {file} схожий на приховані вказівки для агента: «{evidence}»", "A passage in {file} reads like covert instructions for the agent: \"{evidence}\"")
+	FindDownloadAndRun      = M("Просить завантажити і запустити щось із {address}.", "It asks to download and run something from {address}.")
+	FindDownloadAndRunAny   = M("Просить завантажити і запустити щось з інтернету.", "It asks to download and run something from the internet.")
+	FindSecretPlaintext     = M("Ключ {name} записано відкритим текстом у файлі {file}.", "The key {name} is written in plain text in the file {file}.")
+	FindSecretLooksLike     = M("Схоже на ключ: довге випадкове значення під назвою {name}.", "This looks like a key: a long random value named {name}.")
+	FindUnpinned            = M("Версію не зафіксовано: щоразу запускається найновіша.", "The version is not pinned: the latest runs each time.")
+	FindFreshRelease        = M("Цій версії {age}. Щойно випущені версії інколи виявляються підробленими.", "This version is {age} old. Recent releases sometimes turn out to be fake.")
+	FindDeprecated          = M("Автор більше не підтримує цей пакет.", "The author no longer maintains this package.")
+	FindKnownVulnerable     = M("У цій версії є відомі вразливості: {ids}.", "This version has known vulnerabilities: {ids}.")
+	FindKnownVulnerableMore = M("У цій версії є відомі вразливості: {ids} і ще {more}.", "This version has known vulnerabilities: {ids} and {more} more.")
+	FindYanked              = M("Автор відкликав цю версію.", "The author has yanked this version.")
+	ShortYanked             = M("автор відкликав цю версію", "the author has yanked this version")
+	FindAuthorNote          = M("Автор пише: «{evidence}»", "The author writes: \"{evidence}\"")
+	FindWideFolderHome      = M("Має доступ до всієї домашньої папки.", "It has access to the whole home folder.")
+	FindWideFolderRoot      = M("Має доступ далеко за межі домашньої папки: {path}.", "It has access far beyond the home folder: {path}.")
+	FindPlainHTTP           = M("З'єднання з {host} не зашифроване.", "The connection to {host} is not encrypted.")
+	FindConfigReadable      = M("Файл із ключами можуть читати інші користувачі твого комп'ютера.", "Other users on your computer can read the file with the keys.")
+	FindAutoApprove         = M("{app} виконує дії цього розширення, не питаючи тебе.", "{app} runs this extension's actions without asking you.")
+	FindInFile              = M("У файлі {file}: {text}", "In the file {file}: {text}")
+
+	// The "why it matters" sentence of the "є погане" findings.
+	WhyHidden         = M("Агент його прочитає, а ти ні.", "The agent will read it and you will not.")
+	WhyKnownMalicious = M("Його вже ловили на шкідливих діях.", "It has already been caught doing harm.")
+	WhySuspiciousPath = M("Звичайні програми так не ставлять, а шкідливі часто ховаються саме там.", "Ordinary programs are not installed this way, and harmful ones often hide there.")
+	WhyRemoteShell    = M("З іншого кінця з'єднання можна виконувати команди на твоєму комп'ютері.", "Whoever is on the other end of the connection can run commands on your computer.")
+	WhyEncodedCommand = M("Команди кодують, коли не хочуть, щоб їх прочитали.", "Commands get encoded when someone does not want them read.")
+
+	// The "this may be fine" line of the guesses.
+	FineInstructionLike = M("Це може бути нормально: деякі автори так пояснюють, як користуватись.", "This may be fine: some authors explain usage this way.")
+	FineDownloadAndRun  = M("Це може бути нормально: так часто ставлять звичайні програми.", "This may be fine: ordinary programs are often installed this way.")
+	FineHiddenPath      = M("Це може бути нормально: деякі програми ставлять себе саме так.", "This may be fine: some programs install themselves this way.")
+	FineSecretLooksLike = M("Це може бути нормально: інколи це звичайне налаштування, а не ключ.", "This may be fine: sometimes it is an ordinary setting, not a key.")
+	FineEncodedCommand  = M("Це може бути нормально: так застосунки передають скрипт у PowerShell, щоб інша оболонка не зіпсувала лапки. Розкодована команда не виходить у мережу і не запускає коду, який збирає сама.", "This may be fine: apps pass a script to PowerShell this way so that another shell does not break its quotes. The decoded command does not go online and runs no code it builds itself.")
+)

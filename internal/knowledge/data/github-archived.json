@@ -1,0 +1,25 @@
+{
+  "id": "github-archived",
+  "name": "GitHub (archived reference server)",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-github"],
+    "docker": ["mcp/github"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати з репозиторіями GitHub: читати й змінювати файли, задачі та запити на злиття.",
+    "en": "Lets the agent work with GitHub repositories: read and change files, issues and pull requests."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс GitHub", "en": "the GitHub service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт GitHub", "en": "your GitHub account" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/github"
+}

@@ -1,0 +1,109 @@
+README.md  5801 bytes
+assets/
+  dir-191  34424 bytes
+plugin.json  667 bytes
+    | {
+    |   "name": "dir-271",
+    |   "displayName": "<text 191>",
+    |   "version": "1.0.16625370",
+    |   "description": "<text 192>",
+    |   "logo": "<string 294>",
+    |   "suggestedPrompts": [
+    |     "<text 193>",
+    |     "<text 194>",
+    |     "<text 195>"
+    |   ],
+    |   "author": {
+    |     "name": "<text 196>"
+    |   },
+    |   "license": "<string 295>",
+    |   "keywords": [
+    |     "dir-24",
+    |     "<string 296>",
+    |     "<string 297>",
+    |     "name-128",
+    |     "<string 298>",
+    |     "<string 299>",
+    |     "string-115",
+    |     "file-5"
+    |   ]
+    | }
+dir-272/
+  dir-273/
+    sidecar.json  588 bytes
+        | {
+        |   "command": "node",
+        |   "args": [
+        |     "../file-452.mjs",
+        |     "dir-273"
+        |   ],
+        |   "env": {
+        |     "<NAME 34>": "1",
+        |     "<NAME 35>": "1"
+        |   },
+        |   "<name 2092>": "always",
+        |   "<name 2093>": "<text 197>",
+        |   "description": "<text 198>",
+        |   "<name 2094>": true,
+        |   "ui_config": {
+        |     "<name 2093>": "<text 197>",
+        |     "views": [
+        |       {
+        |         "title": "<text 197>",
+        |         "path": "//",
+        |         "entrypoint": "<key 92>"
+        |       }
+        |     ]
+        |   }
+        | }
+  dir-274/
+    sidecar.json  648 bytes
+        | {
+        |   "command": "node",
+        |   "args": [
+        |     "../file-452.mjs",
+        |     "dir-274"
+        |   ],
+        |   "env": {
+        |     "<NAME 34>": "1"
+        |   },
+        |   "<name 2092>": "always",
+        |   "<name 2093>": "<text 199>",
+        |   "description": "<text 200>",
+        |   "<name 2094>": true,
+        |   "ui_config": {
+        |     "<name 2093>": "<text 199>",
+        |     "views": [
+        |       {
+        |         "title": "<text 199>",
+        |         "path": "//",
+        |         "entrypoint": "<key 92>"
+        |       }
+        |     ]
+        |   }
+        | }
+  file-452.mjs  11234 bytes
+skills/
+  SKILL.md  24922 bytes
+      | ---
+      | name: dir-29
+      | description: <value>
+      | ---
+      | <body: 492 lines, 24457 bytes>
+  dir-273/
+    SKILL.md  12970 bytes
+        | ---
+        | name: dir-273
+        | description: <value>
+        | ---
+        | <body: 163 lines, 12578 bytes>
+  dir-274/
+    SKILL.md  7818 bytes
+        | ---
+        | name: name-2095
+        | description: <value>
+        | ---
+        | <body: 126 lines, 7346 bytes>
+  references/
+    file-4.md  4768 bytes
+    file-5.md  4766 bytes

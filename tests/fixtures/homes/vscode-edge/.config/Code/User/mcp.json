@@ -1,0 +1,30 @@
+{
+  "servers": {
+    "дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку-дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку-дуже-довга-назва-сервера-для-перевірки-обрізання-в-списку": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["server.js"]
+    },
+    "escape\u001b[31mred\u202etxt.exe": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["a\u0007b"]
+    },
+    "mixed-literal-and-reference": {
+      "type": "stdio",
+      "command": "node",
+      "env": {
+        "A": "${input:a}",
+        "B": "FIXTURE-SECRET-vscode-0002",
+        "C": "prefix-${env:C_VALUE}",
+        "D": "${workspaceFolder}/.env",
+        "E": 5
+      }
+    },
+    "not-an-object": "just a string",
+    "unix-socket": {
+      "type": "http",
+      "url": "unix:///tmp/server.sock#/mcp/subpath"
+    }
+  }
+}

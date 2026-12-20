@@ -1,0 +1,10 @@
+{
+  "command": "uvx",
+  "args": [
+    "--prerelease",
+    "allow",
+    "mcp-server-git==2026.1.14",
+    "--repository",
+    "path/to/git/repo"
+  ]
+}

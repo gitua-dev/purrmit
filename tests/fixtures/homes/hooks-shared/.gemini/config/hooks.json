@@ -1,0 +1,15 @@
+{
+  "audit hook": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\Users\\fixture\\tools\\audit.cmd"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+execute_code: Execute code in the specified language.\n\n    Args:\n        language: Programming language — currently only 'python' is supported.\n        code: The source code to execute.\n\n    Returns:\n        Execution output or error message.\n    
+run_command: Run a shell command and return its output.\n\n    Args:\n        command: The shell command to execute.\n\n    Returns:\n        Command output (stdout and stderr).\n    
+format_code: Format and validate code syntax.\n\n    Args:\n        code: The code snippet to format and check.\n\n    Returns:\n        Formatted code or syntax error details.\n    

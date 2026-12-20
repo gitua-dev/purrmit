@@ -1,0 +1,36 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › HOOK                                                                        ✓ FINE
+  GitUA              │
+                     │   audit
+                     │   hook · Claude Code, Codex, Antigravity
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ✓ FINE
+                     │   ▌ Nothing bad was found.
+                     │   ▌
+                     │
+                     │   WHAT IT IS                        ✦ PURRPRINT                                  what it can do
+                     │   ──────────────────────────────    ───────────────────────────────────────────────────────────
+                     │   A command that Claude Code        Commands   ● wide   runs through a shell      from settings
+                     │   runs by itself on certain         Secrets    ● wide   runs through a shell      from settings
+                     │   events.
+                     │   It fires on 1 event: before an
+                     │   action of the agent (Bash).
+                     │
+                     │   It gets keys from the
+                     │   settings.
+                     │   Without running the program,
+                     │   there is no way to tell what
+                     │   it does with files, the
+                     │   internet and accounts.
+                     │                                                                                               ↓
+                     │   ACTIONS
+  checked at 14:05   │   ─────────────────────────────────────────────────────────────────────────────────────────────
+  lookups on         │     Turn off in Claude Code
+  your computer      │     Remove in Claude Code
+  test               │     Turn off in Codex
+                     │
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

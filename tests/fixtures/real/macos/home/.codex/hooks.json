@@ -1,0 +1,112 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": key-82; if [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 25>}\" ] && [ -f \"${<NAME 25>}/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 25>}/dir-18/file-83.sh\" || :; elif [ -z \"${<NAME 25>}\" ] && [ string-287 \"${<KEY_NAME 2>}\" ] && [ string-287 \"${<NAME 3>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" ]; then /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-83.sh\" || :; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 3,
+            "<name 2111>": "<text 132>"
+          }
+        ]
+      }
+    ]
+  }
+}

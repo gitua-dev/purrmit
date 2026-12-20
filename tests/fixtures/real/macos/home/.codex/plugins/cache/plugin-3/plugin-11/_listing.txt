@@ -1,0 +1,77 @@
+26.1205.10035/
+  .codex-plugin/
+    plugin.json  2056 bytes
+        | {
+        |   "name": "plugin-11",
+        |   "version": "26.1205.10035",
+        |   "description": "<text 240>",
+        |   "author": {
+        |     "name": "<string 190>",
+        |     "email": "<string 201>",
+        |     "url": "https://<host 15>"
+        |   },
+        |   "homepage": "https://<host 15>",
+        |   "repository": "https://github.com/<path 13>",
+        |   "license": "<string 191>",
+        |   "keywords": [
+        |     "<string 118>",
+        |     "string-223",
+        |     "<string 224>",
+        |     "<string 225>",
+        |     "<string 226>",
+        |     "<text 241>",
+        |     "<text 242>",
+        |     "<text 221>",
+        |     "<text 229>",
+        |     "<string 284>",
+        |     "dir-105",
+        |     "<text 243>",
+        |     "<string 285>",
+        |     "server-11",
+        |     "plugin-16"
+        |   ],
+        |   "skills": "./skills/",
+        |   "interface": {
+        |     "displayName": "<text 244>",
+        |     "shortDescription": "<text 245>",
+        |     "longDescription": "<text 246>",
+        |     "developerName": "<string 190>",
+        |     "category": "<string 204>",
+        |     "capabilities": [
+        |       "<string 198>",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 15>",
+        |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+        |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+        |     "defaultPrompt": [
+        |       "<text 247>",
+        |       "<text 248>",
+        |       "<text 249>"
+        |     ],
+        |     "brandColor": "<string 227>",
+        |     "composerIcon": "./assets/dir-182",
+        |     "logo": "./assets/dir-164",
+        |     "screenshots": []
+        |   }
+        | }
+  assets/
+    dir-182  4219 bytes
+    dir-164  4214 bytes
+  skills/
+    plugin-11/
+      SKILL.md  19036 bytes
+          | ---
+          | name: plugin-11
+          | description: <value>
+          | ---
+          | <body: 203 lines, 18528 bytes>
+      agents/
+        file-84.yaml  520 bytes
+      assets/
+        dir-207  8136 bytes
+      dir-208/
+        file-399.mjs  9665 bytes
+        file-400.mjs  4450 bytes
+      scripts/
+        file-401.mjs  29968 bytes

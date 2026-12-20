@@ -1,0 +1,8 @@
+{
+  "name": "Slack (korotovsky, docker)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/korotovsky/slack-mcp-server/master/docs/03-configuration-and-usage.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

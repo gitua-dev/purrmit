@@ -1,0 +1,8 @@
+{
+  "name": "Figma (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/figma/mcp-server-guide/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "unknown",
+  "note": "Entry copied from the project documentation. description.txt is a paraphrase, not a quote."
+}

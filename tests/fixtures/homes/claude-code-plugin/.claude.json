@@ -1,0 +1,9 @@
+{
+  "projects": {
+    "{home}/work/app": {
+      "disabledMcpServers": [
+        "plugin:deploy-tools:database-tools"
+      ]
+    }
+  }
+}

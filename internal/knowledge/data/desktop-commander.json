@@ -1,0 +1,28 @@
+{
+  "id": "desktop-commander",
+  "name": "Desktop Commander",
+  "match": {
+    "npm": ["@wonderwhy-er/desktop-commander"],
+    "docker": ["mcp/desktop-commander"]
+  },
+  "does": {
+    "uk": "Дає агенту керувати файлами й запускати команди в терміналі на твоєму комп'ютері.",
+    "en": "Lets the agent manage files and run commands in a terminal on your computer."
+  },
+  "access": {
+    "files": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка папка", "en": "any folder" }
+    },
+    "commands": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка команда", "en": "any command" }
+    },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": { "level": "none" }
+  },
+  "source": "https://github.com/wonderwhy-er/DesktopCommanderMCP"
+}

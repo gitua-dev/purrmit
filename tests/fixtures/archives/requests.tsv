@@ -1,0 +1,4 @@
+github_mysql_mcp_server_943ce83.tar.gz	200	GET	https://codeload.github.com/designcomputer/mysql_mcp_server/tar.gz/943ce83816372a03e5872be5424ebfcf252aa5ac	
+npm_server-filesystem-2.4.1.tgz	200	GET	https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.4.1.tgz	
+pypi_mcp_server_fetch-2026.11.27.tar.gz	200	GET	https://files.pythonhosted.org/packages/45/1a/059b1f93810a12387857b883941d99aa521331227d6f73a280723f6a1832/mcp_server_fetch-2026.11.27.tar.gz	
+pypi_mcp_server_fetch-2026.11.27-py3-none-any.whl	200	GET	https://files.pythonhosted.org/packages/75/97/3fe751a8c847795958cdddcda8025f2dc2c09dd80e272fa4674a73e9967d/mcp_server_fetch-2026.11.27-py3-none-any.whl	

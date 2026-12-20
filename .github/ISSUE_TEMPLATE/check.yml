@@ -1,0 +1,37 @@
+name: Check result
+description: A check flagged something that is fine, or let something bad through.
+labels: [checks]
+body:
+  - type: markdown
+    attributes:
+      value: English or Ukrainian, both are fine.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `purrmit --version`.
+    validations:
+      required: true
+  - type: input
+    id: what
+    attributes:
+      label: What was checked
+      description: The link or package name (public ones only), or which installed extension.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Flagged as bad or worth a look, but it is fine
+        - Shown as fine, but it is not
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why you think so
+      description: The finding purrmit showed (`purrmit check <link> --json` helps), and what in the extension makes it fine or bad.
+    validations:
+      required: true

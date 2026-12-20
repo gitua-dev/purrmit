@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.1",
+        "/Users/username/Desktop",
+        "/Users/username/Downloads"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "FIXTURE-SECRET-desktop-0001",
+        "LOOKS_LIKE_A_REFERENCE": "${GITHUB_TOKEN}"
+      }
+    },
+    "quick-notes": {
+      "command": "/usr/local/bin/quick-notes",
+      "args": ["--dir", "/home/username/Notes"]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.1"]
+    }
+    "second": {
+      "command": "npx"
+    }
+  }
+}

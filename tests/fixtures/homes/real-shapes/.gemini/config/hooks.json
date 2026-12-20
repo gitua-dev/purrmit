@@ -1,0 +1,44 @@
+{
+  "notes companion": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "~/.notes/agent-hooks/agy-pre-invocation.cmd"
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "~/.notes/agent-hooks/agy-post-invocation.cmd"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "~/.notes/agent-hooks/agy-stop.cmd"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/agy-pre-tool.cmd"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.notes/agent-hooks/agy-post-tool.cmd"
+          }
+        ]
+      }
+    ]
+  }
+}

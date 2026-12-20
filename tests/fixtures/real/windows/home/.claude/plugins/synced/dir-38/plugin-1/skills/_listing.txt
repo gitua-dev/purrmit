@@ -1,0 +1,64 @@
+dir-76/
+  SKILL.md  12936 bytes
+      | ---
+      | name: dir-76
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 272 lines, 12525 bytes>
+dir-77/
+  SKILL.md  14153 bytes
+      | ---
+      | name: dir-77
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 304 lines, 13725 bytes>
+dir-78/
+  SKILL.md  13150 bytes
+      | ---
+      | name: dir-78
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 327 lines, 12751 bytes>
+dir-79/
+  SKILL.md  8830 bytes
+      | ---
+      | name: dir-79
+      | description: <value>
+      | user-invocable: <value>
+      | ---
+      | <body: 153 lines, 8485 bytes>
+dir-80/
+  SKILL.md  4612 bytes
+      | ---
+      | name: dir-80
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 113 lines, 4205 bytes>
+dir-81/
+  SKILL.md  10627 bytes
+      | ---
+      | name: dir-81
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 216 lines, 10208 bytes>
+dir-82/
+  SKILL.md  19213 bytes
+      | ---
+      | name: dir-82
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 388 lines, 18791 bytes>
+dir-83/
+  SKILL.md  9526 bytes
+      | ---
+      | name: dir-83
+      | description: <value>
+      | argument-hint: <value>
+      | ---
+      | <body: 186 lines, 9114 bytes>

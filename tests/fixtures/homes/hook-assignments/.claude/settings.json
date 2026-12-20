@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {"type":"command","command":"$env:NTFY_TOKEN='FIXTURE-SECRET'; ntfy publish builds done"},
+          {"type":"command","command":"powershell -Command \"$env:TOKEN='FIXTURE-SECRET'; tool-a\""},
+          {"type":"command","command":"$TOKEN='FIXTURE-SECRET'; tool-b"},
+          {"type":"command","command":"[Environment]::SetEnvironmentVariable('TOKEN','FIXTURE-SECRET'); tool-c"}
+        ]
+      }
+    ]
+  }
+}

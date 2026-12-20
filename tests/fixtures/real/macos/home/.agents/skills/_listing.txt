@@ -1,0 +1,60 @@
+dir-31  link
+dir-99/
+  SKILL.md  5472 bytes
+      | ---
+      | name: dir-99
+      | description: <value>
+      | ---
+      | <body: 138 lines, 5129 bytes>
+dir-100/
+  SKILL.md  3140 bytes
+      | ---
+      | name: dir-100
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 43 lines, 2211 bytes>
+dir-101/
+  SKILL.md  2838 bytes
+      | ---
+      | name: dir-101
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 43 lines, 2224 bytes>
+dir-102/
+  SKILL.md  3928 bytes
+      | ---
+      | name: dir-102
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 53 lines, 2864 bytes>

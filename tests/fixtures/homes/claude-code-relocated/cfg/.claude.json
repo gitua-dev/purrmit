@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "relocated-server": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "pkg"
+      ]
+    }
+  },
+  "projects": {
+    "{home}/work/app": {}
+  }
+}

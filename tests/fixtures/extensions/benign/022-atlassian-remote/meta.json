@@ -1,0 +1,8 @@
+{
+  "name": "Atlassian Rovo (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/atlassian/atlassian-mcp-server/main/.mcp.json",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Copied from the repository .mcp.json."
+}

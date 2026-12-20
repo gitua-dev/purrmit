@@ -1,0 +1,38 @@
+{
+  "name": "plugin-14",
+  "version": "0.1.42",
+  "description": "<text 169>",
+  "author": {
+    "name": "<string 190>"
+  },
+  "license": "<string 191>",
+  "keywords": [
+    "plugin-14",
+    "<name 2123>",
+    "<string 229>",
+    "plugin-8",
+    "<string 230>"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "<string 231>",
+    "shortDescription": "<text 170>",
+    "longDescription": "<text 171>",
+    "developerName": "<string 190>",
+    "websiteURL": "https://<host 15>",
+    "supportURL": "https://<host 16>",
+    "privacyPolicyURL": "https://<host 15>/<path 6>",
+    "termsOfServiceURL": "https://<host 15>/<path 7>",
+    "category": "<string 204>",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "brandColor": "<string 232>",
+    "logo": "./assets/dir-164",
+    "logoDark": "./assets/dir-165",
+    "composerIcon": "./assets/dir-166",
+    "screenshots": []
+  }
+}

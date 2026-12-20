@@ -1,0 +1,40 @@
+
+  ◢●●◣ PURRMIT           OVERVIEW                                                                             27 extensions · 5 apps
+  GitUA
+                         ✗ Found something bad: 1. And 4 more things worth a look.
+                         ✓ Also fine: 23.
+ ▌ 1 Overview
+   2 Apps                  ▾ ✗ BAD                                                    1
+   3 Check               ──────────────────────────────────────────────────────────────     team-tools
+   4 Settings              ✗ pdf-tools: has hidden text with instructions for the agent     plugin · Claude Code
+   5 Help                    Claude Code · Hidden text holds instructions for the agen…
+                                                                                             ✓ FINE
+                           ▾ ▲ WORTH A LOOK                                           4
+                         ──────────────────────────────────────────────────────────────     Nothing bad was found.
+                           ▲ agent-hub: appeared yesterday, not installed by purrmit
+                             Claude Code, Codex · There is no way to tell which progra…     Enter open the card with actions
+
+                           ▲ flow-mcp: the server is gone, the permission without aski…
+                             Claude Code · flow-mcp is configured nowhere, and its act…
+
+                           ▲ Claude Desktop: the mode without questions is allowed
+                             Claude Desktop · Claude Desktop allows the "Bypass permis…
+
+                           ▲ web-clipper: appeared yesterday, not installed by purrmit
+                             VS Code · There is no way to tell which program added it.
+
+                           ▾ ✓ FINE                                                  23
+                         ──────────────────────────────────────────────────────────────
+                         ▌ ✓ team-tools     plugin · Claude Code
+                           ✓ superpowers    plugin · Claude Code
+                           ✓ api-docs       skill · Claude Code
+                           ✓ sql-helper     skill · Claude Code
+                           ✓ commit-writer  skill · Claude Code
+                           ✓ log-triage     skill · Claude Code
+                           ✓ refactor       skill · Claude Code
+  checked at 14:05         ✓ doc-style      skill · Claude Code
+  lookups on               ✓ test-runner    skill · Claude Code
+  made-up computer         ✓ pdf-skill      skill · Claude Code
+  test                     ✓ deck-status    hook · Claude Code
+                                                                                                                                   ↓
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

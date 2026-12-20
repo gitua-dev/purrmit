@@ -1,0 +1,8 @@
+{
+  "name": "AWS Labs core-mcp-server",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/awslabs/mcp/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Entry copied from the project documentation."
+}

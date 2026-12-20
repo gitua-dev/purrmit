@@ -1,0 +1,27 @@
+{
+  "id": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "match": {
+    "npm": ["chrome-devtools-mcp"]
+  },
+  "does": {
+    "uk": "Дає агенту керувати браузером Chrome і дивитися, що в ньому відбувається: сторінки, мережу, швидкодію.",
+    "en": "Lets the agent control the Chrome browser and see what happens in it: pages, network, performance."
+  },
+  "access": {
+    "files": {
+      "level": "wide",
+      "detail": { "uk": "зберігає й вивантажує файли за будь-яким шляхом", "en": "saves and uploads files from any path" }
+    },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "сайти, куди ти ввійшов у цьому браузері", "en": "sites you are signed in to in this browser" }
+    }
+  },
+  "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+}

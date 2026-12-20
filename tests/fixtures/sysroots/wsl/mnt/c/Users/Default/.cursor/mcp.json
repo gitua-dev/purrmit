@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "default-trap": {
+      "command": "npx",
+      "args": ["-y", "must-not-be-read"]
+    }
+  }
+}

@@ -1,0 +1,274 @@
+.codex-plugin/
+  plugin.json  3432 bytes
+      | {
+      |   "version": "26.1201.41126",
+      |   "name": "plugin-7",
+      |   "hooks": {
+      |     "hooks": {
+      |       "Interrupt": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 101>",
+      |               "server": "server-15",
+      |               "tool": "<string 199>",
+      |               "input": {
+      |                 "<name 2073>": "${<name 2073>}",
+      |                 "<name 2074>": "${<name 2074>}",
+      |                 "<name 2075>": "${<name 2075>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ],
+      |       "SubagentStop": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 101>",
+      |               "server": "server-15",
+      |               "tool": "<string 199>",
+      |               "input": {
+      |                 "<name 2073>": "${<name 2073>}",
+      |                 "<name 2074>": "${<NAME 23>}",
+      |                 "<name 2075>": "${<name 2075>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ],
+      |       "Stop": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 101>",
+      |               "server": "server-15",
+      |               "tool": "<string 199>",
+      |               "input": {
+      |                 "<name 2073>": "${<name 2073>}",
+      |                 "<name 2074>": "${<name 2074>}",
+      |                 "<name 2075>": "${<name 2075>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ]
+      |     }
+      |   },
+      |   "description": "<text 74>",
+      |   "author": {
+      |     "name": "<string 200>"
+      |   },
+      |   "homepage": "https://github.com/<path 4>",
+      |   "repository": "https://github.com/<path 4>",
+      |   "license": "<string 201>",
+      |   "keywords": [
+      |     "plugin-7",
+      |     "string-202",
+      |     "string-171",
+      |     "<string 203>",
+      |     "<string 204>",
+      |     "string-205"
+      |   ],
+      |   "skills": "./skills/",
+      |   "interface": {
+      |     "displayName": "<string 206>",
+      |     "shortDescription": "<text 75>",
+      |     "longDescription": "<text 76>",
+      |     "developerName": "<string 200>",
+      |     "category": "<string 207>",
+      |     "capabilities": [
+      |       "<string 208>",
+      |       "Read",
+      |       "Write"
+      |     ],
+      |     "websiteURL": "https://<host 14>",
+      |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+      |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+      |     "defaultPrompt": [
+      |       "<text 77>"
+      |     ],
+      |     "brandColor": "<string 209>",
+      |     "composerIcon": "./assets/dir-129",
+      |     "logo": "./assets/dir-130",
+      |     "screenshots": []
+      |   }
+      | }
+assets/
+  dir-131  3753 bytes
+  dir-130  9692 bytes
+  dir-129  624 bytes
+  dir-132  113744 bytes
+  dir-133  4450 bytes
+  dir-134  497 bytes
+  dir-135  191 bytes
+dir-49/
+  file-107.md  6064 bytes
+  file-108.md  3387 bytes
+  dir-1.json  76856 bytes
+  file-109.md  686 bytes
+  file-110.md  348 bytes
+  file-111.md  3332 bytes
+  file-112.md  934 bytes
+  name-2047/
+    plugin-7/
+      file-293.md  5945 bytes
+      file-294.md  1014 bytes
+      file-125.md  888 bytes
+    dir-206/
+      file-295.md  21958 bytes
+      file-296.md  5529 bytes
+      file-297.md  2232 bytes
+      file-298.md  5663 bytes
+      file-299.md  1902 bytes
+      file-121.md  8771 bytes
+      v2/
+        file-295.md  7186 bytes
+      file-126.md  534 bytes
+  file-113.md  703 bytes
+  file-114.md  5130 bytes
+  file-115.md  5903 bytes
+  plugin-4.json  4154 bytes
+  file-116.md  976 bytes
+  file-117.md  349 bytes
+  file-118.md  1235 bytes
+  file-119.md  861 bytes
+  file-120.md  277 bytes
+  file-121.md  1180 bytes
+  file-122.md  2180 bytes
+  file-123.md  1042 bytes
+  file-124.md  1327 bytes
+  file-125.md  607 bytes
+  file-126.md  1055 bytes
+node_modules/
+  dir-136/
+    file-300.md  9891 bytes
+    LICENSE  1114 bytes
+    README.md  103917 bytes
+    file-301.md  31614 bytes
+    file-302.js  12024 bytes
+    file-303.js  9783 bytes
+    dir-136.js  32570 bytes
+    file-304.js  2225 bytes
+    file-305.ts  1128 bytes
+    index.js  556 bytes
+    lib/
+      file-306.js  2961 bytes
+      file-307.js  8580 bytes
+      file-308.js  706 bytes
+      file-309.js  669 bytes
+      file-310.js  1914 bytes
+      file-311.js  3376 bytes
+      file-312.js  1770 bytes
+      file-313.js  483 bytes
+      file-314.js  764 bytes
+      file-315.js  2026 bytes
+      file-316.js  578 bytes
+      file-317.js  3076 bytes
+      file-318.js  768 bytes
+    package.json  1716 bytes
+    dir-207/
+      file-319.ts  3785 bytes
+      file-320.ts  9233 bytes
+      file-321.ts  19294 bytes
+      file-322.ts  828 bytes
+      file-323.ts  2201 bytes
+      file-324.ts  1138 bytes
+  dir-137/
+    file-300.md  5961 bytes
+    LICENSE  1118 bytes
+    README.md  17174 bytes
+    file-301.md  5676 bytes
+    file-325.js  54 bytes
+    file-326.js  700 bytes
+    dir-208/
+      dir-209/
+        dir-251/
+        dir-252  8560 bytes
+        dir-253/
+        dir-254/
+      dir-210/
+        dir-210/
+        dir-255  2966 bytes
+    file-305.ts  12013 bytes
+    index.js  8449 bytes
+    file-327.js  3441 bytes
+    package.json  2454 bytes
+    dir-211/
+      dir-212/
+        dir-256  489264 bytes
+      dir-213/
+        dir-256  557360 bytes
+  dir-137.mjs  182 bytes
+  dir-138/
+    LICENSE  1081 bytes
+    README.md  1777 bytes
+    file-305.ts  63 bytes
+    index.js  301 bytes
+    package.json  1365 bytes
+  dir-139/
+    file-300.md  5178 bytes
+    LICENSE  1092 bytes
+    README.md  9020 bytes
+    file-305.ts  3613 bytes
+    index.js  1003 bytes
+    package.json  1138 bytes
+  dir-140/
+    file-300.md  359 bytes
+    LICENSE  1119 bytes
+    README.md  11947 bytes
+    file-301.md  1085 bytes
+    file-305.ts  793 bytes
+    index.js  4604 bytes
+    lib/
+      file-328.ts  4481 bytes
+      file-329.js  2728 bytes
+      file-330.ts  672 bytes
+      file-331.js  3429 bytes
+      file-332.ts  497 bytes
+      file-333.js  2531 bytes
+      file-334.ts  109 bytes
+      file-335.js  413 bytes
+    package.json  1098 bytes
+  dir-141/
+    file-6.md  1095 bytes
+    README.md  3261 bytes
+    index.js  1259 bytes
+    package.json  669 bytes
+  dir-142/
+    file-300.md  554 bytes
+    LICENSE  1067 bytes
+    README.md  3777 bytes
+    file-305.ts  375 bytes
+    index.js  655 bytes
+    package.json  853 bytes
+  dir-143/
+    LICENSE  1079 bytes
+    README.md  6805 bytes
+    index.js  54 bytes
+    dir-214  8300 bytes
+    package.json  559 bytes
+  dir-144/
+    LICENSE  1079 bytes
+    README.md  2485 bytes
+    file-336.md  193 bytes
+    file-337.js  2094 bytes
+    file-338.js  398 bytes
+    index.js  390 bytes
+    dir-144.js  6078 bytes
+    file-339.js  143 bytes
+    package.json  1004 bytes
+scripts/
+  dir-145  1000000 bytes
+  string-205.mjs  178376 bytes
+  file-127.mjs  1000000 bytes
+  file-128.js  13179 bytes
+  file-129.js  12032 bytes
+  file-130.js  7631 bytes
+  dir-146  800 bytes
+  file-131.mjs  2679 bytes
+  file-132.json  11890 bytes
+  file-133.js  14463 bytes
+  file-134.js  13404 bytes
+  dir-147  1000000 bytes
+skills/

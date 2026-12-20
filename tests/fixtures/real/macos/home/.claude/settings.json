@@ -1,0 +1,198 @@
+{
+  "permissions": {
+    "deny": [
+      "<string 130>",
+      "<string 131>",
+      "<string 132>"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "key-43 git -C \"$HOME/.claude/dir-20\" string-142 --ff-only -q >/dev/null 2>&1 || true",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 130
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ string-287 \"${<NAME 1>}\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -z \"${<NAME 1>}\" ]; then case \"${<NAME 2>}\" in string-133) string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || : ;; *) { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135' ;; esac; else case \"${<NAME 2>}\" in string-133) if [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ]; then case \"${<NAME 1>}\" in string-137) if [ -f \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" ]; then \"${<NAME 4>}/System32/dir-19/v1.0/powershell.exe\" string-138 string-139 key-40; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) \"${<NAME 1>}/dir-17/dir-18/file-1.cmd\" ;; esac; else string-134 'string-135'; if [ -z \"${<NAME 3>}\" ] || [ -z \"${<KEY_NAME 1>}\" ] || [ -z \"${<KEY_NAME 2>}\" ]; then exit 0; fi; { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; fi ;; *) if [ string-287 \"key-41\" ] && [ -f \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -r \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ] && [ -x \"${<NAME 1>}/dir-17/dir-18/file-1.sh\" ]; then key-42\"${<NAME 5>:-}\"; string-140 string-141; /bin/sh \"${<NAME 1>}/dir-17/dir-18/file-1.sh\"; else { command -p string-136 2>/dev/null || string-136; } >/dev/null 2>&1 || :; string-134 'string-135'; fi ;; esac; fi",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.claude/file-2.sh"
+  },
+  "theme": "dark",
+  "tui": "<string 143>"
+}

@@ -1,0 +1,11 @@
+{
+  "lastUpdated": 1000000000000,
+  "plugins": [
+    {
+      "name": "team-tools"
+    },
+    {
+      "name": "writing"
+    }
+  ]
+}

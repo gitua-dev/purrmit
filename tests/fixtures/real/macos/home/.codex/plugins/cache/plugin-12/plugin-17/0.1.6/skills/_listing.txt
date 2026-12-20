@@ -1,0 +1,48 @@
+dir-176/
+  SKILL.md  17353 bytes
+      | ---
+      | name: dir-176
+      | description: <value>
+      | ---
+      | <body: 168 lines, 16870 bytes>
+  agents/
+    file-84.yaml  219 bytes
+  references/
+    file-109.md  2583 bytes
+  scripts/
+    file-112.py  21681 bytes
+    file-113.py  1962 bytes
+    file-114.py  5756 bytes
+    file-115.py  1401 bytes
+    file-116.py  5183 bytes
+    file-117.py  10839 bytes
+    file-118.py  5006 bytes
+    file-119.py  14090 bytes
+    file-120.py  9456 bytes
+    file-121.py  3450 bytes
+    file-122.py  5370 bytes
+    file-123.py  4929 bytes
+    file-124.py  6706 bytes
+    file-125.py  51327 bytes
+    file-126.py  2549 bytes
+    file-127.py  10678 bytes
+    file-128.py  3836 bytes
+    file-449.py  12965 bytes
+dir-177/
+  SKILL.md  3552 bytes
+      | ---
+      | name: dir-177
+      | description: <value>
+      | ---
+      | <body: 46 lines, 3303 bytes>
+  agents/
+    file-84.yaml  204 bytes
+dir-178/
+  SKILL.md  4272 bytes
+      | ---
+      | name: dir-178
+      | description: <value>
+      | ---
+      | <body: 40 lines, 3975 bytes>
+  agents/
+    file-84.yaml  220 bytes

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "legacy-notes": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/notes-mcp"
+      ]
+    }
+  }
+}

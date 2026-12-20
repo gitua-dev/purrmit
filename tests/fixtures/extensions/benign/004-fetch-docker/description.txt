@@ -1,0 +1,2 @@
+A Model Context Protocol server that provides web content fetching capabilities.
+fetch: Fetches a URL from the internet and extracts its contents as markdown.

@@ -1,0 +1,9 @@
+{
+  "name": "with-exports",
+  "version": "1.0.0",
+  "exports": {
+    "./server": {
+      "import": "./dist/server.js"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+.codex-plugin/
+  plugin.json  2067 bytes
+      | {
+      |   "name": "plugin-6",
+      |   "version": "26.1204.11421",
+      |   "description": "<text 161>",
+      |   "author": {
+      |     "name": "<string 200>",
+      |     "email": "<string 211>",
+      |     "url": "https://<host 14>"
+      |   },
+      |   "homepage": "https://<host 14>",
+      |   "repository": "https://github.com/<path 13>",
+      |   "license": "<string 259>",
+      |   "keywords": [
+      |     "file-21",
+      |     "<string 278>",
+      |     "<string 279>",
+      |     "<string 280>",
+      |     "<string 234>",
+      |     "plugin-6",
+      |     "<text 162>",
+      |     "<string 281>",
+      |     "<string 282>",
+      |     "dir-42"
+      |   ],
+      |   "skills": "./skills/",
+      |   "interface": {
+      |     "displayName": "string-283",
+      |     "shortDescription": "<text 163>",
+      |     "longDescription": "<text 164>",
+      |     "developerName": "<string 200>",
+      |     "category": "<string 213>",
+      |     "capabilities": [
+      |       "<string 208>",
+      |       "Write"
+      |     ],
+      |     "websiteURL": "https://<host 14>",
+      |     "supportURL": "https://<host 15>",
+      |     "privacyPolicyURL": "https://<host 14>/<path 14>",
+      |     "termsOfServiceURL": "https://<host 14>/<path 15>",
+      |     "composerIcon": "./assets/dir-190",
+      |     "logo": "./assets/dir-191",
+      |     "defaultPrompt": [
+      |       "<text 165>",
+      |       "<text 166>",
+      |       "<text 167>"
+      |     ],
+      |     "brandColor": "<string 284>",
+      |     "screenshots": []
+      |   }
+      | }
+README.md  1598 bytes
+assets/
+  dir-190  43234 bytes
+  dir-191  33744 bytes
+skills/
+  plugin-6/
+    SKILL.md  40860 bytes
+        | ---
+        | name: string-283
+        | description: <value>
+        | ---
+        | <body: 262 lines, 40404 bytes>
+    agents/
+      file-82.yaml  317 bytes
+    assets/
+      dir-204  11787 bytes
+    dir-202/
+      dir-174/
+        dir-205  5698 bytes
+      file-263.mjs  66654 bytes
+      file-264.py  6559 bytes
+      file-265.py  10635 bytes
+      file-266.py  7332 bytes
+      file-267.mjs  4963 bytes
+      file-268.py  7980 bytes
+      file-269.py  131541 bytes
+      file-270.py  29495 bytes
+      file-271.py  44801 bytes
+      file-272.py  9659 bytes
+      file-273.mjs  3191 bytes
+      file-274.py  68760 bytes
+      file-275.py  21259 bytes
+      file-276.mjs  1611 bytes
+      file-277.mjs  3317 bytes
+      file-278.py  8661 bytes
+      file-279.mjs  1871 bytes
+      file-279.py  3600 bytes
+      file-280.py  9961 bytes
+      file-281.py  28290 bytes
+      dir-173/
+        file-290.py  10731 bytes
+        file-291.py  4649 bytes
+        file-292.py  3513 bytes
+    dir-198/
+      file-164.md  2390 bytes
+      file-165.md  11915 bytes
+      file-166.md  5663 bytes
+    references/
+      file-282.md  7291 bytes
+      file-283.md  95 bytes
+      file-284.md  12198 bytes
+      file-285.md  5436 bytes
+      file-286.md  2699 bytes
+      file-287.md  11784 bytes
+      file-168.md  1503 bytes
+      file-288.md  4615 bytes
+    dir-203/
+      file-289.md  1307 bytes
+    file-206.md  14699 bytes
+    file-262.md  18495 bytes

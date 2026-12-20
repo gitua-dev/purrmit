@@ -1,0 +1,36 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                  ✓ FINE
+  GitUA              │
+                     │   github
+                     │   MCP server · Claude Desktop
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ✓ FINE
+                     │   ▌ The extension is off and does nothing. The findings matter if you turn it back on.
+                     │   ▌ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
+                     │   ▌
+                     │
+                     │   WORTH KNOWING
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │   - The version is not pinned: the latest runs each time. Installed through «Check», purrmit
+                     │     pins the exact version.
+                     │
+                     │   WHAT IT IS                                              HOW THIS IS KNOWN
+                     │   ────────────────────────────────────────────────────    ─────────────────────────────────────
+                     │   A program that Claude Desktop runs on your computer.    ■ WHERE FOUND
+                     │   Lets the agent work with GitHub repositories: read      │ ~/.config/Claude/
+                     │   and change files, issues and pull requests.             │ claude_desktop_config.json
+                     │                                                           │
+                     │                                                                                               ↓
+                     │   ACTIONS
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │   Turned off.
+  checked at 14:05   │   Restart Claude Desktop for it to see the change.
+  lookups on         │     Turn on
+  your computer      │     Remove
+  test               │
+                     │
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

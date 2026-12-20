@@ -1,0 +1,49 @@
+{
+  "<name 2127>": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'key-42\"${<NAME 5>:-}\"; string-140 string-141; if [ string-287 \"key-41\" ] && [ -f '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -r '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -x '\\''~/dir-17/dir-18/file-450.sh'\\'' ]; then key-91'\\''string-286'\\'' /bin/sh '\\''~/dir-17/dir-18/file-450.sh'\\''; else string-134 '\\''dir-252\\dir-253'\\'' '\\''{}'\\''; { exec 3<&0; { { command -p string-136 2>/dev/null || string-136; } <&3 || :; } >/dev/null 2>&1 & }; fi'",
+        "timeout": 10
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'key-42\"${<NAME 5>:-}\"; string-140 string-141; if [ string-287 \"key-41\" ] && [ -f '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -r '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -x '\\''~/dir-17/dir-18/file-450.sh'\\'' ]; then key-91'\\''string-288'\\'' /bin/sh '\\''~/dir-17/dir-18/file-450.sh'\\''; else string-134 '\\''dir-252\\dir-253'\\'' '\\''{}'\\''; { exec 3<&0; { { command -p string-136 2>/dev/null || string-136; } <&3 || :; } >/dev/null 2>&1 & }; fi'",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/bin/sh -c 'key-42\"${<NAME 5>:-}\"; string-140 string-141; if [ string-287 \"key-41\" ] && [ -f '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -r '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -x '\\''~/dir-17/dir-18/file-450.sh'\\'' ]; then key-91'\\''Stop'\\'' /bin/sh '\\''~/dir-17/dir-18/file-450.sh'\\''; else string-134 '\\''dir-252\\dir-253'\\'' '\\''{\"string-289\":\"\"}'\\''; { exec 3<&0; { { command -p string-136 2>/dev/null || string-136; } <&3 || :; } >/dev/null 2>&1 & }; fi'",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'key-42\"${<NAME 5>:-}\"; string-140 string-141; if [ string-287 \"key-41\" ] && [ -f '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -r '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -x '\\''~/dir-17/dir-18/file-450.sh'\\'' ]; then key-91'\\''PreToolUse'\\'' /bin/sh '\\''~/dir-17/dir-18/file-450.sh'\\''; else { exec 3<&0; { { command -p string-136 2>/dev/null || string-136; } <&3 || :; } >/dev/null 2>&1 & }; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'key-42\"${<NAME 5>:-}\"; string-140 string-141; if [ string-287 \"key-41\" ] && [ -f '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -r '\\''~/dir-17/dir-18/file-450.sh'\\'' ] && [ -x '\\''~/dir-17/dir-18/file-450.sh'\\'' ]; then key-91'\\''PostToolUse'\\'' /bin/sh '\\''~/dir-17/dir-18/file-450.sh'\\''; else string-134 '\\''dir-252\\dir-253'\\'' '\\''{}'\\''; { exec 3<&0; { { command -p string-136 2>/dev/null || string-136; } <&3 || :; } >/dev/null 2>&1 & }; fi'",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

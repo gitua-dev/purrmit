@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "project-db": {
+      "command": "npx",
+      "args": ["-y", "@example/db-mcp"],
+      "env": {
+        "DB_URL": "${DB_URL:-postgres://localhost/dev}"
+      }
+    }
+  }
+}

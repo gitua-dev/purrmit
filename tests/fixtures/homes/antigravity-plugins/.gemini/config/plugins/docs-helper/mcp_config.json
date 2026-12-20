@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "docs-api": {
+      "serverUrl": "https://docs.acme.example/mcp"
+    },
+    "local-bridge": {
+      "command": "node",
+      "args": [
+        "./scripts/bridge.mjs"
+      ]
+    },
+    "paused": {
+      "serverUrl": "https://paused.acme.example/mcp",
+      "disabled": true
+    }
+  }
+}

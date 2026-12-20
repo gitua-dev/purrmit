@@ -1,0 +1,1168 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 6,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "antigravity",
+      "name": "Antigravity",
+      "writable": false,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "antigravity|user|~/.gemini/config/mcp_config.json|sqlite-explorer",
+          "name": "sqlite-explorer",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/config/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "antigravity|user|~/.gemini/config/mcp_config.json|my-remote-server",
+          "name": "my-remote-server",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/config/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "api.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "Authorization"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "antigravity|user|~/.gemini/config/mcp_config.json|docs-by-url",
+          "name": "docs-by-url",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/config/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "docs.example.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "antigravity|user|~/.gemini/skills/gemini-notes|gemini-notes",
+          "name": "gemini-notes",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/skills/gemini-notes",
+          "also_in": [
+            "gemini-cli"
+          ],
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "writable": false,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|mainServer",
+          "name": "mainServer",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|anotherServer",
+          "name": "anotherServer",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "auto_approve": true,
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "auto-approve",
+              "outcome": "worth-a-look"
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "auto-approve",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|github",
+          "name": "github",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "GitHub"
+              ]
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "GITHUB_PERSONAL_ACCESS_TOKEN"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|discoveredServer",
+          "name": "discoveredServer",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.example.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|streamServer",
+          "name": "streamServer",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "stream.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "stream.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "Authorization"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|Experimental-Server",
+          "name": "Experimental-Server",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/settings.json|paused-by-cli",
+          "name": "paused-by-cli",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.gemini/settings.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "gemini-cli|user|~/.gemini/skills/gemini-notes|gemini-notes",
+          "name": "gemini-notes",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.gemini/skills/gemini-notes",
+          "also_in": [
+            "antigravity"
+          ],
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "writable": false,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|my-server",
+          "name": "my-server",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|everything",
+          "name": "everything",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "MCP_API_KEY"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|context7",
+          "name": "context7",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "Context7",
+                "mcp.context7.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.context7.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "CONTEXT7_API_KEY"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|sentry",
+          "name": "sentry",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.sentry.dev"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|authed",
+          "name": "authed",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "mcp.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "Authorization"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/opencode.jsonc|paused",
+          "name": "paused",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.config/opencode/opencode.jsonc",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "opencode|user|~/.config/opencode/skills/git-release|git-release",
+          "name": "git-release",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/opencode/skills/git-release",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "writable": false,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "cursor|user|~/.cursor/mcp.json|server-name",
+          "name": "server-name",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.cursor/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "API_KEY"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            },
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "API_KEY"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "cursor|user|~/.cursor/mcp.json|python-server",
+          "name": "python-server",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.cursor/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "API_KEY"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "cursor|user|~/.cursor/mcp.json|remote-server",
+          "name": "remote-server",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.cursor/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "localhost"
+              ]
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "localhost"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "API_KEY"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "API_KEY"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "cursor|user|~/.cursor/mcp.json|service",
+          "name": "service",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.cursor/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "api.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "cursor|user|~/.cursor/mcp.json|дуже-довга-назва-сервера-для-перевірки-обрізання-у-списку-застосунку",
+          "name": "дуже-довга-назва-сервера-для-перевірки-обрізання-у-списку-застосунку",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.cursor/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "id": "devin-desktop",
+      "name": "Devin Desktop",
+      "writable": false,
+      "verdict": "ok",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "devin-desktop|user|~/.config/devin/mcp_config.json|my-server",
+          "name": "my-server",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/devin/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "devin-desktop|user|~/.config/devin/mcp_config.json|notion",
+          "name": "notion",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/devin/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.notion.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "devin-desktop|user|~/.config/devin/mcp_config.json|legacy-sse",
+          "name": "legacy-sse",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/devin/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "sse.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "sse.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization",
+                "X-Key"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "devin-desktop|user|~/.config/devin/mcp_config.json|paused",
+          "name": "paused",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.config/devin/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "devin-desktop|user|~/.codeium/mcp_config.json|windsurf-era-server",
+          "name": "windsurf-era-server",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.codeium/mcp_config.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

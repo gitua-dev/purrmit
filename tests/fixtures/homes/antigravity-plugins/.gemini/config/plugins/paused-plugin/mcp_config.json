@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "idle-api": {
+      "serverUrl": "https://idle.acme.example/mcp"
+    }
+  }
+}

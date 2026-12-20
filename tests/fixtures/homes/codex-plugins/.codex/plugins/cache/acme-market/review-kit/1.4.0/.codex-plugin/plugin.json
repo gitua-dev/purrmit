@@ -1,0 +1,22 @@
+{
+  "name": "review-kit",
+  "version": "1.4.0",
+  "description": "Code review helpers",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": {
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "shell",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "python3 ${PLUGIN_ROOT}/hooks/check.py"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

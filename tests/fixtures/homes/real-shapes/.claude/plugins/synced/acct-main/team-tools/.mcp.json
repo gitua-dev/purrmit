@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tracker": {
+      "type": "http",
+      "url": "https://mcp.tracker.example.test/mcp"
+    },
+    "docs": {
+      "type": "http",
+      "url": "https://mcp.docs.example.test/mcp"
+    },
+    "chat": {
+      "type": "sse",
+      "url": "https://mcp.chat.example.test/sse"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+purrmit · 8 розширень · 1 застосунок
+
+▲ Поганого не знайдено. Є 1 річ, на яку варто глянути.
+
+  ▲ local-weather: ключ записано відкритим текстом
+    MCP-сервер · Claude Code
+    Ключ api-key записано відкритим текстом у файлі .claude.json.
+
+✓ Решта 7 у порядку.
+1 пакет не перевірено за базами шкідливих: онлайн-перевірка вимкнена. Увімкнути: Налаштування в інтерфейсі purrmit.
+
+Claude Code · 8 розширень · ▲ варто глянути: 1
+    example            MCP-сервер   запускає npx -y <MCP_SERVER_PACKAGE>
+  ▲ local-weather      MCP-сервер   ключ записано відкритим текстом
+    weather-api        MCP-сервер   api.weather.com
+    api-server         MCP-сервер   ${API_BASE_URL:-https://api.example.com}/mcp
+    events-server      MCP-сервер   mcp.example.com
+    company-internal   MCP-сервер   запускає /usr/local/bin/company-mcp-server --config /etc/company/mcp-co…
+    slack              MCP-сервер   mcp.slack.com
+    stripe             MCP-сервер   mcp.stripe.com

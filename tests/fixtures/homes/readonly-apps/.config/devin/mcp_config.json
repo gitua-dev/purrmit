@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "my-server": {
+      "command": "node",
+      "args": ["/path/to/my-server.js"],
+      "env": {}
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp",
+      "transport": "http"
+    },
+    "legacy-sse": {
+      "url": "https://sse.example.com/mcp",
+      "transport": "sse",
+      "headers": {
+        "Authorization": "Bearer ${env:LEGACY_TOKEN}",
+        "X-Key": "${file:/run/secrets/legacy-key}"
+      }
+    },
+    "paused": {
+      "command": "npx",
+      "args": ["-y", "@company/mcp-server"],
+      "disabled": true
+    }
+  }
+}

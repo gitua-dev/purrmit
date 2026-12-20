@@ -1,0 +1,25 @@
+{
+  "id": "tavily",
+  "name": "Tavily",
+  "match": {
+    "npm": ["tavily-mcp"],
+    "hosts": ["mcp.tavily.com"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати в інтернеті, читати вебсторінки й обходити сайти через сервіс Tavily.",
+    "en": "Lets the agent search the internet, read web pages and crawl sites through the Tavily service."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "будь-яка адреса", "en": "any address" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "ключ Tavily", "en": "a Tavily key" }
+    }
+  },
+  "source": "https://github.com/tavily-ai/tavily-mcp"
+}

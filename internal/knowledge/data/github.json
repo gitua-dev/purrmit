@@ -1,0 +1,25 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "match": {
+    "docker": ["ghcr.io/github/github-mcp-server"],
+    "hosts": ["api.githubcopilot.com"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати з GitHub: репозиторіями, задачами, запитами на злиття, діями та безпекою коду.",
+    "en": "Lets the agent work with GitHub: repositories, issues, pull requests, workflows and code security."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс GitHub", "en": "the GitHub service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт GitHub", "en": "your GitHub account" }
+    }
+  },
+  "source": "https://github.com/github/github-mcp-server"
+}

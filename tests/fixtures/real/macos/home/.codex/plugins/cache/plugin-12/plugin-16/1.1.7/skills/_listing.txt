@@ -1,0 +1,106 @@
+plugin-16/
+  SKILL.md  13743 bytes
+      | ---
+      | name: plugin-16
+      | description: <value>
+      | ---
+      | <body: 168 lines, 13419 bytes>
+  agents/
+    file-84.yaml  32 bytes
+  references/
+    file-414.md  9147 bytes
+    file-415.md  3505 bytes
+    dir-215/
+      file-421.md  985 bytes
+    file-416.md  3714 bytes
+    dir-216/
+      file-422.md  878 bytes
+      file-423.md  1071 bytes
+    file-417.md  3411 bytes
+    file-418.md  2375 bytes
+    file-419.md  1885 bytes
+    dir-198.md  1982 bytes
+  scripts/
+    file-420.cjs  6809 bytes
+  dir-36/
+    dir-217/
+      dir-219  614 bytes
+      dir-220  45 bytes
+      dir-221/
+        string-239.json  31 bytes
+      README.md  10934 bytes
+      dir-222/
+        file-424.ts  2550 bytes
+        dir-223  3928 bytes
+        dir-224  523 bytes
+        dir-225  4466 bytes
+      file-425.ts  99 bytes
+      dir-226/
+        dir-227  1082 bytes
+        dir-228/
+      dir-226.json  420 bytes
+      string-121/
+        index.ts  423 bytes
+        file-426.ts  169 bytes
+      dir-229/
+        dir-230/
+      file-427.ts  148 bytes
+      file-428.mjs  791 bytes
+      dir-62/
+        dir-231/
+      hooks/
+        file-429.ts  565 bytes
+      lib/
+        file-430.ts  612 bytes
+        dir-232  5362 bytes
+        dir-233  2717 bytes
+        file-431.ts  433 bytes
+        file-432.ts  416 bytes
+        file-43.ts  177 bytes
+      file-433.ts  133 bytes
+      file-434.json  504152 bytes
+      package.json  2102 bytes
+      file-435.mjs  94 bytes
+      dir-234/
+        dir-235  712 bytes
+      scripts/
+        file-436.sh  661 bytes
+        dir-236/
+        file-437.mjs  624 bytes
+        file-438.mjs  1685 bytes
+        file-438.sh  6783 bytes
+        file-439.sh  9015 bytes
+        file-440.mjs  7025 bytes
+        file-441.mjs  10633 bytes
+        file-442.mjs  993 bytes
+        file-443.mjs  522 bytes
+        file-443.sh  1600 bytes
+        file-444.mjs  791 bytes
+        dir-237/
+      file-445.json  893 bytes
+      dir-238/
+        file-446.md  1063 bytes
+        dir-239  16041 bytes
+      file-447.ts  2673 bytes
+      dir-240/
+        index.ts  1303 bytes
+    dir-218/
+      dir-219  18 bytes
+      dir-221/
+        string-239.json  31 bytes
+      README.md  954 bytes
+      package.json  191 bytes
+      scripts/
+        string-237.sh  366 bytes
+        file-448.mjs  953 bytes
+      dir-240/
+        index.js  1346 bytes
+dir-174/
+  SKILL.md  7348 bytes
+      | ---
+      | name: dir-174
+      | description: <value>
+      | ---
+      | <body: 48 lines, 7180 bytes>
+  agents/
+    file-84.yaml  32 bytes

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "address": "github.com/acme/pdf-skill",
+  "verdict": "ok",
+  "files_read": 2,
+  "truncated": false,
+  "facts": {
+    "publisher": {
+      "owner": "acme",
+      "owner_type": "Organization",
+      "repository_created": "2024-11-20T10:00:00Z",
+      "archived": false
+    },
+    "commit": "4f2a91c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6",
+    "lists": "not-applicable"
+  },
+  "missing": [],
+  "extension": {
+    "id": "check:github.com/acme/pdf-skill",
+    "name": "pdf-skill",
+    "kind": "skill",
+    "state": "unknown",
+    "scope": "unknown",
+    "file": "",
+    "access": {
+      "accounts": {
+        "level": "none",
+        "source": "files"
+      },
+      "commands": {
+        "level": "wide",
+        "source": "files",
+        "scripts": [
+          "scripts/fill.py"
+        ]
+      },
+      "files": {
+        "level": "limited",
+        "source": "files"
+      },
+      "internet": {
+        "level": "none",
+        "source": "files"
+      },
+      "secrets": {
+        "level": "none",
+        "source": "files"
+      }
+    },
+    "outcome": "nothing-found",
+    "findings": [],
+    "verdict": "ok",
+    "reasons": []
+  },
+  "checked_at": "2026-12-06T10:00:00Z"
+}

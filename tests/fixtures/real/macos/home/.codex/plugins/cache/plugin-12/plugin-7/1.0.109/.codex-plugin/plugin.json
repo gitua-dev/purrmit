@@ -1,0 +1,51 @@
+{
+  "name": "plugin-7",
+  "version": "1.0.109",
+  "description": "<text 152>",
+  "author": {
+    "name": "<string 190>"
+  },
+  "homepage": "https://<host 15>",
+  "license": "<string 191>",
+  "keywords": [
+    "plugin-7",
+    "<text 153>",
+    "<string 214>",
+    "<string 215>",
+    "<string 216>",
+    "<string 217>",
+    "<text 154>",
+    "<string 218>",
+    "<string 219>",
+    "<text 155>",
+    "<text 156>"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "<string 220>",
+    "shortDescription": "<text 157>",
+    "longDescription": "<text 158>",
+    "developerName": "<string 190>",
+    "category": "<string 204>",
+    "capabilities": [
+      "<string 198>",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://<host 15>",
+    "supportURL": "https://<host 16>",
+    "privacyPolicyURL": "https://<host 15>/<path 6>",
+    "termsOfServiceURL": "https://<host 15>/<path 7>",
+    "composerIcon": "./assets/dir-140",
+    "logo": "./assets/dir-140",
+    "logoDark": "./assets/dir-141",
+    "defaultPrompt": [
+      "<text 159>",
+      "<text 160>",
+      "<text 161>"
+    ],
+    "brandColor": "<string 221>",
+    "screenshots": []
+  },
+  "apps": "./.app.json"
+}

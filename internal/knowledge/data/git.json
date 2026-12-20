@@ -1,0 +1,20 @@
+{
+  "id": "git",
+  "name": "Git",
+  "match": {
+    "pypi": ["mcp-server-git"],
+    "docker": ["mcp/git"]
+  },
+  "does": {
+    "uk": "Дає агенту читати історію git-репозиторію і робити в ньому коміти.",
+    "en": "Lets the agent read the history of a git repository and commit to it."
+  },
+  "access": {
+    "files": { "level": "folders" },
+    "commands": { "level": "none" },
+    "internet": { "level": "none" },
+    "accounts": { "level": "none" }
+  },
+  "folderFlags": ["--repository", "-r"],
+  "source": "https://github.com/modelcontextprotocol/servers/tree/main/src/git"
+}

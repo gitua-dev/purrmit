@@ -1,0 +1,8 @@
+{
+  "name": "Tavily (mcp-remote bridge)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/tavily-ai/tavily-mcp/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

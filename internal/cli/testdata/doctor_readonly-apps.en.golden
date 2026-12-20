@@ -1,0 +1,92 @@
+purrmit doctor
+Version: dev · System: linux/amd64
+
+Claude Code
+  missing      ~/.claude.json
+  missing      ~/.claude/settings.json
+  missing      ~/proj/.claude/settings.json
+  missing      ~/proj/.claude/settings.local.json
+  missing      ~/proj/.mcp.json
+  missing      /etc/claude-code/managed-mcp.json
+  missing      ~/.claude/skills
+  missing      ~/proj/.claude/skills
+  missing      ~/.claude/skills/synced
+  missing      ~/.claude/plugins/installed_plugins.json
+  missing      ~/.claude/plugins/synced
+
+Claude Desktop
+  missing      ~/.config/Claude/claude_desktop_config.json
+
+VS Code
+  missing      ~/.config/Code/User/mcp.json
+  missing      ~/proj/.vscode/mcp.json
+
+Codex
+  missing      $CODEX_HOME/config.toml
+  missing      /etc/codex/config.toml
+  missing      ~/.agents/skills
+  missing      ~/proj/.agents/skills
+  missing      /etc/codex/hooks.json
+  missing      $CODEX_HOME/hooks.json
+  missing      $CODEX_HOME/skills
+  missing      $CODEX_HOME/plugins/cache
+
+Antigravity
+  found        ~/.gemini/config/mcp_config.json
+  missing      ~/.gemini/antigravity/mcp_config.json
+  found        ~/proj/.agents/mcp_config.json
+  missing      ~/.gemini/config/hooks.json
+  missing      ~/proj/.agents/hooks.json
+  missing      ~/.gemini/config/skills
+  missing      ~/.gemini/antigravity/skills
+  missing      ~/.gemini/antigravity-cli/skills
+  found        ~/.gemini/skills
+  missing      ~/.gemini/antigravity-cli/builtin/skills
+  missing      ~/.gemini/antigravity-ide/builtin/skills
+  missing      ~/.gemini/config/plugins
+
+Gemini CLI
+  found        ~/.gemini/settings.json
+  found        ~/proj/.gemini/settings.json
+  missing      /etc/gemini-cli/settings.json
+  found        ~/.gemini/mcp-server-enablement.json
+  found        ~/.gemini/skills
+  missing      ~/.agents/skills
+  missing      ~/proj/.gemini/skills
+  missing      ~/proj/.agents/skills
+
+OpenCode
+  missing      ~/.config/opencode/opencode.json
+  found        ~/.config/opencode/opencode.jsonc
+  found        ~/proj/opencode.json
+  missing      ~/proj/opencode.jsonc
+  missing      ~/proj/.opencode/opencode.json
+  missing      ~/proj/.opencode/opencode.jsonc
+  missing      /etc/opencode/opencode.json
+  missing      /etc/opencode/opencode.jsonc
+  found        ~/.config/opencode/skills
+  missing      ~/.claude/skills
+  missing      ~/.agents/skills
+  missing      ~/proj/.opencode/skills
+  missing      ~/proj/.claude/skills
+  missing      ~/proj/.agents/skills
+  missing      ~/.config/opencode/plugin
+  missing      ~/.config/opencode/plugins
+  missing      ~/proj/.opencode/plugin
+  missing      ~/proj/.opencode/plugins
+  missing      ~/.opencode/plugin
+  missing      ~/.opencode/plugins
+  missing      /etc/opencode/plugin
+  missing      /etc/opencode/plugins
+
+Cursor
+  found        ~/.cursor/mcp.json
+  found        ~/proj/.cursor/mcp.json
+
+Devin Desktop
+  found        ~/.config/devin/mcp_config.json
+  found        ~/.codeium/mcp_config.json
+  found        ~/proj/.devin/mcp_config.json
+  found        ~/proj/.devin/mcp_config.local.json
+
+Variables: CLAUDE_CONFIG_DIR not set · CODEX_HOME set · GEMINI_CLI_HOME not set · XDG_CONFIG_HOME not set

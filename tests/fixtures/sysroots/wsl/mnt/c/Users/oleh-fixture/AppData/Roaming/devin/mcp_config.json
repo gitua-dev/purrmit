@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "notion": {
+      "url": "https://mcp.notion.com/mcp",
+      "transport": "http"
+    },
+    "win-secret-holder": {
+      "command": "npx",
+      "args": ["-y", "@company/mcp-server"],
+      "env": {
+        "API_KEY": "FIXTURE-SECRET-windows-side"
+      }
+    }
+  }
+}

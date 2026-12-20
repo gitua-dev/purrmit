@@ -1,0 +1,8 @@
+{
+  "name": "Obsidian (mcp-obsidian)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/MarkusPfundstein/mcp-obsidian/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

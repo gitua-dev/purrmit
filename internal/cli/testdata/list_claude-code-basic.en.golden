@@ -1,0 +1,20 @@
+purrmit · 8 extensions · 1 app
+
+▲ Nothing bad found. There is 1 thing worth a look.
+
+  ▲ local-weather: a key is written in plain text
+    MCP server · Claude Code
+    The key api-key is written in plain text in the file .claude.json.
+
+✓ Also fine: 7.
+1 package was not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
+
+Claude Code · 8 extensions · ▲ worth a look: 1
+    example            MCP server   runs npx -y <MCP_SERVER_PACKAGE>
+  ▲ local-weather      MCP server   a key is written in plain text
+    weather-api        MCP server   api.weather.com
+    api-server         MCP server   ${API_BASE_URL:-https://api.example.com}/mcp
+    events-server      MCP server   mcp.example.com
+    company-internal   MCP server   runs /usr/local/bin/company-mcp-server --config /etc/company/mcp-config…
+    slack              MCP server   mcp.slack.com
+    stripe             MCP server   mcp.stripe.com

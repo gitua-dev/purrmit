@@ -1,0 +1,36 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                  ✓ FINE
+  GitUA              │
+                     │   github
+                     │   MCP server · Codex
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ✓ FINE
+                     │   ▌ Nothing bad was found. This is a known server from GitHub, its version is fixed.
+                     │   ▌
+                     │
+                     │   WHAT IT IS                        ✦ PURRPRINT                                  what it can do
+                     │   ──────────────────────────────    ───────────────────────────────────────────────────────────
+                     │   A program that Codex runs on      Files      · none                        from the reference
+                     │   your computer.                    Commands   · none                        from the reference
+                     │   Lets the agent work with          Internet   ◐ limited   the GitHub ser…   from the reference
+                     │   GitHub: repositories, issues,     Accounts   ● wide      your GitHub ac…   from the reference
+                     │   pull requests, workflows and      Secrets    ◐ limited   1 key: GITHUB_…   from settings
+                     │   code security.
+                     │
+                     │   It goes online: the GitHub
+                     │   service.
+                     │   It acts as you: your GitHub
+                     │                                                                                               ↓
+                     │   ACTIONS
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │   Turned off. You can turn it on right here.
+  checked at 14:05   │   If Codex is open now, restart it for it to see the change.
+  lookups on         │   This is the demo: nothing was really changed.
+  made-up computer   │     Turn off
+  test               │     Remove
+                     │
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

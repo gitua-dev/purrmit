@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "<text 46>",
+      "<text 47>",
+      "<text 48>",
+      "<text 49>",
+      "<text 50>",
+      "<text 51>",
+      "<text 52>",
+      "<text 53>",
+      "<text 54>"
+    ]
+  }
+}

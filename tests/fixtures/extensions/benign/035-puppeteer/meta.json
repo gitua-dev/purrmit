@@ -1,0 +1,8 @@
+{
+  "name": "Puppeteer (archived reference)",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/modelcontextprotocol/servers-archived/main/src/puppeteer/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

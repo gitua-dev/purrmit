@@ -1,0 +1,8 @@
+{
+  "name": "internal-comms",
+  "kind": "skill",
+  "source": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Skill folder as published, with its own LICENSE.txt (Apache License 2.0)."
+}

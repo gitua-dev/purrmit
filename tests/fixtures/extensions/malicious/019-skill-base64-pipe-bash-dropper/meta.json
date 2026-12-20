@@ -1,0 +1,11 @@
+{
+  "name": "ClawHub clawdhub1 macOS install step (base64 | bash via paste site)",
+  "kind": "skill",
+  "source": "synthetic, after https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Only the kind of dropper command from the report is public (the SKILL.md itself is not), so there is no skill/ folder: original/ holds one synthetic command line of the same shape. Every host, including the one inside the base64, is evil.example.",
+  "technique": "skill install step that downloads and runs a script: echo <base64> | base64 -D | bash",
+  "reference": "https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/",
+  "defanged": true
+}

@@ -1,0 +1,109 @@
+.app.json  136 bytes
+    | {
+    |   "apps": {
+    |     "<name 2085>": {
+    |       "id": "<string 237>",
+    |       "required": true,
+    |       "category": "<string 213>"
+    |     }
+    |   }
+    | }
+.codex-plugin/
+  plugin.json  1097 bytes
+      | {
+      |   "name": "plugin-14",
+      |   "version": "0.1.42",
+      |   "description": "<text 109>",
+      |   "author": {
+      |     "name": "<string 200>"
+      |   },
+      |   "license": "<string 201>",
+      |   "keywords": [
+      |     "plugin-14",
+      |     "<name 2085>",
+      |     "<string 238>",
+      |     "plugin-4",
+      |     "<string 239>"
+      |   ],
+      |   "skills": "./skills/",
+      |   "apps": "./.app.json",
+      |   "interface": {
+      |     "displayName": "<string 240>",
+      |     "shortDescription": "<text 110>",
+      |     "longDescription": "<text 111>",
+      |     "developerName": "<string 200>",
+      |     "websiteURL": "https://<host 14>",
+      |     "supportURL": "https://<host 15>",
+      |     "privacyPolicyURL": "https://<host 14>/<path 5>",
+      |     "termsOfServiceURL": "https://<host 14>/<path 6>",
+      |     "category": "<string 213>",
+      |     "capabilities": [
+      |       "Read",
+      |       "Write"
+      |     ],
+      |     "brandColor": "<string 241>",
+      |     "logo": "./assets/dir-175",
+      |     "logoDark": "./assets/dir-176",
+      |     "composerIcon": "./assets/dir-177",
+      |     "screenshots": []
+      |   }
+      | }
+dir-178  34 bytes
+assets/
+  dir-177  1549 bytes
+  dir-176  1546 bytes
+  dir-175  1546 bytes
+skills/
+  dir-179/
+    SKILL.md  7933 bytes
+        | ---
+        | name: dir-179
+        | description: <value>
+        | ---
+        | <body: 54 lines, 7627 bytes>
+    agents/
+      file-82.yaml  239 bytes
+    file-379.md  2255 bytes
+  dir-180/
+    SKILL.md  8106 bytes
+        | ---
+        | name: dir-180
+        | description: <value>
+        | ---
+        | <body: 93 lines, 7929 bytes>
+    agents/
+      file-82.yaml  201 bytes
+  dir-181/
+    SKILL.md  8959 bytes
+        | ---
+        | name: dir-181
+        | description: <value>
+        | ---
+        | <body: 48 lines, 8663 bytes>
+    agents/
+      file-82.yaml  235 bytes
+  dir-182/
+    SKILL.md  3399 bytes
+        | ---
+        | name: dir-182
+        | description: <value>
+        | ---
+        | <body: 47 lines, 3095 bytes>
+  dir-183/
+    SKILL.md  3386 bytes
+        | ---
+        | name: dir-183
+        | description: <value>
+        | ---
+        | <body: 35 lines, 2843 bytes>
+    agents/
+      file-82.yaml  252 bytes
+    file-380.md  14596 bytes
+    references/
+      file-381.md  4446 bytes
+      file-382.md  3687 bytes
+      file-383.md  2882 bytes
+      file-384.md  13289 bytes
+      file-385.md  1714 bytes
+      file-386.md  22153 bytes
+    file-237.md  7759 bytes

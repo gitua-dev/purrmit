@@ -1,0 +1,7 @@
+# {{PROJECT}} is replaced by the tests with the folder the app is started in.
+[projects."{{PROJECT}}"]
+trust_level = "trusted"
+
+[mcp_servers.context7]
+command = "npx"
+args = ["-y", "@upstash/context7-mcp"]

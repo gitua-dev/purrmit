@@ -1,0 +1,12 @@
+[plugins."audit-kit@workshop"]
+enabled = false
+
+[plugins."notes-kit@workshop"]
+enabled = true
+
+[[skills.config]]
+path = "{home}/.codex/skills/short-report/SKILL.md"
+enabled = false
+
+[hooks.state.'{home}/.codex/hooks.json:pre_tool_use:0:0']
+enabled = false

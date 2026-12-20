@@ -1,0 +1,92 @@
+purrmit doctor
+Версія: dev · Система: linux/amd64
+
+Claude Code
+  немає          ~/.claude.json
+  немає          ~/.claude/settings.json
+  немає          ~/proj/.claude/settings.json
+  немає          ~/proj/.claude/settings.local.json
+  немає          ~/proj/.mcp.json
+  немає          /etc/claude-code/managed-mcp.json
+  немає          ~/.claude/skills
+  немає          ~/proj/.claude/skills
+  немає          ~/.claude/skills/synced
+  немає          ~/.claude/plugins/installed_plugins.json
+  немає          ~/.claude/plugins/synced
+
+Claude Desktop
+  немає          ~/.config/Claude/claude_desktop_config.json
+
+VS Code
+  немає          ~/.config/Code/User/mcp.json
+  немає          ~/proj/.vscode/mcp.json
+
+Codex
+  немає          $CODEX_HOME/config.toml
+  немає          /etc/codex/config.toml
+  немає          ~/.agents/skills
+  немає          ~/proj/.agents/skills
+  немає          /etc/codex/hooks.json
+  немає          $CODEX_HOME/hooks.json
+  немає          $CODEX_HOME/skills
+  немає          $CODEX_HOME/plugins/cache
+
+Antigravity
+  знайдено       ~/.gemini/config/mcp_config.json
+  немає          ~/.gemini/antigravity/mcp_config.json
+  знайдено       ~/proj/.agents/mcp_config.json
+  немає          ~/.gemini/config/hooks.json
+  немає          ~/proj/.agents/hooks.json
+  немає          ~/.gemini/config/skills
+  немає          ~/.gemini/antigravity/skills
+  немає          ~/.gemini/antigravity-cli/skills
+  знайдено       ~/.gemini/skills
+  немає          ~/.gemini/antigravity-cli/builtin/skills
+  немає          ~/.gemini/antigravity-ide/builtin/skills
+  немає          ~/.gemini/config/plugins
+
+Gemini CLI
+  знайдено       ~/.gemini/settings.json
+  знайдено       ~/proj/.gemini/settings.json
+  немає          /etc/gemini-cli/settings.json
+  знайдено       ~/.gemini/mcp-server-enablement.json
+  знайдено       ~/.gemini/skills
+  немає          ~/.agents/skills
+  немає          ~/proj/.gemini/skills
+  немає          ~/proj/.agents/skills
+
+OpenCode
+  немає          ~/.config/opencode/opencode.json
+  знайдено       ~/.config/opencode/opencode.jsonc
+  знайдено       ~/proj/opencode.json
+  немає          ~/proj/opencode.jsonc
+  немає          ~/proj/.opencode/opencode.json
+  немає          ~/proj/.opencode/opencode.jsonc
+  немає          /etc/opencode/opencode.json
+  немає          /etc/opencode/opencode.jsonc
+  знайдено       ~/.config/opencode/skills
+  немає          ~/.claude/skills
+  немає          ~/.agents/skills
+  немає          ~/proj/.opencode/skills
+  немає          ~/proj/.claude/skills
+  немає          ~/proj/.agents/skills
+  немає          ~/.config/opencode/plugin
+  немає          ~/.config/opencode/plugins
+  немає          ~/proj/.opencode/plugin
+  немає          ~/proj/.opencode/plugins
+  немає          ~/.opencode/plugin
+  немає          ~/.opencode/plugins
+  немає          /etc/opencode/plugin
+  немає          /etc/opencode/plugins
+
+Cursor
+  знайдено       ~/.cursor/mcp.json
+  знайдено       ~/proj/.cursor/mcp.json
+
+Devin Desktop
+  знайдено       ~/.config/devin/mcp_config.json
+  знайдено       ~/.codeium/mcp_config.json
+  знайдено       ~/proj/.devin/mcp_config.json
+  знайдено       ~/proj/.devin/mcp_config.local.json
+
+Змінні: CLAUDE_CONFIG_DIR не задано · CODEX_HOME задано · GEMINI_CLI_HOME не задано · XDG_CONFIG_HOME не задано

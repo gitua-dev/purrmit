@@ -1,0 +1,7 @@
+plugin-15/
+  SKILL.md  2983 bytes
+      | ---
+      | name: plugin-15
+      | description: <value>
+      | ---
+      | <body: 55 lines, 2647 bytes>

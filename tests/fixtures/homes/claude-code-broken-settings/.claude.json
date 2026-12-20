@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "example": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "<MCP_SERVER_PACKAGE>"
+      ]
+    }
+  },
+  "projects": {
+    "{home}/work/app": {}
+  }
+}

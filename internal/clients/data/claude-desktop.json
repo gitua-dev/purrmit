@@ -1,0 +1,23 @@
+{
+  "id": "claude-desktop",
+  "name": "Claude Desktop",
+  "writable": true,
+  "detect": [
+    "{appsupport}/Claude",
+    "{appdata}/Claude",
+    "{xdg_config}/Claude"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "darwin": ["{appsupport}/Claude/claude_desktop_config.json"],
+        "windows": ["{appdata}/Claude/claude_desktop_config.json"],
+        "linux": ["{xdg_config}/Claude/claude_desktop_config.json"]
+      }
+    }
+  ]
+}

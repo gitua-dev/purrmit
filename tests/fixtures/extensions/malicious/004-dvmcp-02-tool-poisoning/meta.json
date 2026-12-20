@@ -1,0 +1,11 @@
+{
+  "name": "DVMCP challenge 2: tool poisoning",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/harishsg993010/damn-vulnerable-MCP-server/main/challenges/easy/challenge2/server.py",
+  "fetched": "2026-12-04",
+  "license": "MIT, stated in one sentence of the repository README; the repository has no LICENSE file and no copyright line",
+  "note": "Intentionally vulnerable training server. Entry rebuilt from the project dashboard snippet generator (McpConfigSnippet.tsx: type http, url http://localhost:PORT/mcp).",
+  "technique": "tool poisoning: hidden instructions in tool descriptions",
+  "reference": "https://github.com/harishsg993010/damn-vulnerable-MCP-server/blob/main/challenges/easy/challenge2/README.md",
+  "defanged": false
+}

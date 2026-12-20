@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fine": {
+      "type": "http",
+      "url": "https://fine.example.com/mcp"
+    },
+    "blocked": {
+      "type": "http",
+      "url": "https://blocked.example.com/mcp"
+    }
+  }
+}

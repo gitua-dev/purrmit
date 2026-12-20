@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "off-api": {
+      "url": "https://off.acme.example/mcp"
+    }
+  }
+}

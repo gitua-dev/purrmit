@@ -1,0 +1,567 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "key-37 key-38 git -C \"$HOME/.claude/dir-17\" string-129 --ff-only -q >/dev/null 2>&1 || true",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event SessionStart"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event UserPromptSubmit"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10,
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event Stop"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event string-134"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event string-135"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event SubagentStop"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "TeammateIdle": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event PreToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event PostToolUse"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event string-136"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event string-137"
+          }
+        ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:\\WINDOWS\\System32\\cmd.exe",
+            "args": [
+              "/d",
+              "/v:off",
+              "/c",
+              "2>nul",
+              "~\\dir-21\\dir-22\\file-2.exe",
+              "string-133",
+              "||",
+              "(echo",
+              "{}&",
+              "exit",
+              "0)"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event Notification"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "name": "<string 130>",
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "cmd.exe /d /s /c call \"%APPDATA%/dir-18/dir-19/dir-20/bin/1.0.23/file-1.cmd\" string-131 string-132 --event PreCompact"
+          }
+        ]
+      }
+    ]
+  },
+  "autoUpdatesChannel": "latest",
+  "theme": "<string 138>",
+  "agentPushNotifEnabled": true,
+  "tui": "<string 139>",
+  "env": {
+    "<NAME 1>": "1"
+  },
+  "permissions": {
+    "deny": [
+      "<string 140>",
+      "<string 141>",
+      "<string 142>",
+      "<string 143>",
+      "<string 144>",
+      "<text 39>",
+      "<text 40>",
+      "<text 41>",
+      "<text 42>",
+      "<text 43>"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/dir-21/dir-22/file-3.cmd"
+  }
+}

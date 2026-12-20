@@ -1,0 +1,19 @@
+purrmit check · github.com/designcomputer/mysql_mcp_server/tree/943ce83816372a03e5872be5424ebfcf252aa5ac
+
+▲ Поганого не знайшов, але є на що глянути: 1. Прочитав 22 файли. Не прочитав: 1 файл (mysql-mcp-server.mcpb).
+
+  ▲ Що всередині   Скрипти або програми, яких я не прочитав: mysql-mcp-server.mcpb. Що вони роблять, невідомо, а агент може їх запустити.
+  ✓ Хто виклав     designcomputer · репозиторію 2 роки
+  ✓ Версія         коміт 943ce83
+  · Списки         відкриті списки охоплюють лише пакети
+
+Що воно зможе, якщо поставиш
+  mysql_mcp_server · MCP-сервер: програма, яку застосунок запускатиме на твоєму комп'ютері.
+  Схоже на MCP-сервер. Команду запуску не визначено: пакета mysql_mcp_server на PyPI немає.
+  Автор каже: A Model Context Protocol (MCP) server that enables secure interaction with MySQL databases. This server allows AI assistants to list tables, read data, and execute SQL queries through a controlled interface, making database exploration and analysis safer and more structured.
+  Це програма: технічно вона може все, що можеш ти.
+  Без запуску програми не визначити, що вона робить із файлами, командами, інтернетом, акаунтами і ключами під час роботи.
+
+Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе».
+
+purrmit: outcome=worth-a-look exit=1

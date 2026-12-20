@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "remote-b": {
+      "type": "http",
+      "url": "https://b.acme.example/mcp"
+    }
+  }
+}

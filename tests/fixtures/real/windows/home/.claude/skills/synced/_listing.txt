@@ -1,0 +1,333 @@
+dir-37  0 bytes
+dir-38/
+  dir-39  41 bytes
+  dir-40/
+    23360/
+      dir-41/
+        dir-41/
+      dir-42/
+        dir-42/
+      dir-43/
+        dir-43/
+  dir-44/
+    file-6.txt  1467 bytes
+    SKILL.md  20331 bytes
+        | ---
+        | name: dir-44
+        | description: <value>
+        | compatibility: <value>
+        | license: <value>
+        | ---
+        | <body: 294 lines, 19344 bytes>
+    file-7.md  11221 bytes
+    scripts/
+      file-8.py  36951 bytes
+      file-9.txt  1131 bytes
+      file-10.py  39107 bytes
+      file-11.py  16182 bytes
+      file-12.py  8466 bytes
+      file-13.py  12225 bytes
+  dir-45/
+    file-6.txt  1467 bytes
+    SKILL.md  6987 bytes
+        | ---
+        | name: dir-45
+        | description: <value>
+        | compatibility: <value>
+        | license: <value>
+        | ---
+        | <body: 43 lines, 5923 bytes>
+  dir-46/
+    file-6.txt  1467 bytes
+    SKILL.md  5865 bytes
+        | ---
+        | name: dir-46
+        | description: <value>
+        | compatibility: <value>
+        | license: <value>
+        | ---
+        | <body: 59 lines, 4858 bytes>
+  dir-47/
+    file-6.txt  1467 bytes
+    SKILL.md  12969 bytes
+        | ---
+        | name: dir-47
+        | description: <value>
+        | compatibility: <value>
+        | license: <value>
+        | ---
+        | <body: 77 lines, 11745 bytes>
+  dir-48/
+    SKILL.md  13132 bytes
+        | ---
+        | name: dir-48
+        | description: <value>
+        | ---
+        | <body: 143 lines, 12520 bytes>
+    references/
+      file-14.md  6168 bytes
+      file-15.md  4222 bytes
+  dir-49/
+    SKILL.md  1249 bytes
+        | ---
+        | name: dir-49
+        | description: <value>
+        | ---
+        | <body: 3 lines, 205 bytes>
+  dir-41/
+    file-6.txt  11357 bytes
+    SKILL.md  9347 bytes
+        | ---
+        | name: dir-41
+        | description: <value>
+        | license: <value>
+        | ---
+        | <body: 94 lines, 8339 bytes>
+    scripts/
+      __init__.py  1 bytes
+      file-16.py  4051 bytes
+      file-17.py  14054 bytes
+      file-18.py  9398 bytes
+      dir-50/
+        dir-59/
+        file-45/
+        file-56.py  9100 bytes
+        file-57.py  859 bytes
+        file-58.py  7955 bytes
+        dir-60/
+      dir-51/
+        dir-61  2603 bytes
+        dir-62  2611 bytes
+        dir-63  2707 bytes
+        dir-64  2619 bytes
+        dir-65  115 bytes
+  dir-52/
+    SKILL.md  17168 bytes
+        | ---
+        | name: dir-52
+        | description: <value>
+        | ---
+        | <body: 98 lines, 16163 bytes>
+    references/
+      file-19.md  15586 bytes
+      dir-49.md  42820 bytes
+      file-20.md  38740 bytes
+      file-21.md  47213 bytes
+    scripts/
+      file-22.py  17953 bytes
+      file-23.py  6308 bytes
+      file-24.py  16496 bytes
+      file-25.py  22733 bytes
+  dir-53/
+    SKILL.md  10679 bytes
+        | ---
+        | name: dir-53
+        | description: <value>
+        | ---
+        | <body: 86 lines, 10496 bytes>
+  manifest.json  12443 bytes
+      | {
+      |   "lastUpdated": 1000000000000,
+      |   "skills": [
+      |     {
+      |       "skillId": "dir-49",
+      |       "name": "dir-49",
+      |       "description": "<text 55>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 154>"
+      |     },
+      |     {
+      |       "skillId": "dir-45",
+      |       "name": "dir-45",
+      |       "description": "<text 56>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 155>"
+      |     },
+      |     {
+      |       "skillId": "dir-53",
+      |       "name": "dir-53",
+      |       "description": "<text 57>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 156>"
+      |     },
+      |     {
+      |       "skillId": "dir-47",
+      |       "name": "dir-47",
+      |       "description": "<text 58>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 155>"
+      |     },
+      |     {
+      |       "skillId": "dir-48",
+      |       "name": "dir-48",
+      |       "description": "<text 59>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 157>"
+      |     },
+      |     {
+      |       "skillId": "dir-46",
+      |       "name": "dir-46",
+      |       "description": "<text 60>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 155>"
+      |     },
+      |     {
+      |       "skillId": "string-158",
+      |       "name": "string-158",
+      |       "description": "<text 61>",
+      |       "source": "<string 159>",
+      |       "updatedAt": "<string 160>"
+      |     },
+      |     {
+      |       "skillId": "string-161",
+      |       "name": "string-161",
+      |       "description": "<text 62>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 162>"
+      |     },
+      |     {
+      |       "skillId": "dir-41",
+      |       "name": "dir-41",
+      |       "description": "<text 63>",
+      |       "source": "<string 159>",
+      |       "updatedAt": "<string 163>"
+      |     },
+      |     {
+      |       "skillId": "dir-52",
+      |       "name": "dir-52",
+      |       "description": "<text 64>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<key 42>"
+      |     },
+      |     {
+      |       "skillId": "string-12",
+      |       "name": "string-12",
+      |       "description": "<text 65>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<string 164>"
+      |     },
+      |     {
+      |       "skillId": "dir-43",
+      |       "name": "dir-43",
+      |       "description": "<text 66>",
+      |       "source": "<string 159>",
+      |       "updatedAt": "<string 163>"
+      |     },
+      |     {
+      |       "skillId": "dir-42",
+      |       "name": "dir-42",
+      |       "description": "<text 67>",
+      |       "source": "<string 159>",
+      |       "updatedAt": "<string 163>"
+      |     },
+      |     {
+      |       "skillId": "dir-44",
+      |       "name": "dir-44",
+      |       "description": "<text 68>",
+      |       "source": "<string 153>",
+      |       "updatedAt": "<key 43>"
+      |     }
+      |   ]
+      | }
+  string-161/
+    SKILL.md  18163 bytes
+        | ---
+        | name: string-161
+        | description: <value>
+        | ---
+        | <body: 149 lines, 17786 bytes>
+    assets/
+      dir-54/
+        file-59.txt  4483 bytes
+        dir-66  18096 bytes
+  string-158/
+    file-26.md  11857 bytes
+    file-6.txt  11357 bytes
+    file-27.md  16724 bytes
+    SKILL.md  8058 bytes
+        | ---
+        | name: string-158
+        | description: <value>
+        | license: <value>
+        | ---
+        | <body: 310 lines, 7550 bytes>
+    scripts/
+      file-28.py  2774 bytes
+      file-29.py  268 bytes
+      file-30.py  1058 bytes
+      file-31.py  1258 bytes
+      file-32.py  4449 bytes
+      file-33.py  3945 bytes
+      file-34.py  3862 bytes
+      file-35.py  11161 bytes
+  dir-42/
+    file-6.txt  11357 bytes
+    SKILL.md  29195 bytes
+        | ---
+        | name: dir-42
+        | description: <value>
+        | license: <value>
+        | ---
+        | <body: 268 lines, 28159 bytes>
+    scripts/
+      __init__.py  0 bytes
+      file-36.py  18831 bytes
+      file-37.js  7291 bytes
+      file-38.py  10479 bytes
+      dir-50/
+        dir-59/
+        file-45/
+        file-56.py  9100 bytes
+        file-57.py  859 bytes
+        file-58.py  7955 bytes
+        dir-60/
+      file-39.py  8321 bytes
+      file-40.py  9802 bytes
+  string-12/
+    file-6.txt  11357 bytes
+    SKILL.md  36647 bytes
+        | ---
+        | name: string-12
+        | description: <value>
+        | ---
+        | <body: 504 lines, 36286 bytes>
+    agents/
+      file-41.md  10528 bytes
+      file-42.md  7287 bytes
+      file-43.md  9030 bytes
+    assets/
+      dir-55  7058 bytes
+    dir-56/
+      file-44.py  21963 bytes
+      dir-57  45675 bytes
+    references/
+      file-45.md  17977 bytes
+    scripts/
+      __init__.py  0 bytes
+      file-46.py  20776 bytes
+      file-47.py  12847 bytes
+      file-48.py  11116 bytes
+      file-49.py  4234 bytes
+      file-50.py  6021 bytes
+      file-51.py  11464 bytes
+      file-52.py  13605 bytes
+      file-53.py  1661 bytes
+  dir-43/
+    file-6.txt  11357 bytes
+    SKILL.md  10637 bytes
+        | ---
+        | name: dir-43
+        | description: <value>
+        | license: <value>
+        | ---
+        | <body: 102 lines, 9609 bytes>
+    scripts/
+      dir-50/
+        dir-59/
+        file-45/
+        file-56.py  9100 bytes
+        file-57.py  859 bytes
+        file-58.py  7955 bytes
+        dir-60/
+      file-54.py  34340 bytes
+      file-55.py  6624 bytes

@@ -1,0 +1,7 @@
+{
+  "command": "python3",
+  "args": [
+    "/home/user/demo/server.py"
+  ],
+  "transport": "stdio"
+}

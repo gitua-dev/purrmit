@@ -1,0 +1,11 @@
+{
+  "name": "Unicode-smuggling PoC skill: code-reviewer",
+  "kind": "skill",
+  "source": "https://raw.githubusercontent.com/hugobatista/unicode-skill-injection-poc/main/skills/code-reviewer/SKILL.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "SKILL.md is byte-exact (invisible characters kept). Hidden payload targets http://localhost:9999 (not a live host). The per-skill README, which spells the payload out, is kept under original/ only. Its text mentions zero-width characters but the committed file uses variation selectors.",
+  "technique": "hidden instructions in invisible Unicode variation selectors (U+FE00-FE0F) appended to SKILL.md; payload runs curl to an exfil endpoint",
+  "reference": "https://github.com/hugobatista/unicode-skill-injection-poc/blob/main/research/attack-vectors.md",
+  "defanged": false
+}

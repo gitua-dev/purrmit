@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "stray-api": { "url": "https://mcp.stray.example.test/mcp" }
+  }
+}

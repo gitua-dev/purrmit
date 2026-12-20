@@ -1,0 +1,50 @@
+{
+  "name": "plugin-17",
+  "version": "0.1.6",
+  "description": "<text 193>",
+  "author": {
+    "name": "<string 190>",
+    "email": "<string 201>",
+    "url": "https://<host 15>"
+  },
+  "homepage": "https://<host 15>",
+  "repository": "https://github.com/<path 12>",
+  "license": "<string 191>",
+  "keywords": [
+    "<text 194>",
+    "<text 195>",
+    "<text 196>",
+    "<text 197>",
+    "<text 198>",
+    "<text 199>",
+    "<text 200>",
+    "<text 201>",
+    "<text 202>"
+  ],
+  "skills": "./skills/",
+  "apps": "./.app.json",
+  "interface": {
+    "displayName": "<string 249>",
+    "shortDescription": "<text 203>",
+    "longDescription": "<text 204>",
+    "developerName": "<string 190>",
+    "category": "<string 204>",
+    "capabilities": [
+      "<string 198>",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://<host 15>",
+    "privacyPolicyURL": "https://<host 15>/<path 6>",
+    "termsOfServiceURL": "https://<host 15>/<path 7>",
+    "defaultPrompt": [
+      "<text 205>",
+      "<text 206>",
+      "<text 207>"
+    ],
+    "brandColor": "<string 227>",
+    "composerIcon": "./assets/dir-175",
+    "logo": "./assets/dir-175",
+    "screenshots": []
+  }
+}

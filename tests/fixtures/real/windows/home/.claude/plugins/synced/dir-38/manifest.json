@@ -1,0 +1,25 @@
+{
+  "lastUpdated": 1000000000000,
+  "plugins": [
+    {
+      "pluginId": "<key 44>",
+      "name": "plugin-1",
+      "description": "<text 70>",
+      "version": "0041",
+      "updatedAt": "<string 166>",
+      "marketplaceName": "<key 45>",
+      "installationPreference": "<string 167>",
+      "marketplaceKind": "<string 168>"
+    },
+    {
+      "pluginId": "<key 46>",
+      "name": "dir-71",
+      "description": "<text 69>",
+      "version": "0040",
+      "updatedAt": "<string 169>",
+      "marketplaceName": "<key 45>",
+      "installationPreference": "<string 167>",
+      "marketplaceKind": "<string 168>"
+    }
+  ]
+}

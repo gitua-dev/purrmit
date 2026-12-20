@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "plugins": {
+    "hostile@market": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/cache/market/hostile/1.0.0",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

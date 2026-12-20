@@ -1,0 +1,137 @@
+purrmit doctor
+Версія: dev · Система: linux/amd64 · WSL
+
+Claude Code
+  немає          ~/.claude.json
+  немає          ~/.claude/settings.json
+  немає          ~/proj/.claude/settings.json
+  немає          ~/proj/.claude/settings.local.json
+  немає          ~/proj/.mcp.json
+  немає          /etc/claude-code/managed-mcp.json
+  немає          ~/.claude/skills
+  немає          ~/proj/.claude/skills
+  немає          ~/.claude/skills/synced
+  немає          ~/.claude/plugins/installed_plugins.json
+  немає          ~/.claude/plugins/synced
+  немає          /mnt/c/Users/<user>/.claude.json
+  немає          /mnt/c/Users/<user>/.claude/settings.json
+  немає          /mnt/c/Program Files/ClaudeCode/managed-mcp.json
+  немає          /mnt/c/Users/<user>/.claude/skills
+  немає          /mnt/c/Users/<user>/.claude/skills/synced
+  немає          /mnt/c/Users/<user>/.claude/plugins/installed_plugins.json
+  немає          /mnt/c/Users/<user>/.claude/plugins/synced
+
+Claude Desktop
+  немає          ~/.config/Claude/claude_desktop_config.json
+  немає          /mnt/c/Users/<user>/AppData/Local/Packages
+  немає          /mnt/c/Users/<user>/AppData/Roaming/Claude/claude_desktop_config.json
+
+VS Code
+  немає          ~/.config/Code/User/mcp.json
+  немає          ~/proj/.vscode/mcp.json
+  немає          /mnt/c/Users/<user>/AppData/Roaming/Code/User/mcp.json
+
+Codex
+  немає          ~/.codex/config.toml
+  немає          /etc/codex/config.toml
+  немає          ~/.agents/skills
+  немає          ~/proj/.agents/skills
+  немає          /etc/codex/hooks.json
+  немає          ~/.codex/hooks.json
+  немає          ~/.codex/skills
+  немає          ~/.codex/plugins/cache
+  немає          /mnt/c/Users/<user>/.codex/config.toml
+  немає          /mnt/c/Users/<user>/.agents/skills
+  немає          /mnt/c/ProgramData/OpenAI/Codex/hooks.json
+  немає          /mnt/c/Users/<user>/.codex/hooks.json
+  немає          /mnt/c/Users/<user>/.codex/skills
+  немає          /mnt/c/Users/<user>/.codex/plugins/cache
+
+Antigravity
+  знайдено       ~/.gemini/config/mcp_config.json
+  немає          ~/.gemini/antigravity/mcp_config.json
+  знайдено       ~/proj/.agents/mcp_config.json
+  немає          ~/.gemini/config/hooks.json
+  немає          ~/proj/.agents/hooks.json
+  немає          ~/.gemini/config/skills
+  немає          ~/.gemini/antigravity/skills
+  немає          ~/.gemini/antigravity-cli/skills
+  знайдено       ~/.gemini/skills
+  немає          ~/.gemini/antigravity-cli/builtin/skills
+  немає          ~/.gemini/antigravity-ide/builtin/skills
+  немає          ~/.gemini/config/plugins
+  немає          /mnt/c/Users/<user>/.gemini/config/mcp_config.json
+  немає          /mnt/c/Users/<user>/.gemini/antigravity/mcp_config.json
+  немає          /mnt/c/Users/<user>/.gemini/config/hooks.json
+  немає          /mnt/c/Users/<user>/.gemini/config/skills
+  немає          /mnt/c/Users/<user>/.gemini/antigravity/skills
+  немає          /mnt/c/Users/<user>/.gemini/antigravity-cli/skills
+  немає          /mnt/c/Users/<user>/.gemini/skills
+  немає          /mnt/c/Users/<user>/.gemini/antigravity-cli/builtin/skills
+  немає          /mnt/c/Users/<user>/.gemini/antigravity-ide/builtin/skills
+  немає          /mnt/c/Users/<user>/.gemini/config/plugins
+
+Gemini CLI
+  немає          $GEMINI_CLI_HOME/.gemini/settings.json
+  знайдено       ~/proj/.gemini/settings.json
+  немає          /etc/gemini-cli/settings.json
+  немає          $GEMINI_CLI_HOME/.gemini/mcp-server-enablement.json
+  немає          $GEMINI_CLI_HOME/.gemini/skills
+  немає          ~/.agents/skills
+  немає          ~/proj/.gemini/skills
+  немає          ~/proj/.agents/skills
+  немає          /mnt/c/Users/<user>/.gemini/settings.json
+  немає          /mnt/c/ProgramData/gemini-cli/settings.json
+  немає          /mnt/c/Users/<user>/.gemini/mcp-server-enablement.json
+  немає          /mnt/c/Users/<user>/.gemini/skills
+  немає          /mnt/c/Users/<user>/.agents/skills
+
+OpenCode
+  немає          ~/.config/opencode/opencode.json
+  знайдено       ~/.config/opencode/opencode.jsonc
+  знайдено       ~/proj/opencode.json
+  немає          ~/proj/opencode.jsonc
+  немає          ~/proj/.opencode/opencode.json
+  немає          ~/proj/.opencode/opencode.jsonc
+  немає          /etc/opencode/opencode.json
+  немає          /etc/opencode/opencode.jsonc
+  знайдено       ~/.config/opencode/skills
+  немає          ~/.claude/skills
+  немає          ~/.agents/skills
+  немає          ~/proj/.opencode/skills
+  немає          ~/proj/.claude/skills
+  немає          ~/proj/.agents/skills
+  немає          ~/.config/opencode/plugin
+  немає          ~/.config/opencode/plugins
+  немає          ~/proj/.opencode/plugin
+  немає          ~/proj/.opencode/plugins
+  немає          ~/.opencode/plugin
+  немає          ~/.opencode/plugins
+  немає          /etc/opencode/plugin
+  немає          /etc/opencode/plugins
+  немає          /mnt/c/Users/<user>/.config/opencode/opencode.json
+  немає          /mnt/c/Users/<user>/.config/opencode/opencode.jsonc
+  немає          /mnt/c/ProgramData/opencode/opencode.json
+  немає          /mnt/c/ProgramData/opencode/opencode.jsonc
+  немає          /mnt/c/Users/<user>/.config/opencode/skills
+  немає          /mnt/c/Users/<user>/.claude/skills
+  немає          /mnt/c/Users/<user>/.agents/skills
+  немає          /mnt/c/Users/<user>/.config/opencode/plugin
+  немає          /mnt/c/Users/<user>/.config/opencode/plugins
+  немає          /mnt/c/ProgramData/opencode/plugin
+  немає          /mnt/c/ProgramData/opencode/plugins
+
+Cursor
+  знайдено       ~/.cursor/mcp.json
+  знайдено       ~/proj/.cursor/mcp.json
+  знайдено       /mnt/c/Users/<user>/.cursor/mcp.json
+
+Devin Desktop
+  знайдено       ~/.config/devin/mcp_config.json
+  знайдено       ~/.codeium/mcp_config.json
+  знайдено       ~/proj/.devin/mcp_config.json
+  знайдено       ~/proj/.devin/mcp_config.local.json
+  знайдено       /mnt/c/Users/<user>/AppData/Roaming/devin/mcp_config.json
+  немає          /mnt/c/Users/<user>/.codeium/mcp_config.json
+
+Змінні: CLAUDE_CONFIG_DIR не задано · CODEX_HOME не задано · GEMINI_CLI_HOME задано · XDG_CONFIG_HOME не задано

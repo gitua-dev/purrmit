@@ -1,0 +1,116 @@
+.codex-plugin/
+  plugin.json  1398 bytes
+      | {
+      |   "version": "26.1120.50957",
+      |   "name": "plugin-6",
+      |   "hooks": {
+      |     "hooks": {
+      |       "Interrupt": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 104>",
+      |               "server": "string-206",
+      |               "tool": "<string 189>",
+      |               "input": {
+      |                 "<name 2112>": "${<name 2112>}",
+      |                 "<name 2113>": "${<name 2113>}",
+      |                 "<name 2114>": "${<name 2114>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ],
+      |       "SubagentStop": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 104>",
+      |               "server": "string-206",
+      |               "tool": "<string 189>",
+      |               "input": {
+      |                 "<name 2112>": "${<name 2112>}",
+      |                 "<name 2113>": "${<NAME 26>}",
+      |                 "<name 2114>": "${<name 2114>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ],
+      |       "Stop": [
+      |         {
+      |           "hooks": [
+      |             {
+      |               "type": "<string 104>",
+      |               "server": "string-206",
+      |               "tool": "<string 189>",
+      |               "input": {
+      |                 "<name 2112>": "${<name 2112>}",
+      |                 "<name 2113>": "${<name 2113>}",
+      |                 "<name 2114>": "${<name 2114>}"
+      |               }
+      |             }
+      |           ]
+      |         }
+      |       ]
+      |     }
+      |   },
+      |   "description": "<text 145>",
+      |   "mcpServers": "./.mcp.json"
+      | }
+.mcp.json  11080 bytes
+    | {
+    |   "mcpServers": {
+    |     "string-206": {
+    |       "command": "/Applications/dir-82/dir-73/dir-83/dir-84/bin/server-15",
+    |       "args": [
+    |         "<string 207>"
+    |       ],
+    |       "enabled": true,
+    |       "enabled_tools": [
+    |         "<string 208>",
+    |         "<string 209>",
+    |         "<string 189>"
+    |       ],
+    |       "omit_tools_from": [
+    |         "<string 210>",
+    |         "<string 211>"
+    |       ],
+    |       "startup_timeout_sec": 120,
+    |       "tools": {
+    |         "<string 208>": {
+    |           "output_token_limit": 25000
+    |         }
+    |       },
+    |       "env_vars": [
+    |         "<NAME 6>",
+    |         "<NAME 7>",
+    |         "<NAME 8>"
+    |       ],
+    |       "env": {
+    |         "<NAME 10>": "1000",
+    |         "<NAME 11>": "/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules",
+    |         "<NAME 12>": "/Applications/dir-82/dir-73/dir-83/dir-84/bin/node",
+    |         "<NAME 13>": "~/dir-85/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules",
+    |         "CODEX_HOME": "~/.codex",
+    |         "<NAME 14>": "<string 187>",
+    |         "<NAME 15>": "1",
+    |         "<NAME 16>": "<text 146>",
+    |         "<NAME 17>": "<text 147>",
+    |         "<NAME 18>": "<text 148>",
+    |         "<NAME 19>": "<string 188>",
+    |         "<NAME 20>": "26.1120.50957",
+    |         "<NAME 21>": "<key 83>",
+    |         "<NAME 22>": "~/.codex/dir-31/dir-72",
+    |         "<NAME 23>": "/Applications/dir-82/dir-73/dir-83/dir-86/dir-87/dir-73/dir-76/codex",
+    |         "<NAME 24>": "0",
+    |         "<NAME 32>": "<text 149>",
+    |         "<NAME 33>": "<string 212>",
+    |         "<NAME 34>": "<key 84>",
+    |         "<NAME 35>": "<string 213>",
+    |         "<NAME 36>": "<text 150>",
+    |         "<NAME 37>": "<text 151>"
+    |       }
+    |     }
+    |   }
+    | }

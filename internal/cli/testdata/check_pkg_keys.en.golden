@@ -1,0 +1,22 @@
+purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
+
+✓ I found nothing bad. Read 14 files from the package.
+
+  ✓ Published by   @modelcontextprotocol · package 2 years old · published through GitHub Actions
+  ✓ Version        2.4.1 from November 27
+  ✓ Inside         no hidden text, no strange commands
+  · Lists          the online check is off
+                   To turn the online check on, open Settings › Online check of packages.
+
+What it will be able to do if you install it
+  @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
+  The author says: MCP server for filesystem access
+  Secrets  limited · 1 key: NOTES_TOKEN · per the author
+  It runs no commands.
+  It does not go online.
+  Without running the program, there is no way to tell what it does with files.
+  This is a program: technically it can do anything you can. Here is only what is known.
+
+I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+
+purrmit: outcome=nothing-bad exit=0

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "win-gemini": {
+      "command": "node",
+      "args": ["mcp_server.js"],
+      "env": {
+        "TEMP_DIR": "%TEMP%"
+      }
+    }
+  }
+}

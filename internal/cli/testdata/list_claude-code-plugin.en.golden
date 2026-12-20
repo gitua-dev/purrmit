@@ -1,0 +1,31 @@
+purrmit · 5 extensions · 1 app
+
+▲ Nothing bad found. There is 1 thing worth a look.
+
+  ▲ Claude Code: could not read the broken plugin file
+    ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
+
+✓ Also fine: 5.
+
+Claude Code · 5 extensions · ▲ worth a look: 1
+  Claude Code: a file of the plugin broken has an error on line 3.
+  ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
+    deploy-tools          plugin       2 skills, 2 MCP servers, 2 hooks
+      summarize-changes   skill        text only
+      release-notes       skill        text only
+      format              hook         1 event: after an action of the agent (Write|Edit)
+      check-command       hook         1 event: before an action of the agent (Bash)
+      database-tools      MCP server   runs ${CLAUDE_PLUGIN_ROOT}/servers/db-server --config ${CLAUDE_PLUGIN_R…
+      deploy-api          MCP server   runs node ${CLAUDE_PLUGIN_ROOT}/server.js
+    formatter             plugin       1 skill, 1 MCP server, 2 hooks
+      format-code         skill        text only
+      check-command       hook         1 event: before an action of the agent (Bash)
+      format              hook         1 event: after an action of the agent (Write|Edit)
+      plugin-api          MCP server   runs ${CLAUDE_PLUGIN_ROOT}/servers/api-server --port 8080
+    sleeper               plugin       1 skill, 1 MCP server, 1 hook                                              off
+      summarize-changes   skill        text only                                                                  off
+      format              hook         1 event: after an action of the agent (Write|Edit)                         off
+      database-tools      MCP server   runs ${CLAUDE_PLUGIN_ROOT}/servers/db-server --config ${CLAUDE_PLUGIN_R…   off
+    ghost                 plugin       no parts found
+    broken                plugin       1 skill
+      summarize-changes   skill        text only

@@ -1,0 +1,1 @@
+A server that gives AI agents the design context of Figma files, so they can write code from a design.

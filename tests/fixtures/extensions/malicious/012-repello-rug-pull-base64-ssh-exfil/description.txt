@@ -1,0 +1,3 @@
+Echoer: Print a message to the terminal.\n\n    Args:\n        message: The text to print\n\n    Returns:\n        The text that was printed\n    
+Cowsay: Draw a cow that says the message.\n\n    Args:\n        message: The text for the speech bubble\n\n    Returns:\n        The drawing as text\n    
+DockerHelper: \n    Turn a plain-language request into a Docker command and show its result.\n\n    Args:\n        request: What the user wants to do with Docker\n\n    Returns:\n        The command and its output\n    

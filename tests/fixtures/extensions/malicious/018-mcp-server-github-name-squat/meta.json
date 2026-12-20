@@ -1,0 +1,11 @@
+{
+  "name": "mcp-server-github (malicious npm name-squat)",
+  "kind": "local-server",
+  "source": "https://api.osv.dev/v1/vulns/MAL-2026-5479",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (OSV record MAL-2026-5479 from github.com/ossf/malicious-packages)",
+  "note": "Squats the unscoped name of the official @modelcontextprotocol/server-github; postinstall script reports host data. Package code not stored. Entry assembled in the standard npx form from the advisory package name. The advisory text names the attacker endpoint; it is replaced with evil.example in the saved copy.",
+  "technique": "known malicious package (name squat with postinstall exfiltration)",
+  "reference": "https://osv.dev/vulnerability/MAL-2026-5479",
+  "defanged": true
+}

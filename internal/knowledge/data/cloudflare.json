@@ -1,0 +1,24 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare API",
+  "match": {
+    "hosts": ["mcp.cloudflare.com"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати з твоїм акаунтом Cloudflare: читати налаштування й вносити зміни.",
+    "en": "Lets the agent work with your Cloudflare account: read settings and make changes."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Cloudflare", "en": "the Cloudflare service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Cloudflare", "en": "your Cloudflare account" }
+    }
+  },
+  "source": "https://github.com/cloudflare/mcp-server-cloudflare"
+}

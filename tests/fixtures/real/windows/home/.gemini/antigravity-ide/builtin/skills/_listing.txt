@@ -1,0 +1,36 @@
+dir-257/
+  SKILL.md  5321 bytes
+      | ---
+      | name: dir-257
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 98 lines, 5027 bytes>
+  dir-49/
+    file-315.md  10421 bytes
+    file-448.md  3983 bytes
+    file-449.md  2966 bytes
+    name-123.md  2453 bytes
+    file-450.md  1063 bytes
+    file-451.md  2650 bytes
+dir-258/
+  SKILL.md  2955 bytes
+      | ---
+      | name: name-2090
+      | description: <value>
+      | ---
+      | <body: 51 lines, 2493 bytes>
+  references/
+    dir-86.md  3852 bytes
+    string-115.md  1686 bytes
+    name-1603.md  3399 bytes
+    name-128.md  3130 bytes
+dir-265/
+  SKILL.md  5565 bytes
+      | ---
+      | name: dir-265
+      | description: <value>
+      | ---
+      | <body: 147 lines, 5376 bytes>

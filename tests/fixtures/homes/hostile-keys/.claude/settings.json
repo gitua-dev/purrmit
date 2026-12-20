@@ -1,0 +1,86 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$env:NTFY_TOKEN='FIXTURE-SECRET-ntfy-0025'; ntfy publish builds done"
+          },
+          {
+            "type": "command",
+            "command": "powershell -Command \"$env:TELEGRAM_BOT_TOKEN='7123456789:FIXTURE-SECRET-tg-0026'; tool\""
+          },
+          {
+            "type": "command",
+            "command": "[Environment]::SetEnvironmentVariable('TOKEN','FIXTURE-SECRET-envset-0027'); tool"
+          },
+          {
+            "type": "command",
+            "command": "$TOKEN='FIXTURE-SECRET-psvar-0028'; tool"
+          },
+          {
+            "type": "command",
+            "command": "export API_TOKEN=FIXTURE-SECRET-export-0043; tool"
+          },
+          {
+            "type": "command",
+            "command": "set API_TOKEN=FIXTURE-SECRET-cmdset-0044 && tool"
+          },
+          {
+            "type": "command",
+            "command": "PGPASSWORD=my\\ FIXTURE-SECRET-esc-0060 psql -c 'select 1'"
+          },
+          {
+            "type": "command",
+            "command": "export API_KEY=first\\;FIXTURE-SECRET-semi-0061"
+          },
+          {
+            "type": "command",
+            "command": "export API_KEY=first\\&FIXTURE-SECRET-amp-0062"
+          },
+          {
+            "type": "command",
+            "command": "TOKEN=$(echo FIXTURE-SECRET-subst-0063) ntfy publish done"
+          },
+          {
+            "type": "command",
+            "command": "TOKEN=`echo FIXTURE-SECRET-tick-0064` ntfy publish done"
+          },
+          {
+            "type": "command",
+            "command": "API_KEY=\"a\\\" FIXTURE-SECRET-dq-0065\" tool"
+          },
+          {
+            "type": "command",
+            "command": "API_KEY=a\\\nFIXTURE-SECRET-cont-0066 tool"
+          },
+          {
+            "type": "command",
+            "command": "set API_KEY=a^&FIXTURE-SECRET-caret-0067&& tool"
+          },
+          {
+            "type": "command",
+            "command": "curl -uadmin:FIXTURE-SECRET-ueq-0068= https://x.example"
+          },
+          {
+            "type": "command",
+            "command": "powershell -Command \"Set-Item env:API_KEY -Value FIXTURE-SECRET-setitem-0069\""
+          },
+          {
+            "type": "command",
+            "command": "setx API_KEY FIXTURE-SECRET-setx-0070"
+          },
+          {
+            "type": "command",
+            "command": "tool -Token:FIXTURE-SECRET-pscolon-0071"
+          },
+          {
+            "type": "command",
+            "command": "curl --header Authorization: Bearer FIXTURE-SECRET-hdr-0072"
+          }
+        ]
+      }
+    ]
+  }
+}

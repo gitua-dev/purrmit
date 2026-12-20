@@ -1,0 +1,7 @@
+{
+  "command": "npx",
+  "args": [
+    "-y",
+    "@evil-example/mcp-postgres"
+  ]
+}

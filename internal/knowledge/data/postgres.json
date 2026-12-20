@@ -1,0 +1,24 @@
+{
+  "id": "postgres",
+  "name": "PostgreSQL",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-postgres"]
+  },
+  "does": {
+    "uk": "Дає агенту дивитися будову бази PostgreSQL і робити в ній запити лише на читання.",
+    "en": "Lets the agent see the structure of a PostgreSQL database and run read-only queries on it."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервер бази з налаштувань", "en": "the database server from the settings" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "твоя база PostgreSQL", "en": "your PostgreSQL database" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/postgres"
+}

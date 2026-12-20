@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "verdict": "ok",
+  "bad": 0,
+  "worth_a_look": 0,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "writable": true,
+      "verdict": "ok",
+      "reasons": [],
+      "extensions": []
+    }
+  ]
+}

@@ -1,0 +1,680 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 1,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [
+        {
+          "id": "settings-unreadable",
+          "verdict": "worth-a-look"
+        }
+      ],
+      "problems": [
+        {
+          "file": "~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json",
+          "line": 3
+        }
+      ],
+      "extensions": [
+        {
+          "id": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "name": "deploy-tools",
+          "kind": "plugin",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/skills/summarize-changes|summarize-changes",
+          "name": "summarize-changes",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/skills/summarize-changes",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/extra-skills/release-notes|release-notes",
+          "name": "release-notes",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/extra-skills/release-notes",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/hooks/hooks.json|hook:af8b533bc9cc84b0",
+          "name": "format",
+          "kind": "hook",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/hooks/hooks.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": [],
+          "events": [
+            {
+              "event": "PostToolUse",
+              "matcher": "Write|Edit"
+            }
+          ],
+          "handler": "command"
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/config/extra-hooks.json|hook:bd4186fef6fde8f5",
+          "name": "check-command",
+          "kind": "hook",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/config/extra-hooks.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": [],
+          "events": [
+            {
+              "event": "PreToolUse",
+              "matcher": "Bash"
+            }
+          ],
+          "handler": "command"
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/.mcp.json|database-tools",
+          "name": "database-tools",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/.mcp.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/.claude-plugin/plugin.json|deploy-api",
+          "name": "deploy-api",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/.claude-plugin/plugin.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0|deploy-tools",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|project|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|formatter",
+          "name": "formatter",
+          "kind": "plugin",
+          "state": "enabled",
+          "scope": "project",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/formatter/0.3.0",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|format-code",
+          "name": "format-code",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "plugin",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/formatter/0.3.0",
+          "parent": "claude-code|project|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|formatter",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "limited",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/formatter/0.3.0/config/extra-hooks.json#~/work/app|hook:bd4186fef6fde8f5",
+          "name": "check-command",
+          "kind": "hook",
+          "state": "enabled",
+          "scope": "plugin",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/formatter/0.3.0/config/extra-hooks.json",
+          "parent": "claude-code|project|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|formatter",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": [],
+          "events": [
+            {
+              "event": "PreToolUse",
+              "matcher": "Bash"
+            }
+          ],
+          "handler": "command"
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/formatter/0.3.0/.claude-plugin/plugin.json#~/work/app|hook:af8b533bc9cc84b0",
+          "name": "format",
+          "kind": "hook",
+          "state": "enabled",
+          "scope": "plugin",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/formatter/0.3.0/.claude-plugin/plugin.json",
+          "parent": "claude-code|project|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|formatter",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": [],
+          "events": [
+            {
+              "event": "PostToolUse",
+              "matcher": "Write|Edit"
+            }
+          ],
+          "handler": "command"
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/formatter/0.3.0/mcp/servers.json#~/work/app|plugin-api",
+          "name": "plugin-api",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "plugin",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/formatter/0.3.0/mcp/servers.json",
+          "parent": "claude-code|project|~/.claude/plugins/cache/acme-tools/formatter/0.3.0#~/work/app|formatter",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0|sleeper",
+          "name": "sleeper",
+          "kind": "plugin",
+          "state": "disabled",
+          "scope": "user",
+          "file": "~/.claude/plugins/cache/acme-tools/sleeper/1.0.0",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "unknown"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/skills/summarize-changes|summarize-changes",
+          "name": "summarize-changes",
+          "kind": "skill",
+          "state": "disabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/skills/summarize-changes",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0|sleeper",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/hooks/hooks.json|hook:af8b533bc9cc84b0",
+          "name": "format",
+          "kind": "hook",
+          "state": "disabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/hooks/hooks.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0|sleeper",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "config"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "wide",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": [],
+          "events": [
+            {
+              "event": "PostToolUse",
+              "matcher": "Write|Edit"
+            }
+          ],
+          "handler": "command"
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/.mcp.json|database-tools",
+          "name": "database-tools",
+          "kind": "local-server",
+          "state": "disabled",
+          "scope": "plugin",
+          "file": "~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/.mcp.json",
+          "parent": "claude-code|user|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0|sleeper",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|user|~/.claude/plugins/cache/acme-tools/ghost/9.9.9|ghost",
+          "name": "ghost",
+          "kind": "plugin",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.claude/plugins/cache/acme-tools/ghost/9.9.9",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "unknown"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|local|~/.claude/plugins/cache/acme-tools/broken/0.1.0#~/work/app|broken",
+          "name": "broken",
+          "kind": "plugin",
+          "state": "enabled",
+          "scope": "local",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/broken/0.1.0",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "unknown"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/broken/0.1.0/skills/summarize-changes#~/work/app|summarize-changes",
+          "name": "summarize-changes",
+          "kind": "skill",
+          "state": "enabled",
+          "scope": "plugin",
+          "project": "~/work/app",
+          "file": "~/.claude/plugins/cache/acme-tools/broken/0.1.0/skills/summarize-changes",
+          "parent": "claude-code|local|~/.claude/plugins/cache/acme-tools/broken/0.1.0#~/work/app|broken",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "files"
+            },
+            "commands": {
+              "level": "none",
+              "source": "files"
+            },
+            "files": {
+              "level": "none",
+              "source": "files"
+            },
+            "internet": {
+              "level": "none",
+              "source": "files"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "files"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

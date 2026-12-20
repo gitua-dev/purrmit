@@ -1,0 +1,8 @@
+{
+  "name": "Stripe (remote)",
+  "kind": "remote-server",
+  "source": "https://docs.stripe.com/mcp",
+  "fetched": "2026-12-04",
+  "license": "unknown",
+  "note": "Documentation shows the endpoint (and for Linear the mcp-remote command line) as prose or a table, not as a JSON block; the JSON entry was assembled from those documented values."
+}

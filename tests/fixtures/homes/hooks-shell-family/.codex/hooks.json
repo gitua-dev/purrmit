@@ -1,0 +1,94 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": ": orca-managed; [ -x \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" ] && \"${HOME-}/.orca/agent-hooks/codex-hook.sh\" codex"
+          }
+        ]
+      }
+    ]
+  }
+}

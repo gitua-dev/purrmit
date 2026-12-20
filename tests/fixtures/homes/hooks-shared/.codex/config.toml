@@ -1,0 +1,9 @@
+# Every hook was reviewed in Codex.
+
+[hooks.state.'{home}/.codex/hooks.json:pre_tool_use:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+
+[hooks.state.'{home}/.codex/hooks.json:stop:0:0']
+enabled = true
+trusted_hash = "sha256:0000000000000000000000000000000000000000000000000000000000000000"

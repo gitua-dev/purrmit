@@ -1,0 +1,24 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "match": {
+    "hosts": ["mcp.stripe.com"]
+  },
+  "does": {
+    "uk": "Дає агенту працювати зі Stripe: викликати його API у твоєму акаунті та шукати в довідці.",
+    "en": "Lets the agent work with Stripe: call its API in your account and search its help articles."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Stripe", "en": "the Stripe service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Stripe", "en": "your Stripe account" }
+    }
+  },
+  "source": "https://docs.stripe.com/mcp"
+}

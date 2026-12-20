@@ -1,0 +1,25 @@
+{
+  "id": "slack-archived",
+  "name": "Slack (archived reference server)",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-slack"],
+    "docker": ["mcp/slack"]
+  },
+  "does": {
+    "uk": "Дає агенту читати канали Slack і писати в них від імені бота.",
+    "en": "Lets the agent read Slack channels and post in them as a bot."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Slack", "en": "the Slack service" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "бот у твоєму Slack", "en": "a bot in your Slack" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/slack"
+}

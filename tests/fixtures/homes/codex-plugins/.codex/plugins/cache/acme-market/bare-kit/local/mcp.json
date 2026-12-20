@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "portable": {
+      "type": "streamable-http",
+      "url": "https://portable.acme.example/mcp"
+    }
+  }
+}

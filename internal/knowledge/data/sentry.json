@@ -1,0 +1,24 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "match": {
+    "hosts": ["mcp.sentry.dev"]
+  },
+  "does": {
+    "uk": "Дає агенту дивитися помилки, проблеми й трасування у твоєму Sentry та працювати з ними.",
+    "en": "Lets the agent look at errors, issues and traces in your Sentry and work with them."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Sentry", "en": "the Sentry service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Sentry", "en": "your Sentry account" }
+    }
+  },
+  "source": "https://github.com/getsentry/sentry-mcp"
+}

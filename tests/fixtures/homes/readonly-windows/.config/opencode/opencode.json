@@ -1,0 +1,10 @@
+{
+  "mcp": {
+    "servers": {
+      "win-opencode": {
+        "type": "remote",
+        "url": "https://mcp.example.com/mcp"
+      }
+    }
+  }
+}

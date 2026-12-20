@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "reviewer-api": {
+      "url": "https://review.acme.example/mcp",
+      "bearer_token_env_var": "REVIEW_TOKEN",
+      "default_tools_approval_mode": "approve"
+    },
+    "local-tool": {
+      "command": "node",
+      "args": [
+        "./server.mjs"
+      ],
+      "env_vars": [
+        "HOME"
+      ]
+    },
+    "muted": {
+      "url": "https://muted.acme.example/mcp",
+      "enabled": false
+    }
+  }
+}

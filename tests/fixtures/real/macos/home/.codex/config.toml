@@ -1,0 +1,153 @@
+notify = ["~/.codex/dir-31/dir-72/dir-73/dir-74/dir-75/dir-73/dir-76/dir-77", "command-1"]
+model = "<string 183>"
+model_reasoning_effort = "<string 184>"
+
+[desktop]
+"<name 2106>" = "<string 185>"
+conversationDetailMode = "<string 186>"
+"<name 2107>" = false
+"<name 2108>" = "<key 71>"
+"<name 2109>" = 161
+
+[marketplaces.plugin-2]
+source_type = "local"
+source = "~/.codex/dir-78/dir-79/plugin-2"
+
+[marketplaces.plugin-3]
+source_type = "local"
+source = "~/.cache/dir-80/dir-81/plugins/plugin-3"
+
+[plugins."plugin-4@plugin-2"]
+enabled = true
+
+[plugins."plugin-5@plugin-2"]
+enabled = true
+
+[plugins."plugin-6@plugin-2"]
+enabled = true
+
+[plugins."plugin-7@plugin-2"]
+enabled = true
+
+[plugins."plugin-8@plugin-3"]
+enabled = true
+
+[plugins."string-148@plugin-3"]
+enabled = true
+
+[plugins."plugin-9@plugin-3"]
+enabled = true
+
+[plugins."plugin-10@plugin-3"]
+enabled = true
+
+[plugins."plugin-11@plugin-3"]
+enabled = true
+
+[plugins."dir-31@plugin-2"]
+enabled = true
+
+[mcp_servers.server-15]
+args = []
+command = "/Applications/dir-82/dir-73/dir-83/dir-84/bin/server-15"
+env_vars = ["<NAME 6>", "<NAME 7>", "<NAME 8>", "<NAME 9>"]
+startup_timeout_sec = 120
+
+[mcp_servers.server-15.env]
+"<NAME 10>" = "1000"
+"<NAME 11>" = "/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules"
+"<NAME 12>" = "/Applications/dir-82/dir-73/dir-83/dir-84/bin/node"
+"<NAME 13>" = "~/dir-85/Applications/dir-82/dir-73/dir-83/dir-84/lib/node_modules"
+CODEX_HOME = "~/.codex"
+"<NAME 14>" = "<string 187>"
+"<NAME 15>" = "1"
+"<NAME 16>" = ""
+"<NAME 17>" = ""
+"<NAME 18>" = ""
+"<NAME 19>" = "<string 188>"
+"<NAME 20>" = "26.1120.50957"
+"<NAME 21>" = '<key 72>'
+"<NAME 22>" = "~/.codex/dir-31/dir-72"
+"<NAME 23>" = "/Applications/dir-82/dir-73/dir-83/dir-86/dir-87/dir-73/dir-76/codex"
+"<NAME 24>" = "0"
+
+[mcp_servers.dir-31]
+command = "./dir-72/dir-73/dir-74/dir-75/dir-73/dir-76/dir-77"
+args = ["mcp"]
+cwd = "."
+enabled = false
+
+[projects."{home}/Documents/dir-88/dir-89/dir-90"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-89/dir-91"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-89/dir-92"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-93/dir-90"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-93/dir-94"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-93/dir-95"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-96/dir-90"]
+trust_level = "trusted"
+
+[projects."{home}/Documents/dir-88/dir-96/dir-97"]
+trust_level = "trusted"
+
+[projects."{home}/Downloads"]
+trust_level = "trusted"
+
+[[skills.config]]
+path = "{home}/.codex/skills/dir-98/SKILL.md"
+enabled = false
+
+[tui]
+screen_reader_detection_done = true
+
+[tui."<name 2110>"]
+"<string 183>" = 1
+
+[hooks.state]
+
+[hooks.state."{home}/.codex/hooks.json:pre_tool_use:0:0"]
+enabled = true
+trusted_hash = "<key 73>"
+
+[hooks.state."{home}/.codex/hooks.json:permission_request:0:0"]
+enabled = true
+trusted_hash = "<key 74>"
+
+[hooks.state."{home}/.codex/hooks.json:post_tool_use:0:0"]
+enabled = true
+trusted_hash = "<key 75>"
+
+[hooks.state."{home}/.codex/hooks.json:session_start:0:0"]
+enabled = true
+trusted_hash = "<key 76>"
+
+[hooks.state."{home}/.codex/hooks.json:user_prompt_submit:0:0"]
+enabled = true
+trusted_hash = "<key 77>"
+
+[hooks.state."{home}/.codex/hooks.json:subagent_start:0:0"]
+enabled = true
+trusted_hash = "<key 78>"
+
+[hooks.state."{home}/.codex/hooks.json:subagent_stop:0:0"]
+enabled = true
+trusted_hash = "<key 79>"
+
+[hooks.state."{home}/.codex/hooks.json:stop:0:0"]
+enabled = true
+trusted_hash = "<key 80>"
+
+[hooks.state."{home}/.codex/hooks.json:string-35:0:0"]
+enabled = true
+trusted_hash = "<key 81>"

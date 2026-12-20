@@ -1,0 +1,49 @@
+{
+  "id": "gemini-cli",
+  "name": "Gemini CLI",
+  "writable": false,
+  "programs": ["gemini"],
+  "detect": [
+    "{env:GEMINI_CLI_HOME}/.gemini/settings.json || {home}/.gemini/settings.json",
+    "{env:GEMINI_CLI_HOME}/.gemini/mcp-server-enablement.json || {home}/.gemini/mcp-server-enablement.json"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{env:GEMINI_CLI_HOME}/.gemini/settings.json || {home}/.gemini/settings.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "all": ["{cwd}/.gemini/settings.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "managed",
+      "format": "json",
+      "serversKey": "mcpServers",
+      "paths": {
+        "linux": ["{env:GEMINI_CLI_SYSTEM_SETTINGS_PATH} || {sysroot}/etc/gemini-cli/settings.json"],
+        "darwin": ["{env:GEMINI_CLI_SYSTEM_SETTINGS_PATH} || {sysroot}/Library/Application Support/GeminiCli/settings.json"],
+        "windows": ["{env:GEMINI_CLI_SYSTEM_SETTINGS_PATH} || {env:ProgramData}/gemini-cli/settings.json || C:/ProgramData/gemini-cli/settings.json"]
+      }
+    },
+    {
+      "role": "enablement",
+      "scope": "user",
+      "format": "json",
+      "paths": {
+        "all": ["{env:GEMINI_CLI_HOME}/.gemini/mcp-server-enablement.json || {home}/.gemini/mcp-server-enablement.json"]
+      }
+    }
+  ]
+}

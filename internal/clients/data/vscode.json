@@ -1,0 +1,35 @@
+{
+  "id": "vscode",
+  "name": "VS Code",
+  "formerNames": ["Visual Studio Code"],
+  "writable": true,
+  "programs": ["code"],
+  "detect": [
+    "{appsupport}/Code/User",
+    "{appdata}/Code/User",
+    "{xdg_config}/Code/User",
+    "{home}/.vscode"
+  ],
+  "files": [
+    {
+      "role": "mcp",
+      "scope": "user",
+      "format": "jsonc",
+      "serversKey": "servers",
+      "paths": {
+        "darwin": ["{appsupport}/Code/User/mcp.json"],
+        "windows": ["{appdata}/Code/User/mcp.json"],
+        "linux": ["{xdg_config}/Code/User/mcp.json"]
+      }
+    },
+    {
+      "role": "mcp",
+      "scope": "project",
+      "format": "jsonc",
+      "serversKey": "servers",
+      "paths": {
+        "all": ["{cwd}/.vscode/mcp.json"]
+      }
+    }
+  ]
+}

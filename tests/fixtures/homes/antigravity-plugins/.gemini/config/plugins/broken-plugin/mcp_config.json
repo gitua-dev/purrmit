@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ok-api": {
+      "serverUrl": "https://ok.acme.example/mcp"
+    }
+  }
+}

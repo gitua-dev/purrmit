@@ -1,0 +1,20 @@
+purrmit · 7 extensions · 1 app
+
+▲ Nothing bad found. There is 1 thing worth a look.
+
+  ▲ weather: the settings hold something that looks like a key
+    MCP server · VS Code
+    This looks like a key: a long random value named X-Api-Key.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+✓ Also fine: 6.
+3 packages were not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
+
+VS Code · 7 extensions · ▲ worth a look: 1
+    perplexity      MCP server   runs npx -y server-perplexity-ask
+    playwright      MCP server   Lets the agent drive a real browser: open sites, press buttons and fill…
+    context7        MCP server   mcp.context7.com
+    slack           MCP server   mcp.slack.com
+  ▲ weather         MCP server   the settings hold something that looks like a key
+    legacy-events   MCP server   events.example.com
+    myServer        MCP server   runs npx -y @example/mcp-server

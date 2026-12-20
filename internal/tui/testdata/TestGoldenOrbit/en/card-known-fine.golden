@@ -1,0 +1,40 @@
+
+  ◢●●◣ PURRMIT           OVERVIEW › MCP SERVER                                                                               ✓ FINE
+  GitUA
+                         github
+                         MCP server · Codex
+ ▌ 1 Overview
+   2 Apps                Summary    Source                                                                             Tab other tab
+   3 Check               ━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 Settings
+   5 Help                ▌
+                         ▌ ✓ FINE
+                         ▌ Nothing bad was found. This is a known server from GitHub, its version is fixed.
+                         ▌
+
+                         WHAT IT IS                                 ✦ PURRPRINT                                       what it can do
+                         ───────────────────────────────────────    ────────────────────────────────────────────────────────────────
+                         A program that Codex runs on your          Files      · none                             from the reference
+                         computer.                                  Commands   · none                             from the reference
+                         Lets the agent work with GitHub:           Internet   ◐ limited   the GitHub service     from the reference
+                         repositories, issues, pull requests,       Accounts   ● wide      your GitHub account    from the reference
+                         workflows and code security.               Secrets    ◐ limited   1 key: GITHUB_TOKEN    from settings
+
+                         It goes online: the GitHub service.
+                         It acts as you: your GitHub account.
+                         It gets 1 key: GITHUB_TOKEN.
+                         It does not read your files and runs no
+                         commands.
+                         This is a program: technically it can
+                         do anything you can. Here is only what
+                         is known.
+
+                         Access cannot be narrowed here: this program has no such setting.
+
+                         ACTIONS
+  checked at 14:05       ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  lookups on               Turn off
+  made-up computer         Remove
+  test
+
+  ↓ actions   Tab tab   Esc back   ? help

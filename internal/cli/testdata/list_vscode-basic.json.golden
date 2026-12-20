@@ -1,0 +1,294 @@
+{
+  "schema": 1,
+  "verdict": "worth-a-look",
+  "bad": 0,
+  "worth_a_look": 1,
+  "bad_kept": 0,
+  "lookups": "off",
+  "apps": [
+    {
+      "id": "vscode",
+      "name": "VS Code",
+      "writable": true,
+      "verdict": "worth-a-look",
+      "reasons": [],
+      "extensions": [
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|perplexity",
+          "name": "perplexity",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "Perplexity"
+              ]
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "PERPLEXITY_API_KEY"
+              ]
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|playwright",
+          "name": "playwright",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "files": {
+              "level": "limited",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "wide",
+              "source": "reference"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|context7",
+          "name": "context7",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "none",
+              "source": "reference"
+            },
+            "commands": {
+              "level": "none",
+              "source": "reference"
+            },
+            "files": {
+              "level": "none",
+              "source": "reference"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.context7.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|slack",
+          "name": "slack",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "mcp.slack.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|weather",
+          "name": "weather",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "limited",
+              "source": "config",
+              "accounts": [
+                "api.example.com"
+              ]
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "api.example.com"
+            },
+            "secrets": {
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "Authorization",
+                "X-Api-Key"
+              ]
+            }
+          },
+          "outcome": "worth-a-look",
+          "findings": [
+            {
+              "id": "secret-looks-like",
+              "outcome": "worth-a-look",
+              "params": {
+                "name": "X-Api-Key"
+              }
+            }
+          ],
+          "verdict": "worth-a-look",
+          "reasons": [
+            {
+              "id": "secret-looks-like",
+              "verdict": "worth-a-look"
+            }
+          ]
+        },
+        {
+          "id": "vscode|user|~/.config/Code/User/mcp.json|legacy-events",
+          "name": "legacy-events",
+          "kind": "remote-server",
+          "state": "enabled",
+          "scope": "user",
+          "file": "~/.config/Code/User/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "none",
+              "source": "config"
+            },
+            "files": {
+              "level": "none",
+              "source": "config"
+            },
+            "internet": {
+              "level": "limited",
+              "source": "config",
+              "host": "events.example.com"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [],
+          "verdict": "ok",
+          "reasons": []
+        },
+        {
+          "id": "vscode|project|~/.vscode/mcp.json|myServer",
+          "name": "myServer",
+          "kind": "local-server",
+          "state": "enabled",
+          "scope": "project",
+          "project": "~",
+          "file": "~/.vscode/mcp.json",
+          "access": {
+            "accounts": {
+              "level": "unknown"
+            },
+            "commands": {
+              "level": "unknown"
+            },
+            "files": {
+              "level": "unknown"
+            },
+            "internet": {
+              "level": "unknown"
+            },
+            "secrets": {
+              "level": "none",
+              "source": "config"
+            }
+          },
+          "outcome": "nothing-found",
+          "findings": [
+            {
+              "id": "unpinned",
+              "outcome": "note"
+            }
+          ],
+          "verdict": "ok",
+          "reasons": []
+        }
+      ]
+    }
+  ]
+}

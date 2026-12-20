@@ -1,0 +1,8 @@
+{
+  "name": "Azure MCP Server",
+  "kind": "local-server",
+  "source": "https://raw.githubusercontent.com/microsoft/mcp/main/servers/Azure.Mcp.Server/README.md",
+  "fetched": "2026-12-04",
+  "license": "MIT",
+  "note": "Entry copied from the project documentation."
+}

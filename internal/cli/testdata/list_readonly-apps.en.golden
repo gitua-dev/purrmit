@@ -1,0 +1,80 @@
+purrmit · 28 extensions · 5 apps
+
+▲ Nothing bad found. There are 6 things worth a look.
+
+  ▲ my-remote-server: the settings hold something that looks like a key
+    MCP server · Antigravity
+    This looks like a key: a long random value named Authorization.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+  ▲ anotherServer: its actions run without asking
+    MCP server · Gemini CLI
+    Gemini CLI runs this extension's actions without asking you.
+
+  ▲ streamServer: the settings hold something that looks like a key
+    MCP server · Gemini CLI
+    This looks like a key: a long random value named Authorization.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+  ▲ authed: the settings hold something that looks like a key
+    MCP server · OpenCode
+    This looks like a key: a long random value named Authorization.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+  ▲ server-name: the settings hold something that looks like a key
+    MCP server · Cursor
+    This looks like a key: a long random value named API_KEY.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+  ▲ remote-server: the settings hold something that looks like a key
+    MCP server · Cursor
+    This looks like a key: a long random value named API_KEY.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+✓ Also fine: 22.
+7 packages were not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
+
+Antigravity · 4 extensions · ▲ worth a look: 1
+  purrmit only shows the settings of Antigravity for now.
+    sqlite-explorer    MCP server   runs node /usr/local/bin/sqlite-mcp-server.js
+  ▲ my-remote-server   MCP server   the settings hold something that looks like a key
+    docs-by-url        MCP server   docs.example.com
+    gemini-notes       skill        text only                                           also in: Gemini CLI
+
+Gemini CLI · 8 extensions · ▲ worth a look: 2
+  purrmit only shows the settings of Gemini CLI for now.
+    mainServer            MCP server   runs bin/mcp_server.py
+  ▲ anotherServer         MCP server   its actions run without asking
+    github                MCP server   runs npx -y @github/github-mcp-server
+    discoveredServer      MCP server   api.example.com
+  ▲ streamServer          MCP server   the settings hold something that looks like a key
+    Experimental-Server   MCP server   runs node experimental.js                           off
+    paused-by-cli         MCP server   runs npx -y @example/paused-mcp                     off
+    gemini-notes          skill        text only                                           also in: Antigravity
+
+OpenCode · 7 extensions · ▲ worth a look: 1
+  Settings found. The opencode command is not on PATH.
+  purrmit only shows the settings of OpenCode for now.
+    my-server     MCP server   runs npx -y example-mcp-server
+    everything    MCP server   runs npx -y @modelcontextprotocol/server-everything
+    context7      MCP server   mcp.context7.com
+    sentry        MCP server   mcp.sentry.dev
+  ▲ authed        MCP server   the settings hold something that looks like a key
+    paused        MCP server   runs npx -y example-mcp-server                        off
+    git-release   skill        text only
+
+Cursor · 5 extensions · ▲ worth a look: 2
+  purrmit only shows the settings of Cursor for now.
+  ▲ server-name                        MCP server   the settings hold something that looks like a key
+    python-server                      MCP server   runs python ${workspaceFolder}/tools/mcp_server.py
+  ▲ remote-server                      MCP server   the settings hold something that looks like a key
+    service                            MCP server   api.example.com
+    дуже-довга-назва-сервера-для-пе…   MCP server   runs node long-name.js
+
+Devin Desktop · 5 extensions · ✓ fine
+  purrmit only shows the settings of Devin Desktop for now.
+    my-server             MCP server   runs node /path/to/my-server.js
+    notion                MCP server   mcp.notion.com
+    legacy-sse            MCP server   sse.example.com
+    paused                MCP server   runs npx -y @company/mcp-server   off
+    windsurf-era-server   MCP server   runs npx -y @example/legacy-mcp

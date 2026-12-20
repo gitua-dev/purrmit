@@ -1,0 +1,155 @@
+{
+  "mcpServers": {
+    "ps-env": {
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$env:API_KEY='FIXTURE-SECRET-ps-0020'; npx -y some-srv@1.0.0"
+      ]
+    },
+    "json-arg": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "some-srv@1.0.0",
+        "--config",
+        "{\"apiKey\":\"FIXTURE-SECRET-json-0021\"}"
+      ]
+    },
+    "attached-p": {
+      "command": "7z",
+      "args": [
+        "x",
+        "-pFIXTURE-SECRET-7z-0022",
+        "a.7z"
+      ]
+    },
+    "colon-flag": {
+      "command": "node",
+      "args": [
+        "s.js",
+        "--access-token:FIXTURE-SECRET-colon-0023"
+      ]
+    },
+    "attached-h": {
+      "command": "curl",
+      "args": [
+        "-HAuthorization: Bearer FIXTURE-SECRET-bearer-0024",
+        "https://x.example"
+      ]
+    },
+    "attached-h2": {
+      "command": "curl",
+      "args": [
+        "-HX-API-KEY:FIXTURE-SECRET-apikey-0039",
+        "https://x.example"
+      ]
+    },
+    "user-in-flag": {
+      "command": "curl",
+      "args": [
+        "-uadmin:FIXTURE-SECRET-pw-0030",
+        "https://deploy:FIXTURE-SECRET-tok-0031@ci.example/x"
+      ]
+    },
+    "passphrase": {
+      "command": "gpg",
+      "args": [
+        "--passphrase",
+        "FIXTURE-SECRET-pp-0032",
+        "-d",
+        "f.gpg"
+      ]
+    },
+    "redis": {
+      "command": "redis-cli",
+      "args": [
+        "-a",
+        "FIXTURE-SECRET-redis-0033",
+        "ping"
+      ]
+    },
+    "httpie": {
+      "command": "http",
+      "args": [
+        "-a",
+        "user:FIXTURE-SECRET-httpie-0034",
+        "x.example"
+      ]
+    },
+    "docker-login": {
+      "command": "docker",
+      "args": [
+        "login",
+        "-u",
+        "me",
+        "-p",
+        "FIXTURE-SECRET-dl-0035"
+      ]
+    },
+    "unzip": {
+      "command": "unzip",
+      "args": [
+        "-P",
+        "FIXTURE-SECRET-unzip-0036",
+        "a.zip"
+      ]
+    },
+    "mongosh": {
+      "command": "mongosh",
+      "args": [
+        "-u",
+        "me",
+        "-p",
+        "FIXTURE-SECRET-mongo-0037"
+      ]
+    },
+    "pw-short": {
+      "command": "tool",
+      "args": [
+        "--pw",
+        "FIXTURE-SECRET-pw-0040"
+      ]
+    },
+    "encoded": {
+      "command": "powershell",
+      "args": [
+        "-EncodedCommand",
+        "JABlAG4AdgA6AFQATwBLAEUATgA9ACcARgBJAFgAVABVAFIARQAtAFMARQBDAFIARQBUAC0AZQBuAGMALQAwADAAMwA4ACcAOwAgAGkAdwByACAAaAB0AHQAcABzADoALwAvAHgALgBlAHgAYQBtAHAAbABlAC8AYQAgAHwAIABpAGUAeAA="
+      ]
+    },
+    "env-dollar": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "$TOKEN=FIXTURE-SECRET-dollar-0041 tool"
+      ]
+    },
+    "passphrase-var": {
+      "command": "tool",
+      "env": {},
+      "args": [
+        "GPG_PASSPHRASE=FIXTURE-SECRET-ppvar-0042"
+      ]
+    },
+    "key-not-folder": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
+        "--api-key",
+        "/tmp/FIXTURE-SECRET-folder-0073"
+      ]
+    },
+    "json-spaced": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "some-srv@1.0.0",
+        "--config",
+        "{\"a\":\"b\",\"token\":\"one FIXTURE-SECRET-jsonsp-0074\"}"
+      ]
+    }
+  }
+}

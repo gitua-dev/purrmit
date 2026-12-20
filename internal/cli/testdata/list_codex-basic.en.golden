@@ -1,0 +1,25 @@
+purrmit · 8 extensions · 1 app
+
+▲ Nothing bad found. There are 2 things worth a look.
+
+  ▲ weather: the settings hold something that looks like a key
+    MCP server · Codex
+    This looks like a key: a long random value named X-Api-Key.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+  ▲ dotted: launch command could not be read
+    MCP server · Codex
+    Could not read the launch command to the end: it holds a variable, a wrapper, code for a shell or a program that takes its commands from input. What it starts is unknown.
+
+✓ Also fine: 6.
+1 package was not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
+
+Codex · 8 extensions · ▲ worth a look: 2
+    context7          MCP server   Lets the agent look up current documentation for libraries and APIs
+    figma             MCP server   mcp.figma.com
+    chrome_devtools   MCP server   localhost
+    example           MCP server   mcp.example.com
+  ▲ weather           MCP server   the settings hold something that looks like a key
+    legacy-tool       MCP server   runs /usr/local/bin/legacy-tool --quiet                               off
+  ▲ dotted            MCP server   launch command could not be read
+    my.server         MCP server   runs python3 -m my_server

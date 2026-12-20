@@ -1,0 +1,52 @@
+{
+  "projects": {
+    "{home}/Desktop/dir-10": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/Desktop/dir-10/dir-11": {
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/Desktop/dir-12": {
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/Desktop": {
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "<key 12>": {
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "disabledMcpServers": [
+        "plugin:plugin-1:server-1",
+        "plugin:plugin-1:server-2",
+        "plugin:plugin-1:server-3",
+        "plugin:plugin-1:server-4",
+        "plugin:plugin-1:server-5",
+        "plugin:plugin-1:server-6",
+        "plugin:plugin-1:server-7",
+        "plugin:plugin-1:server-8",
+        "plugin:plugin-1:server-9",
+        "plugin:plugin-1:server-10"
+      ]
+    },
+    "{home}/AppData/Local/dir-13/dir-14": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/dir-10": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    }
+  }
+}

@@ -1,0 +1,98 @@
+dir-254/
+  SKILL.md  5465 bytes
+      | ---
+      | name: dir-254
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | ---
+      | <body: 100 lines, 5171 bytes>
+  dir-33/
+    file-205.md  10667 bytes
+    file-451.md  4512 bytes
+    file-452.md  2966 bytes
+    name-135.md  3692 bytes
+    file-453.md  1656 bytes
+    file-454.md  2650 bytes
+dir-255/
+  SKILL.md  3023 bytes
+      | ---
+      | name: name-2128
+      | description: <value>
+      | ---
+      | <body: 52 lines, 2561 bytes>
+  references/
+    dir-222.md  3852 bytes
+    string-117.md  1686 bytes
+    name-1632.md  3399 bytes
+    name-140.md  3130 bytes
+string-192/
+  SKILL.md  10249 bytes
+      | ---
+      | name: string-192
+      | description: <value>
+      | metadata: <value>
+      |   <more>
+      | ---
+      | <body: 154 lines, 9894 bytes>
+dir-256/
+  SKILL.md  5824 bytes
+      | ---
+      | name: dir-256
+      | description: <value>
+      | ---
+      | <body: 120 lines, 5508 bytes>
+dir-257/
+  SKILL.md  6039 bytes
+      | ---
+      | name: dir-257
+      | description: <value>
+      | ---
+      | <body: 129 lines, 5793 bytes>
+dir-258/
+  SKILL.md  8293 bytes
+      | ---
+      | name: dir-258
+      | description: <value>
+      | ---
+      | <body: 184 lines, 8104 bytes>
+plugin/
+  SKILL.md  14529 bytes
+      | ---
+      | name: name-766
+      | description: <value>
+      | ---
+      | <body: 296 lines, 13860 bytes>
+dir-259/
+  SKILL.md  14582 bytes
+      | ---
+      | name: dir-259
+      | description: <value>
+      |   <more>
+      |   <more>
+      |   <more>
+      | metadata: <value>
+      |   <more>
+      | ---
+      | <body: 300 lines, 14330 bytes>
+  references/
+    string-223/
+      assets/
+        dir-164  521 bytes
+      plugin.json  198 bytes
+          | {
+          |   "name": "<string 290>",
+          |   "description": "<text 250>",
+          |   "logo": "<string 291>"
+          | }
+      dir-260/
+        dir-261/
+dir-262/
+  SKILL.md  3580 bytes
+      | ---
+      | name: dir-262
+      | description: <value>
+      | <key>: <value>
+      | ---
+      | <body: 78 lines, 3206 bytes>

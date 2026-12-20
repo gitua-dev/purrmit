@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "plugins": {
+    "also-installed@synced": [
+      {
+        "scope": "user",
+        "installPath": "{home}/.claude/plugins/synced/acme_org/also-installed",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

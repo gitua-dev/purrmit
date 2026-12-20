@@ -1,0 +1,16 @@
+purrmit · 3 extensions · 1 app
+
+▲ Nothing bad found. There is 1 thing worth a look.
+
+  ▲ github: the settings hold something that looks like a key
+    MCP server · Claude Desktop
+    This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
+    This may be fine: sometimes it is an ordinary setting, not a key.
+
+✓ Also fine: 2.
+2 packages were not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
+
+Claude Desktop · 3 extensions · ▲ worth a look: 1
+    filesystem    MCP server   Lets the agent read and change files
+  ▲ github        MCP server   the settings hold something that looks like a key
+    quick-notes   MCP server   runs /usr/local/bin/quick-notes --dir /home/username/Notes

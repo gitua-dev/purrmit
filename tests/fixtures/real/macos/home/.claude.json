@@ -1,0 +1,49 @@
+{
+  "projects": {
+    "{home}/Desktop/dir-13": {
+      "mcpServers": {
+        "server-1": {
+          "type": "http",
+          "url": "https://<host 1>/<path 1>",
+          "headers": {
+            "Authorization": "<key 11>"
+          }
+        }
+      },
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/Desktop/dir-13/dir-14": {
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    },
+    "{home}/dir-15": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "disabledMcpServers": [
+        "plugin:plugin-1:server-2",
+        "plugin:plugin-1:server-3",
+        "plugin:plugin-1:server-4",
+        "plugin:plugin-1:server-5",
+        "plugin:plugin-1:server-6",
+        "plugin:plugin-1:server-7",
+        "plugin:plugin-1:server-8",
+        "plugin:plugin-1:server-9",
+        "plugin:plugin-1:server-10",
+        "plugin:plugin-1:server-11",
+        "plugin:plugin-1:server-12"
+      ]
+    },
+    "{home}/dir-15/dir-16": {
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": []
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "brave-search-archived",
+  "name": "Brave Search (archived reference server)",
+  "match": {
+    "npm": ["@modelcontextprotocol/server-brave-search"]
+  },
+  "does": {
+    "uk": "Дає агенту шукати в інтернеті та знаходити місцеві заклади через Brave Search.",
+    "en": "Lets the agent search the internet and find local businesses through Brave Search."
+  },
+  "access": {
+    "files": { "level": "none" },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "wide",
+      "detail": { "uk": "пошук по всьому інтернету", "en": "search across the whole internet" }
+    },
+    "accounts": {
+      "level": "limited",
+      "detail": { "uk": "ключ Brave Search", "en": "a Brave Search key" }
+    }
+  },
+  "source": "https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search"
+}

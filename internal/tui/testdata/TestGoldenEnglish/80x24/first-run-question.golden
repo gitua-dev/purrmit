@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW               27 extensions · 5 apps · lookups off · checked at 14:05
+ Hi. I found 27 extensions in 5 apps. Four are worth a look.
+
+  ╭──────────────────────────────────────────────────────────────────────────╮
+  │ Check packages online?                                                   │
+  │                                                                          │
+  │ Some extensions are installed from npm or PyPI. A malicious package      │
+  │ looks just like an ordinary one: only databases of known threats tell    │
+  │ them apart.                                                              │
+  │                                                                          │
+  │ I recommend turning it on. Only the package name and version go to npm,  │
+  │ PyPI and OSV; your files and keys go nowhere.                            │
+  │                                                                          │
+  │ › Yes, check online                                                      │
+  │   No, only on this computer                                              │
+  │                                                                          │
+  │ You can change this in settings.                                         │
+  ╰──────────────────────────────────────────────────────────────────────────╯
+
+   ▲ Claude Desktop: the mode without questions is allowed
+     Claude Desktop · Claude Desktop allows the "Bypass permissions" mode. In …
+                                                                              ↓
+  ↑↓ select   Enter confirm

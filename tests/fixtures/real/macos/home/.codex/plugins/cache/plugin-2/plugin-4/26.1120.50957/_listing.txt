@@ -1,0 +1,71 @@
+.codex-plugin/
+  plugin.json  243 bytes
+      | {
+      |   "version": "26.1120.50957",
+      |   "name": "plugin-4",
+      |   "mcpServers": "./.mcp.json",
+      |   "description": "<text 137>",
+      |   "author": {
+      |     "name": "<string 190>"
+      |   },
+      |   "license": "<string 191>"
+      | }
+.mcp.json  1436 bytes
+    | {
+    |   "mcpServers": {
+    |     "server-16": {
+    |       "command": "~/.codex/plugins/cache/plugin-2/plugin-4/26.1120.50957/scripts/dir-138",
+    |       "cwd": "~/.codex/plugins/cache/plugin-2/plugin-4/26.1120.50957",
+    |       "omit_tools_from": [],
+    |       "args": [
+    |         "./server.mjs"
+    |       ],
+    |       "enabled": false,
+    |       "default_tools_approval_mode": "<string 200>",
+    |       "tools": {
+    |         "<name 2115>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2116>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2117>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2118>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2119>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2120>": {
+    |           "approval_mode": "prompt"
+    |         },
+    |         "<name 2121>": {
+    |           "approval_mode": "prompt"
+    |         }
+    |       },
+    |       "env_vars": [
+    |         "<NAME 27>",
+    |         "<NAME 28>",
+    |         "<NAME 29>",
+    |         "<NAME 30>",
+    |         "<NAME 23>",
+    |         "XDG_CACHE_HOME",
+    |         "HOME",
+    |         "USERPROFILE",
+    |         "LOCALAPPDATA",
+    |         "PATH"
+    |       ],
+    |       "startup_timeout_sec": 10,
+    |       "tool_timeout_sec": 3600,
+    |       "env": {
+    |         "<NAME 31>": "1"
+    |       }
+    |     }
+    |   }
+    | }
+scripts/
+  dir-138  958 bytes
+  dir-138.cmd  1248 bytes
+server.mjs  1000000 bytes

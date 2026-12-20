@@ -1,0 +1,30 @@
+ ◢●●◣ PURRMIT   ·1 Огляд  2 Застосунки  3 Перевірка  4 Налаштування  5 Довідка
+ ОГЛЯД › SUPERPOWERS                                                           плагін · Claude Code
+ › brainstorming            скіл        лише текст
+   writing-plans            скіл        лише текст
+   test-driven-development  скіл        лише текст
+   superpowers-chrome       MCP-сервер  запускає node ${CLAUDE_PLUGIN_ROOT}/mcp/chrome.js
+   session-start            хук         1 подія: початок сесії
+   pre-tool-use             хук         1 подія: перед кожною дією агента
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ↑↓ вибір   Enter відкрити   Esc назад

@@ -1,0 +1,15 @@
+HTTP/2 404 
+access-control-allow-origin: https://render.githubusercontent.com
+content-security-policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+cross-origin-resource-policy: cross-origin
+strict-transport-security: max-age=31536000
+vary: Authorization,Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: deny
+x-xss-protection: 1; mode=block
+date: Fri, 04 Dec 2026 17:22:53 GMT
+content-length: 14
+content-type: text/plain; charset=utf-8
+x-github-request-id:
+x-github-edge-region:
+

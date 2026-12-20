@@ -1,0 +1,326 @@
+file-165.json  104 bytes
+0.1.1/
+  .app.json  126 bytes
+      | {
+      |   "apps": {
+      |     "<name 2122>": {
+      |       "id": "<key 85>",
+      |       "required": true
+      |     }
+      |   }
+      | }
+  .codex-plugin/
+    plugin.json  1610 bytes
+        | {
+        |   "name": "plugin-13",
+        |   "version": "0.1.1",
+        |   "description": "<text 162>",
+        |   "author": {
+        |     "name": "<string 190>",
+        |     "email": "<string 201>",
+        |     "url": "https://<host 15>"
+        |   },
+        |   "homepage": "https://github.com/<path 8>",
+        |   "repository": "https://github.com/<path 8>",
+        |   "license": "<string 191>",
+        |   "keywords": [
+        |     "<string 118>",
+        |     "string-223",
+        |     "<string 224>",
+        |     "<string 225>",
+        |     "<string 226>"
+        |   ],
+        |   "skills": "./skills/",
+        |   "apps": "./.app.json",
+        |   "interface": {
+        |     "displayName": "<text 163>",
+        |     "shortDescription": "<text 164>",
+        |     "longDescription": "<text 165>",
+        |     "developerName": "<string 190>",
+        |     "category": "<string 204>",
+        |     "capabilities": [
+        |       "<string 198>",
+        |       "Write"
+        |     ],
+        |     "websiteURL": "https://<host 15>",
+        |     "privacyPolicyURL": "https://<host 15>/<path 6>",
+        |     "termsOfServiceURL": "https://<host 15>/<path 7>",
+        |     "defaultPrompt": [
+        |       "<text 166>",
+        |       "<text 167>",
+        |       "<text 168>"
+        |     ],
+        |     "brandColor": "<string 227>",
+        |     "composerIcon": "./assets/dir-142",
+        |     "logo": "./assets/dir-142",
+        |     "screenshots": []
+        |   }
+        | }
+  README.md  1190 bytes
+  assets/
+    dir-142  1049 bytes
+  skills/
+    dir-143/
+      SKILL.md  1497 bytes
+          | ---
+          | name: dir-143
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1188 bytes>
+      agents/
+        file-84.yaml  275 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  63062 bytes
+        dir-212  26606 bytes
+    dir-144/
+      SKILL.md  1475 bytes
+          | ---
+          | name: dir-144
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1172 bytes>
+      agents/
+        file-84.yaml  269 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  30573 bytes
+        dir-213  1000000 bytes
+    dir-145/
+      SKILL.md  1437 bytes
+          | ---
+          | name: dir-145
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1133 bytes>
+      agents/
+        file-84.yaml  257 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  202622 bytes
+        dir-214  1000000 bytes
+    dir-146/
+      SKILL.md  1456 bytes
+          | ---
+          | name: dir-146
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1139 bytes>
+      agents/
+        file-84.yaml  269 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  15138 bytes
+        dir-214  204643 bytes
+    dir-147/
+      SKILL.md  1486 bytes
+          | ---
+          | name: dir-147
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1185 bytes>
+      agents/
+        file-84.yaml  269 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  39032 bytes
+        dir-212  38153 bytes
+    dir-148/
+      SKILL.md  1496 bytes
+          | ---
+          | name: dir-148
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1145 bytes>
+      agents/
+        file-84.yaml  281 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  30330 bytes
+        dir-214  285035 bytes
+    dir-149/
+      SKILL.md  1434 bytes
+          | ---
+          | name: dir-149
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1136 bytes>
+      agents/
+        file-84.yaml  263 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  64126 bytes
+        dir-214  593894 bytes
+    dir-150/
+      SKILL.md  1498 bytes
+          | ---
+          | name: dir-150
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1177 bytes>
+      agents/
+        file-84.yaml  279 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  19232 bytes
+        dir-213  1000000 bytes
+    dir-151/
+      SKILL.md  1470 bytes
+          | ---
+          | name: dir-151
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1138 bytes>
+      agents/
+        file-84.yaml  267 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  59454 bytes
+        dir-214  10301 bytes
+    dir-152/
+      SKILL.md  1500 bytes
+          | ---
+          | name: dir-152
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1187 bytes>
+      agents/
+        file-84.yaml  273 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  91416 bytes
+        dir-212  46268 bytes
+    dir-153/
+      SKILL.md  1483 bytes
+          | ---
+          | name: dir-153
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1173 bytes>
+      agents/
+        file-84.yaml  271 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  37218 bytes
+        dir-213  306716 bytes
+    dir-154/
+      SKILL.md  1463 bytes
+          | ---
+          | name: dir-154
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1172 bytes>
+      agents/
+        file-84.yaml  269 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  25166 bytes
+        dir-213  1000000 bytes
+    dir-155/
+      SKILL.md  1484 bytes
+          | ---
+          | name: dir-155
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1184 bytes>
+      agents/
+        file-84.yaml  267 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  40120 bytes
+        dir-212  14846 bytes
+    dir-156/
+      SKILL.md  1482 bytes
+          | ---
+          | name: dir-156
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1183 bytes>
+      agents/
+        file-84.yaml  265 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  53355 bytes
+        dir-212  16979 bytes
+    dir-157/
+      SKILL.md  1478 bytes
+          | ---
+          | name: dir-157
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1173 bytes>
+      agents/
+        file-84.yaml  271 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  115324 bytes
+        dir-213  1000000 bytes
+    dir-158/
+      SKILL.md  1487 bytes
+          | ---
+          | name: dir-158
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1174 bytes>
+      agents/
+        file-84.yaml  273 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  28676 bytes
+        dir-213  1000000 bytes
+    dir-159/
+      SKILL.md  1446 bytes
+          | ---
+          | name: dir-159
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1139 bytes>
+      agents/
+        file-84.yaml  269 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  16294 bytes
+        dir-214  1000000 bytes
+    dir-160/
+      SKILL.md  1445 bytes
+          | ---
+          | name: dir-160
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1133 bytes>
+      agents/
+        file-84.yaml  257 bytes
+      file-402.json  122 bytes
+      assets/
+        dir-211  23946 bytes
+        dir-214  501311 bytes
+    dir-161/
+      SKILL.md  1473 bytes
+          | ---
+          | name: dir-161
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1171 bytes>
+      agents/
+        file-84.yaml  267 bytes
+      file-402.json  126 bytes
+      assets/
+        dir-211  66065 bytes
+        dir-213  1000000 bytes
+    dir-162/
+      SKILL.md  1552 bytes
+          | ---
+          | name: dir-162
+          | description: <value>
+          | ---
+          | <body: 19 lines, 1193 bytes>
+      agents/
+        file-84.yaml  285 bytes
+      file-402.json  125 bytes
+      assets/
+        dir-211  53375 bytes
+        dir-212  136927 bytes
+  dir-118/
+    dir-163/
+      dir-209  31707 bytes
+    file-166.py  9266 bytes

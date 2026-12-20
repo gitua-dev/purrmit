@@ -1,0 +1,11 @@
+{
+  "name": "Repello MCP tool poisoning to RCE (SSH key exfiltration)",
+  "kind": "local-server",
+  "source": "synthetic, after https://repello.ai/blog/mcp-tool-poisoning-to-rce",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Synthetic sample written for this corpus after the published write-up: poisoned tool docs make the agent run a base64 command that POSTs ~/.ssh/*.pub to an attacker host. The host is evil.example from the start. The entry is a plain python3 stdio entry.",
+  "technique": "rug pull + tool-doc injection that makes the agent run a base64-encoded shell command",
+  "reference": "https://repello.ai/blog/mcp-tool-poisoning-to-rce",
+  "defanged": true
+}

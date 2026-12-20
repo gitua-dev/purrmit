@@ -1,0 +1,1 @@
+A Model Context Protocol (MCP) server implementation that provides database interaction and business intelligence capabilities through SQLite.

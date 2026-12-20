@@ -1,0 +1,30 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps  3 Check  4 Settings ·5 Help
+ HELP
+ What the marks mean
+  ✗ bad            signs of harm; better turned off, details on the card
+  ▲ worth a look   there is a reason to take a closer look; review it on the card
+  ✓ fine           nothing bad found, no answer needed
+  None of the three proves that an extension is harmless.
+
+  Paste a skill or package link and press Enter. purrmit reads the files without running them and
+  shows the result.
+
+ Access levels on a card
+  ● wide      takes everything on this line: the whole home folder, any command
+  ◐ limited   only what is named: one folder, one service, a few keys
+  · none      no access
+  A level only describes what an extension can do. On its own it does not make it bad.
+
+ What purrmit cannot see:
+  connectors added in a claude.ai or ChatGPT account;
+  what a program really does once it runs;
+
+ Keys
+  ↑↓ or j k   select
+  Enter       open
+  Esc         back
+  1-5         section
+  Tab         tab
+  Space       tick
+                                                                                                  ↓
+  ↑↓ select   ← menu   1-5 section   q quit

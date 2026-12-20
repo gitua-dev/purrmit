@@ -1,0 +1,19 @@
+purrmit check · github.com/mallory/fs-fork
+
+✓ I found nothing bad. Read 2 files.
+
+  ✓ Published by   mallory · repository 2 years old
+  ✓ Version        commit 4f2a91c
+  ✓ Inside         no hidden text, no strange commands
+  · Lists          public lists cover packages only
+
+What it will be able to do if you install it
+  @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
+  Looks like an MCP server. Could not determine how to launch it: the package @modelcontextprotocol/server-filesystem on npm is built from a different repository, github.com/modelcontextprotocol/servers. Installing it by name would run code other than what was checked.
+  The author says: MCP server for filesystem access
+  This is a program: technically it can do anything you can.
+  Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.
+
+I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+
+purrmit: outcome=nothing-bad exit=0

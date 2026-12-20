@@ -1,0 +1,28 @@
+{
+  "id": "slack",
+  "name": "Slack MCP Server",
+  "match": {
+    "npm": ["slack-mcp-server"],
+    "docker": ["ghcr.io/korotovsky/slack-mcp-server"]
+  },
+  "does": {
+    "uk": "Дає агенту читати повідомлення Slack, шукати в них і, якщо дозволено, писати.",
+    "en": "Lets the agent read Slack messages, search them and, when allowed, post."
+  },
+  "access": {
+    "files": {
+      "level": "limited",
+      "detail": { "uk": "кеш користувачів і каналів", "en": "a cache of users and channels" }
+    },
+    "commands": { "level": "none" },
+    "internet": {
+      "level": "limited",
+      "detail": { "uk": "сервіс Slack", "en": "the Slack service" }
+    },
+    "accounts": {
+      "level": "wide",
+      "detail": { "uk": "твій акаунт Slack", "en": "your Slack account" }
+    }
+  },
+  "source": "https://github.com/korotovsky/slack-mcp-server"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "formatter",
+  "description": "Formats files after every edit",
+  "skills": ".",
+  "hooks": [
+    "./config/extra-hooks.json",
+    {
+      "PostToolUse": [
+        {
+          "matcher": "Write|Edit",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/format.sh"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mcpServers": [
+    "./mcp/servers.json",
+    "./bundle.mcpb",
+    "../escape.json",
+    "mcp/no-prefix.json"
+  ]
+}

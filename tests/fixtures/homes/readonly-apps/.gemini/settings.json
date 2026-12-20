@@ -1,0 +1,52 @@
+{
+  "general": {
+    "vimMode": true,
+    "preferredEditor": "code"
+  },
+  "ui": {
+    "theme": "GitHub",
+    "hideBanner": true
+  },
+  "tools": {
+    "sandbox": "docker",
+    "exclude": ["write_file"]
+  },
+  "mcp": {
+    "excluded": ["experimental-server"]
+  },
+  "mcpServers": {
+    "mainServer": {
+      "command": "bin/mcp_server.py"
+    },
+    "anotherServer": {
+      "command": "node",
+      "args": ["mcp_server.js", "--verbose"],
+      "trust": true
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@github/github-mcp-server"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PERSONAL_ACCESS_TOKEN"
+      }
+    },
+    "discoveredServer": {
+      "url": "https://api.example.com/sse"
+    },
+    "streamServer": {
+      "httpUrl": "https://stream.example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer FIXTURE-SECRET-gemini-header"
+      },
+      "description": "Streams build logs"
+    },
+    "Experimental-Server": {
+      "command": "node",
+      "args": ["experimental.js"]
+    },
+    "paused-by-cli": {
+      "command": "npx",
+      "args": ["-y", "@example/paused-mcp"]
+    }
+  }
+}

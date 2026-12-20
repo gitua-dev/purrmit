@@ -1,0 +1,9 @@
+{
+  "enabledPlugins": {
+    "deploy-tools@acme-tools": true,
+    "formatter@acme-tools": false,
+    "sleeper@acme-tools": false,
+    "ghost@acme-tools": true,
+    "broken@acme-tools": true
+  }
+}

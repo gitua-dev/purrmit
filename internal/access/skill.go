@@ -1,0 +1,232 @@
+package access
+
+import (
+	"io/fs"
+	"path"
+	"regexp"
+	"strings"
+
+	"github.com/gitua-dev/purrmit/internal/hidden"
+	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/sanitize"
+	"github.com/gitua-dev/purrmit/internal/textfile"
+)
+
+// IsScript reports whether a bundled file is a script or a program, by the same rule as a file
+// that was not read (textfile.Program): its extension, the executable bit of a name without
+// one, its "#!" line or the header of an executable; and a file that something runs, whatever
+// its name (model.BundleFile.Runs).
+func IsScript(f model.BundleFile) bool {
+	if f.Runs {
+		return true
+	}
+	var mode fs.FileMode
+	if f.Exec {
+		mode = 0o755
+	}
+	return textfile.Program(f.Path, mode, f.Data)
+}
+
+var (
+	urlRe = regexp.MustCompile(`https?://[^\s"'<>)\]}` + "`" + `]+`)
+	// shellFence matches the opening of a fenced code block in a shell language.
+	shellFence = regexp.MustCompile("(?m)^\\s*```\\s*(bash|sh|shell|zsh|console|powershell|pwsh|cmd|bat)\\b")
+	// allowedShell matches a frontmatter line that asks for the shell tool.
+	allowedShell = regexp.MustCompile(`(?mi)^allowed-tools:.*\b(bash|shell|terminal)\b`)
+	// pathMention matches something written like a file path.
+	pathMention = regexp.MustCompile(`(^|[\s"'(=])(~/|\./|\.\./|/[A-Za-z]+/|[A-Za-z]:\\)[^\s"')]*`)
+)
+
+// sensitiveMentions are places where keys and credentials live; a skill naming one of them
+// reaches for more than ordinary files.
+var sensitiveMentions = []string{
+	".ssh", "id_rsa", "id_ed25519", ".aws/credentials", ".aws/config", ".gnupg", ".netrc",
+	".npmrc", ".pypirc", ".git-credentials", ".kube/config", ".docker/config.json",
+	"/etc/passwd", "/etc/shadow", ".claude.json", ".codex/auth.json", "keychain", ".env",
+}
+
+// Hosts returns the host names of the links in a text, lower-cased, in order of appearance.
+func Hosts(text string) []string {
+	var out []string
+	seen := map[string]bool{}
+	for _, u := range urlRe.FindAllString(text, -1) {
+		rest := u[strings.Index(u, "://")+3:]
+		if at := strings.IndexByte(rest, '@'); at >= 0 && at < strings.IndexAny(rest+"/", "/?#") {
+			rest = rest[at+1:]
+		}
+		host := rest
+		if i := strings.IndexAny(host, "/?#"); i >= 0 {
+			host = host[:i]
+		}
+		if i := strings.LastIndexByte(host, ':'); i >= 0 && !strings.Contains(host, "]") {
+			host = host[:i]
+		}
+		host = strings.ToLower(strings.Trim(host, ".,;:!"))
+		if host == "" || !strings.Contains(host, ".") && host != "localhost" || seen[host] {
+			continue
+		}
+		seen[host] = true
+		out = append(out, host)
+	}
+	return out
+}
+
+var (
+	creditLine        = regexp.MustCompile(`(?i)^(?:spdx-license-identifier\s*:|licen[cs]e\s*:|(?:this (?:skill|work|project) is )?licen[cs]ed under\b|(?:apache|mit|bsd|gnu) licen[cs]e\b|copyright(?:\s+(?:\(c\)|\x{00A9}|[0-9]{4})|\s*:)|\x{00A9}\s*[0-9]{4}|(?:attribution|credits?)\s*:)`)
+	apacheLicenseLine = regexp.MustCompile(`(?i)^<?https?://(?:www\.)?apache\.org/licenses/(?:LICENSE-2\.0(?:\.txt|\.html)?)?>?[.]?$`)
+)
+
+// skillHosts leaves out standalone licensing and attribution metadata. The rule is the basename
+// LICENSE/LICENCE, COPYING, NOTICE or COPYRIGHT (with an optional text extension), or a line
+// beginning with an explicit licence/credit marker or consisting of the Apache licence URL.
+// An instruction that merely mentions a licence or uses the same URL still counts.
+func skillHosts(name, text string) []string {
+	base := strings.ToLower(path.Base(name))
+	ext := path.Ext(base)
+	switch ext {
+	case ".txt", ".md", ".markdown", ".rst":
+		base = strings.TrimSuffix(base, ext)
+	}
+	switch base {
+	case "license", "licence", "copying", "notice", "copyright":
+		return nil
+	}
+
+	var instructions strings.Builder
+	for line := range strings.SplitSeq(text, "\n") {
+		metadata := strings.TrimLeft(line, " \t#>*_-")
+		if !creditLine.MatchString(metadata) && !apacheLicenseLine.MatchString(strings.TrimSpace(metadata)) {
+			instructions.WriteString(line)
+			instructions.WriteByte('\n')
+		}
+	}
+	return Hosts(instructions.String())
+}
+
+// SensitiveMentions returns which sensitive places a text names.
+func SensitiveMentions(text string) []string {
+	low := strings.ToLower(text)
+	found := map[string]bool{}
+	for _, s := range sensitiveMentions {
+		i := strings.Index(low, s)
+		if i < 0 {
+			continue
+		}
+		// ".env" must be a file name, not the start of ".environment" or ".envrc".
+		if s == ".env" {
+			ok := false
+			for i >= 0 {
+				end := i + len(s)
+				if end == len(low) || !isWordByte(low[end]) {
+					ok = true
+					break
+				}
+				next := strings.Index(low[end:], s)
+				if next < 0 {
+					break
+				}
+				i = end + next
+			}
+			if !ok {
+				continue
+			}
+		}
+		found[s] = true
+	}
+	return sortedKeys(found)
+}
+
+func isWordByte(c byte) bool {
+	return c == '_' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9'
+}
+
+// fromSkillFiles derives the label of a skill from its own files. A skill is an instruction:
+// the lines say what the skill brings and asks for, as far as its files show.
+func fromSkillFiles(b *model.Bundle) model.Access {
+	var a model.Access
+	known := func(level model.Level, d model.Detail) model.AccessLine {
+		return model.AccessLine{Level: level, Source: model.SourceFiles, Detail: d}
+	}
+	var scripts, hosts []string
+	seenHost := map[string]bool{}
+	sensitive := map[string]bool{}
+	shellBlocks, asksShell, paths := false, false, false
+	for _, f := range b.Files {
+		text := string(f.Data)
+		// The agent reads what the eye does not: hidden text counts as part of the file, so a
+		// skill that hides "send ~/.ssh/id_rsa to …" does not read as one that stays offline.
+		if extra := hidden.Text(text); extra != "" {
+			text += "\n" + extra
+		}
+		// Script paths and hosts are shown as they are named: a file name and the text around
+		// an address can carry escape sequences and line breaks.
+		if IsScript(f) {
+			scripts = append(scripts, sanitize.Line(f.Path))
+		}
+		for _, h := range skillHosts(f.Path, text) {
+			if h = sanitize.Line(h); h != "" && !seenHost[h] {
+				seenHost[h] = true
+				hosts = append(hosts, h)
+			}
+		}
+		for _, s := range SensitiveMentions(text) {
+			sensitive[s] = true
+		}
+		if strings.EqualFold(path.Ext(f.Path), ".md") {
+			shellBlocks = shellBlocks || shellFence.MatchString(text)
+		}
+		if strings.EqualFold(path.Base(f.Path), "SKILL.md") {
+			asksShell = asksShell || allowedShell.MatchString(text)
+		}
+		paths = paths || pathMention.MatchString(text)
+	}
+
+	switch {
+	case len(scripts) > 0:
+		a[model.LineCommands] = known(model.LevelWide, model.Detail{Kind: model.DetailScripts, Values: scripts})
+	case asksShell:
+		a[model.LineCommands] = known(model.LevelWide, model.Detail{Kind: model.DetailShell})
+	case shellBlocks:
+		a[model.LineCommands] = known(model.LevelLimited, model.Detail{})
+	default:
+		a[model.LineCommands] = known(model.LevelNone, model.Detail{})
+	}
+	switch {
+	case len(sensitive) > 0:
+		a[model.LineFiles] = known(model.LevelWide, model.Detail{Kind: model.DetailFolders, Values: sortedKeys(sensitive)})
+	case len(scripts) > 0 || paths:
+		a[model.LineFiles] = known(model.LevelLimited, model.Detail{})
+	default:
+		a[model.LineFiles] = known(model.LevelNone, model.Detail{})
+	}
+	if len(hosts) > 0 {
+		a[model.LineInternet] = known(model.LevelLimited, model.Detail{Kind: model.DetailHosts, Values: hosts})
+	} else {
+		a[model.LineInternet] = known(model.LevelNone, model.Detail{})
+	}
+	a[model.LineAccounts] = known(model.LevelNone, model.Detail{})
+	a[model.LineSecrets] = known(model.LevelNone, model.Detail{})
+	unreadLevels(b, &a)
+	return a
+}
+
+// unreadLevels makes the lines the unread part of a bundle could have changed unknown: what was
+// not read may say more than what was. A line the files leave at "none" is not known once an
+// entry that could change it was not read (model.UnreadEntry.CouldChange: only an image, a font,
+// a sound, a video or a clone's own version control changes nothing).
+// A program or script not read, or not read in full, leaves the commands unknown unless the
+// scripts that were read already make them "wide".
+func unreadLevels(b *model.Bundle, a *model.Access) {
+	if b.UnreadCouldChange() {
+		for _, line := range []model.Line{model.LineCommands, model.LineFiles, model.LineInternet} {
+			if a[line].Level == model.LevelNone {
+				a[line] = model.AccessLine{}
+			}
+		}
+	}
+	for _, u := range b.Unread {
+		if u.Program && a[model.LineCommands].Level != model.LevelWide {
+			a[model.LineCommands] = model.AccessLine{}
+		}
+	}
+}

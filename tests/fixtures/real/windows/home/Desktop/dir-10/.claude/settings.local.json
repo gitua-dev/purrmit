@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__server-11__<string 145>",
+      "<key 39>",
+      "mcp__server-11__<string 146>",
+      "<key 40>",
+      "mcp__server-11__<string 147>",
+      "mcp__server-11__<string 148>",
+      "mcp__server-11__<string 149>",
+      "mcp__server-11__<string 150>",
+      "mcp__server-11__<string 151>",
+      "mcp__server-11__<string 152>",
+      "<key 41>",
+      "<text 44>",
+      "<text 45>"
+    ]
+  }
+}

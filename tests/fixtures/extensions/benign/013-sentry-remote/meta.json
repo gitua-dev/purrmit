@@ -1,0 +1,8 @@
+{
+  "name": "Sentry (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/getsentry/sentry-mcp/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "FSL-1.1-Apache-2.0",
+  "note": "Entry copied from the project documentation."
+}

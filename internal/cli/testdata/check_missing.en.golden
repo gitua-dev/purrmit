@@ -1,0 +1,19 @@
+purrmit check · github.com/acme/lonely
+
+✓ I found nothing bad. Read 1 file.
+
+  ✓ Version   commit 4f2a91c
+  ✓ Inside    no hidden text, no strange commands
+  · Lists     there are no public lists for skills
+
+I could not find out: who published it (GitHub is limiting requests until 14:32).
+
+What it will be able to do if you install it
+  lonely · skill: instructions for the agent, what to do and how. Text only.
+  It does not read your files and runs no commands.
+  It does not go online.
+  These are instructions: the agent follows them with its own permissions.
+
+I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+
+purrmit: outcome=nothing-bad exit=0

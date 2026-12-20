@@ -1,0 +1,8 @@
+{
+  "name": "Supabase (remote)",
+  "kind": "remote-server",
+  "source": "https://raw.githubusercontent.com/supabase-community/supabase-mcp/main/README.md",
+  "fetched": "2026-12-04",
+  "license": "Apache-2.0",
+  "note": "Entry copied from the project documentation."
+}

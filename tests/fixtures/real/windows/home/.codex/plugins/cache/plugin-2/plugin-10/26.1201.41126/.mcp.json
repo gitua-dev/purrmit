@@ -1,0 +1,62 @@
+{
+  "mcpServers": {
+    "server-16": {
+      "command": "cmd.exe",
+      "cwd": "~/.codex/plugins/cache/plugin-2/plugin-10/26.1201.41126",
+      "omit_tools_from": [],
+      "args": [
+        "/d",
+        "/s",
+        "/c",
+        "call",
+        "./scripts/file-135.cmd",
+        "./server.mjs"
+      ],
+      "enabled": false,
+      "default_tools_approval_mode": "<string 210>",
+      "tools": {
+        "<name 2076>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2077>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2078>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2079>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2080>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2081>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2082>": {
+          "approval_mode": "prompt"
+        },
+        "<name 2083>": {
+          "approval_mode": "prompt"
+        }
+      },
+      "env_vars": [
+        "<NAME 24>",
+        "<NAME 25>",
+        "<NAME 26>",
+        "<NAME 27>",
+        "<NAME 19>",
+        "XDG_CACHE_HOME",
+        "HOME",
+        "USERPROFILE",
+        "LOCALAPPDATA",
+        "PATH"
+      ],
+      "startup_timeout_sec": 10,
+      "tool_timeout_sec": 3600,
+      "env": {
+        "<NAME 28>": "1"
+      }
+    }
+  }
+}
