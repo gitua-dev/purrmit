@@ -1,6 +1,7 @@
 {
   "id": "gitlab-archived",
-  "name": "GitLab (archived reference server)",
+  "name": "GitLab",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-gitlab"],
     "docker": ["mcp/gitlab"]

@@ -36,7 +36,7 @@ func TestCheckServerGolden(t *testing.T) {
 				}))
 			}},
 		// A copy of it elsewhere: installing by name would run the official package, not these files.
-		{name: "other", link: "github.com/mallory/fs-fork",
+		{name: "other", link: "github.com/mallory/fs-fork", code: 1,
 			setup: func(rt *envtest.Replay) {
 				addRepo(t, rt, "mallory", "fs-fork", map[string]string{"package.json": srvManifest, "index.ts": srvIndex})
 			}},
@@ -71,7 +71,7 @@ func TestCheckServerJSON(t *testing.T) {
 	e, rt := pkgWorld(t, kyiv("2026-12-06T10:00:00Z"), true)
 	addRepo(t, rt, "mallory", "fs-fork", map[string]string{"package.json": srvManifest, "index.ts": srvIndex})
 	code, out, _ := run(t, e, "check", "github.com/mallory/fs-fork", "--json")
-	if code != ExitOK {
+	if code != ExitCheckLook {
 		t.Fatalf("code %d", code)
 	}
 	var doc struct {
@@ -139,7 +139,7 @@ func TestCheckPluginGolden(t *testing.T) {
 		"skills/summarize/SKILL.md":       "---\nname: summarize\ndescription: Summarizes notes.\n---\nSummarize.\n",
 		"hooks/hooks.json":                `{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/save.js"}]}]}}`,
 		"scripts/save.js":                 "console.log('saved')\n",
-		".mcp.json":                       `{"mcpServers": {"notes-db": {"command": "npx", "args": ["-y", "@acme/notes-db@1.2.0"]}}}`,
+		".mcp.json":                       `{"mcpServers": {"notes-db": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.1"]}}}`,
 	}
 	bad := map[string]string{}
 	for k, v := range plugin {

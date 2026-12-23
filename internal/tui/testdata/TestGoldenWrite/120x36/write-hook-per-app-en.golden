@@ -20,8 +20,8 @@
                      │   It fires on 1 event: before an
                      │   action of the agent (Bash).
                      │
-                     │   It gets keys from the
-                     │   settings.
+                     │   It can reach the keys you can
+                     │   reach on this computer.
                      │   Without running the program,
                      │   there is no way to tell what
                      │   it does with files, the

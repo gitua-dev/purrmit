@@ -33,7 +33,7 @@ type GroupState struct {
 func viewPath(e *env.Env) string { return filepath.Join(e.StateDir(), "view.json") }
 
 // HomeGroups are the keys of Overview's groups.
-var HomeGroups = []string{"home/bad", "home/look", "home/fine", "home/apps"}
+var HomeGroups = []string{"home/bad", "home/look", "home/fine", "home/off", "home/apps"}
 
 // GroupKinds are the identifiers of the groups of an app's page: "app/<app id>/<kind>".
 var GroupKinds = []string{"skills", "hooks", "servers", "plugins", "allow-rules", "settings"}

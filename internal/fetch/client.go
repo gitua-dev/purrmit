@@ -123,6 +123,9 @@ func checkRedirect(req *http.Request, via []*http.Request) error {
 	return nil
 }
 
+// LookupsOn reports whether the user agreed to lookups about things purrmit found by itself.
+func (c *Client) LookupsOn() bool { return c.lookups }
+
 // class tells the consent rule what a request is.
 type class int
 

@@ -12,6 +12,7 @@ var (
 	badCount    = regexp.MustCompile(`Є погане: (\d+)`)
 	lookCount   = regexp.MustCompile(`(?:ще|Є) (\d+) реч`)
 	restCount   = regexp.MustCompile(`Решта (\d+) у порядку`)
+	offCount    = regexp.MustCompile(`вимкнено (\d+)`)
 )
 
 func atoi(t *testing.T, re *regexp.Regexp, s string) int {
@@ -36,7 +37,7 @@ func TestHomeNumbersAddUp(t *testing.T) {
 	m := start(t, in, 134, 40)
 	f := plain(m)
 	header := atoi(t, headerCount, f)
-	sum := atoi(t, badCount, f) + atoi(t, lookCount, f) + atoi(t, restCount, f)
+	sum := atoi(t, badCount, f) + atoi(t, lookCount, f) + atoi(t, restCount, f) + atoi(t, offCount, f)
 	const switches = 1 // Claude Desktop: дозволено режим без запитань
 	if header == 0 || header+switches != sum {
 		t.Fatalf("the header says %d (plus one switch), the verdict line and the rest add up to %d:\n%s", header, sum, f)

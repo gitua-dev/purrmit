@@ -402,6 +402,10 @@ type Bundle struct {
 	// unread entry: what its code does is not told, and these files are no part of what the
 	// extension is (its identity, its count of files read, its scripts).
 	Dependencies []BundleFile
+	// CutViews are the paths of the files whose byte view did not fit the bounds of the views
+	// (textfile.MaxViewBytes): the command rules did not look at their bytes, so the reading is
+	// cut (Truncated) there.
+	CutViews []string
 }
 
 // BehindUnfollowed reports a path that is an unfollowed entry or lies under one: a file the

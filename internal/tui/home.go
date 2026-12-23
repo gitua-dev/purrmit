@@ -15,7 +15,7 @@ import (
 
 // Home, the section "1 Огляд":
 // one verdict line for the whole computer and "Решта N у
-// порядку", then groups that open and close: what is bad, what is worth a look, what is fine,
+// порядку", then groups that open and close: what is bad, what is worth a look, what is fine, what is off,
 // the apps with their own verdict; and a call to the check of a link. In the wide layout a pane
 // next to the list previews the selected entry. Everything is worded from the judged scan at
 // every draw, so an answer shows at once.
@@ -62,7 +62,7 @@ const (
 	entSkill
 )
 
-// homeEntry is one selectable entry of home: a group header, or a thing, a fine thing or an app
+// homeEntry is one selectable entry of home: a group header, or a thing, a thing that is fine or off, or an app
 // of an open group.
 type homeEntry struct {
 	kind int
@@ -101,8 +101,8 @@ func (h *home) groups(m *Model) []homeGroup {
 		}
 	}
 	// One group per thing: while it is in "Нове, перевірене" it is not listed again under
-	// "У порядку"; the verdict line still counts it as fine.
-	fine, fineCount := fineThings(m.inv.Apps), sum.Fine
+	// "У порядку" or "Вимкнено"; the verdict line still counts it as fine.
+	fine, off, fineCount := verdict.FineThings(m.inv.Apps), verdict.OffThings(m.inv.Apps), sum.Fine
 	if len(checked) > 0 {
 		shown := map[verdict.Ref]bool{}
 		for _, it := range checked {
@@ -110,17 +110,24 @@ func (h *home) groups(m *Model) []homeGroup {
 				shown[r] = true
 			}
 		}
-		fine = slices.DeleteFunc(fine, func(th verdict.Thing) bool {
+		listed := func(th verdict.Thing) bool {
 			return slices.ContainsFunc(th.Refs, func(r verdict.Ref) bool { return shown[r] })
-		})
+		}
+		fine, off = slices.DeleteFunc(fine, listed), slices.DeleteFunc(off, listed)
 		fineCount = len(fine)
+	}
+	var offBad []verdict.Item
+	for _, th := range off {
+		if th.OffBad {
+			offBad = append(offBad, verdict.Item{Refs: th.Refs})
+		}
 	}
 	var out []homeGroup
 	add := func(key string, v model.Verdict, title string, count int, def bool, g homeGroup, flagged []verdict.Item) {
 		if count == 0 && len(g.items)+len(g.fine)+len(g.apps) == 0 {
 			return
 		}
-		g.head = groupHead{key: key, v: v, title: title, count: count}
+		g.head = groupHead{key: key, v: v, off: key == groupOff, title: title, count: count}
 		keys := func() []string { return m.itemKeys(flagged) }
 		g.head.open = m.groupOpen(key, def, keys)
 		// For a close; computed only then.
@@ -135,6 +142,9 @@ func (h *home) groups(m *Model) []homeGroup {
 		homeGroup{about: i18n.GroupAboutChecked, items: checked}, nil)
 	add(groupFine, model.VerdictOK, present.CardVerdict(loc, model.VerdictOK), fineCount, false,
 		homeGroup{about: i18n.GroupAboutFine, fine: fine}, nil)
+	// Open by default when something bad is in it: the line above sends the user to its card.
+	add(groupOff, model.VerdictNone, loc.T(i18n.StatusOff), len(off), len(offBad) > 0,
+		homeGroup{about: i18n.GroupAboutOff, fine: off}, offBad)
 	add(groupApps, model.VerdictNone, loc.T(i18n.HomeApps), len(h.apps), true,
 		homeGroup{about: i18n.GroupAboutApps, apps: h.apps}, nil)
 	if m.skillOffer() {
@@ -266,7 +276,13 @@ func (h *home) render(m *Model) page {
 	sum := verdict.Machine(m.inv.Apps)
 	sum.Pending = m.lookupPhase == lookupsRunning
 	sum.Incomplete = m.lookupPhase == lookupsIncomplete
-	pg.add(th.mark(sum.Verdict) + " " + th.paint(stBold, present.HomeLine(loc, sum)))
+	for i, l := range wrap(present.HomeLine(loc, sum), cw-th.markWidth()-1) {
+		lead := th.mark(sum.Verdict) + " "
+		if i > 0 {
+			lead = strings.Repeat(" ", th.markWidth()+1)
+		}
+		pg.add(lead + th.paint(stBold, l))
+	}
 	if sum.Verdict == model.VerdictOK && !sum.Pending && !sum.Incomplete {
 		if last := present.HomeLast(loc, sum, m.in.Env.Now()); last != "" {
 			pg.add(strings.Repeat(" ", th.markWidth()+1) + th.paint(stDim, last))
@@ -274,14 +290,15 @@ func (h *home) render(m *Model) page {
 	} else if rest := present.HomeRest(loc, sum); rest != "" {
 		pg.add(th.mark(model.VerdictOK) + " " + th.paint(stDim, rest))
 	}
+	if line := present.OffBadLine(loc, m.inv.Apps); line != "" {
+		pg.add(wrap(line, cw)...)
+	}
 	for _, note := range m.in.Notes {
 		pg.add(th.paint(stDim, note(loc)))
 	}
-	if m.lookupsOff() {
-		if line := present.LookupsOffLine(loc, present.AppPackages(m.inv.Apps), i18n.LookupsOffWhereTUI); line != "" {
-			for _, l := range wrap(line, cw) {
-				pg.add(th.paint(stDim, l))
-			}
+	for _, line := range present.NotAskedLines(loc, m.inv.Apps, m.online(), i18n.LookupsOffWhereTUI) {
+		for _, l := range wrap(line, cw) {
+			pg.add(th.paint(stDim, l))
 		}
 	}
 	pg.add("")
@@ -406,8 +423,8 @@ func (h *home) preview(m *Model, groups []homeGroup, w int) []string {
 	return nil
 }
 
-// itemPreview is the pane of an item: name, kind and apps, the badge, the
-// sentences of its first reason (or why it is fine), the trail, and how to act on it.
+// itemPreview is the pane of an item: name, kind and apps, the badge and the sentences under it
+// (the ones of its card), the trail, and how to act on it.
 func (m *Model) itemPreview(it verdict.Item, w int) []string {
 	loc, th := m.loc, m.th
 	if it.Problem != nil {
@@ -418,31 +435,27 @@ func (m *Model) itemPreview(it verdict.Item, w int) []string {
 		return append(out, wrap(th.paint(stDim, m.in.Env.ShowPath(it.Problem.File)), w)...)
 	}
 	ref := it.Refs[0]
-	app := &m.inv.Apps[ref.App]
-	ext := &app.Extensions[ref.Ext]
-	var names []string
-	for _, r := range it.Refs {
-		if n := m.inv.Apps[r.App].Spec.Name; !slices.Contains(names, n) {
-			names = append(names, n)
-		}
-	}
+	ext := &m.inv.Apps[ref.App].Extensions[ref.Ext]
+	refs := m.thingRefs(ref)
+	app, judged := m.shown(ref)
+	status := present.StatusOf(judged.Judgement)
 	out := []string{
 		th.paint(stBold, th.truncate(present.Name(loc, ext), w)),
-		th.paint(stDim, th.truncate(present.Kind(loc, ext.Kind)+present.Sep+m.withTwin(ref.App, ref.Ext, strings.Join(names, ", ")), w)),
-		"", th.badge(loc, it.Verdict), "",
+		th.paint(stDim, th.truncate(m.kindLine(ext, m.withTwin(ref.App, ref.Ext, strings.Join(m.refNames(refs), ", "))), w)),
+		"", th.statusBadge(loc, status), "",
 	}
-	if it.Verdict <= model.VerdictOK {
-		out = append(out, wrap(present.FineWhy(loc, ext), w)...)
+	steps := m.reasonTrail(app, judged, refs)
+	for _, l := range present.VerdictLines(loc, app, judged, m.in.Env.Now(), !saysNext(steps)) {
+		for _, s := range wrap(l.Text, w) {
+			if l.Quiet {
+				s = th.paint(stDim, s)
+			}
+			out = append(out, s)
+		}
 	}
-	if len(it.Reasons) > 0 {
-		for _, l := range present.Reason(loc, it.Reasons[0], app.Spec.Name, m.in.Env.Now()).Lines {
-			out = append(out, wrap(l, w)...)
-		}
-		rec, files := m.reasonRecord(app, ext, it.Refs, it.Reasons[0])
-		if steps := present.Trail(loc, m.in.Env, rec, files, it.Reasons[0], it.Verdict); steps != nil {
-			out = append(out, "")
-			out = append(out, m.drawTrail(steps, it.Verdict, w, 2)...)
-		}
+	if steps != nil {
+		out = append(out, "")
+		out = append(out, m.drawTrail(steps, status.Verdict, w, 2)...)
 	}
 	return append(out, "", th.paint(stKey, keyEnter)+" "+th.paint(stDim, loc.T(i18n.PaneOpenCard)))
 }
@@ -460,11 +473,7 @@ func (m *Model) appPreview(app, w int) []string {
 // an app purrmit only reads.
 func appRow(m *Model, app *clients.AppResult) row {
 	loc := m.loc
-	count := loc.T(i18n.HomeNoExtensions)
-	if n := present.TopLevelCount(app); n > 0 {
-		count = present.Extensions(loc, n)
-	}
-	r := row{name: app.Spec.Name, kind: count}
+	r := row{name: app.Spec.Name, kind: present.AppRowCount(loc, app)}
 	if text, v, ok := present.AppVerdict(loc, app); ok {
 		r.text = present.Mark(v, m.th.ascii) + " " + text
 		st := verdictStyle(v)

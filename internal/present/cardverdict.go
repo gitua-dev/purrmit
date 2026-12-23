@@ -24,8 +24,9 @@ func CardVerdict(loc i18n.Loc, v model.Verdict) string {
 	return loc.T(i18n.CardVerdictOK)
 }
 
-// FineWhy says nothing bad was found and never says "safe". For a server in the
-// built-in reference, it says that the server is known and whether its version is pinned.
+// FineWhy says nothing bad was found and never says "safe". For a server in the built-in
+// reference, it says under which name it is listed, whether its version is pinned and whether it
+// is still maintained.
 func FineWhy(loc i18n.Loc, ext *model.Extension) string {
 	s := loc.T(i18n.CardNothingBad)
 	entry := knowledge.Lookup(ext)
@@ -36,7 +37,11 @@ func FineWhy(loc i18n.Loc, ext *model.Extension) string {
 	if ext.Launch != nil && launch.Parse(ext.Launch).Pinned {
 		msg = i18n.CardKnownServerPinned
 	}
-	return s + " " + loc.T(msg, i18n.Args{"name": entry.Name})
+	s += " " + loc.T(msg, i18n.Args{"name": entry.Name})
+	if entry.Archived {
+		s += " " + loc.T(i18n.CardArchived)
+	}
+	return s
 }
 
 // Confirmed says when the user answered "Знаю, це моє" ("Ти підтвердив 4 грудня.").

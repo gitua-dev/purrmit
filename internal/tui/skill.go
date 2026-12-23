@@ -598,7 +598,11 @@ func (s *skillScreen) next(m *Model) tea.Cmd {
 			case err != nil:
 				s.fail(job.app, job.op, err)
 			case !job.half:
-				s.ok(job.app, restartOf(plan))
+				r := restartOf(plan)
+				if job.op == skillOpRemove {
+					r = r.stopping()
+				}
+				s.ok(job.app, r)
 			}
 			m.then = s.next(m)
 		})

@@ -53,7 +53,7 @@ func TestCheckANulByteIsNotInert(t *testing.T) {
 		"tools/setup": "# setup\x00\n" + setupScript,
 	})
 	notNothing(t, "a script with a NUL byte", code, out)
-	if strings.Contains(out, "runs no commands") || doc.Extension.Access["commands"].Level == "none" {
+	if strings.Contains(out, "I found no scripts, commands or links in it.") || doc.Extension.Access["commands"].Level == "none" {
 		t.Errorf("a script with a NUL byte runs no commands:\n%s", out)
 	}
 	code, out, _ = checkFolder(t, "nul-instructions", map[string]string{
@@ -72,12 +72,12 @@ func TestCheckANulByteIsNotInert(t *testing.T) {
 	for _, name := range []string{"cache/x.pyc", "lib/x.wasm", "build/addon.node", "tool.phar", "run.vbs", "app.hta"} {
 		code, out, doc := checkFolder(t, "compiled", map[string]string{"SKILL.md": unreadSkillText, name: "\x00\x01\x02compiled"})
 		notNothing(t, name, code, out)
-		if !strings.Contains(out, "Scripts or programs I did not read: "+name+".") || doc.Extension.Access["commands"].Level != "unknown" {
+		if !strings.Contains(out, name+" is a program, not text. I searched it only for commands; what it does is unknown.") || doc.Extension.Access["commands"].Level != "unknown" {
 			t.Errorf("%s: not a program not read:\n%s", name, out)
 		}
 	}
 	code, out, _ = checkFolder(t, "media", map[string]string{"SKILL.md": unreadSkillText, "assets/logo.png": tinyPNG})
-	if code != ExitOK || !strings.Contains(out, "runs no commands") || !strings.Contains(out, "no hidden text, no strange commands\n") {
+	if code != ExitOK || !strings.Contains(out, "I found no scripts, commands or links in it.") || !strings.Contains(out, "no hidden text, no strange commands\n") {
 		t.Errorf("an image: exit %d\n%s", code, out)
 	}
 	// A font is data by its signature: nothing a skill runs.
@@ -151,7 +151,7 @@ func TestCheckVersionControlIsNotSilent(t *testing.T) {
 		".git/refs/heads/main": "0123456789abcdef0123456789abcdef01234567\n",
 	}
 	code, out, _ = checkFolder(t, "clone", clone)
-	if code != ExitOK || strings.Contains(out, "Not read") || !strings.Contains(out, "runs no commands") ||
+	if code != ExitOK || strings.Contains(out, "Not read") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
 		!strings.Contains(out, "no hidden text, no strange commands\n") {
 		t.Errorf("a clone: exit %d\n%s", code, out)
 	}
@@ -166,8 +166,8 @@ func TestCheckACutReadingIsNeverComplete(t *testing.T) {
 		"SKILL.md": unreadSkillText, "reference.md": strings.Repeat("A long note.\n", 97_000) + payload,
 	})
 	notNothing(t, "a note past the size limit", code, out)
-	if !strings.Contains(out, "I stopped reading at a limit: reference.md.") || strings.Contains(out, "no hidden text, no strange commands\n") ||
-		!strings.Contains(out, "Reached the read limit. Not read: 1 file (reference.md).") {
+	if !strings.Contains(out, "reference.md is too large, I read only the beginning.") || strings.Contains(out, "no hidden text, no strange commands\n") ||
+		!strings.Contains(out, "Read only in part: reference.md.") {
 		t.Errorf("a note past the size limit:\n%s", out)
 	}
 	// Past the number of files a check reads, the script that follows is not read.
@@ -177,7 +177,7 @@ func TestCheckACutReadingIsNeverComplete(t *testing.T) {
 	}
 	code, out, _ = checkFolder(t, "many", many)
 	notNothing(t, "files past the count limit", code, out)
-	if !strings.Contains(out, "I stopped reading at a limit") {
+	if !strings.Contains(out, "Too many files, I stopped at notes/n") {
 		t.Errorf("files past the count limit:\n%s", out)
 	}
 

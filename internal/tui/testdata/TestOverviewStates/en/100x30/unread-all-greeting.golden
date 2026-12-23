@@ -1,0 +1,30 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW                               extensions unknown · 5 apps · lookups on · checked at 14:05
+ Hi. I found 5 apps but could not read the settings of Antigravity, Gemini CLI,
+ OpenCode, Cursor, Devin Desktop.
+
+ ▲ Not everything could be read, so the list is incomplete. Nothing bad in what was read.
+
+   [-] ▲ WORTH A LOOK                                                                             5
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+ › ▲ Antigravity: settings could not be read
+     Antigravity · ~/.gemini/config/mcp_config.json
+   ▲ Gemini CLI: settings could not be read
+     Gemini CLI · ~/.gemini/settings.json
+   ▲ OpenCode: settings could not be read
+     OpenCode · ~/.config/opencode/opencode.json
+   ▲ Cursor: settings could not be read
+     Cursor · ~/.cursor/mcp.json
+   ▲ Devin Desktop: settings could not be read
+     Devin Desktop · ~/.config/devin/mcp_config.json
+
+   [-] YOUR APPS                                                                                  5
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+   Antigravity    extensions unknown  ▲ worth a look: 1                                   view only
+   Gemini CLI     extensions unknown  ▲ worth a look: 1                                   view only
+   OpenCode       extensions unknown  ▲ worth a look: 1                                   view only
+   Cursor         extensions unknown  ▲ worth a look: 1                                   view only
+   Devin Desktop  extensions unknown  ▲ worth a look: 1                                   view only
+
+                                                                                                  ↓
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

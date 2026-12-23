@@ -32,6 +32,9 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 	for k, v := range f.Params {
 		args[k] = v
 	}
+	if t, ok := unreadFinding(loc, f, args); ok {
+		return t
+	}
 	var t FindingText
 	pick := func(withEvidence, plain *i18n.Msg) *i18n.Msg {
 		if f.Evidence == "" {
@@ -60,6 +63,9 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 			t.MayBeFine = loc.T(i18n.FineEncodedCommand)
 		} else {
 			t.Why = loc.T(i18n.WhyEncodedCommand)
+			if f.Params[checks.ParamFile] != "" && f.Evidence == "" {
+				t.Why = loc.T(i18n.WhyEncodedFile)
+			}
 		}
 	case checks.LaunchRemoteShell:
 		t.Text, t.Why, t.Short = loc.T(i18n.FindRemoteShell, args), loc.T(i18n.WhyRemoteShell), loc.T(i18n.ShortRemoteShell)
@@ -140,10 +146,7 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 	case checks.HiddenName:
 		t.Text, t.Short = loc.T(i18n.FindHiddenName, args), loc.T(i18n.ShortHiddenName)
 	case checks.ReadCut:
-		t.Text, t.Short = loc.T(i18n.FindReadCut, args), loc.T(i18n.ShortReadCut)
-		if f.Params[checks.ParamFile] == "" {
-			t.Text = loc.T(i18n.FindReadCutNoFile)
-		}
+		t.Text, t.Short = loc.T(i18n.FindReadCutNoFile), loc.T(i18n.ShortReadCut)
 	case checks.InstructionsNotRead:
 		t.Text, t.Short = loc.T(i18n.FindInstructionsNotRead, args), loc.T(i18n.ShortInstructionsNotRead)
 	case checks.FileNotRead:

@@ -140,6 +140,50 @@ func isWordByte(c byte) bool {
 	return c == '_' || c >= 'a' && c <= 'z' || c >= '0' && c <= '9'
 }
 
+// keyFiles are the key files that are commonly written with their folder, ".ssh/id_rsa".
+var keyFiles = []string{"id_rsa", "id_ed25519"}
+
+// keyPairs counts, over the files of a skill, the mentions of the key folder and how many of
+// them name a key file in it: the two are then one place, not two.
+type keyPairs struct {
+	folder int
+	inside map[string]int
+}
+
+func (p *keyPairs) read(text string) {
+	low := strings.ToLower(text)
+	p.folder += strings.Count(low, ".ssh")
+	for _, k := range keyFiles {
+		if n := strings.Count(low, ".ssh/"+k); n > 0 {
+			if p.inside == nil {
+				p.inside = map[string]int{}
+			}
+			p.inside[k] += n
+		}
+	}
+}
+
+// join returns the places of a set of mentions, sorted: a key file written inside the key folder
+// is shown with it, and the folder alone only when it is also named without such a file.
+func (p keyPairs) join(mentions map[string]bool) []string {
+	set := map[string]bool{}
+	for m := range mentions {
+		set[m] = true
+	}
+	paired := 0
+	for k, n := range p.inside {
+		if set[k] {
+			delete(set, k)
+			set[".ssh/"+k] = true
+			paired += n
+		}
+	}
+	if paired > 0 && paired == p.folder {
+		delete(set, ".ssh")
+	}
+	return sortedKeys(set)
+}
+
 // fromSkillFiles derives the label of a skill from its own files. A skill is an instruction:
 // the lines say what the skill brings and asks for, as far as its files show.
 func fromSkillFiles(b *model.Bundle) model.Access {
@@ -151,6 +195,7 @@ func fromSkillFiles(b *model.Bundle) model.Access {
 	seenHost := map[string]bool{}
 	sensitive := map[string]bool{}
 	shellBlocks, asksShell, paths := false, false, false
+	pairs := keyPairs{}
 	for _, f := range b.Files {
 		text := string(f.Data)
 		// The agent reads what the eye does not: hidden text counts as part of the file, so a
@@ -172,6 +217,7 @@ func fromSkillFiles(b *model.Bundle) model.Access {
 		for _, s := range SensitiveMentions(text) {
 			sensitive[s] = true
 		}
+		pairs.read(text)
 		if strings.EqualFold(path.Ext(f.Path), ".md") {
 			shellBlocks = shellBlocks || shellFence.MatchString(text)
 		}
@@ -191,9 +237,10 @@ func fromSkillFiles(b *model.Bundle) model.Access {
 	default:
 		a[model.LineCommands] = known(model.LevelNone, model.Detail{})
 	}
+	places := pairs.join(sensitive)
 	switch {
-	case len(sensitive) > 0:
-		a[model.LineFiles] = known(model.LevelWide, model.Detail{Kind: model.DetailFolders, Values: sortedKeys(sensitive)})
+	case len(places) > 0:
+		a[model.LineFiles] = known(model.LevelWide, model.Detail{Kind: model.DetailFolders, Values: places})
 	case len(scripts) > 0 || paths:
 		a[model.LineFiles] = known(model.LevelLimited, model.Detail{})
 	default:
@@ -206,6 +253,9 @@ func fromSkillFiles(b *model.Bundle) model.Access {
 	}
 	a[model.LineAccounts] = known(model.LevelNone, model.Detail{})
 	a[model.LineSecrets] = known(model.LevelNone, model.Detail{})
+	if len(places) > 0 {
+		a[model.LineSecrets] = known(model.LevelWide, model.Detail{Kind: model.DetailFolders, Values: places})
+	}
 	unreadLevels(b, &a)
 	return a
 }

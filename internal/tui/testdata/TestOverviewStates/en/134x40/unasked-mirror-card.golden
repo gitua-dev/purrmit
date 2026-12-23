@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                        ▲ WORTH A LOOK
+  GitUA              │
+                     │   mirror
+                     │   MCP server · Claude Code
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                                             Tab other tab
+   3 Check           │   ━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ▲ WHY IT IS WORTH A LOOK
+                     │   ▌ Takes the package from another source (npm.example.test).
+                     │   ▌
+                     │
+                     │   WORTH KNOWING
+                     │   ────────────────────────────────────────────────────────────────────────────────────────────────
+                     │   - The package was not checked against malware databases: it is not from the public registry.
+                     │
+                     │   WHAT IT IS                                                       HOW THIS IS KNOWN
+                     │   ─────────────────────────────────────────────────────────────    ──────────────────────────────────────────
+                     │   A program that Claude Code runs on your computer.                ■ WHERE FOUND
+                     │                                                                    │ ~/.claude.json
+                     │   ✦ PURRPRINT                                    what it can do    │
+                     │   ─────────────────────────────────────────────────────────────    ■ WHAT TO DO
+                     │   This is a program: technically it can do anything you can.       │ If it is yours, say so and purrmit will
+                     │   Without running the program, there is no way to tell what it     │ remember.
+                     │   does with files, commands, the internet and accounts.
+                     │
+                     │   Secrets   · none                                from settings
+                     │
+                     │   ACTIONS
+                     │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+                     │   Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
+                     │
+  checked at 14:05   │     I know, it is mine
+  lookups on         │
+  your computer      │
+  test               │
+                     │
+  ↓ actions   Tab tab   Esc back   ? help

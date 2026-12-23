@@ -3,6 +3,8 @@ package checks
 import (
 	"fmt"
 	"path"
+	"slices"
+	"sort"
 	"strconv"
 	"strings"
 	"unicode"
@@ -21,8 +23,9 @@ const (
 	// extension brings a package purrmit did not open (textfile.Package) or a program inside a
 	// folder of version control. What it does is unknown.
 	ProgramNotRead = "program-not-read"
-	// HiddenName: a file of a downloaded archive has a name with a control, bidi or invisible
-	// character. Such a name is made to hide; the file is not read.
+	// HiddenName: a file has a name with a control, bidi or invisible character. Such a name is
+	// made to hide. In a downloaded archive the file is not read; in a folder on this computer it
+	// is (HowNameOnly).
 	HiddenName = "hidden-name"
 	// ReadCut: the reading of a skill's files stopped at a limit (the size of one file, the
 	// number of files, the bytes, the depth). What lies past it is unknown.
@@ -41,10 +44,63 @@ const (
 	PartsNotRead = "parts-not-read"
 )
 
+// ParamHow tells which sentence a finding of this file is (the values below); without it the
+// finding names files that were not read at all.
+const ParamHow = "how"
+
+// The values of ParamHow.
+const (
+	// HowSearched: folders of dependencies searched whole for hidden code, none found. ParamFile
+	// names folders only.
+	HowSearched = "searched"
+	// HowSearchedRest: the same, and hidden code was found there: this is about the rest.
+	HowSearchedRest = "searched-rest"
+	// HowSearchedCut: folders of dependencies searched only up to a limit.
+	HowSearchedCut = "searched-cut"
+	// HowSearchedPart: folders of dependencies some files of which could not be searched.
+	HowSearchedPart = "searched-part"
+	// HowTooBig: files whose first part was read.
+	HowTooBig = "too-big"
+	// HowStopped: the listing stopped at a limit; ParamFile is the first entry past it.
+	HowStopped = "stopped"
+	// HowPast: files or folders left out at a limit while the reading went on.
+	HowPast = "past-limit"
+	// HowFailed: files or folders that could not be opened.
+	HowFailed = "failed"
+	// HowProgram: programs that are not text, searched whole for command lines; HowProgramCut: only
+	// their first part was.
+	HowProgram    = "program"
+	HowProgramCut = "program-cut"
+	// HowNameOnly, on HiddenName: the name is told, and the file is no less read for it.
+	HowNameOnly = "name-only"
+)
+
+// unchecked are the findings that say nothing but that something was not checked.
+var unchecked = map[string]bool{
+	ProgramNotRead: true, ReadCut: true, InstructionsNotRead: true, FileNotRead: true, PartsNotRead: true,
+	HooksNotRead: true, HookNotRead: true, LaunchNotRead: true,
+}
+
+// Unchecked reports a finding that only says something was not checked (a file not read, a hook
+// or a launch not understood), as opposed to one about something that was found.
+func Unchecked(findingID string) bool { return unchecked[findingID] }
+
+// The order of the finding IDs an unread entry can have: entries told in one sentence share the
+// first of theirs.
+var unreadIDs = []string{ProgramNotRead, InstructionsNotRead, ReadCut, FileNotRead}
+
+// unreadGroup is the entries one finding tells of.
+type unreadGroup struct {
+	how   string
+	id    string
+	paths []string
+}
+
 // checkUnread words what the files of an extension did not let purrmit read. Each entry that
-// could matter (model.UnreadEntry.CouldChange) goes to one finding, the first that fits: a
-// program or a package (ProgramNotRead), a file read only to a limit (ReadCut), instructions
-// (InstructionsNotRead), any other file (FileNotRead).
+// could matter (model.UnreadEntry.CouldChange) goes to exactly one finding, by what was done with
+// it (ParamHow); an entry nothing was done with goes by what it is: a program or a package
+// (ProgramNotRead), instructions (InstructionsNotRead), any other file (FileNotRead). out holds
+// the findings of the files that were read or searched, and takes the new ones.
 //
 // Which entries count depends on what the extension is. A skill is text, so every entry of it
 // counts. A plugin's text follows the same rule: its instruction folders (skills/, commands/,
@@ -60,61 +116,230 @@ const (
 // ParamFile names up to three entries of a finding (a folder ends in "/"), ParamCount says how
 // many there are; ParamName shows a hidden name with each hidden character spelled out. A
 // reading of a skill cut short with no entry to name is a ReadCut without names.
-func checkUnread(ext *model.Extension, add adder) {
+//
+// An answer the user gave covers these findings by the entries behind them, not by the sentence
+// (model.Finding.Key, unreadKey): wording an entry in another sentence asks nothing again.
+func checkUnread(ext *model.Extension, out *[]model.Finding) {
 	b := ext.Bundle
 	if b == nil {
 		return
 	}
 	skill := ext.Kind == model.KindSkill
 	plugin := ext.Kind == model.KindPlugin
-	var programs, cut, instructions, files []string
+	found := *out
+	add := func(f model.Finding) {
+		f.Outcome = model.OutcomeWorthALook
+		*out = append(*out, f)
+	}
 	partsCut := false
+	byID := map[string][]string{}
+	var groups []*unreadGroup
 	for _, u := range b.Unread {
-		if u.Reason == model.UnreadHiddenName {
-			add(HiddenName, model.OutcomeWorthALook, "", map[string]string{ParamName: SpelledName(u.Path)})
-		}
 		if plugin && (ListingStopped(u) || u.Parts) {
 			partsCut = true
 		}
-		if !u.CouldChange() {
-			continue
-		}
-		git := versionControl(u.Path)
-		text := skill || plugin && (u.Part || pluginText(u.Path))
-		switch {
-		case u.Entry || textfile.Package(u.Path) || u.Program && (text || git):
-			// A skill is otherwise text, so any program in it counts. A server or a plugin is
-			// a program anyway, but the program its manifest starts is what it does, a package
-			// it brings that was not opened (a .mcpb, an archive) is not known either, and
-			// nothing an extension runs lives in its version control.
-			programs = append(programs, u.Path)
-		case u.Reason == model.UnreadHiddenName:
-		case plugin && (ListingStopped(u) || u.Parts):
-			// Said once, as parts not read.
-		case u.Reason == model.UnreadTooBig || u.Reason == model.UnreadLimit:
-			if text {
-				cut = append(cut, u.Path)
+		id := ""
+		if u.CouldChange() {
+			if id = unreadID(ext.Kind, u); id != "" {
+				byID[id] = append(byID[id], u.Path)
 			}
-		case text && markdown(u.Path):
-			instructions = append(instructions, u.Path)
-		case text || git:
-			files = append(files, u.Path)
+		}
+		switch {
+		case u.Reason == model.UnreadHiddenName:
+			add(model.Finding{ID: HiddenName, Params: map[string]string{ParamName: SpelledName(u.Path)}})
+		case id != "" && !HidesCharacters(u.Path):
+			// A name that hides characters is a finding of its own (checkNames) and is told there.
+			groups = addUnread(groups, id, u, found)
 		}
 	}
-	for _, group := range []struct {
-		id    string
-		paths []string
-	}{{ProgramNotRead, programs}, {ReadCut, cut}, {InstructionsNotRead, instructions}, {FileNotRead, files}} {
-		switch {
-		case len(group.paths) > 0:
-			add(group.id, model.OutcomeWorthALook, "", map[string]string{ParamFile: shownPaths(group.paths), ParamCount: strconv.Itoa(len(group.paths))})
-		case group.id == ReadCut && skill && b.Truncated && !anyCut(b.Unread):
-			add(ReadCut, model.OutcomeWorthALook, "", nil)
-		}
+	checkNames(b, add)
+	sort.SliceStable(groups, func(i, j int) bool { return rankUnread(groups[i]) < rankUnread(groups[j]) })
+	for _, g := range groups {
+		add(g.finding(byID))
+	}
+	if skill && b.Truncated && !cutIsNamed(b) {
+		add(model.Finding{ID: ReadCut})
 	}
 	if partsCut {
-		add(PartsNotRead, model.OutcomeWorthALook, "", nil)
+		add(model.Finding{ID: PartsNotRead})
 	}
+}
+
+// unreadID is the ID of the finding an unread entry that could matter belongs to; "" when it is no
+// finding for an extension of this kind, or is told as a part not read or by its name.
+func unreadID(kind model.Kind, u model.UnreadEntry) string {
+	plugin := kind == model.KindPlugin
+	git := versionControl(u.Path)
+	text := kind == model.KindSkill || plugin && (u.Part || pluginText(u.Path))
+	switch {
+	case u.Entry || textfile.Package(u.Path) || u.Program && (text || git):
+		// A skill is otherwise text, so any program in it counts. A server or a plugin is
+		// a program anyway, but the program its manifest starts is what it does, a package
+		// it brings that was not opened (a .mcpb, an archive) is not known either, and
+		// nothing an extension runs lives in its version control.
+		return ProgramNotRead
+	case u.Reason == model.UnreadHiddenName:
+	case plugin && (ListingStopped(u) || u.Parts):
+		// Said once, as parts not read.
+	case u.Reason == model.UnreadTooBig || u.Reason == model.UnreadLimit:
+		if text {
+			return ReadCut
+		}
+	case text && markdown(u.Path):
+		return InstructionsNotRead
+	case text || git:
+		return FileNotRead
+	}
+	return ""
+}
+
+// howUnread is the sentence an entry is told in; "" for one nothing is known of but that it was
+// not read. found are the findings of what was searched.
+func howUnread(u model.UnreadEntry, found []model.Finding) string {
+	switch u.Reason {
+	case model.UnreadSkippedFolder:
+		if !textfile.DependencyDir(u.Path) {
+			return ""
+		}
+		switch u.Searched {
+		case model.SearchedCut:
+			return HowSearchedCut
+		case model.SearchedPart:
+			return HowSearchedPart
+		case model.SearchedWhole:
+			dir := sanitize.Line(u.Path)
+			for _, f := range found {
+				if f.ID == EncodedCommand && strings.HasPrefix(f.Params[ParamFile], dir) {
+					return HowSearchedRest
+				}
+			}
+			return HowSearched
+		}
+	case model.UnreadTooBig:
+		return HowTooBig
+	case model.UnreadLimit:
+		if u.Stop() {
+			return HowStopped
+		}
+		return HowPast
+	case model.UnreadFailed:
+		return HowFailed
+	case model.UnreadBinary:
+		switch {
+		case !u.Program || textfile.Package(u.Path):
+		case u.Searched == model.SearchedWhole:
+			return HowProgram
+		case u.Searched == model.SearchedCut:
+			return HowProgramCut
+		}
+	}
+	return ""
+}
+
+// addUnread puts an entry of finding id into the group that tells of it.
+func addUnread(groups []*unreadGroup, id string, u model.UnreadEntry, found []model.Finding) []*unreadGroup {
+	how := howUnread(u, found)
+	compiled := textfile.DependencyDir(u.Path) && textfile.CompiledDir(u.Path)
+	for _, g := range groups {
+		if g.how != how || (how == "" || how == HowPast) && g.id != id {
+			continue
+		}
+		if textfile.DependencyDir(g.paths[0]) && textfile.CompiledDir(g.paths[0]) != compiled {
+			continue
+		}
+		g.paths = append(g.paths, u.Path)
+		if slices.Index(unreadIDs, id) < slices.Index(unreadIDs, g.id) {
+			g.id = id
+		}
+		return groups
+	}
+	return append(groups, &unreadGroup{how: how, id: id, paths: []string{u.Path}})
+}
+
+// rankUnread orders the findings of what was not read: by their ID, then by what was done.
+func rankUnread(g *unreadGroup) int { return slices.Index(unreadIDs, g.id) }
+
+// finding is the finding of a group; byID are all the entries of each finding ID.
+func (g *unreadGroup) finding(byID map[string][]string) model.Finding {
+	shown := g.paths
+	if g.how == HowStopped {
+		// The listing stops once in each folder on the way up; the first is where it stopped.
+		shown = shown[:1]
+	}
+	params := map[string]string{ParamFile: shownPaths(shown), ParamCount: strconv.Itoa(len(shown))}
+	if g.how != "" {
+		params[ParamHow] = g.how
+	}
+	return model.Finding{ID: g.id, Params: params, Key: unreadKey(byID[g.id])}
+}
+
+// unreadKey is what an answer about a finding of unread entries covers: the entries of its ID,
+// spelled the way the answers of earlier builds hold them (the named values of one finding for
+// all of the entries: their number and the names shown).
+func unreadKey(paths []string) string {
+	return strings.Join([]string{ParamCount, strconv.Itoa(len(paths)), ParamFile, maskPath(shownPaths(paths))}, "\x00")
+}
+
+// cutIsNamed reports a reading cut short where an unread entry says so.
+func cutIsNamed(b *model.Bundle) bool {
+	for _, u := range b.Unread {
+		if u.Reason == model.UnreadTooBig || u.Reason == model.UnreadLimit {
+			return true
+		}
+	}
+	// A file that is not text searched only in part is told as such, unless the bytes of another
+	// file were not looked at.
+	return len(b.CutViews) == 0 && slices.ContainsFunc(b.Unread, model.UnreadEntry.Cuts)
+}
+
+// NotListed are the findings of a folder whose listing did not end: where it stopped at a limit,
+// and the folders that could not be opened. For a check of one thing found in the folder: what
+// else the folder holds is unknown.
+func NotListed(unread []model.UnreadEntry) []model.Finding {
+	var stopped []model.UnreadEntry
+	for _, u := range unread {
+		if ListingStopped(u) {
+			stopped = append(stopped, u)
+		}
+	}
+	return Run(&model.Extension{Kind: model.KindSkill, Bundle: &model.Bundle{Unread: stopped}}, Context{})
+}
+
+// checkNames finds the names with a control, bidi or other invisible character among the files
+// that were read or listed: the same rule an archive's names have (HiddenName). A folder with such
+// a name is told once, not for each file in it.
+func checkNames(b *model.Bundle, add func(model.Finding)) {
+	told := map[string]bool{}
+	name := func(p string) {
+		if !HidesCharacters(p) {
+			return
+		}
+		// Down to the last part of the path that hides something.
+		for parent := path.Dir(strings.TrimSuffix(p, "/")); !HidesCharacters(path.Base(p)); parent = path.Dir(parent) {
+			p = parent + "/"
+		}
+		if !told[p] {
+			told[p] = true
+			add(model.Finding{ID: HiddenName, Params: map[string]string{ParamName: SpelledName(p), ParamHow: HowNameOnly}})
+		}
+	}
+	for _, f := range b.Files {
+		name(f.Path)
+	}
+	for _, u := range b.Unread {
+		if u.Reason != model.UnreadHiddenName {
+			name(u.Path)
+		}
+	}
+	for _, f := range b.Dependencies {
+		name(f.Path)
+	}
+}
+
+// HidesCharacters reports a name with a control, bidi or other invisible character. A tab is
+// visible as a gap and is none.
+func HidesCharacters(name string) bool {
+	return strings.ContainsFunc(name, func(r rune) bool { return r != '\t' && (unicode.IsControl(r) || sanitize.Hidden(r)) })
 }
 
 // pluginText reports a file of a plugin that is text the app reads as the plugin's own: its
@@ -142,16 +367,6 @@ func ListingStopped(u model.UnreadEntry) bool {
 		return u.More
 	case model.UnreadFailed:
 		return strings.HasSuffix(u.Path, "/")
-	}
-	return false
-}
-
-// anyCut reports an entry that stands for a reading stopped at a limit.
-func anyCut(unread []model.UnreadEntry) bool {
-	for _, u := range unread {
-		if u.Reason == model.UnreadTooBig || u.Reason == model.UnreadLimit {
-			return true
-		}
 	}
 	return false
 }
@@ -277,19 +492,37 @@ const maxProgramsShown = 3
 const maxSpelledName = 200
 
 // SpelledName shows a name with its control, bidi and invisible characters written as
-// <U+XXXX>, so that what hides in it can be seen and nothing in it acts on the terminal.
+// <U+XXXX>, so that what hides in it can be seen and nothing in it acts on the terminal. The text
+// an escape sequence carries (a window title, the target of a link) is no part of the name a
+// terminal would show: "…" stands for it.
 func SpelledName(name string) string {
 	var sb strings.Builder
+	var before rune
+	carried := false
 	for _, r := range maskPath(name) {
 		if sb.Len() >= maxSpelledName {
 			sb.WriteString("…")
 			break
 		}
-		if unicode.IsControl(r) || sanitize.Hidden(r) || r == '�' {
+		control := unicode.IsControl(r)
+		switch {
+		case control || sanitize.Hidden(r) || r == '�':
+			// Whatever control character comes next ends the text: at worst some of it is shown.
+			carried = carried && !control
 			fmt.Fprintf(&sb, "<U+%04X>", r)
-			continue
+			if strings.ContainsRune("\u0090\u0098\u009d\u009e\u009f", r) {
+				carried = true
+				sb.WriteString("…")
+			}
+		case carried:
+		case before == 0x1b && strings.ContainsRune("]PX^_", r):
+			carried = true
+			sb.WriteRune(r)
+			sb.WriteString("…")
+		default:
+			sb.WriteRune(r)
 		}
-		sb.WriteRune(r)
+		before = r
 	}
 	return sb.String()
 }

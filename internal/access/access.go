@@ -195,8 +195,15 @@ func commandsLine(ext *model.Extension, info launch.Info, ref *knowledge.Entry) 
 	return model.AccessLine{}
 }
 
-// internetLine: the address of a remote server limits it to that host; then the reference.
+// internetLine: the address of a remote server limits it to that host, unless the reference says
+// the service goes anywhere (the address is only where the app connects, not where the service
+// goes); then the reference.
 func internetLine(ext *model.Extension, ref *knowledge.Entry) model.AccessLine {
+	if ext.Kind == model.KindRemoteServer {
+		if l, ok := fromReference(ref, model.LineInternet); ok && l.Level == model.LevelWide {
+			return l
+		}
+	}
 	if ext.Remote != nil {
 		if host := ext.Remote.Host(); host != "" {
 			return model.AccessLine{

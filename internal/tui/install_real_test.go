@@ -112,7 +112,8 @@ func TestInstallThroughTheRealSeam(t *testing.T) {
 		"Claude Code зберігає ключі відкритим текстом", "Codex зберігає ключі відкритим текстом")
 	act(m, realKey, "down", "fast", "down", "enter")
 	wantScreen(t, m, "install:done")
-	wantIn(t, m, "Готово.", "filesystem стоїть у Claude Code і Codex.", "Доступ: тільки папка ~/Notes. Версія 2025.8.21, сама не оновиться.")
+	wantSaid(t, m, "Готово.", "filesystem стоїть у Claude Code і Codex.",
+		"У налаштуваннях вказано одну папку: ~/Notes. Дотримується цього сам сервер, purrmit його не обмежує. Версія 2025.8.21, сама не оновиться.")
 	if strings.Contains(m.Frame(), realKey) {
 		t.Fatal("the key is in the frame")
 	}

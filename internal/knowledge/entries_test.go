@@ -1,6 +1,7 @@
 package knowledge_test
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -75,10 +76,12 @@ func TestUniqueness(t *testing.T) {
 			t.Errorf("%s and %s have the same does.en", other, e.ID)
 		}
 		doesEN[e.Does.EN] = e.ID
-		if other, dup := names[strings.ToLower(e.Name)]; dup {
+		// The archived server of a service and its successor share the product's name.
+		name := fmt.Sprint(strings.ToLower(e.Name), e.Archived)
+		if other, dup := names[name]; dup {
 			t.Errorf("%s and %s have the same name", other, e.ID)
 		}
-		names[strings.ToLower(e.Name)] = e.ID
+		names[name] = e.ID
 	}
 }
 
@@ -221,7 +224,7 @@ var samples = []sample{
 	{id: "figma", corpus: "016-figma-remote", files: ref("none"), commands: ref("none"), internet: cfg("limited"), accounts: ref("wide")},
 	{id: "supabase", corpus: "017-supabase-remote", files: ref("none"), commands: ref("none"), internet: cfg("limited"), accounts: ref("wide")},
 	{id: "atlassian", corpus: "022-atlassian-remote", files: ref("none"), commands: ref("none"), internet: cfg("limited"), accounts: ref("wide")},
-	{id: "exa", corpus: "027-exa-remote", files: ref("none"), commands: ref("none"), internet: cfg("limited"), accounts: ref("limited")},
+	{id: "exa", corpus: "027-exa-remote", files: ref("none"), commands: ref("none"), internet: ref("wide"), accounts: ref("limited")},
 	{id: "brave-search", corpus: "019-brave-search", files: ref("none"), commands: ref("none"), internet: ref("wide"), accounts: cfg("limited")},
 	{id: "perplexity", corpus: "029-perplexity", files: ref("none"), commands: ref("none"), internet: ref("wide"), accounts: cfg("limited")},
 	{id: "slack", corpus: "020-slack-docker", files: ref("limited"), commands: ref("none"), internet: ref("limited"), accounts: ref("wide")},
@@ -366,7 +369,8 @@ func TestReferenceWiring(t *testing.T) {
 					if got.Level != model.LevelUnknown {
 						t.Errorf("%s: files = %s without any folder, want unknown", name, got.Level.Code())
 					}
-				case line == model.LineInternet && v.kind == "host":
+				case line == model.LineInternet && v.kind == "host" && l.Level != knowledge.LevelWide:
+					// A service that goes anywhere is not limited by the address the app connects to.
 					if got.Level != model.LevelLimited || got.Source != model.SourceConfig {
 						t.Errorf("%s: a remote server is limited to its host, got %s/%s", name, got.Level.Code(), got.Source.Code())
 					}

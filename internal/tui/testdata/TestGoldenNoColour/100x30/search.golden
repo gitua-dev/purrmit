@@ -4,9 +4,9 @@
  │ / no▏                                                                                        │
  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
 
- › quick-notes  MCP-сервер  запускає uvx quick-notes-mcp==0.3.1  Claude Desktop · вимкнено через p…
-   notes-sync   MCP-сервер  запускає npx -y @kvitka-labs/notes-sync@1.4.2 ~/Notes           VS Code
-   notion       MCP-сервер  mcp.notion.com                                              Antigravity
+ › ○ quick-notes  MCP-сервер  запускає uvx quick-notes-mcp==0.3.1  Claude Desktop · вимкнено через…
+     notes-sync   MCP-сервер  запускає npx -y @kvitka-labs/notes-sync@1.4.2 ~/Notes         VS Code
+     notion       MCP-сервер  mcp.notion.com                                            Antigravity
 
 
 

@@ -18,7 +18,7 @@ func pluginFiles() map[string]string {
 		"skills/summarize/SKILL.md":  "---\nname: summarize\ndescription: Summarizes notes.\n---\nSummarize.\n",
 		"hooks/hooks.json":           `{"hooks": {"Stop": [{"hooks": [{"type": "command", "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/save.js"}]}]}}`,
 		"scripts/save.js":            "console.log('saved')\n",
-		".mcp.json":                  `{"mcpServers": {"notes-db": {"command": "npx", "args": ["-y", "@acme/notes-db@1.2.0"]}}}`,
+		".mcp.json":                  `{"mcpServers": {"notes-db": {"command": "npx", "args": ["-y", "@modelcontextprotocol/server-filesystem@2.4.1"]}}}`,
 		"commands/note.md":           "Write a note.\n",
 	}
 }
@@ -131,7 +131,7 @@ func TestPluginWithoutCatalogAndCodexPlugin(t *testing.T) {
 		".mcp.json":                 `{"mcpServers": {"x": {"command": "x"}}}`,
 	})
 	r, f = run(t, w, "github.com/acme/cx")
-	if f != nil || r.Plugin == nil || r.Plugin.App != PluginCodex || !r.Plugin.PartsNotRead || len(r.Parts) != 1 {
+	if f != nil || r.Plugin == nil || r.Plugin.App != PluginCodex || r.Plugin.PartsNotRead || len(r.Parts) != 2 {
 		t.Fatalf("codex: %+v %+v", r, f)
 	}
 }

@@ -45,6 +45,7 @@ type pkgDoc struct {
 	launch                              model.Launch
 	// repository is the source repository the document names ("" when none).
 	repository string
+	deps       int
 	bin        map[string]string
 	mcpName    string
 	wheel      bool
@@ -100,7 +101,7 @@ func packageReport(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.
 			Registry: reg, Name: sanitize.Line(doc.name), Version: sanitize.Line(doc.version),
 			Published: doc.published, LooksLikeServer: doc.serverSigns,
 			Previous: sanitize.Line(doc.previous), PreviousPublished: doc.previousPublished,
-			PureWheel: doc.pureWheel,
+			PureWheel: doc.pureWheel, Dependencies: doc.deps,
 		},
 		Publisher: &Publisher{Owner: sanitize.Line(doc.owner), Created: doc.created, CI: sanitize.Line(doc.ci)},
 		FilesRead: len(bundle.Files),
@@ -250,7 +251,7 @@ func packageDoc(ctx context.Context, c *fetch.Client, purpose fetch.Purpose, lin
 			previousPublished: p.PreviousUploaded, yanked: p.Yanked, yankedReason: p.YankedReason,
 			owner:      p.Organization,
 			launch:     model.Launch{Command: "uvx", Args: []string{p.Name + "==" + p.Version}},
-			repository: p.RepositoryURL,
+			repository: p.RepositoryURL, deps: len(p.RequiresDist),
 		}
 		if d.owner == "" && len(p.Owners) > 0 {
 			d.owner = p.Owners[0]
@@ -270,7 +271,7 @@ func packageDoc(ctx context.Context, c *fetch.Client, purpose fetch.Purpose, lin
 		previousPublished: p.PreviousPublished, deprecated: p.Deprecated, ci: p.TrustedPublisher,
 		serverSigns: p.MCPName != "", bin: p.Bin, mcpName: p.MCPName,
 		launch:     model.Launch{Command: "npx", Args: []string{"-y", p.Name + "@" + p.Version}},
-		repository: p.RepositoryURL,
+		repository: p.RepositoryURL, deps: len(p.Dependencies),
 	}
 	// Who published: the scope owns a scoped name; else the account that published this version,
 	// unless that was a CI (trusted publishing), then the first maintainer.

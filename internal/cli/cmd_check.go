@@ -57,12 +57,14 @@ type checkDoc struct {
 	Local  bool         `json:"local,omitempty"`
 	// Plugin is set for a plugin; Parts are its skills, hooks and servers, each in the shape of
 	// an extension of `list --json`.
-	Plugin    *checkPlugin   `json:"plugin,omitempty"`
-	Parts     []listExt      `json:"parts,omitempty"`
-	Missing   []checkMissing `json:"missing"`
-	Extension listExt        `json:"extension"`
-	CheckedAt string         `json:"checked_at"`
-	Keys      []checkKey     `json:"keys,omitempty"`
+	Plugin *checkPlugin `json:"plugin,omitempty"`
+	Parts  []listExt    `json:"parts,omitempty"`
+	// Packages are the npm and PyPI packages the parts of a plugin start.
+	Packages  []checkPartPackage `json:"packages,omitempty"`
+	Missing   []checkMissing     `json:"missing"`
+	Extension listExt            `json:"extension"`
+	CheckedAt string             `json:"checked_at"`
+	Keys      []checkKey         `json:"keys,omitempty"`
 	// Unread are the entries of what was checked that were not read, or not read in full (all
 	// of a plugin's); any of them makes the result incomplete, as truncated does.
 	Unread []listUnread `json:"unread,omitempty"`
@@ -113,9 +115,24 @@ type checkServer struct {
 
 type checkPlugin struct {
 	App          string `json:"app"`
+	AlsoApp      string `json:"also_app,omitempty"`
 	Marketplace  string `json:"marketplace,omitempty"`
 	Entry        string `json:"entry,omitempty"`
 	PartsNotRead bool   `json:"parts_not_read,omitempty"`
+}
+
+// checkPartPackage is a package a plugin starts. State is "checked", else why it was not.
+type checkPartPackage struct {
+	Registry string `json:"registry"`
+	// Name is "" when the launch names an address, a path or a repository instead of a package.
+	Name      string   `json:"name"`
+	Part      string   `json:"part"`
+	State     string   `json:"state"`
+	Version   string   `json:"version,omitempty"`
+	Verdict   string   `json:"verdict"`
+	Lists     string   `json:"lists,omitempty"`
+	FilesRead int      `json:"files_read,omitempty"`
+	Extension *listExt `json:"extension,omitempty"`
 }
 
 type checkRemoved struct {
@@ -327,11 +344,18 @@ func (o textOut) para(first, cont, text string) {
 // verdict and the reasons of its parts (each part keeps its own in "parts").
 func rolledUp(r *check.Report) *model.Extension {
 	ext := r.Ext
-	parts := make([]*model.Extension, len(r.Parts))
+	parts := make([]*model.Extension, 0, len(r.Parts)+len(r.Packages))
 	for i := range r.Parts {
-		parts[i] = &r.Parts[i]
+		parts = append(parts, &r.Parts[i])
+	}
+	for i := range r.Packages {
+		if rep := r.Packages[i].Report; rep != nil {
+			parts = append(parts, &rep.Ext)
+		}
 	}
 	ext.Judgement = verdict.RolledUp(&r.Ext, parts)
+	// A package nobody could look into has no finding of its own and still counts.
+	ext.Judgement.Verdict = max(ext.Judgement.Verdict, r.Verdict())
 	return &ext
 }
 
@@ -344,10 +368,22 @@ func checkJSON(inv *invocation, r *check.Report) bool {
 		CheckedAt: r.At.UTC().Format(time.RFC3339), Local: r.Local, Unread: unreadJSON(r.Unread),
 	}
 	if p := r.Plugin; p != nil {
-		doc.Plugin = &checkPlugin{App: p.App, Marketplace: p.Marketplace, Entry: p.Entry, PartsNotRead: p.PartsNotRead}
+		doc.Plugin = &checkPlugin{App: p.App, AlsoApp: p.AlsoApp, Marketplace: p.Marketplace, Entry: p.Entry, PartsNotRead: p.PartsNotRead}
 		for i := range r.Parts {
 			doc.Parts = append(doc.Parts, extJSON(inv.env, &r.Parts[i]))
 		}
+	}
+	for i := range r.Packages {
+		p := &r.Packages[i]
+		cp := checkPartPackage{Registry: p.Registry, Name: p.Name, Part: p.Part, State: p.State.Code(), Verdict: p.Verdict().Code()}
+		if rep := p.Report; rep != nil {
+			ext := extJSON(inv.env, &rep.Ext)
+			cp.Lists, cp.FilesRead, cp.Extension = rep.Lists.Code(), rep.FilesRead, &ext
+			if rep.Package != nil {
+				cp.Version = rep.Package.Version
+			}
+		}
+		doc.Packages = append(doc.Packages, cp)
 	}
 	if sv := r.Server; sv != nil {
 		doc.Server = &checkServer{Manifest: sv.Manifest, Registry: sv.Registry, Package: sv.Package, Launch: sv.Launch.Code(), OtherRepo: sv.OtherRepo}

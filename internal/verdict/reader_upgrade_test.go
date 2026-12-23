@@ -72,7 +72,7 @@ func TestUpgradeTakesHowTheNewReaderSeesTheFiles(t *testing.T) {
 			case "other":
 				item.LastFiles = digest("what the older reader saw at its last scan")
 			}
-			seen := &store.Seen{Epoch: Epoch - 1, Baseline: day0, Items: map[string]*store.SeenItem{key(e, ext, nil): item}}
+			seen := &store.Seen{Epoch: filesEpoch - 1, Baseline: day0, Items: map[string]*store.SeenItem{key(e, ext, nil): item}}
 			if err := store.SaveSeen(e, seen); err != nil {
 				t.Fatal(err)
 			}

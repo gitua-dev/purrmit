@@ -306,7 +306,7 @@ var installCases = []installCase{
 	{name: "step1-previous", link: demo.LinkLook, screen: "check:result"},
 	{name: "step1-bad", link: demo.LinkBad, screen: "check:result"},
 	{name: "step1-bad-sure", link: demo.LinkBad, keys: []string{"down", "down", "enter"}, screen: "check:result"},
-	{name: "step1-skill-binary", link: demo.LinkSeveral, keys: []string{"enter"}, screen: "check:result"},
+	{name: "step1-skill-media", link: demo.LinkSeveral, keys: []string{"enter"}, screen: "check:result"},
 	// No install: one line by the reason.
 	{name: "not-server", link: demo.LinkOK, fake: notOffer(check.NotServer), screen: "check:result"},
 	{name: "not-incomplete", link: demo.LinkOK, fake: notOffer(check.NotIncomplete), screen: "check:result"},
@@ -333,9 +333,13 @@ var installCases = []installCase{
 	{name: "done-failure", link: demo.LinkOK, fake: failDesktop, keys: withKey, screen: "install:done"},
 	{name: "done-retried", link: demo.LinkOK, fake: failDesktop, keys: append(slices.Clone(withKey), "down", "down", "enter"), screen: "install:done"},
 	{name: "done-skill", link: demo.LinkSeveral, screen: "install:done", fake: func() *fakeInstall {
-		return newFake(tui.InstallOffer{Name: "notes-export", Binary: 1}, can("claude-code"), can("codex"),
+		return newFake(tui.InstallOffer{Name: "notes-export"}, can("claude-code"), can("codex"),
 			tui.InstallTarget{App: "claude-desktop", State: tui.InstallNoSkills})
 	}, keys: []string{"enter", "enter", "space", "down", "space", "down", "enter"}},
+	// A program among the files that were not read.
+	{name: "skill-unread", link: demo.LinkSeveral, keys: []string{"enter"}, screen: "check:result", fake: func() *fakeInstall {
+		return newFake(tui.InstallOffer{Name: "notes-export", Unread: "helper.exe"}, can("claude-code"))
+	}},
 	{name: "done-demo", link: demo.LinkOK, keys: []string{"enter", "~/Notes", "enter", "space", "down", "down", "down", "enter", "sk-demo", "down", "enter"}, screen: "install:done"},
 	// «Скасувати встановлення»: the conflict question, all gone, one kept.
 	{name: "undo-conflict", link: demo.LinkOK, fake: conflictDesktop, keys: append(slices.Clone(withoutKey), "down", "enter"), screen: "install:done"},

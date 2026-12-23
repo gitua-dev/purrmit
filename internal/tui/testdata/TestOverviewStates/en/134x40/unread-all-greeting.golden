@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW                                                                        extensions unknown · 5 apps
+  GitUA              │
+                     │   Hi. I found 5 apps but could not read the settings of Antigravity, Gemini CLI,
+                     │   OpenCode, Cursor, Devin Desktop.
+ · 1 Overview        │
+   2 Apps            │   ▲ Not everything could be read, so the list is incomplete. Nothing bad in what was read.
+   3 Check           │
+   4 Settings        │     [-] ▲ WORTH A LOOK                                         5
+   5 Help            │   ──────────────────────────────────────────────────────────────     Antigravity
+                     │   › ▲ Antigravity: settings could not be read
+                     │       Antigravity · ~/.gemini/config/mcp_config.json                 ▲ WORTH A LOOK
+                     │
+                     │     ▲ Gemini CLI: settings could not be read                         Could not read the settings of
+                     │       Gemini CLI · ~/.gemini/settings.json                           Antigravity: error on line 5.
+                     │                                                                      ~/.gemini/config/mcp_config.json
+                     │     ▲ OpenCode: settings could not be read
+                     │       OpenCode · ~/.config/opencode/opencode.json
+                     │
+                     │     ▲ Cursor: settings could not be read
+                     │       Cursor · ~/.cursor/mcp.json
+                     │
+                     │     ▲ Devin Desktop: settings could not be read
+                     │       Devin Desktop · ~/.config/devin/mcp_config.json
+                     │
+                     │     [-] YOUR APPS                                              5
+                     │   ──────────────────────────────────────────────────────────────
+                     │     Antigravity    extensions unknown                  view only
+                     │                    ▲ worth a look: 1
+                     │     Gemini CLI     extensions unknown                  view only
+                     │                    ▲ worth a look: 1
+                     │     OpenCode       extensions unknown                  view only
+                     │                    ▲ worth a look: 1
+                     │     Cursor         extensions unknown                  view only
+  checked at 14:05   │                    ▲ worth a look: 1
+  lookups on         │     Devin Desktop  extensions unknown                  view only
+  your computer      │                    ▲ worth a look: 1
+  test               │
+                     │                                                                                                             ↓
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

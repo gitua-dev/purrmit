@@ -360,7 +360,7 @@ func (m *Model) counts(apps []int, room int) string {
 		shown = append(shown, m.inv.Apps[i])
 	}
 	total := verdict.Things(shown)
-	counts := present.Extensions(m.loc, total) + present.Sep + present.Apps(m.loc, len(apps))
+	counts := present.ExtensionCount(m.loc, total, present.ListPart(shown)) + present.Sep + present.Apps(m.loc, len(apps))
 	if m.wide() {
 		return counts
 	}

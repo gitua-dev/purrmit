@@ -15,8 +15,8 @@ var (
 		"purrmit поки лише показує налаштування {app}.",
 		"purrmit only shows the settings of {app} for now.")
 	ConfigBroken = M(
-		"{app} не може прочитати свої налаштування: помилка в рядку {line}.",
-		"{app} cannot read its settings: error on line {line}.")
+		"Не вдалося прочитати налаштування {app}: помилка в рядку {line}.",
+		"Could not read the settings of {app}: error on line {line}.")
 	ConfigUnreadable = M(
 		"Не вдалося прочитати налаштування {app}.",
 		"Could not read the {app} settings file.")
@@ -112,15 +112,16 @@ var ListLookupsMissing = P(
 		Other: "Could not look up {n} packages in public lists: no answer. The verdicts omit these results.",
 	})
 
-// ListLookupsUnresolved follows the verdict of the list when some launches do not say which public
-// release they start (a range, a tag, another registry or index): they were not asked about.
-var ListLookupsUnresolved = P(
+// LookupsUnresolved is the line of Overview and of the plain list on the packages whose launch does
+// not say which public release it starts (a range, a tag, another registry or index): the online
+// check does not ask about them, on or off.
+var LookupsUnresolved = P(
 	Forms{
-		One:  "Пропущено {n} пакет: у команді запуску немає точної версії з публічного реєстру.",
-		Few:  "Пропущено {n} пакети: у команді запуску немає точної версії з публічного реєстру.",
-		Many: "Пропущено {n} пакетів: у команді запуску немає точної версії з публічного реєстру.",
+		One:  "{n} пакет не перевірено за базами шкідливих: у команді запуску немає точної версії з публічного реєстру.",
+		Few:  "{n} пакети не перевірено за базами шкідливих: у команді запуску немає точної версії з публічного реєстру.",
+		Many: "{n} пакетів не перевірено за базами шкідливих: у команді запуску немає точної версії з публічного реєстру.",
 	},
 	Forms{
-		One:   "Skipped {n} package: the launch command does not identify an exact public release.",
-		Other: "Skipped {n} packages: the launch commands do not identify exact public releases.",
+		One:   "{n} package was not checked against databases of malicious packages: the launch command does not identify an exact public release.",
+		Other: "{n} packages were not checked against databases of malicious packages: the launch commands do not identify exact public releases.",
 	})

@@ -127,6 +127,12 @@ type Failure struct {
 	// Cut is set on a StateNothing or a StateSeveral of a local folder whose search stopped at
 	// the limits of a check: there may be more in the folder than was found.
 	Cut bool
+	// Unread is set on a StateNothing: the file that would have made the place a skill or a server,
+	// there and not readable (its path, spelled for display).
+	Unread string
+	// Unopened is set on a StateNothing or a StateSeveral of a local folder: a folder in it that
+	// could not be opened (its path, spelled for display), so there may be more than was found.
+	Unopened string
 }
 
 func (f *Failure) Error() string {

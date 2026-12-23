@@ -19,21 +19,21 @@
                      │                                                                    │
                      │   ✦ PURRPRINT                                    what it can do    ■ WHAT TO DO
                      │   ─────────────────────────────────────────────────────────────    │ If it is yours, say so and purrmit will
-                     │   It works with only some of your files.                           │ remember.
-                     │   It runs 1 script: scripts/pack.py.
-                     │   It does not go online.
-                     │   These are instructions: the agent follows them with its own
-                     │   permissions.
+                     │   This is a skill: text instructions for the agent and 1 script    │ remember.
+                     │   (scripts/pack.py) the agent can run.
+                     │   I found no internet links, but a script can go online without
+                     │   them.
+                     │   The agent does what the text says: it can read files, run
+                     │   commands and go online, with its own permissions.
                      │
                      │   Files      ◐ limited                               from files
                      │   Commands   ● wide      1 script: scripts/pack.py   from files
-                     │   Internet   · none                                  from files
-                     │   Accounts   · none                                  from files
-                     │   Secrets    · none                                  from files
                      │
                      │   ACTIONS
-  checked at 14:05   │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-  lookups on         │     I know, it is mine
+                     │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+                     │     I know, it is mine
+  checked at 14:05   │
+  lookups on         │
   your computer      │
   test               │
                      │

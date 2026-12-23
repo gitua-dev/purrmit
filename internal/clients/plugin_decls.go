@@ -66,6 +66,22 @@ func PluginSkillDirs(manifest *formats.Node) []string {
 	return dirs
 }
 
+// CheckedSkillDirs are PluginSkillDirs for a check of a download: a path without its "./" counts,
+// and unread is true when the manifest names a place that is not the plugin's own.
+func CheckedSkillDirs(manifest *formats.Node) (dirs []string, unread bool) {
+	dirs = []string{"skills"}
+	for _, item := range declared(manifest.Get("skills")) {
+		s, _ := item.Str()
+		dir, ok := LooseRel(strings.TrimSpace(s))
+		if !ok || s == "" {
+			unread = true
+			continue
+		}
+		dirs = append(dirs, dir)
+	}
+	return dirs, unread
+}
+
 // declared lists a manifest value that is one item or an array of them.
 func declared(n *formats.Node) []*formats.Node {
 	switch {
@@ -469,6 +485,19 @@ func PluginServerDecls(manifest *formats.Node, read func(rel string) *formats.No
 	return decls
 }
 
+// PluginServersElsewhere reports a manifest that names MCP servers by an address or by a path that
+// is not the plugin's own: servers purrmit does not read and no file of the plugin stands for.
+func PluginServersElsewhere(manifest *formats.Node) bool {
+	for _, item := range declared(manifest.Get("mcpServers")) {
+		if s, ok := item.Str(); ok {
+			if _, own := PluginRel(s); !own {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // HookRecords turns a hook map into one record per program, as discovery does for a plugin's
 // hooks. base supplies scope, file, parent and state.
 func HookRecords(events *formats.Node, base model.Extension) []model.Extension {
@@ -501,7 +530,7 @@ func PluginDeclaredParts(manifest *formats.Node) []string {
 		if !ok || len(out) >= maxDeclaredParts {
 			return
 		}
-		if rel, ok := PluginRel(strings.TrimSpace(s)); ok && rel != "" {
+		if rel, ok := LooseRel(strings.TrimSpace(s)); ok && rel != "" {
 			out = append(out, rel)
 		}
 	}

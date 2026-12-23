@@ -16,10 +16,15 @@ type listUnread struct {
 	Program bool   `json:"program,omitempty"`
 }
 
-// unreadJSON is the JSON of the unread entries; nil when there are none.
+// unreadJSON is the JSON of the unread entries, without those known to be no part of what the
+// extension does (a picture, a font): the text output does not call them unread either. Nil when
+// there are none.
 func unreadJSON(entries []model.UnreadEntry) []listUnread {
 	var out []listUnread
 	for _, u := range entries {
+		if !u.CouldChange() {
+			continue
+		}
 		out = append(out, listUnread{
 			Path: checks.SpelledName(u.Path), Reason: u.Reason.Code(), Files: max(u.Files, 1), More: u.More, Program: u.Program,
 		})

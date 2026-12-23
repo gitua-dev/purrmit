@@ -195,6 +195,7 @@ func examine(e *env.Env, ext *model.Extension, ctx checks.Context) {
 			f.Params[name] = e.ShowText(value)
 		}
 	}
+	checks.CountArgumentKeys(ext)
 }
 
 // knownPrograms reads the programs remembered checks listed; a memory that cannot be read lists none.

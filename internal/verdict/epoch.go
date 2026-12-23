@@ -179,6 +179,12 @@ func adoptNewFields(item *store.SeenItem, ext *model.Extension, fp map[string]st
 	return adopted
 }
 
+// filesEpoch is the last epoch that changed which files are read or how one that is not read is
+// written down. A memory of that epoch or a later one holds the files as this build sees them, so
+// a difference is a change of the extension, on the scan of an upgrade like on any other. Raise it
+// together with Epoch when the reader changes again.
+const filesEpoch = 19
+
 // rebaseFiles takes, on the scan that upgrades the memory, the files of an extension as the
 // reader of this build sees them, when the older build saw them unchanged. Each raise of the
 // epoch may change what is read and how what is not read is written down (a data file known by

@@ -223,7 +223,7 @@ func (s *appScreen) render(m *Model) page {
 		return pg
 	}
 	pg.title = app.Spec.Name
-	pg.right = th.paint(stDim, present.Extensions(loc, present.TopLevelCount(app)))
+	pg.right = th.paint(stDim, present.AppCount(loc, app))
 	if !app.Spec.Writable {
 		pg.add(wrap(loc.T(i18n.ListReadOnlyApp, i18n.Args{"app": app.Spec.Name}), m.contentWidth())...)
 		pg.add("")
@@ -304,7 +304,7 @@ func (m *Model) extRow(app *clients.AppResult, ext *model.Extension, withKind bo
 	if v := ext.Judgement.Verdict; v > model.VerdictOK {
 		r.v = v
 	} else {
-		r.dim = true
+		r.dim, r.off = true, ext.Judgement.Off
 	}
 	if m.in.Hints != nil && len(m.in.Hints(ext)) > 0 && (ext.Kind != model.KindPlugin || len(present.Children(app, ext.ID)) == 0) {
 		tail := loc.T(i18n.BadgeNotWorking)

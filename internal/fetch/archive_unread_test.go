@@ -37,10 +37,10 @@ func TestZipRecordsWhatIsNotRead(t *testing.T) {
 			t.Errorf("keep=%v: run.ps1 %+v", keep, f)
 		}
 		want := []model.UnreadEntry{
-			{Path: "helper", Reason: model.UnreadBinary, Files: 1, Program: true},
-			{Path: "latin1.sh", Reason: model.UnreadBinary, Files: 1, Program: true},
+			{Path: "helper", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedWhole},
+			{Path: "latin1.sh", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedWhole},
 			{Path: "scripts/set\u200Bup.sh", Reason: model.UnreadHiddenName, Files: 1, Program: true},
-			{Path: "venv/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true},
+			{Path: "venv/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true, Searched: model.SearchedWhole},
 		}
 		if len(b.Unread) != len(want) {
 			t.Fatalf("keep=%v: unread %+v", keep, b.Unread)
@@ -94,10 +94,10 @@ func TestArchiveVersionControlAndBinaryFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []model.UnreadEntry{
-		{Path: ".git/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true},
-		{Path: "assets/cut.png", Reason: model.UnreadBinary, Files: 1},
-		{Path: "assets/logo.png", Reason: model.UnreadBinary, Files: 1, Inert: true},
-		{Path: "tools/setup", Reason: model.UnreadBinary, Files: 1},
+		{Path: ".git/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true, Searched: model.SearchedWhole},
+		{Path: "assets/cut.png", Reason: model.UnreadBinary, Files: 1, Searched: model.SearchedWhole},
+		{Path: "assets/logo.png", Reason: model.UnreadBinary, Files: 1, Inert: true, Searched: model.SearchedWhole},
+		{Path: "tools/setup", Reason: model.UnreadBinary, Files: 1, Searched: model.SearchedWhole},
 	}
 	if len(b.Unread) != len(want) {
 		t.Fatalf("unread %+v", b.Unread)

@@ -1,16 +1,23 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                                    26 extensions · 5 apps · lookups on · checked at 14:05
- ✓ All calm. Nothing bad found, nothing new since last time.
+ ✓ Nothing bad among the turned on, nothing new since last time.
    Last answer: agent-hub, today.
+ Bad ones among the turned off: 1. See the card before turning one on.
 
-   [+] ✓ FINE                                                                                    26
+   [+] ✓ FINE                                                                                    23
  ──────────────────────────────────────────────────────────────────────────────────────────────────
- › [-] YOUR APPS                                                                                  5
+ › [-] ○ OFF                                                                                      3
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+   ○ runner       MCP server · Codex                     something bad in it, turned off by purrmit
+   ○ quick-notes  MCP server · Claude Desktop                                 turned off by purrmit
+   ○ docs         MCP server · Codex                                                            off
+
+   [-] YOUR APPS                                                                                  5
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    Claude Code     15 extensions  ✓ fine
    Claude Desktop  3 extensions   ✓ fine
    VS Code         3 extensions   ✓ fine
-   Codex           4 extensions   ✓ fine
+   Codex           4 extensions   ✓ fine, except what is off
    Antigravity     2 extensions   ✓ fine                                                  view only
 
    [-] TIP                                                                                        1
@@ -19,12 +26,5 @@
 
  ▌
  ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
- ▌
-
-
-
-
-
-
- Remembered.
+ Remembered.                                                                                      ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

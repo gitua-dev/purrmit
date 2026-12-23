@@ -8,15 +8,15 @@
 
  ▌
  ▌ ✓ FINE
- ▌ Nothing bad was found. This is a known server from GitHub, its version is
- ▌ fixed.
+ ▌ Nothing bad was found. Listed in purrmit's reference as "GitHub", its
+ ▌ version is fixed.
  ▌
-
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  Turned off. You can turn it on right here.
- If Codex is open now, restart it for it to see the change.
+ If Codex is open now, restart it: until then the extension may still be
+ running.
  This is the demo: nothing was really changed.
    Turn off
    Remove

@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.1-snapshot+{{ .ShortCommit }}"
+  version_template: "0.1.2-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,15 +87,25 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    purrmit now looks for hidden code in the dependency folders that an extension brings with it.
+    purrmit now checks what a plugin really brings, and says plainly what it did not check.
 
-    In December 2026 thousands of fake skills appeared on skills.sh ([JFrog's report](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)). Their loader sat in a `node_modules` folder inside the skill. purrmit 0.1.0 only said that it had not read that folder; 0.1.1 looks into `node_modules`, `venv` and similar folders, and says "I would not install this" when a file there decodes hidden code and runs it. The folder still counts as not read: what else its code does is not known.
+    **Plugins**
 
-    **Also in this release**
+    - The servers and hooks of a Codex plugin are read and checked, the same as those of a Claude Code plugin.
+    - The npm and PyPI packages a plugin starts (up to 10) are downloaded, read and looked up in the malware databases, like a package you check by its own link. Something bad inside a package makes the plugin bad.
+    - A plugin made for both Claude Code and Codex gets one result, and a part only one of them uses is marked.
 
-    - A finding about hidden code names the file it is in.
-    - For a skill taken out of a repository, files that are not plain text are checked for commands too.
-    - The README says what Scoop needs on Windows.
+    **Clearer words**
+
+    - The first line of a check gives the main reason: "I would not install this: there is hidden code inside."
+    - Everything that was not checked stands in one row, "Not all checked", and says what was looked for there and what was not. Before, one line could name hidden code in `node_modules` while the next said that folder was not read.
+    - "There is no information about what this extension does with..." is gone. purrmit says something is unknown only where it can say why.
+
+    **Overview**
+
+    - What is turned off has a group of its own and no longer counts as fine. If something bad is among it, purrmit says "nothing bad" only about what is turned on.
+
+    Still not checked: the dependencies of a package. purrmit says so in the result.
 
     **Update**
 

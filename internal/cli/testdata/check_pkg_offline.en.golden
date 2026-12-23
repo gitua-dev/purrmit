@@ -11,6 +11,7 @@ purrmit check · pypi.org/project/mcp-server-fetch
 What it will be able to do if you install it
   mcp-server-fetch · MCP server: a program the app will run on your computer.
   The author says: A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs
+  It brings other packages with it (8). I did not check them.
   It goes online: any address.
   It does not read your files and runs no commands.
   This is a program: technically it can do anything you can. Here is only what is known.

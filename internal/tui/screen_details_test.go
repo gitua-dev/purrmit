@@ -609,9 +609,9 @@ func TestUndoOfReplaceSaysVersion(t *testing.T) {
 	}
 }
 
-// The add of the skill and its «Повернути» in the history say only to restart
-// the app to see it, never that the app may write its old settings over it (a skill folder is not
-// in its settings). Through the real seam in a jailed home.
+// The add of the skill says only to restart the app to see it, and its «Повернути» in the history
+// that an open app may still run it; neither says the app may write its old settings over it (a
+// skill folder is not in its settings). Through the real seam in a jailed home.
 func TestSkillRestartLine(t *testing.T) {
 	const see, settings = "Перезапусти Claude Code, щоб він побачив зміну.", "старі налаштування поверх"
 	in, _ := writeInput(t, "real-shapes")
@@ -627,8 +627,8 @@ func TestSkillRestartLine(t *testing.T) {
 	}
 	toLine("поставлено purrmit-check у Claude Code")(t, m)
 	do(m, "enter")
-	wantIn(t, m, "Повернуто.", see)
-	if strings.Contains(plain(m), settings) {
+	wantSaid(t, m, "Прибрано.", "Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати.")
+	if strings.Contains(said(m), settings) {
 		t.Errorf("the settings line after the undo of a skill:\n%s", plain(m))
 	}
 }

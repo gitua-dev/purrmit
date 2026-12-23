@@ -44,7 +44,6 @@ func (m *Model) greeting() string {
 	if len(apps) == 0 {
 		return ""
 	}
-	total := verdict.Things(apps)
 	// The things worth a look home lists under the verdict line, one per thing however many apps
 	// have it. Bad ones are not counted here: the verdict line right below names them
 	// (it once read "Шість варто глянути" over "Є погане: 1. І ще 5 речей").
@@ -57,13 +56,10 @@ func (m *Model) greeting() string {
 			bad++
 		}
 	}
-	if total == 0 {
-		return loc.N(i18n.GreetNoExtensions, len(apps))
+	s := present.Greeting(loc, apps)
+	if verdict.Things(apps) == 0 {
+		return s
 	}
-	s := loc.T(i18n.GreetFound, i18n.Args{
-		"extensions": present.Extensions(loc, total),
-		"apps":       loc.N(i18n.CountInApps, len(apps)),
-	})
 	switch {
 	case look > 0:
 		return s + " " + loc.N(i18n.GreetLook, look, i18n.Args{"count": present.NumberWord(loc, look)})

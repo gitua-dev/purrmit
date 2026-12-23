@@ -501,10 +501,12 @@ func parseNpm(info Info, args []string) Info {
 	info.Runner, info.Registry = RunnerNpm, RegistryNpm
 	spec := ""
 	i := 0
+	separated := false
 	for ; i < len(args); i++ {
 		a := args[i]
 		switch {
 		case a == "--":
+			separated = true
 			i++
 		case a == "-p" || a == "--package" || strings.HasPrefix(a, "--package="):
 			spec, i = info.packageOption(spec, args, i)
@@ -563,8 +565,19 @@ func parseNpm(info Info, args []string) Info {
 	}
 	spec = info.packageCommand(spec, args, i)
 	if info.Program == "npm" || info.Program == "pnpm" || info.Program == "yarn" {
-		// npm exec takes its own options after the package as well.
-		for _, a := range info.Rest {
+		// npm exec takes its own options after the package as well, up to a "--".
+		for i, a := range info.Rest {
+			if a == "--" {
+				separated = true
+			}
+			name, _, _ := strings.Cut(a, "=")
+			switch {
+			case separated:
+			case name == "--registry" || strings.HasPrefix(a, "--@"):
+				info.readSourceOption(info.Rest, i)
+			case name == "--userconfig" || name == "--globalconfig":
+				info.OtherSource = true
+			}
 			if SteeringArg(RunnerNpm, a) || strings.HasPrefix(a, "--registry") || strings.HasPrefix(a, "--script-shell") {
 				info.Steered = true
 			}

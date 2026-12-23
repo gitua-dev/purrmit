@@ -17,6 +17,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/knowledge"
 	"github.com/gitua-dev/purrmit/internal/launch"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/store"
 	"github.com/gitua-dev/purrmit/internal/tui"
 	"github.com/gitua-dev/purrmit/internal/verdict"
@@ -63,7 +64,7 @@ func installOffer(r *check.Report) tui.InstallOffer {
 	}
 	if r.Ext.Kind == model.KindSkill {
 		o.Name = install.SkillName(r.Ext.Name)
-		o.Binary = len(r.Ext.Bundle.Binary)
+		o.Unread = present.UnreadInstalled(r.Ext.Bundle)
 		return o
 	}
 	id, ok := launch.PackageIdentity(r.Command)

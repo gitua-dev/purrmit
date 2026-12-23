@@ -78,9 +78,9 @@ func TestListBrokenReadonlyApp(t *testing.T) {
 	e := envtest.Home(t, "readonly-broken")
 	_, out, _ := run(t, e, "list", "--lang", "en")
 	for _, want := range []string{
-		"Cursor cannot read its settings: error on line 5.",
-		"OpenCode cannot read its settings: error on line 6.",
-		"Devin Desktop cannot read its settings: error on line 5.",
+		"Could not read the settings of Cursor: error on line 5.",
+		"Could not read the settings of OpenCode: error on line 6.",
+		"Could not read the settings of Devin Desktop: error on line 5.",
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("missing %q in:\n%s", want, out)

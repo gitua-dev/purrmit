@@ -127,8 +127,9 @@ func TestInstallReplaceKeepsFolders(t *testing.T) {
 	wantIn(t, m, "замінить версію 1.0.0 · папки лишаться як були")
 	act(m, "space", "down", "space", "down", "enter")
 	wantScreen(t, m, "install:done")
-	wantIn(t, m, "Доступ у Claude Code: тільки папка ~/Notes.", "У Claude Desktop доступ як був.")
-	if strings.Contains(plain(m), "Доступ: тільки папка") {
+	wantSaid(t, m, "У налаштуваннях Claude Code вказано одну папку: ~/Notes. Дотримується цього сам сервер, purrmit його не обмежує.",
+		"У Claude Desktop доступ як був.")
+	if strings.Contains(said(m), "У налаштуваннях вказано") {
 		t.Errorf("Done gives the folder to every app:\n%s", plain(m))
 	}
 }

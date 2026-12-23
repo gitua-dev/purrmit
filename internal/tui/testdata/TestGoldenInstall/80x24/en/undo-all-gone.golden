@@ -1,12 +1,12 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK › INSTALL
  Undone. Nothing is left.
- Restart Claude Desktop for it to see the change.
- If Claude Code is open now, restart it: otherwise it may write its old
- settings over the change.
+ If Claude Desktop is open now, restart it: until then the extension may still
+ be running.
+ If Claude Code is open now, restart it: until then the extension may still be
+ running, and Claude Code may write its old settings over the change.
 
  › Home
-
 
 
 

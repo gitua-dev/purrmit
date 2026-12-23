@@ -20,7 +20,7 @@
 
  ✦ PURRPRINT                                                                       what it can do
  ────────────────────────────────────────────────────────────────────────────────────────────────
- It works with files: project files.
+ This is a skill: text instructions for the agent and 2 scripts (convert.py, upload.py) the agent
                                                                                                   ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────────────────────────

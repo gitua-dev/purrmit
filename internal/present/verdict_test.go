@@ -49,6 +49,9 @@ func TestHomeLine(t *testing.T) {
 	if got := HomeRest(uk, verdict.Summary{Look: 4, Fine: 57}); got != "Решта 57 у порядку." {
 		t.Errorf("%q", got)
 	}
+	if got := HomeRest(uk, verdict.Summary{Look: 4, Fine: 57, Off: 2}); got != "Решта 57 у порядку, вимкнено 2." {
+		t.Errorf("rest with something off: %q", got)
+	}
 	if got := HomeRest(uk, verdict.Summary{Fine: 57}); got != "" {
 		t.Errorf("a calm home has no rest line: %q", got)
 	}

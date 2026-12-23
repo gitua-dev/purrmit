@@ -1,13 +1,13 @@
-purrmit · 5 розширень · 1 застосунок
+purrmit · 5 розширень, список неповний · 1 застосунок
 
-▲ Поганого не знайдено. Є 1 річ, на яку варто глянути.
+▲ Не все вдалося прочитати, тож список неповний. У прочитаному поганого не знайдено.
 
   ▲ Claude Code: не вдалося прочитати файл плагіна broken
     ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
 
-✓ Решта 5 у порядку.
+✓ Решта 4 у порядку, вимкнено 1.
 
-Claude Code · 5 розширень · ▲ варто глянути: 1
+Claude Code · 5 розширень, список неповний · ▲ варто глянути: 1
   Claude Code: у файлі плагіна broken помилка в рядку 3.
   ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
     deploy-tools          плагін       2 скіли, 2 MCP-сервери, 2 хуки

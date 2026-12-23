@@ -11,6 +11,7 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
   The author says: MCP server for filesystem access
+  It brings other packages with it (5). I did not check them.
   Secrets  limited · 1 key: NOTES_TOKEN · per the author
   It runs no commands.
   It does not go online.

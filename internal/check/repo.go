@@ -5,10 +5,13 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/gitua-dev/purrmit/internal/checks"
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/formats"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // A folder can hold a skill (a SKILL.md) or an MCP server (a package
@@ -167,6 +170,51 @@ func things(b *model.Bundle) []thing {
 		out = append(out, thing{dir: dir, server: found[dir]})
 	}
 	return out
+}
+
+// unreadManifest is the file that would make a folder of a bundle a skill or a server, when it is
+// there and could not be read (a link, not text, no permission): the outermost one, a SKILL.md
+// before a manifest. Its path, spelled for display; "" when there is none. A plugin is known by a
+// manifest that was not read (pluginDirs).
+func unreadManifest(b *model.Bundle) string {
+	best, bestRank := "", 0
+	for _, u := range b.Unread {
+		rank := 0
+		switch path.Base(u.Path) {
+		case clients.SkillFile:
+		case manifestRegistry, manifestNPM, manifestPyPI:
+			rank = 1000
+		default:
+			continue
+		}
+		if strings.HasSuffix(u.Path, "/") || b.File(u.Path) != nil || textfile.InSkippedDir(u.Path) {
+			// A folder of that name, a file read in part, a file of a dependency.
+			continue
+		}
+		rank += strings.Count(u.Path, "/")
+		if best == "" || rank < bestRank {
+			best, bestRank = u.Path, rank
+		}
+	}
+	return checks.SpelledName(best)
+}
+
+// unreadSkill is the SKILL.md of the skill named name that is there and could not be read, found
+// by the name of its folder (root for the folder the bundle starts at); "" when there is none.
+func unreadSkill(b *model.Bundle, name, root string) string {
+	for _, u := range b.Unread {
+		if path.Base(u.Path) != clients.SkillFile || strings.HasSuffix(u.Path, "/") || b.File(u.Path) != nil || textfile.InSkippedDir(u.Path) {
+			continue
+		}
+		folder := root
+		if dir := path.Dir(u.Path); dir != "." {
+			folder = path.Base(dir)
+		}
+		if normalizeSkillName(folder) == normalizeSkillName(name) {
+			return checks.SpelledName(u.Path)
+		}
+	}
+	return ""
 }
 
 // insideAny reports a folder inside the folder of a thing already listed (dirs come sorted, so a

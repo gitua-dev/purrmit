@@ -1,6 +1,7 @@
 {
   "id": "postgres",
   "name": "PostgreSQL",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-postgres"]
   },

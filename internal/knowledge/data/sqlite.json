@@ -1,6 +1,7 @@
 {
   "id": "sqlite",
   "name": "SQLite",
+  "archived": true,
   "match": {
     "pypi": ["mcp-server-sqlite"],
     "docker": ["mcp/sqlite"]

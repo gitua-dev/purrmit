@@ -1,5 +1,5 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
- OVERVIEW › MCP SERVER                                                   ✓ FINE
+ OVERVIEW › MCP SERVER                                                    ○ OFF
  github
  MCP server · Claude Desktop
 
@@ -7,9 +7,8 @@
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
  ▌
- ▌ ✓ FINE
- ▌ The extension is off and does nothing. The findings matter if you turn it
- ▌ back on.
+ ▌ ○ OFF
+ ▌ It is off now. Before you turn it on, note this:
  ▌ This looks like a key: a long random value named
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌
@@ -17,7 +16,8 @@
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  Turned off.
- Restart Claude Desktop for it to see the change.
+ If Claude Desktop is open now, restart it: until then the extension may still
+ be running.
    Turn on
    Remove
 

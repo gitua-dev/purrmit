@@ -53,14 +53,13 @@ func TestCan(t *testing.T) {
 		// knows gets the one sentence of the kind.
 		{"remote server", remote, []string{
 			"Ходить в інтернет лише на деякі адреси.",
-			"Твоїх файлів не читає і команд не запускає.",
+			"Сам файлів на комп'ютері не відкриває, але отримує все, що передасть йому агент.",
 			"Що сервіс робить із акаунтами, невідомо: видно лише його адресу.",
 		}},
 		{"skill", skill, []string{
-			"Працює лише з частиною твоїх файлів.",
-			"Запускає 2 скрипти: fill.py, merge.py.",
-			"В інтернет не ходить.",
-			"(quiet) Це інструкція: агент виконує її зі своїми власними дозволами.",
+			"Це скіл: текстова інструкція для агента і 2 скрипти (fill.py, merge.py), які агент може запустити.",
+			"Посилань в інтернет не знайшов, але скрипт може виходити в мережу й без них.",
+			"Агент зробить те, що написано в тексті: може читати файли, запускати команди й ходити в інтернет. Дозволи в нього свої.",
 		}},
 		{"allow rule", model.Extension{Kind: model.KindAllowRule}, []string{
 			"Сам дозвіл нічого не запускає: він лише дає серверу з такою назвою діяти без запитань.",
@@ -139,11 +138,11 @@ func TestGroups(t *testing.T) {
 // knows.
 func TestFineWhyAndAnswers(t *testing.T) {
 	pinned := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp@1.0.14"}}}
-	if got := FineWhy(uk, &pinned); !strings.HasPrefix(got, "Поганого не знайдено. Це відомий сервер від ") || !strings.HasSuffix(got, ", версія зафіксована.") {
+	if got := FineWhy(uk, &pinned); !strings.HasPrefix(got, "Поганого не знайдено. Є в довіднику purrmit як «") || !strings.HasSuffix(got, ", версія зафіксована.") {
 		t.Errorf("known and pinned: %q", got)
 	}
 	loose := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp"}}}
-	if got := FineWhy(uk, &loose); strings.Contains(got, "версія") || !strings.Contains(got, "відомий сервер") {
+	if got := FineWhy(uk, &loose); strings.Contains(got, "версія") || !strings.Contains(got, "в довіднику purrmit") {
 		t.Errorf("known, not pinned: %q", got)
 	}
 	if got := FineWhy(uk, &model.Extension{Kind: model.KindSkill}); got != "Поганого не знайдено." {

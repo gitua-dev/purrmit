@@ -119,26 +119,7 @@ func (c *card) owner(m *Model) (*clients.AppResult, *model.Extension) {
 // refs are the records of the same thing in every app (a hook program two apps start, a skill
 // folder two apps read): an answer is about all of them. A part of a plugin stands alone.
 func (c *card) refs(m *Model) []verdict.Ref {
-	app, ext := c.target(m)
-	if ext.Group == "" || !slices.Contains(app.TopLevel(), c.ref.ext) {
-		return []verdict.Ref{{App: c.ref.app, Ext: c.ref.ext}}
-	}
-	var out []verdict.Ref
-	for a := range m.inv.Apps {
-		other := &m.inv.Apps[a]
-		if !other.Present {
-			continue
-		}
-		for _, i := range other.TopLevel() {
-			if other.Extensions[i].Group == ext.Group {
-				out = append(out, verdict.Ref{App: a, Ext: i})
-			}
-		}
-	}
-	if len(out) == 0 {
-		out = []verdict.Ref{{App: c.ref.app, Ext: c.ref.ext}}
-	}
-	return out
+	return m.thingRefs(verdict.Ref{App: c.ref.app, Ext: c.ref.ext})
 }
 
 // targetActs are the actions a card offers on one record.

@@ -30,8 +30,8 @@ func (c *card) render(m *Model) page {
 	cw := m.contentWidth()
 	tw := min(cw, textWidthMax)
 	refs := c.refs(m)
-	v := max(ext.Judgement.Verdict, model.VerdictOK)
-	pg := page{right: th.badge(loc, v), keys: []hint{
+	_, judged := c.judged(m)
+	pg := page{right: th.statusBadge(loc, present.StatusOf(judged.Judgement)), keys: []hint{
 		{keyArrows, i18n.KeySelect}, {keyEnter, i18n.KeyRun}, {"Tab", i18n.KeyTab}, {keyEsc, i18n.KeyBack}, {"?", i18n.KeyHelp},
 	}}
 	if c.n.cursor < 0 {
@@ -44,7 +44,7 @@ func (c *card) render(m *Model) page {
 	}
 	// The name in full, however long, then what it is and where.
 	pg.add(wrap(th.paint(stBold, present.Name(loc, ext)), tw)...)
-	pg.add(wrap(th.paint(stDim, present.Kind(loc, ext.Kind)+present.Sep+strings.Join(c.appNames(m, refs), ", ")), tw)...)
+	pg.add(wrap(th.paint(stDim, m.kindLine(ext, strings.Join(c.appNames(m, refs), ", "))), tw)...)
 	pg.add("")
 	pg.add(c.tabs(m, cw)...)
 	pg.add("")
@@ -61,15 +61,11 @@ func (c *card) render(m *Model) page {
 // appNames are the apps that have the thing, in the order of the scan, then any other app that
 // loads the same file.
 func (c *card) appNames(m *Model, refs []verdict.Ref) []string {
-	var names []string
-	for _, r := range refs {
-		if n := m.inv.Apps[r.App].Spec.Name; !slices.Contains(names, n) {
-			names = append(names, n)
-		}
-	}
+	names := m.refNames(refs)
 	_, ext := c.target(m)
 	for _, id := range ext.AlsoIn {
-		if n := present.AppName(id); !slices.Contains(names, n) {
+		n := present.AppName(id)
+		if !slices.ContainsFunc(refs, func(r verdict.Ref) bool { return m.inv.Apps[r.App].Spec.ID == id }) && !slices.Contains(names, n) {
 			names = append(names, n)
 		}
 	}
@@ -109,15 +105,14 @@ func (c *card) tabs(m *Model, cw int) []string {
 // trail, then what purrmit cannot change here.
 func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Extension, refs []verdict.Ref, cw int) {
 	loc, th := m.loc, m.th
-	v := max(ext.Judgement.Verdict, model.VerdictOK)
+	japp, judged := c.judged(m)
+	status := present.StatusOf(judged.Judgement)
+	v := status.Verdict
 	tw := min(cw, textWidthMax)
-	steps := c.trail(m, app, ext, refs)
-	// The next step is said once: in the trail when the card shows one (otherwise
-	// «Якщо це твоє, скажи, і я запам'ятаю.» would stand in the box and again under «ЩО РОБИТИ»).
-	nextInTrail := slices.ContainsFunc(steps, func(s present.TrailStep) bool { return s.Kind == present.TrailDo })
-	pg.add(m.callout(verdictTint(v), verdictStyle(v), verdictHead(loc, v, th.ascii), c.verdictLines(m, app, ext, tw-2, nextInTrail))...)
+	steps := m.reasonTrail(japp, judged, refs)
+	pg.add(m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), c.verdictLines(m, tw-2, !saysNext(steps)))...)
 	pg.add("")
-	if notes := present.Notes(loc, ext, app.Spec.Name, m.lookupsOff()); len(notes) > 0 {
+	if notes := present.Notes(loc, ext, app.Spec.Name, m.online()); len(notes) > 0 {
 		// Facts worth knowing, with nothing to do about them: under the verdict, never in it.
 		for i, l := range m.titled(i18n.CardWorthKnowing, "", tw) {
 			if i == 0 {
@@ -209,13 +204,18 @@ func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Ex
 	c.notes(m, pg, app, ext, tw)
 }
 
-// verdictHead is the head of the callout: why something is worth a look, or the verdict itself.
-func verdictHead(loc i18n.Loc, v model.Verdict, ascii bool) string {
-	word := present.CardVerdict(loc, v)
-	if v == model.VerdictLook {
+// judged is the record whose judgement the card shows, and its app (Model.shown).
+func (c *card) judged(m *Model) (*clients.AppResult, *model.Extension) {
+	return m.shown(verdict.Ref{App: c.ref.app, Ext: c.ref.ext})
+}
+
+// statusHead is the head of the callout: why something is worth a look, or the status itself.
+func statusHead(loc i18n.Loc, s present.Status, ascii bool) string {
+	word := present.StatusWord(loc, s)
+	if s.Verdict == model.VerdictLook {
 		word = loc.T(i18n.CardWhyLook)
 	}
-	return present.Mark(v, ascii) + " " + strings.ToUpper(word)
+	return present.StatusMark(s, ascii) + " " + strings.ToUpper(word)
 }
 
 // verdictTint is the background of a verdict's callout.
@@ -245,53 +245,18 @@ func (m *Model) callout(bg lineBG, st lipgloss.Style, head string, lines []strin
 	return append(out, th.onLine(bg, bar))
 }
 
-// verdictLines are the sentences of the verdict: every open reason and the next step; for
-// something fine, one line on why.
-// nextInTrail leaves out the next step when the trail of the card says it.
-func (c *card) verdictLines(m *Model, app *clients.AppResult, ext *model.Extension, w int, nextInTrail bool) []string {
-	loc, th := m.loc, m.th
-	now := m.in.Env.Now()
-	j := ext.Judgement
-	v := max(j.Verdict, model.VerdictOK)
+// verdictLines are the sentences of the callout, wrapped to w cells (present.VerdictLines). next
+// adds the next step: it is said once, in the trail when the card shows one.
+func (c *card) verdictLines(m *Model, w int, next bool) []string {
+	app, ext := c.judged(m)
 	var out []string
-	para := func(text string, dim bool) {
-		for _, l := range wrap(text, w) {
-			if dim {
-				l = th.paint(stDim, l)
+	for _, line := range present.VerdictLines(m.loc, app, ext, m.in.Env.Now(), next) {
+		for _, l := range wrap(line.Text, w) {
+			if line.Quiet {
+				l = m.th.paint(stDim, l)
 			}
 			out = append(out, l)
 		}
-	}
-	switch {
-	case v > model.VerdictOK:
-		for _, r := range j.Reasons {
-			for i, l := range present.Reason(loc, r, app.Spec.Name, now).Lines {
-				para(l, i > 0)
-			}
-		}
-		switch {
-		case j.Kept:
-			para(present.KeptLine(loc, j.Answered, now), true)
-		case ext.Kind == model.KindSetting:
-			para(present.SettingScope(loc), true)
-		case !nextInTrail:
-			para(present.Next(loc, v), true)
-		}
-	case j.Off && len(j.Reasons) > 0:
-		para(loc.T(i18n.CardOff), false)
-		for _, r := range j.Reasons {
-			if lines := present.Reason(loc, r, app.Spec.Name, now).Lines; len(lines) > 0 {
-				para(lines[0], true)
-			}
-		}
-	default:
-		para(present.FineWhy(loc, ext), false)
-		if !j.Answered.IsZero() {
-			para(present.Confirmed(loc, j.Answered, now), true)
-		}
-	}
-	if !j.Checked.IsZero() {
-		para(present.CheckedLine(loc, j.Checked, now), true)
 	}
 	return out
 }
@@ -411,14 +376,19 @@ func (c *card) purrprint(m *Model, ext *model.Extension, w int) []string {
 	return out
 }
 
-// trail is the trail of the first open reason; nil for something fine.
-func (c *card) trail(m *Model, app *clients.AppResult, ext *model.Extension, refs []verdict.Ref) []present.TrailStep {
+// reasonTrail is the trail of the first open reason of a record; nil for something fine.
+func (m *Model) reasonTrail(app *clients.AppResult, ext *model.Extension, refs []verdict.Ref) []present.TrailStep {
 	j := ext.Judgement
 	if j.Verdict <= model.VerdictOK || len(j.Reasons) == 0 {
 		return nil
 	}
 	rec, files := m.reasonRecord(app, ext, refs, j.Reasons[0])
 	return present.Trail(m.loc, m.in.Env, rec, files, j.Reasons[0], j.Verdict)
+}
+
+// saysNext reports a trail that ends with the next step.
+func saysNext(steps []present.TrailStep) bool {
+	return slices.ContainsFunc(steps, func(s present.TrailStep) bool { return s.Kind == present.TrailDo })
 }
 
 // reasonRecord is the record a reason is about and the files it was found in: a part of a plugin
@@ -530,7 +500,8 @@ func (c *card) source(m *Model, pg *page, ext *model.Extension, refs []verdict.R
 		pg.add("")
 	}
 	var quotes []string
-	for _, r := range ext.Judgement.Reasons {
+	reasons, settled := verdict.Behind(c.judged(m))
+	for _, r := range append(reasons, settled...) {
 		if r.Finding != nil && r.Finding.Evidence != "" {
 			q := loc.T(i18n.TrailQuote, i18n.Args{"text": r.Finding.Evidence})
 			if !slices.Contains(quotes, q) {

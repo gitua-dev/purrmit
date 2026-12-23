@@ -15,6 +15,9 @@ func CardLineName(loc i18n.Loc, ext *model.Extension, line model.Line) string {
 	if line == model.LineInternet && localHTTPHook(ext) {
 		return loc.T(i18n.CardSends)
 	}
+	if line == model.LineInternet && ext.Kind == model.KindRemoteServer {
+		return loc.T(i18n.CardRemoteSends)
+	}
 	return LineName(loc, line)
 }
 

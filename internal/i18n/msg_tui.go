@@ -108,9 +108,10 @@ var (
 
 // The card with the verdict first.
 var (
+	// CardOff stands over the reasons of a thing that is off.
 	CardOff = M(
-		"Вимкнене розширення не діє. Знахідки важливі, якщо його знову увімкнути.",
-		"The extension is off and does nothing. The findings matter if you turn it back on.")
+		"Зараз вимкнене. Перш ніж увімкнути, зваж на це:",
+		"It is off now. Before you turn it on, note this:")
 
 	CardWhat   = M("Що це", "What it is")
 	CardCan    = M("Що може", "What it can do")
@@ -169,8 +170,8 @@ var (
 var (
 	AboutVersion = M("purrmit {version}", "purrmit {version}")
 	AboutWhat    = M(
-		"Показує, до чого мають доступ розширення твоїх AI-застосунків, і питає перед новими.",
-		"Shows what the extensions of your AI apps can reach, and asks before new ones.")
+		"Показує, до чого мають доступ розширення твоїх AI-застосунків, і перевіряє нове за посиланням, перш ніж ти його поставиш.",
+		"Shows what the extensions of your AI apps can reach, and checks a new one by its link before you install it.")
 	AboutLicence = M("Ліцензія Apache-2.0", "Licence Apache-2.0")
 	AboutRepo    = M("github.com/gitua-dev/purrmit", "github.com/gitua-dev/purrmit")
 	AboutChannel = M("Від каналу GitUA: t.me/git_ua", "From the GitUA channel: t.me/git_ua")
@@ -194,8 +195,8 @@ var (
 	HelpVerdictLook = M("є причина придивитися, переглянь її в картці", "there is a reason to take a closer look; review it on the card")
 	HelpVerdictOK   = M("поганого не знайдено, відповідь не потрібна", "nothing bad found, no answer needed")
 	HelpNoVerdict   = M(
-		"Жоден із трьох не доводить, що розширення нешкідливе.",
-		"None of the three proves that an extension is harmless.")
+		"Жодна позначка не доводить, що розширення нешкідливе.",
+		"No mark proves that an extension is harmless.")
 	HelpNotSeen      = M("Чого не видно:", "What purrmit cannot see:")
 	HelpNotSeenCloud = M(
 		"конектори, додані в акаунті claude.ai чи ChatGPT;",
@@ -279,8 +280,11 @@ var (
 	GroupStaysFolded = M("Згорнуте лишається згорнутим і наступного разу.", "A collapsed group stays collapsed next time too.")
 	// GroupAboutFine:
 	GroupAboutFine = M(
-		"Поганого не знайдено або твоя відповідь уже збережена.",
-		"Nothing bad found, or your answer is already saved.")
+		"Тут те, де поганого не знайдено або що вже підтверджено.",
+		"Things with nothing bad found or already confirmed.")
+	GroupAboutOff = M(
+		"Тут те, що зараз вимкнене. Де знайдено погане, про це сказано в рядку й у картці.",
+		"Things turned off now. Where something bad was found, the row and the card say so.")
 	GroupAboutBad = M(
 		"Є ознаки шкоди. У картках є подробиці й можливі дії.",
 		"Signs of harm found. See the cards for details and actions.")

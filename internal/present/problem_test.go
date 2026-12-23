@@ -16,7 +16,7 @@ func TestProblemLineNamesThePlugin(t *testing.T) {
 		p           clients.Problem
 		line, short string
 	}{
-		{clients.Problem{File: "a", Line: 3}, "Claude Code не може прочитати свої налаштування: помилка в рядку 3.", "налаштування не читаються"},
+		{clients.Problem{File: "a", Line: 3}, "Не вдалося прочитати налаштування Claude Code: помилка в рядку 3.", "налаштування не читаються"},
 		{clients.Problem{File: "a"}, "Не вдалося прочитати налаштування Claude Code.", "налаштування не читаються"},
 		{clients.Problem{File: "a", Line: 2, Plugin: "demo"}, "Claude Code: у файлі плагіна demo помилка в рядку 2.", "не вдалося прочитати файл плагіна demo"},
 		{clients.Problem{File: "a", Plugin: "demo"}, "Claude Code: не вдалося прочитати файл плагіна demo.", "не вдалося прочитати файл плагіна demo"},

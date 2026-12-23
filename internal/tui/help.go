@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	tea "charm.land/bubbletea/v2"
 
 	"github.com/gitua-dev/purrmit/internal/env"
@@ -45,6 +47,10 @@ func (s *helpScreen) render(m *Model) page {
 		label := " " + th.mark(v.v) + " " + present.VerdictWord(loc, v.v) + spaces(wordW-present.Width(plain)+3)
 		pg.add(hanging(label, 1+wordW+3, loc.T(v.text), tw)...)
 	}
+	off := present.Status{Off: true}
+	offPlain := present.StatusMark(off, th.ascii) + " " + strings.ToLower(present.StatusWord(loc, off))
+	offLabel := " " + th.paint(stOff, present.StatusMark(off, th.ascii)) + " " + strings.ToLower(present.StatusWord(loc, off)) + spaces(max(wordW-present.Width(offPlain), 0)+3)
+	pg.add(hanging(offLabel, 1+wordW+3, loc.T(i18n.HelpOff), tw)...)
 	pg.add(indent(" ", wrap(loc.T(i18n.HelpNoVerdict), tw-1))...)
 	pg.add("")
 	pg.add(indent(" ", wrap(loc.T(i18n.HelpCheck), tw-1))...)

@@ -6,13 +6,12 @@
    · Lists     there are no public lists for skills
 
  What it will be able to do if you install it
-   pdf · skill: instructions for the agent, what to do and how. Text and 1
-   script.
    The author says: Fills PDF forms.
-   It works with only some of your files.
-   It runs 1 script: scripts/fill.py.
-   It does not go online.
-   These are instructions: the agent follows them with its own permissions.
+   This is a skill: text instructions for the agent and 1 script
+   (scripts/fill.py) the agent can run.
+   I found no internet links, but a script can go online without them.
+   The agent does what the text says: it can read files, run commands and go
+   online, with its own permissions.
 
  I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
 
@@ -20,5 +19,6 @@
 
  › Home
    Check another link
+
 
   ↑↓ select   Enter confirm   Esc home   q quit

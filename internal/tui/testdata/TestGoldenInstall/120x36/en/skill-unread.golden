@@ -9,19 +9,19 @@
    4 Settings        │     · Lists           there are no public lists for skills
    5 Help            │
                      │   What it will be able to do if you install it
-                     │     notes-export · skill: instructions for the agent, what to do and how. Text only.
                      │     The author says: Helps with your notes.
-                     │     It does not read your files and runs no commands.
-                     │     It does not go online.
-                     │     These are instructions: the agent follows them with its own permissions.
+                     │     This is a skill: text instructions for the agent.
+                     │     I found no scripts, commands or links in it.
+                     │     But the agent does what the text says: it can read files, run commands and go online, with
+                     │     its own permissions.
                      │
                      │   I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
                      │
-                     │   1 more file was not read: it is not text (an image, a font, etc.).
-                     │   It will also be installed.
+                     │   Files I did not read will be installed too: helper.exe.
                      │
                      │   › Install
                      │     Do not install
+                     │
                      │
                      │
                      │

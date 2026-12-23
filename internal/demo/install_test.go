@@ -64,7 +64,7 @@ func TestDemoInstall(t *testing.T) {
 		t.Fatal("several")
 	}
 	f := report(several.Choices[0].Link)
-	if o := inst.Offer(f); o.Not != 0 || o.Binary != 1 {
+	if o := inst.Offer(f); o.Not != 0 || o.Unread != "" {
 		t.Errorf("a skill of the list offers %+v", o)
 	}
 	if st := states(f); st["claude-desktop"].State != tui.InstallNoSkills || !st["codex"].Tickable() {

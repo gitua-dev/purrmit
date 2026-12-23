@@ -197,8 +197,8 @@ func (s *checkScreen) installActivate(m *Model, c checkChoice) (handled bool, cm
 	return true, nil
 }
 
-// installTail are the lines above the choices of step 1: why nothing is installed, the binary
-// files of a skill, the second question of a bad thing; for an input without an installer, the
+// installTail are the lines above the choices of step 1: why nothing is installed, the files of
+// a skill that were not read, the second question of a bad thing; for an input without an installer, the
 // line that installing comes later.
 func (s *checkScreen) installTail(m *Model, tw int) []string {
 	loc, th := m.loc, m.th
@@ -216,8 +216,8 @@ func (s *checkScreen) installTail(m *Model, tw int) []string {
 	case f.sure:
 		reason := firstBadReason(m, r)
 		return boldLines(th, wrap(th.paint(stBad, loc.T(i18n.InstallSure, i18n.Args{"reason": reason})), tw))
-	case f.offer.Binary > 0 && r.Ext.Kind == model.KindSkill:
-		return wrap(loc.N(i18n.InstallBinary, f.offer.Binary), tw)
+	case f.offer.Unread != "" && r.Ext.Kind == model.KindSkill:
+		return wrap(loc.T(i18n.InstallUnread, i18n.Args{"files": f.offer.Unread}), tw)
 	}
 	return nil
 }

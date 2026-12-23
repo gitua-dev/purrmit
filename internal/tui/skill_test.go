@@ -163,7 +163,7 @@ func TestSkillOfferOnOverview(t *testing.T) {
 			// Its pane says what the skill does; Enter opens the screen.
 			wantIn(t, m, "Скіл просить агента перед", "Enter відкрити")
 			press(m, "home")
-			wantIn(t, m, "Є погане: 1. І ще 4 речі, на які варто глянути.", "Решта 23 у порядку.")
+			wantIn(t, m, "Є погане: 1. І ще 4 речі, на які варто глянути.", "Решта 20 у порядку, вимкнено 3.")
 			press(m, "end")
 			do(m, "enter")
 			wantScreen(t, m, "skill")

@@ -5,8 +5,6 @@ import (
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
-	"unicode/utf8"
 
 	"github.com/gitua-dev/purrmit/internal/check"
 	"github.com/gitua-dev/purrmit/internal/checks"
@@ -57,31 +55,37 @@ func CheckFrom(loc i18n.Loc, r *check.Report) string {
 	return loc.T(i18n.CheckFromGitHub, i18n.Args{"address": address})
 }
 
-// CheckVerdict is the verdict line of a check: the verdict and how many files were read.
+// CheckVerdict is the verdict line of a check: the verdict and, unless it is bad, how many files
+// were read. A bad one names its reason when it is hidden code: the count would only distract.
 func CheckVerdict(loc i18n.Loc, r *check.Report) string {
 	var head string
 	switch v := r.Verdict(); v {
 	case model.VerdictBad:
 		head = loc.T(i18n.CheckVerdictBad)
-	case model.VerdictLook:
-		n := len(r.Ext.Judgement.Reasons)
-		for i := range r.Parts {
-			n += len(r.Parts[i].Judgement.Reasons)
+		if hiddenCode(r) {
+			head = loc.T(i18n.CheckVerdictBadHiddenCode)
 		}
-		head = loc.N(i18n.CheckVerdictLook, n)
+		if r.Package == nil || r.Package.Removed == nil {
+			return head
+		}
+	case model.VerdictLook:
+		head = loc.T(i18n.CheckVerdictLook)
+		if onlyUnchecked(r) {
+			head = loc.T(i18n.CheckVerdictUnchecked)
+		}
 	default:
 		head = loc.T(i18n.CheckVerdictOK)
 	}
 	read := i18n.CheckFilesRead
 	switch {
-	case r.Package != nil && r.Truncated:
-		read = i18n.CheckPackageFilesReadCut
 	case r.Package != nil:
 		read = i18n.CheckPackageFilesRead
-	case r.Truncated:
-		read = i18n.CheckFilesReadCut
 	}
-	files := loc.N(read, r.FilesRead)
+	whole := max(r.FilesRead-ReadInPart(r.Unread), 0)
+	files := loc.N(read, whole)
+	if s := packagesRead(loc, r); s != "" {
+		files = loc.N(i18n.CheckPluginFilesRead, whole, i18n.Args{"packages": s})
+	}
 	if p := r.Package; p != nil && p.Removed != nil {
 		files = loc.T(i18n.CheckRemovedFiles, i18n.Args{"registry": p.Registry})
 	}
@@ -128,7 +132,7 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 		if reason.Finding == nil {
 			continue
 		}
-		row := CheckRow{Verdict: reason.Verdict, Label: loc.T(findingLabel(reason.Finding.ID)), Lines: FindingLines(loc, *reason.Finding, "")}
+		row := CheckRow{Verdict: reason.Verdict, Label: loc.T(findingLabel(*reason.Finding)), Lines: FindingLines(loc, *reason.Finding, "")}
 		if pr.part != "" && len(row.Lines) > 0 {
 			// Which part of a plugin it is about.
 			row.Lines[0] = loc.T(i18n.CheckPartRow, i18n.Args{"part": pr.part, "text": row.Lines[0]})
@@ -136,17 +140,40 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 		if line := previousLine(loc, *reason.Finding, now); line != "" {
 			row.Lines = append(row.Lines, line)
 		}
-		if findingLabel(reason.Finding.ID) == i18n.CheckLabelVersion && version != "" && !versionShown {
+		if findingLabel(*reason.Finding) == i18n.CheckLabelVersion && version != "" && !versionShown {
 			row.Lines = append([]string{version}, row.Lines...)
 			versionShown = true
 		}
-		if findingLabel(reason.Finding.ID) == i18n.CheckLabelInside {
+		switch findingLabel(*reason.Finding) {
+		case i18n.CheckLabelLists, i18n.CheckLabelVersion:
+		default:
+			// Said to be clean only where nothing was found in the files or left unchecked.
 			inside = true
 		}
 		if reason.Verdict == model.VerdictBad {
 			bad = append(bad, row)
 		} else {
 			look = append(look, row)
+		}
+	}
+	for i := range r.Packages {
+		row := packageRow(loc, &r.Packages[i], now)
+		switch row.Verdict {
+		case model.VerdictBad:
+			bad = append(bad, row)
+		case model.VerdictLook:
+			look = append(look, row)
+		case model.VerdictOK:
+			ok = append(ok, row)
+		default:
+			none = append(none, row)
+		}
+	}
+	other := ""
+	if sv := r.Server; sv != nil && sv.Launch == check.LaunchOtherRepo {
+		other = loc.T(i18n.CheckLaunchOtherRepo, i18n.Args{"name": sv.Package, "registry": sv.Registry, "repo": sv.OtherRepo})
+		if r.Publisher == nil {
+			look = append(look, CheckRow{Verdict: model.VerdictLook, Label: loc.T(i18n.CheckLabelPublisher), Lines: []string{other}})
 		}
 	}
 	if p := r.Publisher; p != nil {
@@ -162,7 +189,10 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 		if p.Archived {
 			text = loc.T(i18n.CheckRepoArchived, i18n.Args{"text": text})
 		}
-		if text != "" {
+		switch {
+		case other != "":
+			look = append(look, CheckRow{Verdict: model.VerdictLook, Label: loc.T(i18n.CheckLabelPublisher), Lines: []string{text, other}})
+		case text != "":
 			ok = append(ok, CheckRow{Verdict: model.VerdictOK, Label: loc.T(i18n.CheckLabelPublisher), Lines: []string{text}})
 		}
 	}
@@ -171,6 +201,10 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 	}
 	switch r.Lists {
 	case check.ListsNotApplicable:
+		if r.Plugin != nil {
+			// The packages it starts have rows of their own.
+			break
+		}
 		text := loc.T(i18n.CheckListsNone)
 		if r.Ext.Kind != model.KindSkill {
 			text = loc.T(i18n.CheckListsNoPackage)
@@ -289,14 +323,14 @@ func previousLine(loc i18n.Loc, f model.Finding, now time.Time) string {
 
 // findingLabel is the row a finding belongs to: what the lists say, what the version is, or what
 // is inside the files.
-func findingLabel(id string) *i18n.Msg {
-	switch id {
+func findingLabel(f model.Finding) *i18n.Msg {
+	switch f.ID {
 	case "known-malicious", "known-vulnerable":
 		return i18n.CheckLabelLists
 	case "fresh-release", "deprecated", checks.Unpinned:
 		return i18n.CheckLabelVersion
 	}
-	return i18n.CheckLabelInside
+	return CheckLabel(f)
 }
 
 // CheckMissingLine names the facts that were asked for and not obtained, with why; "" when none.
@@ -369,13 +403,16 @@ func CheckWhat(loc i18n.Loc, r *check.Report) []string {
 			out = append(out, line)
 		}
 	default:
-		name := ext.Name
+		// A skill: the sentences of Can say what it is. Its name is said only when it calls
+		// itself otherwise than its folder.
 		if r.SkillTitle != "" {
-			name = loc.T(i18n.CheckSkillTitleFolder, i18n.Args{"name": r.SkillTitle, "folder": name})
+			out = []string{loc.T(i18n.CheckSkillTitleFolder, i18n.Args{"name": r.SkillTitle, "folder": ext.Name})}
 		}
-		out = []string{loc.T(i18n.CheckWhatSkill, i18n.Args{"name": name, "contents": capitalize(What(loc, nil, nil, ext))})}
 	}
 	if s := AuthorSays(loc, ext.Description); s != "" {
+		out = append(out, s)
+	}
+	if s := dependenciesLine(loc, r.Package); s != "" {
 		out = append(out, s)
 	}
 	for _, l := range Can(loc, ext) {
@@ -389,6 +426,9 @@ func CheckWhat(loc i18n.Loc, r *check.Report) []string {
 func pluginWhat(loc i18n.Loc, r *check.Report) []string {
 	p := r.Plugin
 	args := i18n.Args{"name": r.Ext.Name, "app": p.App, "contents": PluginContents(loc, r.Parts)}
+	if p.AlsoApp != "" {
+		args["app"] = loc.T(i18n.CheckPluginBothApps, i18n.Args{"app": p.App, "other": p.AlsoApp})
+	}
 	var out []string
 	switch {
 	case args["contents"] != "":
@@ -409,12 +449,14 @@ func pluginWhat(loc i18n.Loc, r *check.Report) []string {
 			what = loc.T(i18n.RowRuns, i18n.Args{"command": env.Redact(checks.MaskLaunch(part.Launch))})
 		}
 		if what != "" {
-			out = append(out, "  "+loc.T(i18n.CheckPluginPart, i18n.Args{"name": part.Name, "what": what}))
+			out = append(out, "  "+loc.T(i18n.CheckPluginPart, i18n.Args{"name": part.Name, "what": what})+onlyIn(loc, p, part.ID))
 		}
 	}
-	if p.PartsNotRead {
-		out = append(out, loc.T(i18n.CheckPluginPartsNotRead))
+	if r.Verdict() == model.VerdictBad {
+		// No recipe for installing what is advised against.
+		return out
 	}
+	args["app"] = p.App
 	source := p.Repo
 	if r.Local {
 		source = r.Address
@@ -430,6 +472,14 @@ func pluginWhat(loc i18n.Loc, r *check.Report) []string {
 	return out
 }
 
+// onlyIn says that just one of the two apps a plugin is made for takes a part; "" otherwise.
+func onlyIn(loc i18n.Loc, p *check.Plugin, id string) string {
+	if app := p.Only[id]; app != "" {
+		return " " + loc.T(i18n.CheckPluginPartOnly, i18n.Args{"app": app})
+	}
+	return ""
+}
+
 // partsUnknown reports a plugin some of whose files that could be parts were not read: then
 // finding no parts in what was read is not finding none.
 func partsUnknown(r *check.Report) bool {
@@ -443,9 +493,9 @@ func partsUnknown(r *check.Report) bool {
 }
 
 // serverLaunchLine says why a server found in a repository or a folder was checked by its files and
-// not as the package an app would start.
+// not as the package an app would start. A package of another repository is said in the checklist.
 func serverLaunchLine(loc i18n.Loc, sv *check.Server) string {
-	args := i18n.Args{"name": sv.Package, "registry": sv.Registry, "manifest": sv.Manifest, "repo": sv.OtherRepo}
+	args := i18n.Args{"name": sv.Package, "registry": sv.Registry, "manifest": sv.Manifest}
 	var why string
 	switch sv.Launch {
 	case check.LaunchRegistryDown:
@@ -454,8 +504,6 @@ func serverLaunchLine(loc i18n.Loc, sv *check.Server) string {
 		why = loc.T(i18n.CheckLaunchNoPackage, args)
 	case check.LaunchUnpublished:
 		why = loc.T(i18n.CheckLaunchUnpublished, args)
-	case check.LaunchOtherRepo:
-		why = loc.T(i18n.CheckLaunchOtherRepo, args)
 	case check.LaunchNoRepo:
 		why = loc.T(i18n.CheckLaunchNoRepo, args)
 	case check.LaunchLocal:
@@ -526,14 +574,20 @@ func CheckFailure(loc i18n.Loc, f *check.Failure, now time.Time) []string {
 		}
 		return []string{loc.T(i18n.CheckTooLargeBytes, i18n.Args{"n": fetch.MaxUnpackedBytes >> 20})}
 	case check.StateNothing:
+		if line := NothingUnread(loc, f); line != "" {
+			return []string{line}
+		}
 		if f.Local != "" {
-			return []string{withSearchCut(loc, f, loc.T(i18n.CheckNothingFolder, i18n.Args{"path": f.Local}))}
+			return []string{withSearchCut(loc, f, loc.T(i18n.CheckNothingFolder, i18n.Args{"path": f.Local})) + after(Unopened(loc, f))}
 		}
 		return []string{loc.T(i18n.CheckNothing)}
 	case check.StateSeveral:
 		out := []string{CheckSeveralTitle(loc, f)}
 		for _, c := range f.Choices {
 			out = append(out, "  "+loc.T(i18n.CheckSeveralChoice, i18n.Args{"link": c.Link}))
+		}
+		if line := Unopened(loc, f); line != "" {
+			out = append(out, line)
 		}
 		return out
 	case check.StateCancelled:
@@ -582,6 +636,14 @@ func CheckSeveralTitle(loc i18n.Loc, f *check.Failure) string {
 		return loc.N(i18n.CheckSearchCut, fetch.MaxEntries) + " " + line
 	}
 	return line
+}
+
+// after is a sentence that follows another one; "" stays "".
+func after(s string) string {
+	if s == "" {
+		return ""
+	}
+	return " " + s
 }
 
 // withSearchCut adds to the words of a folder whose search stopped at a limit that there may be
@@ -647,12 +709,4 @@ func shortCommit(c string) string {
 		return c[:7]
 	}
 	return c
-}
-
-func capitalize(s string) string {
-	r, n := utf8.DecodeRuneInString(s)
-	if n == 0 {
-		return s
-	}
-	return string(unicode.ToUpper(r)) + s[n:]
 }

@@ -200,10 +200,7 @@ func (s *appsSection) left(m *Model) page {
 			pg.add("")
 		}
 		app := &m.inv.Apps[i]
-		count := loc.T(i18n.HomeNoExtensions)
-		if n := present.TopLevelCount(app); n > 0 {
-			count = present.Extensions(loc, n)
-		}
+		count := present.AppRowCount(loc, app)
 		if !app.Spec.Writable {
 			count += present.Sep + loc.T(i18n.SummaryViewOnly)
 		}

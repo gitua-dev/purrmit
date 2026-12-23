@@ -1,9 +1,9 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK › INSTALL
  Kept in Claude Desktop:
- "No, keep it": it changed after the install.
- If Claude Code is open now, restart it: otherwise it may write its old
- settings over the change.
+ "Cancel": it changed after the install.
+ If Claude Code is open now, restart it: until then the extension may still be
+ running, and Claude Code may write its old settings over the change.
 
  › Home
 

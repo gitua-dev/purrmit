@@ -2,9 +2,9 @@
   ◢●●◣ PURRMIT       │   CHECK › INSTALL
   GitUA              │
                      │   Undone. Nothing is left.
-                     │   Restart Claude Desktop for it to see the change.
-   1 Overview        │   If Claude Code is open now, restart it: otherwise it may write its old settings over the
-   2 Apps            │   change.
+                     │   If Claude Desktop is open now, restart it: until then the extension may still be running.
+   1 Overview        │   If Claude Code is open now, restart it: until then the extension may still be running, and
+   2 Apps            │   Claude Code may write its old settings over the change.
  · 3 Check           │
    4 Settings        │   › Home
    5 Help            │

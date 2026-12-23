@@ -1,6 +1,7 @@
 {
   "id": "google-maps-archived",
-  "name": "Google Maps (archived reference server)",
+  "name": "Google Maps",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-google-maps"],
     "docker": ["mcp/google-maps"]

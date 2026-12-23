@@ -126,7 +126,8 @@ func TestTurnOffAndOnDesktop(t *testing.T) {
 		t.Fatalf("github is still in the file:\n%s", read(t, desktopConfig(e)))
 	}
 	wantScreen(t, m, "card:claude-desktop:github")
-	wantIn(t, m, "Вимкнено.", "Перезапусти Claude Desktop, щоб він побачив зміну.", "Увімкнути", "Прибрати")
+	wantIn(t, m, "Вимкнено.", "Увімкнути", "Прибрати")
+	wantSaid(t, m, stopsDesktop.uk)
 	choose(t, m, "Увімкнути")
 	do(m, "enter")
 	if got := read(t, desktopConfig(e)); !strings.Contains(got, `"github"`) {
@@ -182,7 +183,9 @@ func TestRemoveLeavesNotice(t *testing.T) {
 	}
 	choose(t, m, "Прибрати")
 	do(m, "enter")
-	wantIn(t, m, "Прибрати github з Claude Desktop?", "Копія зберігатиметься 30 днів.", "› Скасувати")
+	wantIn(t, m, "Прибрати github з Claude Desktop?", "› Скасувати")
+	// The entry has a token, so the copy that is kept holds it.
+	wantSaid(t, m, "Копія налаштувань разом із ключами зберігатиметься 30 днів.")
 	do(m, "up", "enter")
 	if strings.Contains(read(t, desktopConfig(e)), `"github"`) {
 		t.Fatal("github is still in the file")
@@ -190,7 +193,8 @@ func TestRemoveLeavesNotice(t *testing.T) {
 	if !strings.Contains(m.Screen(), "notice") {
 		t.Fatalf("screen %q:\n%s", m.Screen(), plain(m))
 	}
-	wantIn(t, m, "github", "Прибрано. Повернути можна в історії змін.", "Перезапусти Claude Desktop", "Назад")
+	wantIn(t, m, "github", "Прибрано. Повернути можна в історії змін.", "Назад")
+	wantSaid(t, m, stopsDesktop.uk)
 	do(m, "enter")
 	if strings.Contains(m.Screen(), "notice") || strings.HasPrefix(m.Screen(), "card") {
 		t.Errorf("Назад left %q", m.Screen())
@@ -226,7 +230,7 @@ func TestNarrowToFolder(t *testing.T) {
 		t.Fatalf("not narrowed:\n%s", got)
 	}
 	wantScreen(t, m, "card:claude-desktop:filesystem")
-	wantIn(t, m, "filesystem тепер бачить лише ~/Notes.", "Перезапусти Claude Desktop")
+	wantSaid(t, m, "filesystem тепер налаштовано лише на ~/Notes.", seeDesktop.uk)
 	// purrmit's own change is not reported as "changed since you saw it".
 	if f := plain(m); strings.Contains(f, "Відколи ти це бачив") {
 		t.Fatalf("the card reports purrmit's own narrowing as a change:\n%s", f)

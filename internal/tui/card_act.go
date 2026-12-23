@@ -7,6 +7,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/i18n"
@@ -111,10 +112,10 @@ func (c *card) goOn(m *Model) tea.Cmd {
 	return c.apply(m, ask.action, ask.on, plan, ask.folder)
 }
 
-// askCursor is the choice a question opens on: «Скасувати» (the second) for a removal and a
-// replacement, so a double Enter does not confirm them; the yes otherwise.
+// askCursor is the choice a question opens on: «Скасувати» (the second) for a removal, so a
+// double Enter does not confirm it; the yes otherwise.
 func askCursor(yes *i18n.Msg) int {
-	if yes == i18n.GoRemove || yes == i18n.HistoryReplace {
+	if yes == i18n.GoRemove {
 		return 1
 	}
 	return 0
@@ -142,7 +143,11 @@ func (c *card) question(m *Model, app *clients.AppResult, ext *model.Extension, 
 	}
 	switch {
 	case a == ActionRemove:
-		lines = append(lines, Text(i18n.AskRemove, i18n.Args{"name": name, "app": appName}), Text(i18n.AskRemoveKeep))
+		keep := i18n.AskRemoveKeep
+		if holdsKeys(ext) {
+			keep = i18n.AskRemoveKeys
+		}
+		lines = append(lines, Text(i18n.AskRemove, i18n.Args{"name": name, "app": appName}), Text(keep))
 		return lines, i18n.GoRemove
 	case a == ActionTurnOff && plan.How == store.HowTakeOut:
 		lines = append(lines, noSwitch(app, ext), Text(i18n.AskTakeOut, i18n.Args{"name": name, "app": appName}))
@@ -163,6 +168,14 @@ func (c *card) question(m *Model, app *clients.AppResult, ext *model.Extension, 
 		return lines, actionMsg(a)
 	}
 	return nil, nil
+}
+
+// holdsKeys reports an entry whose settings hold a key in the file itself, as the checks read
+// it: the copy a removal keeps holds it too.
+func holdsKeys(ext *model.Extension) bool {
+	return slices.ContainsFunc(ext.Findings, func(f model.Finding) bool {
+		return f.ID == checks.SecretPlaintext || f.ID == checks.SecretLooksLike
+	})
 }
 
 // noSwitch says why an entry is taken out rather than switched off.
@@ -265,8 +278,12 @@ func doneLines(m *Model, a Action, plan *Plan, name, folder string, demo bool) [
 		}
 		lines = append(lines, Text(i18n.DoneNarrow, i18n.Args{"name": name, "folder": sanitize.Line(shown)}))
 	}
-	if r := restartOf(plan).line(); r != nil {
-		lines = append(lines, r)
+	r := restartOf(plan)
+	if a == ActionTurnOff || a == ActionRemove {
+		r = r.stopping()
+	}
+	if line := r.line(); line != nil {
+		lines = append(lines, line)
 	}
 	if demo {
 		lines = append(lines, Text(i18n.DoneDemo))
@@ -274,20 +291,36 @@ func doneLines(m *Model, a Action, plan *Plan, name, folder string, demo bool) [
 	return lines
 }
 
-// restart is the app a change asks to restart, and whether only to see it (Plan.RestartToSee).
+// restart is the app a change asks to restart, whether only to see it (Plan.RestartToSee), and
+// whether the change turned something off or took it away (stops).
 type restart struct {
 	app   model.ClientID
 	toSee bool
+	stops bool
 }
 
 // restartOf is the restart a plan asks for.
 func restartOf(p *Plan) restart { return restart{app: p.Restart, toSee: p.RestartToSee} }
 
+// stopping is the restart of a change that turned something off or took it away.
+func (r restart) stopping() restart {
+	r.stops = true
+	return r
+}
+
 // line is the restart line for the app that reads the changed file at its start; nil for
-// none. A change of folders only (a skill) says to restart to see it; a change of settings warns
-// that an open app may write its old ones over.
+// none. After something was turned off or taken away it says that an open app may still run it.
+// Otherwise a change of folders only (a skill) says to restart to see it, and a change of
+// settings warns that an open app may write its old ones over.
 func (r restart) line() Words {
 	app := r.app
+	if app != "" && r.stops {
+		// Claude Code may write its old settings over a change of them, not over a folder.
+		if app == "claude-code" && !r.toSee {
+			return Text(i18n.RestartStopsClaudeCode)
+		}
+		return Text(i18n.RestartStops, i18n.Args{"app": present.AppName(app)})
+	}
 	if app != "" && r.toSee {
 		return Text(i18n.RestartSee, i18n.Args{"app": present.AppName(app)})
 	}

@@ -97,8 +97,8 @@ var (
 	CardVerdictOK   = M("У порядку", "Fine")
 	CardNothingBad  = M("Поганого не знайдено.", "Nothing bad was found.")
 	// CardKnownServer is the short form for a server whose version is not fixed.
-	CardKnownServer       = M("Це відомий сервер від {name}.", "This is a known server from {name}.")
-	CardKnownServerPinned = M("Це відомий сервер від {name}, версія зафіксована.", "This is a known server from {name}, its version is fixed.")
+	CardKnownServer       = M("Є в довіднику purrmit як «{name}».", "Listed in purrmit's reference as \"{name}\".")
+	CardKnownServerPinned = M("Є в довіднику purrmit як «{name}», версія зафіксована.", "Listed in purrmit's reference as \"{name}\", its version is fixed.")
 	// The user's own answer, and something the app does not load.
 	CardConfirmed  = M("Підтверджено {date}.", "Confirmed {date}.")
 	CardKept       = M("Лишено попри погане, {date}.", "Kept despite the bad, {date}.")
@@ -156,9 +156,9 @@ var (
 	CanUnknownRemote = M(
 		"Що сервіс робить із {lines}, невідомо: видно лише його адресу.",
 		"What the service does with {lines} is unknown: only its address is visible.")
-	CanUnknownOther = M(
-		"Немає даних про те, що це розширення робить із {lines}.",
-		"There is no information about what this extension does with {lines}.")
+	CanPlugin = M(
+		"Плагін може все, що можуть його частини.",
+		"A plugin can do whatever its parts can.")
 	JoinAnd              = M("{a} і {b}", "{a} and {b}")
 	CanWithFiles         = M("файлами", "files")
 	CanWithCommands      = M("командами", "commands")
@@ -178,7 +178,7 @@ var (
 	CanInternetDetail    = M("Ходить в інтернет: {detail}.", "It goes online: {detail}.")
 	CanAccountsAny       = M("Діє від твого імені в твоїх акаунтах.", "It acts as you in your accounts.")
 	CanAccountsDetail    = M("Діє від твого імені: {detail}.", "It acts as you: {detail}.")
-	CanSecretsAny        = M("Отримує ключі з налаштувань.", "It gets keys from the settings.")
+	CanSecretsAny        = M("Може дістатися до ключів, доступних тобі на цьому комп'ютері.", "It can reach the keys you can reach on this computer.")
 	CanSecretsDetail     = M("Отримує {detail}.", "It gets {detail}.")
 	CanNoFilesNoCommands = M("Твоїх файлів не читає і команд не запускає.", "It does not read your files and runs no commands.")
 	CanNoFiles           = M("Твоїх файлів не читає.", "It does not read your files.")

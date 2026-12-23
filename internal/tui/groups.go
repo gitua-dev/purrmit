@@ -26,7 +26,9 @@ const (
 	// groupChecked holds what was checked with purrmit before it was installed.
 	groupChecked = "home/checked"
 	groupFine    = "home/fine"
-	groupApps    = "home/apps"
+	// groupOff holds what is turned off, with something bad found in it or not.
+	groupOff  = "home/off"
+	groupApps = "home/apps"
 	// groupSkill is `ПОРАДА`, the offer of the agent skill.
 	groupSkill = "home/skill"
 )
@@ -100,7 +102,9 @@ func (k *selection) neighbour(ids []string) int {
 type groupHead struct {
 	key string
 	// v is the verdict whose mark the header carries; VerdictNone for none.
-	v     model.Verdict
+	v model.Verdict
+	// off: the header carries the mark of what is off instead.
+	off   bool
 	title string
 	count int
 	open  bool
@@ -188,6 +192,17 @@ func (t theme) arrow(open bool) string {
 	return "▸"
 }
 
+// headMark is the symbol in the header of a group; "" for none.
+func (t theme) headMark(g groupHead) string {
+	switch {
+	case g.off:
+		return t.paint(stOff, present.StatusMark(present.Status{Off: true}, t.ascii))
+	case g.v != model.VerdictNone:
+		return t.mark(g.v)
+	}
+	return ""
+}
+
 // groupHeader is the header row of a group and the thin rule under it: the marker when it is
 // selected, ▾ or ▸, the verdict mark, the title in capitals, the count on the right.
 func (m *Model) groupHeader(g groupHead, title string, selected bool) []string {
@@ -201,8 +216,8 @@ func (m *Model) groupHeader(g groupHead, title string, selected bool) []string {
 		arrow = th.paint(stAccent, th.arrow(g.open))
 	}
 	text := arrow + " "
-	if g.v != model.VerdictNone {
-		text += th.mark(g.v) + " "
+	if mark := th.headMark(g); mark != "" {
+		text += mark + " "
 	}
 	text += th.paint(stBold, title)
 	count := th.paint(stDim, strconv.Itoa(g.count))
@@ -217,8 +232,8 @@ func (m *Model) groupHeader(g groupHead, title string, selected bool) []string {
 func (m *Model) groupPreview(g groupHead, about *i18n.Msg, w int) []string {
 	loc, th := m.loc, m.th
 	head := th.paint(stBold, th.truncate(g.title+present.Sep+strconv.Itoa(g.count), w-th.markWidth()-1))
-	if g.v != model.VerdictNone {
-		head = th.mark(g.v) + " " + head
+	if mark := th.headMark(g); mark != "" {
+		head = mark + " " + head
 	}
 	state, action := i18n.GroupUnfolded, i18n.PaneCollapse
 	if !g.open {
@@ -234,18 +249,6 @@ func (m *Model) groupPreview(g groupHead, about *i18n.Msg, w int) []string {
 		}
 	}
 	return append(out, "", th.paint(stKey, keyEnter)+" "+th.paint(stDim, loc.T(action)))
-}
-
-// fineThings are the things of verdict.ThingList that are fine: one per thing however many apps
-// load it, the rows of "У порядку" and the number of its header from one source.
-func fineThings(apps []clients.AppResult) []verdict.Thing {
-	var fine []verdict.Thing
-	for _, th := range verdict.ThingList(apps) {
-		if th.Verdict <= model.VerdictOK {
-			fine = append(fine, th)
-		}
-	}
-	return fine
 }
 
 // twinRef is one record of the inventory: the app and the extension, by index.
@@ -354,20 +357,23 @@ func differing(paths [][]string, i int) string {
 	return strings.Join(paths[i][head:len(paths[i])-tail], "/")
 }
 
-// fineRow is the row of a fine thing on Overview: the mark, the name, its kind and the
-// apps that have it.
+// fineRow is the row of a thing that is fine or off on Overview: the mark, the name, its kind, the apps that
+// have it, and its state when it is not on.
 func (m *Model) fineRow(f verdict.Thing) row {
 	loc := m.loc
 	ext := &m.inv.Apps[f.Refs[0].App].Extensions[f.Refs[0].Ext]
-	var names []string
-	for _, r := range f.Refs {
-		if n := m.inv.Apps[r.App].Spec.Name; !slices.Contains(names, n) {
-			names = append(names, n)
-		}
-	}
 	// The kind, then the folder of a twin, then the apps: the apps are cut first.
-	text := present.Kind(loc, ext.Kind) + present.Sep + m.withTwin(f.Refs[0].App, f.Refs[0].Ext, strings.Join(names, ", "))
-	return row{v: model.VerdictOK, name: present.Name(loc, ext), text: text, dim: true}
+	text := present.Kind(loc, ext.Kind) + present.Sep + m.withTwin(f.Refs[0].App, f.Refs[0].Ext, strings.Join(m.refNames(f.Refs), ", "))
+	app, judged := m.shown(f.Refs[0])
+	if part := present.PartOf(loc, app, ext); part != "" {
+		text += present.Sep + part
+	}
+	r := row{v: model.VerdictOK, name: present.Name(loc, ext), text: text, dim: true}
+	if judged.Judgement.Off || judged.State == model.StateNotApproved {
+		r.off = judged.Judgement.Off
+		r.tail, r.keepTail = present.StateTail(loc, judged, verdict.IsOffBad(app, judged)), true
+	}
+	return r
 }
 
 // indexOf finds a record of the inventory by its address; -1 when it is not one of them.

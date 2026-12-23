@@ -47,8 +47,25 @@ func VerdictWord(loc i18n.Loc, v model.Verdict) string {
 	return ""
 }
 
-// HomeLine is the one verdict line of the whole computer. It never says "safe".
+// HomeLine is the one verdict line of the whole computer. It never says "safe", and when not all
+// could be read it says so before anything calm.
 func HomeLine(loc i18n.Loc, s verdict.Summary) string {
+	calm, look := i18n.HomeCalm, i18n.HomeLook
+	pending, incomplete, read := i18n.HomeCalmPending, i18n.HomeCalmIncomplete, i18n.HomeReadCalm
+	if s.OffBad > 0 {
+		// Something bad is among the turned off: "nothing bad" is said only of what is on.
+		calm, look = i18n.HomeCalmOn, i18n.HomeLookOn
+		pending, incomplete, read = i18n.HomeCalmPendingOn, i18n.HomeCalmIncompleteOn, i18n.HomeReadCalmOn
+	}
+	if s.ListPart && s.Bad+s.Kept == 0 {
+		rest := loc.T(read)
+		if s.Pending || s.Incomplete {
+			// The lookups are not over either: their own sentence says what is known so far.
+			s.ListPart = false
+			rest = HomeLine(loc, s)
+		}
+		return loc.T(i18n.HomeListPart) + " " + rest
+	}
 	var parts []string
 	switch {
 	case s.Bad > 0:
@@ -63,13 +80,13 @@ func HomeLine(loc i18n.Loc, s verdict.Summary) string {
 	case s.Look > 0 && s.Incomplete:
 		return loc.N(i18n.HomeLookIncomplete, s.Look)
 	case s.Look > 0:
-		return loc.N(i18n.HomeLook, s.Look)
+		return loc.N(look, s.Look)
 	case s.Pending:
-		return loc.T(i18n.HomeCalmPending)
+		return loc.T(pending)
 	case s.Incomplete:
-		return loc.T(i18n.HomeCalmIncomplete)
+		return loc.T(incomplete)
 	default:
-		return loc.T(i18n.HomeCalm)
+		return loc.T(calm)
 	}
 	if s.Look > 0 {
 		parts = append(parts, loc.N(i18n.HomeAndLook, s.Look))
@@ -77,11 +94,14 @@ func HomeLine(loc i18n.Loc, s verdict.Summary) string {
 	return strings.Join(parts, " ")
 }
 
-// HomeRest is the line under the items ("Решта 57 у порядку."); "" when there are no items or
+// HomeRest is the line under the items ("Решта 57 у порядку.", with the number of what is off); "" when there are no items or
 // nothing else is there.
 func HomeRest(loc i18n.Loc, s verdict.Summary) string {
 	if s.Bad+s.Look+s.Kept == 0 || s.Fine == 0 {
 		return ""
+	}
+	if s.Off > 0 {
+		return loc.T(i18n.HomeRestOff, i18n.Args{"n": s.Fine, "off": s.Off})
 	}
 	return loc.T(i18n.HomeRest, i18n.Args{"n": s.Fine})
 }
@@ -107,6 +127,8 @@ func AppVerdict(loc i18n.Loc, app *clients.AppResult) (text string, v model.Verd
 		return loc.T(i18n.VerdictLookCount, i18n.Args{"n": s.Look}), model.VerdictLook, true
 	case len(app.Extensions) == 0:
 		return "", model.VerdictOK, false
+	case s.OffBad > 0:
+		return loc.T(i18n.VerdictOKButOff), model.VerdictOK, true
 	}
 	return loc.T(i18n.VerdictOK), model.VerdictOK, true
 }
@@ -362,12 +384,9 @@ func RowTail(loc i18n.Loc, e *env.Env, ext *model.Extension) string {
 	if len(ext.Copies) > 0 {
 		parts = append(parts, loc.T(i18n.CopyIn, i18n.Args{"folders": sanitize.Shown(env.Redact(strings.Join(ext.Copies, ", ")))}))
 	}
-	switch ext.State {
-	case model.StateDisabledByPurrmit:
-		parts = append(parts, loc.T(i18n.StateDisabledByUs))
-	case model.StateEnabled, model.StateUnknown:
-	default:
-		parts = append(parts, State(loc, ext.State))
+	bad := ext.Judgement.Off && len(ext.Judgement.Reasons) > 0 && ext.Judgement.Reasons[0].Verdict == model.VerdictBad
+	if state := StateTail(loc, ext, bad); state != "" {
+		parts = append(parts, state)
 	}
 	if projects, on := ProjectsAgainst(loc, e, ext); projects != "" {
 		msg := i18n.OffInProjects
@@ -383,6 +402,19 @@ func RowTail(loc i18n.Loc, e *env.Env, ext *model.Extension) string {
 		parts = append(parts, loc.T(i18n.VerdictConfirmed, i18n.Args{"date": Day(loc, j.Answered, e.Now())}))
 	}
 	return strings.Join(parts, Sep)
+}
+
+// PartOf says which plugin a record is a part of; "" when it stands by itself.
+func PartOf(loc i18n.Loc, app *clients.AppResult, ext *model.Extension) string {
+	if ext.Parent == "" {
+		return ""
+	}
+	for i := range app.Extensions {
+		if owner := &app.Extensions[i]; owner.ID == ext.Parent {
+			return loc.T(i18n.RowPartOf, i18n.Args{"plugin": Name(loc, owner)})
+		}
+	}
+	return ""
 }
 
 // Name is the name of a record as a screen shows it. A switch of an app has no name of its own

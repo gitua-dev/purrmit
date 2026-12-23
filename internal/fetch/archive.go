@@ -405,6 +405,8 @@ type fileSet struct {
 	// size.
 	views     map[string][]byte
 	viewBytes int
+	// cutViews holds the paths of the files whose byte view did not fit (model.Bundle.CutViews).
+	cutViews map[string]bool
 	// deps holds the code of the folders of dependencies (model.Bundle.Dependencies), by path;
 	// depFiles and depBytes count what was read of it.
 	deps     map[string][]byte
@@ -417,7 +419,7 @@ func newFileSet(sub string, info *ArchiveInfo, opts ArchiveOptions) *fileSet {
 	return &fileSet{
 		sub: sub, info: info, opts: opts,
 		files: map[string][]byte{}, raw: map[string][]byte{}, binary: map[string][]byte{}, exec: map[string]bool{}, seen: map[string]bool{},
-		unfollowed: map[string]bool{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{}, deps: map[string][]byte{},
+		unfollowed: map[string]bool{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{}, deps: map[string][]byte{}, cutViews: map[string]bool{},
 	}
 }
 
@@ -440,6 +442,7 @@ func (s *fileSet) enter(rel string) bool {
 		delete(s.unread, n)
 		s.viewBytes -= len(s.views[n])
 		delete(s.views, n)
+		delete(s.cutViews, n)
 		delete(s.deps, n)
 	}
 	s.seen[n] = true
@@ -486,6 +489,9 @@ func (s *fileSet) unsafe(shown string, why model.UnreadReason, mode fs.FileMode)
 func (s *fileSet) failed(rel string, mode fs.FileMode) {
 	n, _ := s.narrow(rel)
 	s.skipped = true
+	if u := s.dependencies(rel); u != nil {
+		u.Searched = max(u.Searched, model.SearchedPart)
+	}
 	s.unread[n] = &model.UnreadEntry{Path: n, Reason: model.UnreadFailed, Files: 1, Program: textfile.Program(n, mode, nil)}
 }
 
@@ -493,24 +499,19 @@ func (s *fileSet) failed(rel string, mode fs.FileMode) {
 // much of it: an entry over the per-file limit is read as far as the limit. It counts and
 // records the entries that are not read.
 func (s *fileSet) accept(rel string, size int64, mode fs.FileMode) (int64, bool) {
-	if folder, ok := textfile.SkippedFolder(rel); ok {
+	if u := s.dependencies(rel); u != nil {
 		// Version control too: git and the registries do not pack it, so in an archive it is
 		// never git's own and counts as any folder that is not read.
 		s.info.SkippedIgnored++
 		s.skipped = true
-		key, ok := s.narrow(folder)
-		if !ok {
-			key, _ = s.narrow(rel)
-		}
-		key += "/"
-		u := s.unread[key]
-		if u == nil {
-			u = &model.UnreadEntry{Path: key, Reason: model.UnreadSkippedFolder}
-			s.unread[key] = u
-		}
 		u.Files++
 		u.Program = u.Program || textfile.Program(rel, mode, nil)
-		if !textfile.DependencyCode(rel, size) || s.depFiles >= textfile.MaxDependencyFiles || s.depBytes+size > textfile.MaxDependencyBytes {
+		u.Searched = max(u.Searched, textfile.DependencySearched(rel, size))
+		if !textfile.DependencyCode(rel, size) {
+			return 0, false
+		}
+		if s.depFiles >= textfile.MaxDependencyFiles || s.depBytes+size > textfile.MaxDependencyBytes {
+			u.Searched = model.SearchedCut
 			return 0, false
 		}
 		s.depFiles++
@@ -530,6 +531,26 @@ func (s *fileSet) accept(rel string, size int64, mode fs.FileMode) (int64, bool)
 		return maxFileSize, true
 	}
 	return size, true
+}
+
+// dependencies is the entry of the skipped folder rel lies in, made when it is the first file of
+// it; nil for a file of no such folder.
+func (s *fileSet) dependencies(rel string) *model.UnreadEntry {
+	folder, ok := textfile.SkippedFolder(rel)
+	if !ok {
+		return nil
+	}
+	key, ok := s.narrow(folder)
+	if !ok {
+		key, _ = s.narrow(rel)
+	}
+	key += "/"
+	u := s.unread[key]
+	if u == nil {
+		u = &model.UnreadEntry{Path: key, Reason: model.UnreadSkippedFolder}
+		s.unread[key] = u
+	}
+	return u
 }
 
 // narrow applies the sub-folder filter and makes the path relative to it.
@@ -569,17 +590,19 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 	}
 	cut := partial || len(data) > limit
 	r := textfile.Read(data[:min(len(data), limit)], cut)
-	s.view(rel, r.View)
+	searched := model.SearchedNone
+	switch fits := s.view(rel, r.View); {
+	case fits && cut:
+		searched = model.SearchedCut
+	case fits:
+		searched = model.SearchedWhole
+	}
 	if !r.Read {
 		program := textfile.Program(rel, mode, data)
 		head := data
 		if partial || !s.opts.KeepBinary {
 			// Not kept: a copy would write a part of the file.
 			data = nil
-		}
-		if partial {
-			s.info.SkippedTooBig++
-			s.cut = true
 		}
 		// An image is inert only when read whole, its parse accepts all of it and the command
 		// rules find nothing in its bytes.
@@ -588,8 +611,13 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 		// A data file is known by its signature, read whole or not (textfile.DataFile).
 		inert := !program && (!partial && textfile.Inert(rel, mode, head) || textfile.DataFile(rel, mode, head)) &&
 			!checks.CommandsInView(textfile.ByteView(head))
+		if partial {
+			s.info.SkippedTooBig++
+			// A data file is known by its head: leaving the rest of it cuts nothing.
+			s.cut = s.cut || !inert
+		}
 		s.binary[rel] = data
-		s.unread[rel] = &model.UnreadEntry{Path: rel, Reason: model.UnreadBinary, Files: 1, Program: program, Inert: inert}
+		s.unread[rel] = &model.UnreadEntry{Path: rel, Reason: model.UnreadBinary, Files: 1, Program: program, Inert: inert, Searched: searched}
 		return
 	}
 	if cut {
@@ -605,17 +633,20 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 	}
 }
 
-// view keeps the byte view of a file, within textfile.MaxViewBytes; past it the reading is cut.
-func (s *fileSet) view(rel string, data []byte) {
+// view keeps the byte view of a file, within textfile.MaxViewBytes; past it the reading is cut
+// there and false is returned.
+func (s *fileSet) view(rel string, data []byte) bool {
 	if len(data) == 0 {
-		return
+		return true
 	}
 	if s.viewBytes+len(data) > textfile.MaxViewBytes {
 		s.cut = true
-		return
+		s.cutViews[rel] = true
+		return false
 	}
 	s.viewBytes += len(data)
 	s.views[rel] = data
+	return true
 }
 
 func (s *fileSet) bundle() *model.Bundle {
@@ -655,6 +686,10 @@ func (s *fileSet) bundle() *model.Bundle {
 		b.Dependencies = append(b.Dependencies, model.BundleFile{Path: n, Data: v})
 	}
 	sort.Slice(b.Dependencies, func(i, j int) bool { return b.Dependencies[i].Path < b.Dependencies[j].Path })
+	for n := range s.cutViews {
+		b.CutViews = append(b.CutViews, n)
+	}
+	sort.Strings(b.CutViews)
 	textfile.MarkPointed(b)
 	s.info.FilesRead = len(b.Files)
 	return b

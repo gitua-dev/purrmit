@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW                                                             8 extensions, list incomplete · 2 apps
+  GitUA              │
+                     │   ▲ Not everything could be read, so the list is incomplete. Nothing bad in what was read.
+                     │   ✓ Also fine: 7.
+ · 1 Overview        │   1 package was not checked against databases of malicious packages: the launch command does not identify an
+   2 Apps            │   exact public release.
+   3 Check           │
+   4 Settings        │     [-] ▲ WORTH A LOOK                                         2
+   5 Help            │   ──────────────────────────────────────────────────────────────     local-weather
+                     │   › ▲ local-weather: a key is written in plain text                  MCP server · Claude Code
+                     │       Claude Code · The key api-key is written in plain text in…
+                     │                                                                      ▲ WORTH A LOOK
+                     │     ▲ Codex: settings could not be read
+                     │       Codex · ~/.codex/config.toml                                   The key api-key is written in plain
+                     │                                                                      text in the file .claude.json.
+                     │     [+] ✓ FINE                                                 7
+                     │   ──────────────────────────────────────────────────────────────     ■ WHERE FOUND
+                     │     [-] YOUR APPS                                              2     │ ~/.claude.json
+                     │   ──────────────────────────────────────────────────────────────     │
+                     │     Claude Code  8 extensions        ▲ worth a look: 1               ■ WHAT WAS FOUND
+                     │     Codex        extensions unknown  ▲ worth a look: 1               │ api-key
+                     │                                                                      │
+                     │                                                                      ■ WHAT TO DO
+                     │                                                                      │ If it is yours, say so and purrmit
+                     │                                                                      │ will remember.
+                     │
+                     │                                                                      Enter open the card with actions
+                     │
+                     │   ▌
+                     │   ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
+                     │   ▌
+                     │
+                     │
+  checked at 14:05   │
+  lookups on         │
+  your computer      │
+  test               │
+                     │
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

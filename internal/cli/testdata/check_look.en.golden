@@ -1,6 +1,6 @@
 purrmit check · github.com/kvitka-labs/notes
 
-▲ I found nothing bad, but there is 1 thing worth a look. Read 2 files.
+▲ I found nothing bad, but there is something worth a look. Read 2 files.
 
   ▲ Inside         It asks to download and run something from https://get.notes.example/install.sh.
                    This may be fine: ordinary programs are often installed this way.
@@ -9,12 +9,10 @@ purrmit check · github.com/kvitka-labs/notes
   · Lists          there are no public lists for skills
 
 What it will be able to do if you install it
-  notes · skill: instructions for the agent, what to do and how. Text and 1 script.
   The author says: Syncs notes.
-  It works with only some of your files.
-  It runs 1 script: scripts/setup.sh.
+  This is a skill: text instructions for the agent and 1 script (scripts/setup.sh) the agent can run.
   It goes online: get.notes.example.
-  These are instructions: the agent follows them with its own permissions.
+  The agent does what the text says: it can read files, run commands and go online, with its own permissions.
 
 I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
 

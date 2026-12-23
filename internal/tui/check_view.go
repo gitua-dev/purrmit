@@ -268,6 +268,13 @@ func (s *findingsScreen) render(m *Model) page {
 			findings = append(findings, partFinding{part: r.Parts[i].Name, f: f})
 		}
 	}
+	for i := range r.Packages {
+		if rep := r.Packages[i].Report; rep != nil {
+			for _, f := range rep.Ext.Findings {
+				findings = append(findings, partFinding{part: r.Packages[i].Name, f: f})
+			}
+		}
+	}
 	// The worst first, as the checklist orders them.
 	slices.SortStableFunc(findings, func(a, b partFinding) int { return int(b.f.Outcome) - int(a.f.Outcome) })
 	ind := th.markWidth() + 1

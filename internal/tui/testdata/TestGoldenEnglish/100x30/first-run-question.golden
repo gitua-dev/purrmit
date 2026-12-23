@@ -3,28 +3,28 @@
  Hi. I found 27 extensions in 5 apps. Four are worth a look.
 
  ✗ Found something bad: 1. And 4 more things worth a look.
- ✓ Also fine: 23.
- 6 packages                                                                               off. To
- turn it on ╭──────────────────────────────────────────────────────────────────────────╮
-            │ Check packages online?                                                   │
-   [-] ✗ BA │                                                                          │          1
- ────────── │ Some extensions are installed from npm or PyPI. A malicious package      │ ──────────
- · ✗ pdf-to │ looks just like an ordinary one: only databases of known threats tell    │
-     Claude │ them apart.                                                              │ tions and…
+ ✓ Also fine: 20. Off: 3.
+ Bad ones a
+ 6 packages ╭──────────────────────────────────────────────────────────────────────────╮  off. To
+ turn it on │ Check packages online?                                                   │
             │                                                                          │
-   [-] ▲ WO │ I recommend turning it on. Only the package name and version go to npm,  │          4
- ────────── │ PyPI and OSV; your files and keys go nowhere.                            │ ──────────
-   ▲ agent- │                                                                          │
-     Claude │ › Yes, check online                                                      │
-   ▲ flow-m │   No, only on this computer                                              │
-     Claude │                                                                          │ out askin…
-   ▲ Claude │ You can change this in settings.                                         │
-     Claude ╰──────────────────────────────────────────────────────────────────────────╯ et to it …
-   ▲ web-cl
+   [-] ✗ BA │ Some extensions are installed from npm or PyPI. A malicious package      │          1
+ ────────── │ looks just like an ordinary one: only databases of known threats tell    │ ──────────
+ · ✗ pdf-to │ them apart.                                                              │
+     Claude │                                                                          │ tions and…
+            │ I recommend turning it on. Only the package name and version go to npm,  │
+   [-] ▲ WO │ PyPI and OSV; your files and keys go nowhere.                            │          4
+ ────────── │                                                                          │ ──────────
+   ▲ agent- │ › Yes, check online                                                      │
+     Claude │   No, only on this computer                                              │
+   ▲ flow-m │                                                                          │
+     Claude │ You can change this in settings.                                         │ out askin…
+   ▲ Claude ╰──────────────────────────────────────────────────────────────────────────╯
+     Claude                                                                              et to it …
+   ▲ web-clipper: appeared yesterday, not installed by purrmit
      VS Code · There is no way to tell which program added it.
 
-   [+] ✓ FINE                                                                                    23
+   [+] ✓ FINE                                                                                    20
  ──────────────────────────────────────────────────────────────────────────────────────────────────
-
                                                                                                   ↓
   ↑↓ select   Enter confirm

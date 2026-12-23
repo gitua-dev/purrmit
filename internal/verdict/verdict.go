@@ -166,7 +166,7 @@ func (s *Session) Judge(apps []clients.AppResult) {
 			if item.LegacyFiles && migrateBundleDigest(item, ext.Bundle, fp) {
 				s.dirty = true
 			}
-			if upgrade && rebaseFiles(item, ext.Bundle, fp) {
+			if upgrade && s.seen.Epoch < filesEpoch && rebaseFiles(item, ext.Bundle, fp) {
 				s.dirty = true
 			}
 			if upgrade && s.seen.Epoch < unreadFilesEpoch && ext.Bundle != nil && migrateUnreadDigest(item, ext.Bundle, fp) {
@@ -620,7 +620,8 @@ func Items(apps []clients.AppResult) []Item {
 		for _, i := range app.TopLevel() {
 			ext := &app.Extensions[i]
 			j := ext.Judgement
-			if j.Verdict <= model.VerdictOK && j.Checked.IsZero() {
+			if j.Verdict <= model.VerdictOK && (j.Checked.IsZero() || offBad(app, ext)) {
+				// Something bad that is off is told among the turned off, never as checked.
 				continue
 			}
 			group := ext.Group
@@ -653,9 +654,14 @@ type Summary struct {
 	// Bad, Look and Kept count the things that are bad, worth a look, and bad but kept by the
 	// user. For the computer they count items (one thing in two apps is one); for an app, its rows.
 	Bad, Look, Kept int
-	// Fine is the number of extensions that are fine: for the computer things (Things), for an
-	// app its rows.
+	// Fine is the number of extensions that are fine and on: for the computer things (Things),
+	// for an app its rows.
 	Fine int
+	// Off is the number of extensions that are off: for the computer things (OffThings), for an
+	// app its rows.
+	Off int
+	// OffBad is the number of those that are off and have a bad finding (OffThings).
+	OffBad int
 	// LastName and LastAnswered tell what the user last answered about; zero when nothing.
 	LastName     string
 	LastAnswered time.Time
@@ -668,6 +674,9 @@ type Summary struct {
 	// read and whose unread part could change what they say (model.Bundle.UnreadCouldChange):
 	// nothing bad was found in what was read, which is less than a clean, complete reading.
 	NotAllRead int
+	// ListPart: something that lists extensions (a settings file, a plugin's file, a folder past
+	// its limit) could not be read to the end, so what was found is not all there is.
+	ListPart bool
 }
 
 // notAllRead reports a record whose files were not all read in a way that could matter.
@@ -702,11 +711,18 @@ func (s *Summary) settle() {
 func App(app *clients.AppResult) Summary {
 	var s Summary
 	s.Look += len(app.Problems)
+	s.ListPart = ListPart(app)
 	for _, i := range app.TopLevel() {
 		ext := &app.Extensions[i]
 		j := ext.Judgement
 		s.count(j.Verdict, j.Kept)
-		if j.Verdict <= model.VerdictOK && ext.Kind != model.KindSetting {
+		if offBad(app, ext) {
+			s.OffBad++
+		}
+		if j.Off {
+			s.Off++
+		}
+		if j.Verdict <= model.VerdictOK && !j.Off && ext.Kind != model.KindSetting {
 			s.Fine++
 			if notAllRead(ext) {
 				s.NotAllRead++
@@ -716,6 +732,7 @@ func App(app *clients.AppResult) Summary {
 			s.LastName, s.LastAnswered = ext.Name, j.Answered
 		}
 	}
+	s.OffBad += len(offBadParts(app))
 	s.settle()
 	return s
 }
@@ -731,10 +748,8 @@ func Machine(apps []clients.AppResult) Summary {
 	for _, it := range Items(apps) {
 		s.count(it.Verdict, it.Kept)
 	}
-	for _, th := range ThingList(apps) {
-		if th.Verdict > model.VerdictOK {
-			continue
-		}
+	s.Off, s.OffBad = len(OffThings(apps)), OffBad(apps)
+	for _, th := range FineThings(apps) {
 		s.Fine++
 		for _, r := range th.Refs {
 			if notAllRead(&apps[r.App].Extensions[r.Ext]) {
@@ -748,6 +763,7 @@ func Machine(apps []clients.AppResult) Summary {
 			continue
 		}
 		as := App(&apps[a])
+		s.ListPart = s.ListPart || as.ListPart
 		if as.LastAnswered.After(s.LastAnswered) {
 			s.LastName, s.LastAnswered = as.LastName, as.LastAnswered
 		}

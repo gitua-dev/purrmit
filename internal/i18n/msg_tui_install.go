@@ -26,18 +26,6 @@ var (
 	InstallSure    = M("Точно поставити? Що не так: {reason}.", "Really install it? It {reason}.")
 	InstallSureNo  = M("Ні, не ставити", "No, do not install")
 	InstallSureYes = M("Так, поставити", "Yes, install")
-
-	// InstallBinary names non-text files that were skipped during the check.
-	InstallBinary = P(
-		Forms{
-			One:  "Ще {n} файл не прочитано: це не текст (картинка, шрифт тощо).\nТакі файли теж буде поставлено.",
-			Few:  "Ще {n} файли не прочитано: це не текст (картинки, шрифти тощо).\nТакі файли теж буде поставлено.",
-			Many: "Ще {n} файлів не прочитано: це не текст (картинки, шрифти тощо).\nТакі файли теж буде поставлено.",
-		},
-		Forms{
-			One:   "{n} more file was not read: it is not text (an image, a font, etc.).\nIt will also be installed.",
-			Other: "{n} more files were not read: they are not text (images, fonts, etc.).\nThey will also be installed.",
-		})
 )
 
 // Why nothing is installed (check.NotInstallable).
@@ -55,7 +43,7 @@ var (
 	InstallNotRemoved = M(
 		"Реєстр прибрав пакет, а відкриті списки називають його шкідливим, тож purrmit його не ставить.",
 		"The registry took the package down and public lists name it malicious, so purrmit does not install it.")
-	InstallNotLaunch      = M("Схоже на MCP-сервер. Команду запуску не визначено.", "Looks like an MCP server. Could not determine the launch command.")
+	InstallNotLaunch      = M("Як його запускати, я не з'ясував.", "I could not work out how to start it.")
 	InstallNotLaunchFiles = M("Файли я перевірив: поганого не знайдено.", "I checked the files: nothing bad found.")
 	// InstallNoCommand: the package's commands could not be told apart.
 	InstallNoCommand = M("Не вдалося визначити команду запуску пакета.", "Could not determine the package's launch command.")
@@ -144,22 +132,28 @@ var (
 	InstallCrumb = M("Встановлення", "Install")
 	InstallDone  = M("Готово.", "Done.")
 	// InstallDoneNone: no app took it.
-	InstallDoneNone     = M("Поставити не вийшло.", "Could not install.")
-	InstallIn           = M("{name} стоїть у {apps}.", "{name} is installed in {apps}.")
-	InstallNamedIn      = M("У {app} він зветься {name}.", "In {app} it is called {name}.")
-	InstallAccessFolder = M("Доступ: тільки папка {folder}.", "Access: only the folder {folder}.")
-	InstallAccessHome   = M("Доступ: уся домашня папка.", "Access: the whole home folder.")
+	InstallDoneNone = M("Поставити не вийшло.", "Could not install.")
+	InstallIn       = M("{name} стоїть у {apps}.", "{name} is installed in {apps}.")
+	InstallNamedIn  = M("У {app} він зветься {name}.", "In {app} it is called {name}.")
+	// InstallAccessFolder names the folder the settings were given: the server's own code keeps
+	// to it, purrmit does not enforce it.
+	InstallAccessFolder = M(
+		"У налаштуваннях вказано одну папку: {folder}. Дотримується цього сам сервер, purrmit його не обмежує.",
+		"The settings name one folder: {folder}. The server itself keeps to it, purrmit does not enforce it.")
+	InstallAccessHome = M("Доступ: уся домашня папка.", "Access: the whole home folder.")
 	// InstallAccessFolderIn, InstallAccessHomeIn and InstallAccessKept: a replace
 	// keeps the folders of its entry, so the line names the apps that got the chosen one.
-	InstallAccessFolderIn = M("Доступ у {apps}: тільки папка {folder}.", "Access in {apps}: only the folder {folder}.")
-	InstallAccessHomeIn   = M("Доступ у {apps}: уся домашня папка.", "Access in {apps}: the whole home folder.")
-	InstallAccessKept     = M("У {apps} доступ як був.", "In {apps} the access is as it was.")
-	InstallPinned         = M("Версія {version}, сама не оновиться.", "Version {version}, it will not update itself.")
-	InstallCommitDone     = M("Коміт {commit}.", "Commit {commit}.")
-	InstallKeyUnset       = M("Ключ {key} не задано, без нього {name} не працюватиме.", "The key {key} is not set, {name} will not work without it.")
-	InstallFailedIn       = M("У {app} не вдалося:", "Failed in {app}:")
-	InstallUndo           = M("Скасувати встановлення", "Undo the install")
-	InstallRetryFor       = M("Спробувати ще для {app}", "Try again for {app}")
+	InstallAccessFolderIn = M(
+		"У налаштуваннях {apps} вказано одну папку: {folder}. Дотримується цього сам сервер, purrmit його не обмежує.",
+		"The settings in {apps} name one folder: {folder}. The server itself keeps to it, purrmit does not enforce it.")
+	InstallAccessHomeIn = M("Доступ у {apps}: уся домашня папка.", "Access in {apps}: the whole home folder.")
+	InstallAccessKept   = M("У {apps} доступ як був.", "In {apps} the access is as it was.")
+	InstallPinned       = M("Версія {version}, сама не оновиться.", "Version {version}, it will not update itself.")
+	InstallCommitDone   = M("Коміт {commit}.", "Commit {commit}.")
+	InstallKeyUnset     = M("Ключ {key} не задано, без нього {name} не працюватиме.", "The key {key} is not set, {name} will not work without it.")
+	InstallFailedIn     = M("У {app} не вдалося:", "Failed in {app}:")
+	InstallUndo         = M("Скасувати встановлення", "Undo the install")
+	InstallRetryFor     = M("Спробувати ще для {app}", "Try again for {app}")
 	// InstallFailExists: a folder of the skill's name came there since step 2.
 	InstallFailExists = M(
 		"Там уже є папка скіла з цією назвою. Спершу прибери її.",
@@ -169,9 +163,6 @@ var (
 // «Скасувати встановлення».
 var (
 	InstallUndoing = M("Прибираю…", "Removing…")
-	InstallUndoAsk = M("{name} з того часу змінився. Прибрати все одно?", "{name} has changed since then. Remove it anyway?")
-	InstallUndoNo  = M("Ні, лишити", "No, keep it")
-	InstallUndoYes = M("Так, прибрати", "Yes, remove it")
 	InstallUndone  = M("Скасовано. Нічого не лишилось.", "Undone. Nothing is left.")
 	// InstallUndoneShort, InstallUndoneVersion and InstallUndoneEntry: the undo of an install
 	// that replaced another release puts it back.
@@ -180,8 +171,9 @@ var (
 	InstallUndoneEntry   = M("Повернув попередній запис у {app}.", "Put the previous entry back in {app}.")
 	// InstallUndoKept and InstallUndoKeptAnswer: an app that kept the install.
 	InstallUndoKept = M("У {app} лишилось:", "Kept in {app}:")
-	// InstallUndoKeptAnswer: no past tense of a verb addressed to the user.
-	InstallUndoKeptAnswer = M("«Ні, лишити»: після встановлення були зміни.", "\"No, keep it\": it changed after the install.")
+	// InstallUndoKeptAnswer: {answer} is the button the user chose. No past tense of a verb
+	// addressed to the user.
+	InstallUndoKeptAnswer = M("«{answer}»: після встановлення були зміни.", "\"{answer}\": it changed after the install.")
 )
 
 // HistoryInstalled is a row of the history of changes.

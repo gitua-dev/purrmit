@@ -31,7 +31,7 @@ purrmit · 28 extensions · 5 apps
     This looks like a key: a long random value named API_KEY.
     This may be fine: sometimes it is an ordinary setting, not a key.
 
-✓ Also fine: 22.
+✓ Also fine: 18. Off: 4.
 7 packages were not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
 
 Antigravity · 4 extensions · ▲ worth a look: 1

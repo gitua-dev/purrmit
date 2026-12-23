@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT   ·1 Огляд  2 Застосунки  3 Перевірка  4 Налаштування  5 Довідка
+ ОГЛЯД                  розширення невідомі · 5 застосунків · онлайн: увімкнено
+ Привіт. Знайшов 5 застосунків, але налаштування Antigravity, Gemini CLI,
+ OpenCode, Cursor, Devin Desktop прочитати не вдалося.
+
+ ▲ Не все вдалося прочитати, тож список неповний. У прочитаному поганого не
+   знайдено.
+
+   [-] ▲ ВАРТО ГЛЯНУТИ                                                        5
+ ──────────────────────────────────────────────────────────────────────────────
+ › ▲ Antigravity: налаштування не читаються
+     Antigravity · ~/.gemini/config/mcp_config.json
+   ▲ Gemini CLI: налаштування не читаються
+     Gemini CLI · ~/.gemini/settings.json
+   ▲ OpenCode: налаштування не читаються
+     OpenCode · ~/.config/opencode/opencode.json
+   ▲ Cursor: налаштування не читаються
+     Cursor · ~/.cursor/mcp.json
+   ▲ Devin Desktop: налаштування не читаються
+     Devin Desktop · ~/.config/devin/mcp_config.json
+
+
+                                                                              ↓
+  ↑↓ вибір  Enter відкрити / згорнути  ← меню  1-5 розділ  ? довідка  q вийти

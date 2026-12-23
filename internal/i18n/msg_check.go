@@ -8,31 +8,13 @@ var (
 	CheckFilesRead = P(
 		Forms{One: "Прочитав {n} файл.", Few: "Прочитав {n} файли.", Many: "Прочитав {n} файлів."},
 		Forms{One: "Read {n} file.", Other: "Read {n} files."})
-	CheckFilesReadCut = P(
-		Forms{
-			One:  "Прочитав {n} файл. Досягнуто ліміту читання.",
-			Few:  "Прочитав {n} файли. Досягнуто ліміту читання.",
-			Many: "Прочитав {n} файлів. Досягнуто ліміту читання.",
-		},
-		Forms{One: "Read {n} file. Reached the read limit.", Other: "Read {n} files. Reached the read limit."})
 	CheckPackageFilesRead = P(
 		Forms{One: "Прочитав {n} файл пакета.", Few: "Прочитав {n} файли пакета.", Many: "Прочитав {n} файлів пакета."},
 		Forms{One: "Read {n} file from the package.", Other: "Read {n} files from the package."})
-	CheckPackageFilesReadCut = P(
-		Forms{
-			One:  "Прочитав {n} файл пакета. Досягнуто ліміту читання.",
-			Few:  "Прочитав {n} файли пакета. Досягнуто ліміту читання.",
-			Many: "Прочитав {n} файлів пакета. Досягнуто ліміту читання.",
-		},
-		Forms{One: "Read {n} file from the package. Reached the read limit.", Other: "Read {n} files from the package. Reached the read limit."})
 	CheckVerdictOK   = M("Поганого не знайшов.", "I found nothing bad.")
-	CheckVerdictLook = P(
-		Forms{
-			One:  "Поганого не знайшов, але є на що глянути: {n}.",
-			Few:  "Поганого не знайшов, але є на що глянути: {n}.",
-			Many: "Поганого не знайшов, але є на що глянути: {n}.",
-		},
-		Forms{One: "I found nothing bad, but there is {n} thing worth a look.", Other: "I found nothing bad, but there are {n} things worth a look."})
+	CheckVerdictLook = M(
+		"Поганого не знайшов, але є на що глянути.",
+		"I found nothing bad, but there is something worth a look.")
 	CheckVerdictBad = M("Не раджу це ставити.", "I would not install this.")
 )
 
@@ -85,8 +67,8 @@ var (
 		"Перевірено пакет {name} з {registry}, який запускатиме застосунок.",
 		"Checked the package {name} from {registry} that the app would run.")
 	CheckLaunchUnknown = M(
-		"Схоже на MCP-сервер. Команду запуску не визначено: {why}",
-		"Looks like an MCP server. Could not determine how to launch it: {why}")
+		"Як його запускати, я не з'ясував: {why}",
+		"I could not work out how to start it: {why}")
 	CheckLaunchNoPackage = M(
 		"{manifest} не називає пакета, який можна поставити.",
 		"{manifest} names no package that can be installed.")
@@ -94,14 +76,14 @@ var (
 		"пакета {name} на {registry} немає.",
 		"there is no package {name} on {registry}.")
 	CheckLaunchOtherRepo = M(
-		"пакет {name} на {registry} зібрано з іншого репозиторію, {repo}. Якщо поставити його за назвою, запуститься інший код, ніж перевірено.",
-		"the package {name} on {registry} is built from a different repository, {repo}. Installing it by name would run code other than what was checked.")
+		"Називає себе {name}, але такий пакет на {registry} роблять в іншому репозиторії: {repo}. Поставиш за назвою, запуститься не цей код.",
+		"It calls itself {name}, but that package on {registry} comes from another repository: {repo}. Install it by name and different code will run.")
 	CheckLaunchNoRepo = M(
 		"{registry} не вказує, з якого репозиторію зібрано пакет {name}. Зв'язок із цими файлами не підтверджено.",
 		"{registry} does not identify the repository for {name}. The link to these files could not be confirmed.")
 	CheckLaunchLocal = M(
-		"це папка на твоєму комп'ютері, а в локальних папках purrmit її не шукає",
-		"this is a folder on your computer, and purrmit does not look for the launch command in local folders")
+		"це папка на твоєму комп'ютері, а в локальних папках purrmit команди запуску не шукає.",
+		"this is a folder on your computer, and purrmit does not look for the launch command in local folders.")
 	CheckLaunchRegistryDown = M(
 		"Перевірено лише файли репозиторію. Пакет {name} на {registry} не перевірено.",
 		"Only the repository files were checked. The package {name} on {registry} was not checked.")
@@ -128,9 +110,6 @@ var (
 	CheckPluginNoCatalog = M(
 		"Плагіни {app} ставить сам. Команда встановлення невідома: тут немає marketplace.json із цим плагіном.",
 		"{app} installs its own plugins. The install command is unknown: there is no marketplace.json listing this plugin here.")
-	CheckPluginPartsNotRead = M(
-		"Для плагінів Codex перевірено лише файли й скіли. Сервери та хуки не прочитано.",
-		"Only files and skills were checked for Codex plugins. Servers and hooks were not read.")
 	// CheckPartRow is a line of the checklist about one part of a plugin.
 	CheckPartRow        = M("{part}: {text}", "{part}: {text}")
 	CheckSeveralPlugins = P(
@@ -193,10 +172,7 @@ var (
 var (
 	CheckWhatTitle        = M("Що воно зможе, якщо поставиш", "What it will be able to do if you install it")
 	CheckSkillTitleFolder = M("{name} (папка {folder})", "{name} (folder {folder})")
-	CheckWhatSkill        = M(
-		"{name} · скіл: інструкція для агента, що робити і як. {contents}.",
-		"{name} · skill: instructions for the agent, what to do and how. {contents}.")
-	CheckClosing = M(
+	CheckClosing          = M(
 		"Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе».",
 		"I ran nothing, I only read. \"Found nothing bad\" does not mean \"harmless\".")
 )

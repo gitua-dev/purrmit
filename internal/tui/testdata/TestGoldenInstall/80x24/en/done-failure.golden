@@ -3,7 +3,8 @@
  Done.
 
  notes-sync is installed in Claude Code.
- Access: only the folder ~/Notes. Version 1.4.2, it will not update itself.
+ The settings name one folder: ~/Notes. The server itself keeps to it, purrmit
+ does not enforce it. Version 1.4.2, it will not update itself.
  If Claude Code is open now, restart it: otherwise it may write its old
  settings over the change.
 
@@ -15,7 +16,6 @@
  › Home
    Undo the install
    Try again for Claude Desktop
-
 
 
 

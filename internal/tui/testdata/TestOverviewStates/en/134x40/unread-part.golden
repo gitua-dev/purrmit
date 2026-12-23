@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW                                                              3 extensions, list incomplete · 1 app
+  GitUA              │
+                     │   Hi. I found 3 extensions in 1 app, list incomplete. Two are worth a look.
+                     │
+ · 1 Overview        │   ▲ Not everything could be read, so the list is incomplete. Nothing bad in what was read.
+   2 Apps            │   ✓ Also fine: 3.
+   3 Check           │   1 package was not checked against databases of malicious packages: the launch command does not identify an
+   4 Settings        │   exact public release.
+   5 Help            │
+                     │     [-] ▲ WORTH A LOOK                                         2
+                     │   ──────────────────────────────────────────────────────────────     Claude Code
+                     │   › ▲ Claude Code: settings could not be read
+                     │       Claude Code · ~/.claude/settings.json                          ▲ WORTH A LOOK
+                     │
+                     │     ▲ Claude Code: settings could not be read                        Could not read the settings of Claude
+                     │       Claude Code · ~/work/app/.mcp.json                             Code: error on line 5.
+                     │                                                                      ~/.claude/settings.json
+                     │     [+] ✓ FINE                                                 3
+                     │   ──────────────────────────────────────────────────────────────
+                     │     [-] YOUR APPS                                              1
+                     │   ──────────────────────────────────────────────────────────────
+                     │     Claude Code  3 extensions, list incomplete
+                     │                  ▲ worth a look: 2
+                     │
+                     │   ▌
+                     │   ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
+                     │   ▌
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+  checked at 14:05   │
+  lookups on         │
+  your computer      │
+  test               │
+                     │
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

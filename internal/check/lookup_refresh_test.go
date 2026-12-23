@@ -67,7 +67,7 @@ func TestFailedRefreshKeepsFindings(t *testing.T) {
 // An answered half does replace: a clean answer of the lists takes their finding away, and an
 // answer of the registry alone leaves the lists' finding as it was.
 func TestApplyReplacesAnsweredHalves(t *testing.T) {
-	apps := []clients.AppResult{{Extensions: []model.Extension{{ID: "x", Findings: []model.Finding{
+	apps := []clients.AppResult{{Extensions: []model.Extension{{ID: "x", Launch: &model.Launch{Command: "npx", Args: []string{"p@1.0.0"}}, Findings: []model.Finding{
 		{ID: checks.KnownVulnerable}, {ID: checks.Deprecated}, {ID: checks.Unpinned},
 	}}}}}
 	Apply(apps, &Lookups{Of: map[string]Lookup{"0/x": {Registry: true}}})

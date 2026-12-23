@@ -12,6 +12,7 @@
    @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your
    computer.
    The author says: MCP server for filesystem access
+   It brings other packages with it (5). I did not check them.
    It runs no commands.
    It does not go online.
    Without running the program, there is no way to tell what it does with files.
@@ -23,7 +24,6 @@
 
  › Home
    Check another link
-
 
 
 

@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"path"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -187,6 +188,8 @@ type Package struct {
 	PreviousPublished *time.Time
 	// PureWheel reports whether the checked PyPI archive is a platform-independent wheel.
 	PureWheel bool
+	// Dependencies is how many other packages the registry says this version needs directly.
+	Dependencies int
 }
 
 // Report is the result of a finished check.
@@ -224,7 +227,10 @@ type Report struct {
 	// part holds).
 	Plugin *Plugin
 	Parts  []model.Extension
-	At     time.Time
+	// Packages are the npm and PyPI packages the parts of a plugin start, each checked like its
+	// own link where that was possible.
+	Packages []PartPackage
+	At       time.Time
 
 	// source identifies what was checked, for the memory of checks; newest is set when the
 	// newest release of a package was checked by its name (launch.PackageSource without a
@@ -249,12 +255,19 @@ type Report struct {
 	HiddenNames []string
 }
 
-// Verdict is the verdict of the check: of the thing, and for a plugin the worst of it and its
-// parts.
+// Verdict is the verdict of the check: of the thing, and for a plugin the worst of it, its parts
+// and the packages they start.
 func (r *Report) Verdict() model.Verdict {
 	v := r.Ext.Judgement.Verdict
 	for i := range r.Parts {
 		v = max(v, r.Parts[i].Judgement.Verdict)
+	}
+	for i := range r.Packages {
+		v = max(v, r.Packages[i].Verdict())
+	}
+	if r.Server != nil && r.Server.Launch == LaunchOtherRepo {
+		// Installing it by its name runs other code than these files.
+		v = max(v, model.VerdictLook)
 	}
 	return v
 }
@@ -319,9 +332,11 @@ type origin struct {
 	// local is the folder of a local check; "" for GitHub.
 	local string
 	e     *env.Env
-	// cut is set when the search of a local folder stopped at a limit; away is set then for a
-	// thing in a folder of it, whose report does not cover what the search did not reach.
-	cut, away bool
+	// cut is set when the search of a local folder did not see all of it: it stopped at a limit, or
+	// a folder could not be opened. away are the findings that say so, for a thing in a folder of
+	// it, whose report does not cover what the search did not reach.
+	cut  bool
+	away []model.Finding
 }
 
 func (o *origin) repoAddr() string { return "github.com/" + o.link.Owner + "/" + o.link.Repo }
@@ -423,7 +438,7 @@ func runGitHub(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.Link
 		}
 		return nil, f
 	}
-	if used.Path != "" && len(bundle.Files) == 0 && len(info.BinaryFiles) == 0 {
+	if used.Path != "" && len(bundle.Files) == 0 && len(bundle.Unread) == 0 && len(info.BinaryFiles) == 0 {
 		// The folder the link names is not in the repository.
 		return nil, &Failure{State: StateNotFound, Host: "github.com"}
 	}
@@ -443,6 +458,9 @@ func runGitHub(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.Link
 	// A skills.sh page or a --skill option names the skill: found as the skills CLI finds it.
 	folders := MatchSkill(bundle, link.Skill, used.Path, link)
 	if len(folders) == 0 {
+		if p := unreadSkill(bundle, link.Skill, o.root()); p != "" {
+			return nil, &Failure{State: StateNothing, Unread: p}
+		}
 		return nil, &Failure{State: StateSkillNotFound, Repo: o.repoAddr(), Skill: sanitize.Line(link.Skill)}
 	}
 	ts := make([]thing, len(folders))
@@ -494,10 +512,10 @@ func localPath(e *env.Env, text string) string {
 func fromThings(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bundle *model.Bundle, ts []thing, progress func(Step)) (*Report, error) {
 	switch len(ts) {
 	case 0:
-		return nil, &Failure{State: StateNothing, Local: localName(o), Cut: o.cut}
+		return nil, &Failure{State: StateNothing, Local: localName(o), Cut: stoppedAtLimit(bundle), Unread: unreadManifest(bundle), Unopened: unopened(bundle)}
 	case 1:
 	default:
-		f := &Failure{State: StateSeveral, Local: localName(o), Cut: o.cut}
+		f := &Failure{State: StateSeveral, Local: localName(o), Cut: stoppedAtLimit(bundle), Unopened: unopened(bundle)}
 		if o.local == "" {
 			f.Repo = o.repoAddr()
 		}
@@ -520,7 +538,9 @@ func fromThings(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bun
 		return nil, f
 	}
 	t := ts[0]
-	o.away = o.cut && t.dir != ""
+	if o.cut && t.dir != "" {
+		o.away = checks.NotListed(outside(bundle.Unread, t.dir))
+	}
 	switch {
 	case t.plugin != nil:
 		bundle.Binary = nil
@@ -594,10 +614,10 @@ func (o *origin) report(e *env.Env, full string, ext model.Extension) *Report {
 		source:    o.source(full),
 	}
 	inventory.Examine(e, &r.Ext)
-	if o.away {
-		// The search stopped before it saw all of the folder: whatever lies past it is unknown.
-		r.Ext.Findings = append(r.Ext.Findings, model.Finding{ID: checks.ReadCut, Outcome: model.OutcomeWorthALook})
-		r.Truncated = true
+	for _, f := range o.away {
+		// The search did not see all of the folder: whatever lies past it is unknown.
+		r.Ext.Findings = append(r.Ext.Findings, f)
+		r.Truncated = r.Truncated || f.Params[checks.ParamHow] != checks.HowFailed
 	}
 	r.Ext.Judgement = verdict.Check(&r.Ext)
 	return r
@@ -619,7 +639,7 @@ func addHiddenCharsFinding(ext *model.Extension, file string) {
 	ext.Findings = append(ext.Findings, model.Finding{ID: checks.HiddenChars, Outcome: model.OutcomeWorthALook, Params: params})
 }
 
-// searchCut reports a bundle whose listing stopped at a limit (checks.ListingStopped).
+// searchCut reports a bundle whose listing did not see all of the folder (checks.ListingStopped).
 func searchCut(b *model.Bundle) bool {
 	for _, u := range b.Unread {
 		if checks.ListingStopped(u) {
@@ -627,6 +647,35 @@ func searchCut(b *model.Bundle) bool {
 		}
 	}
 	return false
+}
+
+// stoppedAtLimit reports a bundle whose listing stopped at a limit.
+func stoppedAtLimit(b *model.Bundle) bool {
+	return slices.ContainsFunc(b.Unread, func(u model.UnreadEntry) bool {
+		return u.Reason == model.UnreadLimit && checks.ListingStopped(u)
+	})
+}
+
+// unopened is the first folder of a bundle that could not be opened, spelled for display; "" when
+// all were.
+func unopened(b *model.Bundle) string {
+	for _, u := range b.Unread {
+		if u.Reason == model.UnreadFailed && checks.ListingStopped(u) {
+			return checks.SpelledName(u.Path)
+		}
+	}
+	return ""
+}
+
+// outside are the entries that do not lie in folder dir.
+func outside(unread []model.UnreadEntry, dir string) []model.UnreadEntry {
+	var out []model.UnreadEntry
+	for _, u := range unread {
+		if !strings.HasPrefix(u.Path, dir+"/") {
+			out = append(out, u)
+		}
+	}
+	return out
 }
 
 // finish adds the facts of a repository (who published it, how old it is) to a report of its
@@ -791,12 +840,14 @@ func MatchSkill(b *model.Bundle, name, sub string, link fetch.Link) []string {
 	return loose
 }
 
-// Narrow returns the part of a bundle inside dir, with paths relative to it ("" is the whole).
+// Narrow returns the part of a bundle inside dir, with paths relative to it ("" is the whole). A
+// reading cut short elsewhere does not make the part incomplete (cutInside), nor does an entry
+// outside it that was not read.
 func Narrow(b *model.Bundle, dir string) *model.Bundle {
 	if dir == "" {
 		return b
 	}
-	out := &model.Bundle{Truncated: b.Truncated, Skipped: b.Skipped}
+	out := &model.Bundle{Truncated: b.Truncated && cutInside(b, dir)}
 	out.Files = narrowFiles(b.Files, dir)
 	out.Binary = narrowFiles(b.Binary, dir)
 	out.Views = narrowFiles(b.Views, dir)
@@ -812,7 +863,31 @@ func Narrow(b *model.Bundle, dir string) *model.Bundle {
 			out.Unread = append(out.Unread, u)
 		}
 	}
+	for _, p := range b.CutViews {
+		if rest, ok := strings.CutPrefix(p, dir+"/"); ok {
+			out.CutViews = append(out.CutViews, rest)
+		}
+	}
+	out.Skipped = b.Skipped && (len(out.Unread) > 0 || len(out.Unfollowed) > 0 || len(b.Unread) == 0)
 	return out
+}
+
+// cutInside reports a bundle cut short whose cut touches folder dir: at an entry inside it, at the
+// folder itself or a folder that holds it, or at a place the bundle does not name.
+func cutInside(b *model.Bundle, dir string) bool {
+	named := false
+	touches := func(p string) bool {
+		named = true
+		p = strings.TrimSuffix(p, "/")
+		return p == dir || strings.HasPrefix(p, dir+"/") || strings.HasPrefix(dir, p+"/")
+	}
+	for _, u := range b.Unread {
+		// A file kept whole for a copy is searched only in part, and nothing of it is cut.
+		if u.Cuts() && (u.Reason != model.UnreadBinary || !hasBinary(b, u.Path)) && touches(u.Path) {
+			return true
+		}
+	}
+	return slices.ContainsFunc(b.CutViews, touches) || !named
 }
 
 func narrowFiles(files []model.BundleFile, dir string) []model.BundleFile {

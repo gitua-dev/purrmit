@@ -186,6 +186,9 @@ Every list and every card starts with a verdict and the reason for it.
   came from your account) are listed on the card under "Worth knowing" and do not change the
   verdict.
 
+What is turned off is marked `○ off` and has a group of its own in the Overview. If something bad was
+found in it, the Overview, its row and its card say so before you turn it on again.
+
 None of the three verdicts means "safe". purrmit reads files and settings without running the
 extension, so it cannot observe what a program does at runtime. "Keep it
 anyway" leaves the extension in place, and the Overview keeps showing it under "Kept despite the bad".
@@ -197,7 +200,8 @@ anyway" leaves the extension in place, and the Overview keeps showing it under "
 The extension's card tells you what it is and what it can do in plain language. Where the access
 level is known, the card shows `● wide`, `◐ limited` or `· none` for files, commands, internet,
 accounts and secrets. It also gives the source of each level (the settings, the built-in
-reference for known servers, the author's description or the files). Levels only describe
+reference for known servers, the author's description or the files). A skill never gets `none`:
+the agent does what its text says, with the agent's own permissions. Levels only describe
 access: wide access alone is not a reason for a warning. The card shows only key names and
 keeps their values hidden.
 
@@ -213,8 +217,8 @@ card.
 - **Turn off** and **Turn on**. purrmit uses the app's switch if it has one. Otherwise, purrmit
   asks before taking the entry out of the settings or moving the skill folder to its own store.
 - **Remove**.
-- **Narrow to a folder** limits a file server to the folder you choose, provided purrmit knows its
-  folder argument. Press Enter again to confirm a folder wider than the current one.
+- **Narrow to a folder** sets a file server to the folder you choose, provided purrmit knows its
+  folder argument. The server itself keeps to that folder, purrmit does not enforce it. Press Enter again to confirm a folder wider than the current one.
 
 purrmit can turn plugins on or off. Use the app itself to uninstall them. purrmit leaves
 extensions from system-wide settings or from your account alone. For the five apps with read-only support,
@@ -260,6 +264,13 @@ For npm or PyPI, purrmit checks the package the app would run. For a repository,
 plugin, skill or MCP server it finds. If the repository's manifest names a package and the
 package's registry page points back to that repository, purrmit checks the package.
 
+A plugin for Claude Code or Codex is checked with its skills, MCP servers and hooks, and so are the
+npm and PyPI packages it starts: purrmit downloads and reads up to 10 of them and names the ones it
+did not check. If the plugin is a folder on your computer, purrmit fetches its packages only when
+the online check is on. purrmit does not check the packages a package depends on: the result says
+how many there are. In folders such as `node_modules` it looks only for hidden code that gets
+decoded and run. Files it did not read or did not check in full are listed under "Not all checked".
+
 ```
 purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4.2
 
@@ -274,6 +285,7 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
   The author says: MCP server for filesystem access
+  It brings other packages with it (5). I did not check them.
   It runs no commands.
   It does not go online.
   Without running the program, there is no way to tell what it does with files.
@@ -360,7 +372,8 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
   `registry.modelcontextprotocol.io`). It sends the User-Agent `purrmit/<version>` without a
   token or cookie and uses the proxy in `HTTPS_PROXY` if set.
 - When you check a link, purrmit fetches the repository archive and details from GitHub, or the
-  package and its registry page from npm or PyPI. It also looks up packages by name in the MCP
+  package and its registry page from npm or PyPI. For a plugin on GitHub it also fetches the npm
+  and PyPI packages the plugin starts. It also looks up packages by name in the MCP
   registry to find which keys the server needs. For a skills.sh link, purrmit reads from GitHub
   and sends nothing to skills.sh.
 - The first time you open the interface, purrmit asks if you want to check packages online,

@@ -11,6 +11,7 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
 Що воно зможе, якщо поставиш
   @modelcontextprotocol/server-filesystem · MCP-сервер: програма, яку застосунок запускатиме на твоєму комп'ютері.
   Автор каже: MCP server for filesystem access
+  Разом із ним поставляться інші пакети (5). Їх я не перевіряв.
   Секрети  обмежено · 1 ключ: NOTES_TOKEN · зі слів автора
   Команд не запускає.
   В інтернет не ходить.

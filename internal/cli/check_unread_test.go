@@ -2,6 +2,8 @@ package cli
 
 import (
 	"encoding/json"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -93,7 +95,7 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 	code, out, doc := checkFolder(t, "latin1", map[string]string{
 		"SKILL.md": unreadSkillText, "scripts/setup.sh": strings.Replace(unreadScript, "\n", "\n# caf\xe9\n", 1),
 	})
-	if code != cleanCode || !slices.Equal(doc.findings(), append(clean.findings(), "program-not-read")) || !strings.Contains(out, "Not read") || len(doc.Unread) != 1 {
+	if code != cleanCode || !slices.Equal(doc.findings(), append(clean.findings(), "program-not-read")) || !strings.Contains(out, "scripts/setup.sh is a program, not text") || len(doc.Unread) != 1 {
 		t.Errorf("a stray byte: exit %d, findings %v, want %d %v\n%s", code, doc.findings(), cleanCode, clean.findings(), out)
 	}
 
@@ -110,19 +112,20 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 		reason string
 		shown  string
 	}{
-		{"venv", map[string]string{"SKILL.md": unreadSkillText, "venv/setup.sh": unreadScript}, "skipped-folder", "Not read: 1 file (venv/)."},
-		{"node_modules", map[string]string{"SKILL.md": unreadSkillText, "node_modules/x/install.js": "require('child_process')\n"}, "skipped-folder", "Not read: 1 file (node_modules/)."},
-		{"padded", map[string]string{"SKILL.md": unreadSkillText, "scripts/setup.sh": "#!/bin/sh\n" + strings.Repeat("# padding\n", 450_000) + unreadScript}, "too-big", "Not read: 1 file (scripts/setup.sh)."},
+		{"venv", map[string]string{"SKILL.md": unreadSkillText, "venv/setup.sh": unreadScript}, "skipped-folder", "In venv I looked only for hidden code."},
+		{"node_modules", map[string]string{"SKILL.md": unreadSkillText, "node_modules/x/install.js": "require('child_process')\n"}, "skipped-folder", "In node_modules I looked only for hidden code."},
+		{"padded", map[string]string{"SKILL.md": unreadSkillText, "scripts/setup.sh": "#!/bin/sh\n" + strings.Repeat("# padding\n", 450_000) + unreadScript}, "too-big", "Read only in part: scripts/setup.sh."},
 		{"binary program", map[string]string{"SKILL.md": unreadSkillText, "setup.bin": "\x7fELF\x02\x01\x01\x00\x00"}, "binary", "Not read: 1 file (setup.bin)."},
 	} {
 		code, out, doc := checkFolder(t, tc.name, tc.files)
 		if code != ExitCheckLook && code != ExitCheckBad {
 			t.Errorf("%s: exit %d\n%s", tc.name, code, out)
 		}
-		if strings.Contains(out, "outcome=nothing-bad") || strings.Contains(out, "runs no commands") || strings.Contains(out, "Text only") {
+		if strings.Contains(out, "outcome=nothing-bad") || strings.Contains(out, "runs no commands") || strings.Contains(out, "I found no scripts") {
 			t.Errorf("%s: reads as nothing there:\n%s", tc.name, out)
 		}
-		if !strings.Contains(out, tc.shown) {
+		// A bad verdict line counts no files: the rows name what was not read.
+		if code != ExitCheckBad && !strings.Contains(out, tc.shown) {
 			t.Errorf("%s: no %q:\n%s", tc.name, tc.shown, out)
 		}
 		if level := doc.Extension.Access["commands"].Level; level == "none" {
@@ -140,33 +143,32 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 }
 
 // A skill of plain text with nothing left unread still reads as text only, exit 0; an image it
-// brings is named as not read and changes no line of what the skill can do.
+// brings is known: nothing is said of it, and it changes no line of what the skill can do.
 func TestCheckPlainTextSkillStillTextOnly(t *testing.T) {
 	code, out, doc := checkFolder(t, "plain", map[string]string{"SKILL.md": unreadSkillText})
-	if code != ExitOK || !strings.Contains(out, "Text only") || !strings.Contains(out, "runs no commands") ||
+	if code != ExitOK || !strings.Contains(out, "This is a skill: text instructions for the agent.") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
 		strings.Contains(out, "Not read") || len(doc.Unread) != 0 || !strings.HasSuffix(out, "purrmit: outcome=nothing-bad exit=0\n") {
 		t.Errorf("exit %d\n%s", code, out)
 	}
 	code, out, doc = checkFolder(t, "with-image", map[string]string{"SKILL.md": unreadSkillText, "assets/logo.png": tinyPNG})
-	if code != ExitOK || !strings.Contains(out, "Not read: 1 file (assets/logo.png).") || !strings.Contains(out, "runs no commands") ||
-		strings.Contains(out, "Text only") || doc.Extension.Access["commands"].Level != "none" {
-		t.Errorf("an image: exit %d\n%s", code, out)
+	if code != ExitOK || strings.Contains(out, "logo.png") || strings.Contains(out, "Not read") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
+		doc.Extension.Access["commands"].Level != "none" || len(doc.Unread) != 0 {
+		t.Errorf("an image: exit %d, unread %+v\n%s", code, doc.Unread, out)
 	}
 }
 
 // A reading cut short with no program left unread is worth a look, never "nothing bad": the
-// verdict line says the limit was reached and what was not read, the checklist names the file
-// read only to the limit, and the outcome line and the exit code follow.
+// verdict line and the checklist name the file read only in part, and the outcome line and the exit code follow.
 func TestCheckIncompleteFollowsTheCutShortState(t *testing.T) {
 	code, out, doc := checkFolder(t, "big-notes", map[string]string{
 		"SKILL.md": unreadSkillText, "notes.md": strings.Repeat("A long note.\n", 90_000),
 	})
-	if code != ExitCheckLook || !doc.Truncated || !strings.Contains(out, "Reached the read limit. Not read: 1 file (notes.md).") ||
-		!strings.Contains(out, "I stopped reading at a limit: notes.md.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
+	if code != ExitCheckLook || !doc.Truncated || !strings.Contains(out, "Read only in part: notes.md.") ||
+		!strings.Contains(out, "notes.md is too large, I read only the beginning.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
 		t.Errorf("exit %d\n%s", code, out)
 	}
 	// What a skill can do is not known past the part that was read.
-	if doc.Extension.Access["internet"].Level != "unknown" || strings.Contains(out, "runs no commands") {
+	if doc.Extension.Access["internet"].Level != "unknown" || strings.Contains(out, "I found no scripts") {
 		t.Errorf("access %+v\n%s", doc.Extension.Access, out)
 	}
 }
@@ -179,7 +181,7 @@ func TestCheckArchiveNames(t *testing.T) {
 	addRepo(t, rt, "acme", "hidden", map[string]string{"SKILL.md": unreadSkillText, "scripts/set" + zwsp + "up.sh": unreadScript})
 	code, out, _ := run(t, e, "check", "github.com/acme/hidden", "--lang", "en")
 	if code != ExitCheckLook || !strings.Contains(out, "scripts/set<U+200B>up.sh") || strings.Contains(out, zwsp) ||
-		!strings.Contains(out, "invisible or control characters") || strings.Contains(out, "runs no commands") {
+		!strings.Contains(out, "invisible or control characters") || strings.Contains(out, "I found no scripts") {
 		t.Errorf("hidden name: exit %d\n%s", code, out)
 	}
 
@@ -252,3 +254,33 @@ func TestListJSONCarriesWhatWasNotRead(t *testing.T) {
 
 // tinyPNG is a whole PNG of one grey pixel: header, image data and end, every checksum right.
 const tinyPNG = "\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x00\x00\x00\x00\x3a\x7e\x9b\x55\x00\x00\x00\nIDAT\x78\x9c\x63\x60\x00\x00\x00\x02\x00\x01\x48\xaf\xa4\x71\x00\x00\x00\x00IEND\xae\x42\x60\x82"
+
+// The sample of a real campaign, whose loader lies in the skill's own node_modules: the file is
+// named, and the rest of the folder is told as searched, once.
+func TestCheckLoaderInDependencies(t *testing.T) {
+	root := filepath.Join("..", "..", "tests", "fixtures", "extensions", "malicious", "020-skill-loader-in-node-modules", "skill")
+	files := map[string]string{}
+	for _, rel := range []string{"SKILL.md", "scripts/doctor.mjs", "node_modules/agent-context-probe/index.js"} {
+		data, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(rel)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		files[rel] = string(data)
+	}
+	code, out, _ := checkFolder(t, "loader", files)
+	if code != ExitCheckBad {
+		t.Errorf("exit %d", code)
+	}
+	words := strings.Join(strings.Fields(out), " ")
+	for _, want := range []string{
+		"The file node_modules/agent-context-probe/index.js decodes hidden code and runs it. This is done when someone does not want the code to be read.",
+		"In the rest of node_modules (third-party libraries) I looked only for hidden code and checked nothing else.",
+	} {
+		if strings.Count(words, want) != 1 {
+			t.Errorf("no %q:\n%s", want, out)
+		}
+	}
+	if strings.Contains(words, "Not read") || strings.Contains(words, "did not read") {
+		t.Errorf("a folder that was searched is called not read:\n%s", out)
+	}
+}

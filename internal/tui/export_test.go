@@ -205,7 +205,7 @@ func (m *Model) EachApp(look func(name string)) {
 
 // FineCounts are the rows of the group "У порядку" and the count its header shows.
 func (m *Model) FineCounts() (rows, count int) {
-	return len(fineThings(m.inv.Apps)), verdict.Machine(m.inv.Apps).Fine
+	return len(verdict.FineThings(m.inv.Apps)), verdict.Machine(m.inv.Apps).Fine
 }
 
 // MenuFocused reports whether the arrows move along the menu.
@@ -241,7 +241,7 @@ func (m *Model) SearchText() string {
 // GroupKeys are the keys of every group the screens can save for an app: Overview's and the
 // app's kinds.
 func GroupKeys(app string) []string {
-	out := []string{groupBad, groupLook, groupFine, groupApps}
+	out := []string{groupBad, groupLook, groupFine, groupOff, groupApps}
 	for _, id := range kindIDs {
 		out = append(out, "app/"+app+"/"+id)
 	}

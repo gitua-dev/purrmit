@@ -2,14 +2,15 @@
   ◢●●◣ PURRMIT           OVERVIEW                                                                             27 extensions · 5 apps
   GitUA
                          ✗ Found something bad: 1. And 4 more things worth a look.
-                         ✓ Also fine: 23.
- ▌ 1 Overview
-   2 Apps                  ▾ ✗ BAD                                                    1
-   3 Check               ──────────────────────────────────────────────────────────────     ✓ Fine · 23
-   4 Settings              ✗ pdf-tools: has hidden text with instructions for the agent     collapsed
-   5 Help                    Claude Code · Hidden text holds instructions for the agen…
-                                                                                            Nothing bad found, or your answer is
-                           ▾ ▲ WORTH A LOOK                                           4     already saved.
+                         ✓ Also fine: 20. Off: 3.
+ ▌ 1 Overview            Bad ones among the turned off: 1. See the card before turning one on.
+   2 Apps
+   3 Check                 ▾ ✗ BAD                                                    1
+   4 Settings            ──────────────────────────────────────────────────────────────     ✓ Fine · 20
+   5 Help                  ✗ pdf-tools: has hidden text with instructions for the agent     collapsed
+                             Claude Code · Hidden text holds instructions for the agen…
+                                                                                            Things with nothing bad found or
+                           ▾ ▲ WORTH A LOOK                                           4     already confirmed.
                          ──────────────────────────────────────────────────────────────
                            ▲ agent-hub: appeared yesterday, not installed by purrmit        Enter expand
                              Claude Code, Codex · There is no way to tell which progra…
@@ -23,18 +24,17 @@
                            ▲ web-clipper: appeared yesterday, not installed by purrmit
                              VS Code · There is no way to tell which program added it.
 
-                         ▌ ▸ ✓ FINE                                                  23
+                         ▌ ▸ ✓ FINE                                                  20
                          ──────────────────────────────────────────────────────────────
-                           ▾ YOUR APPS                                                5
+                           ▾ ○ OFF                                                    3
                          ──────────────────────────────────────────────────────────────
-                           Claude Code     16 extensions  ✗ bad: 1
-                           Claude Desktop  3 extensions   ▲ worth a look: 1
-                           VS Code         3 extensions   ▲ worth a look: 1
-                           Codex           4 extensions   ▲ worth a look: 1
-                           Antigravity     2 extensions   ✓ fine              view only
-  checked at 14:05
-  lookups on               ▾ TIP                                                      1
-  made-up computer       ──────────────────────────────────────────────────────────────
-  test                     Skill for agents  check before install
+                           ○ runner       MCP server · Codex  something bad in it, tur…
+                           ○ quick-notes  MCP server · Claude Desktop  turned off by p…
+                           ○ docs         MCP server · Codex                        off
+
+  checked at 14:05         ▾ YOUR APPS                                                5
+  lookups on             ──────────────────────────────────────────────────────────────
+  made-up computer         Claude Code     16 extensions  ✗ bad: 1
+  test                     Claude Desktop  3 extensions   ▲ worth a look: 1
                                                                                                                                    ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

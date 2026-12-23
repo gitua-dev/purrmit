@@ -1,6 +1,7 @@
 {
   "id": "github-archived",
-  "name": "GitHub (archived reference server)",
+  "name": "GitHub",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-github"],
     "docker": ["mcp/github"]

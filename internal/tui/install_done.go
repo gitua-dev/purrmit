@@ -283,7 +283,16 @@ func (d *doneScreen) choices() []doneChoice {
 	case d.busy:
 		return nil
 	case d.ask != nil:
-		return []doneChoice{{what: doneKeep, label: Text(i18n.InstallUndoNo)}, {what: doneRemove, label: Text(i18n.InstallUndoYes)}}
+		q := undoConflict(*d.ask)
+		out := make([]doneChoice, len(q.answers))
+		for i, answer := range q.answers {
+			what := doneKeep
+			if i == q.yes {
+				what = doneRemove
+			}
+			out[i] = doneChoice{what: what, label: Text(answer)}
+		}
+		return out
 	case d.undoing || d.undone:
 		out := []doneChoice{{what: doneHome, label: Text(i18n.CheckToHome)}}
 		for _, k := range d.kept {
@@ -400,7 +409,11 @@ func (d *doneScreen) undoNext(m *Model) tea.Cmd {
 					if app := model.ClientID(row.App); !slices.Contains(d.back, app) {
 						d.back = append(d.back, app)
 					}
-					if r := restartOf(plan); r.app != "" && !slices.Contains(d.restarts, r) {
+					r := restartOf(plan)
+					if undoStops(row) {
+						r = r.stopping()
+					}
+					if r.app != "" && !slices.Contains(d.restarts, r) {
 						d.restarts = append(d.restarts, r)
 					}
 				}
@@ -419,15 +432,15 @@ func (d *doneScreen) undoNext(m *Model) tea.Cmd {
 	return nil
 }
 
-// undoFailed takes a failure of a row's undo. A conflict asks «Прибрати все одно?» (true: the row
-// waits for the answer); a row already undone counts as gone; any other failure keeps the app.
+// undoFailed takes a failure of a row's undo. A conflict asks what undoConflict words for the row
+// (true: the row waits for the answer); a row already undone counts as gone; any other failure keeps the app.
 func (d *doneScreen) undoFailed(row store.HistoryRow, err error) bool {
 	fail, path := failOf(err)
 	switch {
 	case fail == FailConflict && !d.forced[row.ID]:
 		d.ask = &row
 		d.busy = false
-		d.n.to(0)
+		d.n.to(undoConflict(row).safe())
 		return true
 	case fail == FailUndone:
 	default:
@@ -450,7 +463,8 @@ func (d *doneScreen) undoRetry(m *Model, app model.ClientID) tea.Cmd {
 	return d.undoNext(m)
 }
 
-// answer is the answer to «Прибрати все одно?».
+// answer is the answer to the question of a row whose entry changed since: remove goes on with
+// its undo, otherwise the row is left as it is.
 func (d *doneScreen) answer(m *Model, remove bool) tea.Cmd {
 	row := d.ask
 	d.ask = nil
@@ -459,7 +473,11 @@ func (d *doneScreen) answer(m *Model, remove bool) tea.Cmd {
 		d.forced[row.ID] = true
 		return d.undoNext(m)
 	}
-	d.kept = append(d.kept, failedApp{app: model.ClientID(row.App), lines: []Words{Text(i18n.InstallUndoKeptAnswer)}})
+	q := undoConflict(*row)
+	kept := func(loc i18n.Loc) string {
+		return loc.T(i18n.InstallUndoKeptAnswer, i18n.Args{"answer": loc.T(q.answers[q.safe()])})
+	}
+	d.kept = append(d.kept, failedApp{app: model.ClientID(row.App), lines: []Words{kept}})
 	d.rows = d.rows[1:]
 	return d.undoNext(m)
 }
@@ -484,7 +502,7 @@ func (d *doneScreen) render(m *Model) page {
 	switch {
 	case d.ask != nil:
 		pg.keys = []hint{{keyArrows, i18n.KeySelect}, {keyEnter, i18n.KeyConfirm}, {keyEsc, i18n.KeyBack}}
-		pg.add(wrap(th.paint(stLook, loc.T(i18n.InstallUndoAsk, i18n.Args{"name": sanitize.Line(d.ask.Name)})), tw)...)
+		pg.add(wrap(th.paint(stLook, loc.T(undoConflict(*d.ask).line, i18n.Args{"name": sanitize.Line(d.ask.Name)})), tw)...)
 		pg.add("")
 	case d.busy && d.undoing:
 		pg.keys = nil

@@ -162,7 +162,7 @@ func TestCheckSeveral(t *testing.T) {
 	if len(texts) != 2 || texts[1] != "github.com/acme/skills/tree/"+checkSHA+"/skills/pdf-merge" {
 		t.Errorf("checked: %q", texts)
 	}
-	if f := plain(m); !strings.Contains(f, "pdf-merge · скіл") {
+	if f := plain(m); !strings.Contains(f, "/skills/pdf-merge") || !strings.Contains(f, "Це скіл: ") {
 		t.Errorf("the result of the chosen skill:\n%s", f)
 	}
 
@@ -438,7 +438,7 @@ func TestCheckDemo(t *testing.T) {
 		link, screen, first string
 	}{
 		{demo.LinkOK, "check:result", "✓ Поганого не знайшов."},
-		{demo.LinkLook, "check:result", "▲ Поганого не знайшов, але є на що глянути: 2."},
+		{demo.LinkLook, "check:result", "▲ Поганого не знайшов, але є на що глянути."},
 		{demo.LinkBad, "check:result", "✗ Не раджу це ставити."},
 		{demo.LinkSeveral, "check:several", "У цьому репозиторії 4 скіли."},
 		{demo.LinkOffline, "check:failed", "Немає з'єднання з pypi.org."},

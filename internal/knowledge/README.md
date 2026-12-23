@@ -69,7 +69,8 @@ server has no such package. The three seeds are marked (seed).
 
 The servers of the `modelcontextprotocol/servers-archived` repository are kept because they are
 still in wide use (the numbers above); their ids end in `-archived` where a maintained server of
-the same service exists, and their page is the archived README.
+the same service exists, and their page is the archived README. `"archived": true` marks a server its
+authors no longer maintain: the card says so, and `name` stays the plain product name.
 
 Remote servers have no download number. They were chosen from the hosts of the benign corpus
 (`tests/fixtures/extensions/benign/`) that the vendor documents officially.

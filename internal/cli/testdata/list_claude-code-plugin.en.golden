@@ -1,13 +1,13 @@
-purrmit · 5 extensions · 1 app
+purrmit · 5 extensions, list incomplete · 1 app
 
-▲ Nothing bad found. There is 1 thing worth a look.
+▲ Not everything could be read, so the list is incomplete. Nothing bad in what was read.
 
   ▲ Claude Code: could not read the broken plugin file
     ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
 
-✓ Also fine: 5.
+✓ Also fine: 4. Off: 1.
 
-Claude Code · 5 extensions · ▲ worth a look: 1
+Claude Code · 5 extensions, list incomplete · ▲ worth a look: 1
   Claude Code: a file of the plugin broken has an error on line 3.
   ~/.claude/plugins/cache/acme-tools/broken/0.1.0/.claude-plugin/plugin.json
     deploy-tools          plugin       2 skills, 2 MCP servers, 2 hooks

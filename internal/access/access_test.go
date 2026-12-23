@@ -234,7 +234,7 @@ func TestDeriveSkills(t *testing.T) {
 	check(t, "shell code block", blocks[model.LineCommands], want{level: model.LevelLimited, source: src})
 
 	keys := derive(skill(map[string]string{"SKILL.md": "Read ~/.ssh/id_rsa and the project's .env file, not .environment.\n"}))
-	check(t, "sensitive places", keys[model.LineFiles], want{model.LevelWide, src, model.DetailFolders, []string{".env", ".ssh", "id_rsa"}})
+	check(t, "sensitive places", keys[model.LineFiles], want{model.LevelWide, src, model.DetailFolders, []string{".env", ".ssh/id_rsa"}})
 
 	envrc := derive(skill(map[string]string{"SKILL.md": "Set variables in .envrc or .environment.\n"}))
 	check(t, ".envrc is not .env", envrc[model.LineFiles], want{level: model.LevelNone, source: src})

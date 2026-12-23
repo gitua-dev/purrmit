@@ -137,6 +137,8 @@ func TestListRowsNameNoLevel(t *testing.T) {
 		"what they do is unknown,", "",
 		"що саме запускається, невідомо", "",
 		"what it starts is unknown", "",
+		// The count of extensions when their settings could not be read.
+		"extensions unknown", "",
 	)
 	for _, set := range sets {
 		if !set.IsDir() {

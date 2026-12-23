@@ -64,19 +64,19 @@ func TestBadHookCardKeepsItsNote(t *testing.T) {
 	}
 }
 
-// Overview says how many packages were not checked online while the check is off; it says
-// nothing of it with the check on, in a build without the check, or in the demo.
+// Overview says how many packages turning the online check on would cover while it is off; it
+// says nothing of it with the check on, in a build without the check, or in the demo.
 func TestOverviewSaysPackagesNotCheckedOnline(t *testing.T) {
 	// Without the sidebar, so that the line reads as one text.
-	off := start(t, realLookupsOff("claude-code-basic")(t), 100, 30)
-	if f := strings.Join(strings.Fields(plain(off)), " "); !strings.Contains(f, "1 пакет "+lookupsOffLine+" Увімкнути: 4 Налаштування.") {
+	off := start(t, homeInput(packagesHome(t), store.LookupsNo, false), 100, 30)
+	if f := strings.Join(strings.Fields(plain(off)), " "); !strings.Contains(f, "2 пакети "+lookupsOffLine+" Увімкнути: 4 Налаштування.") {
 		t.Errorf("off: no line:\n%s", plain(off))
 	}
-	on := start(t, real("claude-code-basic", false)(t), 120, 36)
-	if f := plain(on); strings.Contains(f, "не перевірено за базами") {
+	on := start(t, homeInput(packagesHome(t), store.LookupsYes, false), 100, 30)
+	if f := plain(on); strings.Contains(f, "онлайн-перевірка вимкнена") {
 		t.Errorf("on: the line is shown:\n%s", f)
 	}
-	noBuild := realLookupsOff("claude-code-basic")(t)
+	noBuild := homeInput(packagesHome(t), store.LookupsNo, false)
 	noBuild.Lookups = false
 	if f := plain(start(t, noBuild, 120, 36)); strings.Contains(f, "не перевірено за базами") {
 		t.Errorf("a build without the check: the line is shown:\n%s", f)

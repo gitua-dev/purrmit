@@ -62,22 +62,26 @@ type Lookups struct {
 	Unresolved int
 }
 
-// Targets lists the records of a scan that an app starts from an npm or PyPI package.
+// packageKey names one of the packages a record starts: the record's own key for the first, so a
+// record that is started from one package has that key alone.
+func packageKey(key string, n int) string {
+	if n == 0 {
+		return key
+	}
+	return key + "\x00" + strconv.Itoa(n)
+}
+
+// Targets lists the npm and PyPI packages the records of a scan come to start (launch.Packages).
 func Targets(apps []clients.AppResult) []Target {
 	var out []Target
 	for a := range apps {
 		for i := range apps[a].Extensions {
 			ext := &apps[a].Extensions[i]
-			if ext.Launch == nil {
-				continue
+			for n, l := range launch.Packages(ext) {
+				l.Args = slices.Clone(l.Args)
+				l.Env = slices.Clone(l.Env)
+				out = append(out, Target{Key: packageKey(TargetKey(a, ext.ID), n), Launch: l})
 			}
-			if _, ok := launch.PackageIdentity(ext.Launch); !ok {
-				continue
-			}
-			l := *ext.Launch
-			l.Args = slices.Clone(l.Args)
-			l.Env = slices.Clone(l.Env)
-			out = append(out, Target{Key: TargetKey(a, ext.ID), Launch: l})
 		}
 	}
 	return out
@@ -244,25 +248,37 @@ func Apply(apps []clients.AppResult, l *Lookups) {
 	for a := range apps {
 		for i := range apps[a].Extensions {
 			ext := &apps[a].Extensions[i]
-			got, ok := l.Of[TargetKey(a, ext.ID)]
-			if !ok {
-				continue
-			}
-			if got.Release != "" {
-				if rel, ok := ReleaseOf(ext.Launch); !ok || rel != got.Release {
+			// A record that starts several packages has an answer for each. What an earlier round
+			// found goes only when all of them were answered: it does not say whose it was.
+			var found []model.Finding
+			lists, registry, any := true, true, false
+			for n, start := range launch.Packages(ext) {
+				got, ok := l.Of[packageKey(TargetKey(a, ext.ID), n)]
+				if ok && got.Release != "" {
+					rel, named := ReleaseOf(&start)
+					ok = named && rel == got.Release
+				}
+				if !ok {
+					lists, registry = false, false
 					continue
 				}
+				any = true
+				lists, registry = lists && got.Lists, registry && got.Registry
+				found = append(found, got.Findings...)
+			}
+			if !any {
+				continue
 			}
 			answered := func(id string) bool {
 				if checks.FromLists(id) {
-					return got.Lists
+					return lists
 				}
-				return got.Registry
+				return registry
 			}
 			ext.Findings = slices.DeleteFunc(ext.Findings, func(f model.Finding) bool {
 				return checks.FromRegistry(f.ID) && answered(f.ID)
 			})
-			for _, f := range got.Findings {
+			for _, f := range found {
 				if !slices.ContainsFunc(ext.Findings, func(old model.Finding) bool { return old.ID == f.ID }) {
 					ext.Findings = append(ext.Findings, f)
 				}

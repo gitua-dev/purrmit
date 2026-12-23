@@ -87,3 +87,15 @@ func TestFolders(t *testing.T) {
 		t.Errorf("folders past key-named flags = %v", got)
 	}
 }
+
+// A name is the product's name alone; that a server is no longer maintained is a flag.
+func TestArchivedIsAFlag(t *testing.T) {
+	for _, e := range All() {
+		if strings.ContainsAny(e.Name, "()") {
+			t.Errorf("%s: name %q holds more than the name", e.ID, e.Name)
+		}
+		if e.Archived != strings.Contains(e.Source, "/servers-archived/") {
+			t.Errorf("%s: archived = %v", e.ID, e.Archived)
+		}
+	}
+}

@@ -538,7 +538,7 @@ func TestFineGroupCountsItsRows(t *testing.T) {
 		}
 	}
 	m := start(t, secondLaunch(demoInput()), 120, 36)
-	if rows, count := m.FineCounts(); rows != 23 || count != 23 {
+	if rows, count := m.FineCounts(); rows != 20 || count != 20 {
 		t.Errorf("demo: %d rows, count %d", rows, count)
 	}
 }

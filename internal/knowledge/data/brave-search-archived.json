@@ -1,6 +1,7 @@
 {
   "id": "brave-search-archived",
-  "name": "Brave Search (archived reference server)",
+  "name": "Brave Search",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-brave-search"]
   },

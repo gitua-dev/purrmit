@@ -7,7 +7,7 @@ purrmit check · ~/work/notes
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
-  Looks like an MCP server. Could not determine how to launch it: this is a folder on your computer, and purrmit does not look for the launch command in local folders
+  I could not work out how to start it: this is a folder on your computer, and purrmit does not look for the launch command in local folders.
   The author says: MCP server for filesystem access
   This is a program: technically it can do anything you can.
   Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.

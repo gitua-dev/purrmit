@@ -1,0 +1,30 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW › MCP SERVER                                                               ▲ WORTH A LOOK
+ mirror
+ MCP server · Claude Code
+
+ Summary    Source                                                                    Tab other tab
+ ━━━━━━━───────────────────────────────────────────────────────────────────────────────────────────
+
+ ▌
+ ▌ ▲ WHY IT IS WORTH A LOOK
+ ▌ Takes the package from another source (npm.example.test).
+ ▌
+
+ WORTH KNOWING
+ ────────────────────────────────────────────────────────────────────────────────────────────────
+ - The package was not checked against malware databases: it is not from the public registry.
+
+ WHAT IT IS
+ ────────────────────────────────────────────────────────────────────────────────────────────────
+ A program that Claude Code runs on your computer.
+
+                                                                                                  ↓
+ ACTIONS
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+ Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
+
+   I know, it is mine
+
+
+  ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

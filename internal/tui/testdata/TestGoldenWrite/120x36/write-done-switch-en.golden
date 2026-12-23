@@ -1,5 +1,5 @@
                      │
-  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                  ✓ FINE
+  ◢●●◣ PURRMIT       │   OVERVIEW › MCP SERVER                                                                   ○ OFF
   GitUA              │
                      │   context7
                      │   MCP server · Codex
@@ -8,8 +8,8 @@
    3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
    4 Settings        │
    5 Help            │   ▌
-                     │   ▌ ✓ FINE
-                     │   ▌ Nothing bad was found. This is a known server from Context7.
+                     │   ▌ ○ OFF
+                     │   ▌ Nothing bad was found. Listed in purrmit's reference as "Context7".
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -29,7 +29,7 @@
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────
   checked at 14:05   │   Turned off. You can turn it on right here.
-  lookups on         │   If Codex is open now, restart it for it to see the change.
+  lookups on         │   If Codex is open now, restart it: until then the extension may still be running.
   your computer      │     Turn on
   test               │     Remove
                      │

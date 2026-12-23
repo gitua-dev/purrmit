@@ -68,7 +68,7 @@ func runList(inv *invocation) int {
 	// A plugin counts once, as in the interface, and so does a thing two apps load.
 	total := verdict.Things(apps)
 	inv.println(loc.T(i18n.ListHeader, i18n.Args{
-		"extensions": present.Extensions(loc, total),
+		"extensions": present.ExtensionCount(loc, total, present.ListPart(apps)),
 		"apps":       present.Apps(loc, len(apps)),
 	}))
 	listSystemNote(inv)
@@ -76,18 +76,20 @@ func runList(inv *invocation) int {
 	if lookups != nil && lookups.Missing > 0 {
 		inv.println(loc.N(i18n.ListLookupsMissing, lookups.Missing))
 	}
-	if lookups != nil && lookups.Unresolved > 0 {
-		inv.println(loc.N(i18n.ListLookupsUnresolved, lookups.Unresolved))
+	online := present.OnlineNone
+	switch {
+	case lookupsOn(inv.settings):
+		online = present.OnlineOn
+	case lookupsReady:
+		online = present.OnlineOff
 	}
-	if lookupsReady && !lookupsOn(inv.settings) {
-		if line := present.LookupsOffLine(loc, present.AppPackages(apps), i18n.LookupsOffWhereCLI); line != "" {
-			inv.println(line)
-		}
+	for _, line := range present.NotAskedLines(loc, apps, online, i18n.LookupsOffWhereCLI) {
+		inv.println(line)
 	}
 	for i := range apps {
 		app := &apps[i]
 		inv.println()
-		header := i18n.Args{"app": app.Spec.Name, "extensions": present.Extensions(loc, present.TopLevelCount(app))}
+		header := i18n.Args{"app": app.Spec.Name, "extensions": present.AppCount(loc, app)}
 		if text, v, ok := present.AppVerdict(loc, app); ok {
 			header["verdict"] = present.Mark(v, false) + " " + text
 			inv.println(loc.T(i18n.ListAppVerdict, header))
@@ -172,6 +174,9 @@ func listVerdict(inv *invocation, apps []clients.AppResult, incomplete bool) {
 	if rest := present.HomeRest(loc, sum); rest != "" {
 		inv.println()
 		inv.println(present.Mark(model.VerdictOK, false), " ", rest)
+	}
+	if line := present.OffBadLine(loc, apps); line != "" {
+		inv.println(line)
 	}
 }
 

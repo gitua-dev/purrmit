@@ -54,6 +54,7 @@ func skillReport() *check.Report {
 				{Path: "scripts/run.py", Data: []byte("print('notes')\n")},
 			},
 			Binary: []model.BundleFile{{Path: "fonts/a.ttf", Data: []byte{0, 1, 2, 0xff}}},
+			Unread: []model.UnreadEntry{{Path: "fonts/a.ttf", Reason: model.UnreadBinary, Inert: true}},
 		}},
 		Commit: "4f2a91c0000000000000000000000000000000000",
 	}
@@ -61,7 +62,7 @@ func skillReport() *check.Report {
 
 func TestInstallOffer(t *testing.T) {
 	o := writeui.New(envtest.Home(t, "empty")).Install.Offer(serverReport("2025.8.21"))
-	if o.Not != 0 || o.Name != "filesystem" || o.Folders != tui.FolderAskOneOrHome || o.Binary != 0 {
+	if o.Not != 0 || o.Name != "filesystem" || o.Folders != tui.FolderAskOneOrHome || o.Unread != "" {
 		t.Errorf("server offer %+v", o)
 	}
 	if len(o.Keys) != 2 || o.Keys[0].Name != "NOTES_TOKEN" || o.Keys[1].Name != "NOTES_MODE" {
@@ -81,8 +82,16 @@ func TestInstallOffer(t *testing.T) {
 		t.Errorf("not a server: %+v", o)
 	}
 	o = writeui.New(envtest.Home(t, "empty")).Install.Offer(skillReport())
-	if o.Not != 0 || o.Name != "notes-seam" || o.Binary != 1 || o.Folders != tui.FolderAskNone {
+	// A font is known: nothing is said of it.
+	if o.Not != 0 || o.Name != "notes-seam" || o.Unread != "" || o.Folders != tui.FolderAskNone {
 		t.Errorf("skill offer %+v", o)
+	}
+	r = skillReport()
+	r.Ext.Bundle.Binary = append(r.Ext.Bundle.Binary, model.BundleFile{Path: "helper.exe", Data: []byte("MZ\x00")}, model.BundleFile{Path: "data.bin2", Data: []byte{0}})
+	r.Ext.Bundle.Unread = append(r.Ext.Bundle.Unread,
+		model.UnreadEntry{Path: "data.bin2", Reason: model.UnreadBinary}, model.UnreadEntry{Path: "helper.exe", Reason: model.UnreadBinary, Program: true})
+	if o = writeui.New(envtest.Home(t, "empty")).Install.Offer(r); o.Not != 0 || o.Unread != "helper.exe, data.bin2" {
+		t.Errorf("a skill with a program: %+v", o)
 	}
 }
 

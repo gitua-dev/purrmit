@@ -149,7 +149,7 @@ func Run(ext *model.Extension, ctx Context) []model.Finding {
 	default:
 		checkBundleViews(ext, add)
 	}
-	checkUnread(ext, add)
+	checkUnread(ext, &out)
 	if ext.AutoApprove {
 		add(AutoApprove, model.OutcomeWorthALook, "", nil)
 	}

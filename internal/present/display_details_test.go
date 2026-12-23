@@ -53,48 +53,20 @@ func TestRemovedPackageListsOffWording(t *testing.T) {
 	}
 }
 
-func TestLocalSkillCheckTitle(t *testing.T) {
-	e := envtest.Home(t, "claude-code-relocated")
-	r, err := check.Run(t.Context(), e, "~/cfg/skills/summarize-changes", check.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	// This real fixture has no name. Its folder is the fallback.
-	if got := CheckWhat(uk, r)[0]; !strings.HasPrefix(got, "summarize-changes ·") {
-		t.Errorf("fallback: %q", got)
-	}
-	// TestLocalFolder in internal/check covers extracting a different title from disk.
-	r.SkillTitle = "summarize"
-	for _, tc := range []struct {
-		loc    i18n.Loc
-		prefix string
-	}{
-		{uk, "summarize (папка summarize-changes) ·"},
-		{en, "summarize (folder summarize-changes) ·"},
-	} {
-		if got := CheckWhat(tc.loc, r)[0]; !strings.HasPrefix(got, tc.prefix) {
-			t.Errorf("%v: %q", tc.loc, got)
-		}
-	}
-}
-
 func TestPackageFilesAndRuntime(t *testing.T) {
 	r := &check.Report{Package: &check.Package{LooksLikeServer: true}, FilesRead: 15, Ext: model.Extension{Kind: model.KindLocalServer}}
 	for _, tc := range []struct {
-		loc                            i18n.Loc
-		read, cut, runtime, oldRuntime string
+		loc                       i18n.Loc
+		read, runtime, oldRuntime string
 	}{
-		{uk, "Прочитав 15 файлів пакета.", "Досягнуто ліміту читання.", "під час роботи", "не бачу її коду"},
-		{en, "Read 15 files from the package.", "Reached the read limit.", "Without running the program", "cannot see its code"},
+		{uk, "Прочитав 15 файлів пакета.", "під час роботи", "не бачу її коду"},
+		{en, "Read 15 files from the package.", "Without running the program", "cannot see its code"},
 	} {
-		r.Truncated = false
 		verdict := CheckVerdict(tc.loc, r)
 		what := strings.Join(CheckWhat(tc.loc, r), " ")
-		r.Truncated = true
-		cut := CheckVerdict(tc.loc, r)
-		if !strings.Contains(verdict, tc.read) || !strings.Contains(cut, tc.cut) ||
+		if !strings.Contains(verdict, tc.read) ||
 			!strings.Contains(what, tc.runtime) || strings.Contains(what, tc.oldRuntime) {
-			t.Errorf("%v: %q / %q / %q", tc.loc, verdict, cut, what)
+			t.Errorf("%v: %q / %q", tc.loc, verdict, what)
 		}
 	}
 }

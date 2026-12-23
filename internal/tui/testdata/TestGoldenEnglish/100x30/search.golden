@@ -4,9 +4,9 @@
  │ / no▏                                                                                        │
  ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
 
- › quick-notes  MCP server  runs uvx quick-notes-mcp==0.3.1  Claude Desktop · turned off by purrmit
-   notes-sync   MCP server  runs npx -y @kvitka-labs/notes-sync@1.4.2 ~/Notes               VS Code
-   notion       MCP server  mcp.notion.com                                              Antigravity
+ › ○ quick-notes  MCP server  runs uvx quick-notes-mcp==0.3.1  Claude Desktop · turned off by purr…
+     notes-sync   MCP server  runs npx -y @kvitka-labs/notes-sync@1.4.2 ~/Notes             VS Code
+     notion       MCP server  mcp.notion.com                                            Antigravity
 
 
 

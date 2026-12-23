@@ -1,6 +1,6 @@
 purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
 
-▲ I found nothing bad, but there is 1 thing worth a look. Read 14 files from the package.
+▲ I found nothing bad, but there is something worth a look. Read 14 files from the package.
 
   ▲ Version        2.4.1 from November 27
                    This version is 4 hours old. Recent releases sometimes turn out to be fake.
@@ -12,6 +12,7 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
   The author says: MCP server for filesystem access
+  It brings other packages with it (5). I did not check them.
   It runs no commands.
   It does not go online.
   Without running the program, there is no way to tell what it does with files.

@@ -76,16 +76,19 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 		b.Unread = append(b.Unread, u)
 	}
 	viewBytes := 0
-	view := func(rel string, data []byte, exec bool) {
+	// view keeps a byte view; false when it does not fit, and the reading is cut there.
+	view := func(rel string, data []byte, exec bool) bool {
 		if len(data) == 0 {
-			return
+			return true
 		}
 		if viewBytes+len(data) > textfile.MaxViewBytes {
 			b.Truncated = true
-			return
+			b.CutViews = append(b.CutViews, rel)
+			return false
 		}
 		viewBytes += len(data)
 		b.Views = append(b.Views, model.BundleFile{Path: rel, Data: data, Exec: exec})
+		return true
 	}
 	deps := dependencyReader{env: e, bundle: b}
 	git := gitReader{env: e, bundle: b, unread: unread, view: view}
@@ -93,7 +96,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 	walk = func(abs, rel string, depth int) {
 		entries, err := e.ReadDir(abs)
 		if err != nil {
-			b.Truncated = b.Truncated || opts.KeepBinary
+			// Not a limit: the entry says that it could not be opened.
 			b.Skipped = true
 			unread(model.UnreadEntry{Path: rel + "/", Reason: model.UnreadFailed, More: true})
 			return
@@ -117,7 +120,6 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 			info, err := e.Lstat(childAbs)
 			if err != nil {
 				b.Skipped = true
-				b.Truncated = b.Truncated || opts.KeepBinary
 				unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadFailed, Program: textfile.Program(name, 0, nil)})
 				continue
 			}
@@ -143,10 +145,9 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 						continue
 					}
 					b.Skipped = true
-					unread(model.UnreadEntry{Path: childRel + "/", Reason: model.UnreadSkippedFolder, Files: n, More: more, Program: program, Digest: names})
-					if program || more {
-						deps.read(childAbs, childRel, 0)
-					}
+					// Whatever the names say, the code in it is searched: a runtime loads a file by any name.
+					searched := deps.read(childAbs, childRel, 0)
+					unread(model.UnreadEntry{Path: childRel + "/", Reason: model.UnreadSkippedFolder, Files: n, More: more, Program: program, Digest: names, Searched: searched})
 					continue
 				}
 				if !opts.KeepBinary && depth >= bundleMaxDepth {
@@ -201,11 +202,11 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 				b.Truncated = true
 				program := textfile.Program(name, mode, head)
 				r := textfile.Read(head, true)
-				view(childRel, r.View, exec)
+				searched := searchedAs(view(childRel, r.View, exec), true)
 				if !r.Read {
 					b.Skipped = true
 					// Not read whole, so never inert.
-					unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadBinary, Program: program, Digest: changeFact(info)})
+					unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadBinary, Program: program, Digest: changeFact(info), Searched: searched})
 					continue
 				}
 				entriesSeen++
@@ -227,7 +228,6 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 			data, err := e.ReadFileLimit(childAbs, limit)
 			if err != nil {
 				b.Skipped = true
-				b.Truncated = b.Truncated || opts.KeepBinary
 				unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadFailed, Program: textfile.Program(name, mode, nil)})
 				continue
 			}
@@ -235,7 +235,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 				total += int64(len(data))
 			}
 			r := textfile.Read(data[:min(int64(len(data)), fileLimit)], int64(len(data)) > fileLimit)
-			view(childRel, r.View, exec)
+			searched := searchedAs(view(childRel, r.View, exec), int64(len(data)) > fileLimit)
 			switch {
 			case !r.Read:
 				b.Skipped = true
@@ -245,9 +245,15 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 				// Read whole, so its bytes are known even though they are not text.
 				sum := sha256.Sum256(data)
 				program := textfile.Program(name, mode, data)
-				inert := !program && (len(data) <= bundleMaxFileSize && textfile.Inert(name, mode, data) || textfile.DataFile(name, mode, data)) &&
-					!checks.CommandsInView(r.View)
-				unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadBinary, Program: program, Digest: entryDigest(sizeFact(info), hex.EncodeToString(sum[:])), Inert: inert})
+				// An image over the size limit of a text is parsed whole within its own bounds.
+				image := len(data) <= bundleMaxFileSize
+				if !image && len(data) <= textfile.MaxImageBytes && imageBytes+int64(len(data)) <= textfile.MaxImageTotal {
+					image = true
+					imageBytes += int64(len(data))
+				}
+				inert := !program && (image && textfile.Inert(name, mode, data) || textfile.DataFile(name, mode, data)) &&
+					!checks.CommandsInView(textfile.ByteView(data))
+				unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadBinary, Program: program, Digest: entryDigest(sizeFact(info), hex.EncodeToString(sum[:])), Inert: inert, Searched: searched})
 			case int64(len(data)) > fileLimit:
 				// Kept whole for a copy only under the link-check limits; read as far as the
 				// limit of one file.
@@ -276,6 +282,18 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 	sort.Slice(b.Binary, func(i, j int) bool { return b.Binary[i].Path < b.Binary[j].Path })
 	sort.SliceStable(b.Unread, func(i, j int) bool { return b.Unread[i].Path < b.Unread[j].Path })
 	return b
+}
+
+// searchedAs is how far the bytes of a file that is not text were searched: kept says its byte
+// view fits the bounds, cut that the view is only of the first part of the file.
+func searchedAs(kept, cut bool) model.Searched {
+	switch {
+	case !kept:
+		return model.SearchedNone
+	case cut:
+		return model.SearchedCut
+	}
+	return model.SearchedWhole
 }
 
 // countFiles counts the files under a folder that is not read, by listing names only: links
@@ -356,7 +374,7 @@ func entryDigest(parts ...string) string {
 
 // dependencyReader reads the code in the folders of dependencies of one bundle
 // (model.Bundle.Dependencies). Links are not followed, and what cannot be read is passed over:
-// the folder is recorded as not read already.
+// the folder is recorded as not read already, and how far it was searched is recorded with it.
 type dependencyReader struct {
 	env    *env.Env
 	bundle *model.Bundle
@@ -364,28 +382,50 @@ type dependencyReader struct {
 	bytes  int64
 }
 
-func (d *dependencyReader) read(abs, rel string, depth int) {
-	entries, err := d.env.ReadDir(abs)
-	if err != nil || depth > countMaxDepth {
-		return
+func (d *dependencyReader) read(abs, rel string, depth int) model.Searched {
+	if depth > countMaxDepth {
+		return model.SearchedCut
 	}
+	entries, err := d.env.ReadDir(abs)
+	if err != nil {
+		return model.SearchedPart
+	}
+	searched := model.SearchedWhole
 	for _, entry := range entries {
-		if d.files >= textfile.MaxDependencyFiles {
-			return
-		}
 		name := entry.Name()
 		childAbs, childRel := filepath.Join(abs, name), rel+"/"+name
 		if entry.IsDir() {
-			d.read(childAbs, childRel, depth+1)
+			if d.files >= textfile.MaxDependencyFiles {
+				return model.SearchedCut
+			}
+			searched = max(searched, d.read(childAbs, childRel, depth+1))
 			continue
 		}
 		info, err := d.env.Lstat(childAbs)
-		if err != nil || !info.Mode().IsRegular() || !textfile.DependencyCode(name, info.Size()) ||
-			d.bytes+info.Size() > textfile.MaxDependencyBytes {
+		switch {
+		case err != nil:
+			searched = max(searched, model.SearchedPart)
+			continue
+		case !info.Mode().IsRegular():
+			if !d.insideLink(childAbs, childRel) {
+				searched = max(searched, model.SearchedPart)
+			}
+			continue
+		}
+		searched = max(searched, textfile.DependencySearched(name, info.Size()))
+		if !textfile.DependencyCode(name, info.Size()) {
+			continue
+		}
+		if d.files >= textfile.MaxDependencyFiles {
+			return model.SearchedCut
+		}
+		if d.bytes+info.Size() > textfile.MaxDependencyBytes {
+			searched = model.SearchedCut
 			continue
 		}
 		data, err := d.env.ReadFileLimit(childAbs, textfile.MaxScriptBytes)
 		if err != nil {
+			searched = max(searched, model.SearchedPart)
 			continue
 		}
 		d.files++
@@ -394,6 +434,23 @@ func (d *dependencyReader) read(abs, rel string, depth int) {
 			d.bundle.Dependencies = append(d.bundle.Dependencies, model.BundleFile{Path: childRel, Data: text})
 		}
 	}
+	return searched
+}
+
+// insideLink reports a link that points, by its text, at a place inside the extension: a package
+// manager links the programs and the packages of a folder of dependencies to each other, and
+// what such a link names is searched or recorded where it lies.
+func (d *dependencyReader) insideLink(abs, rel string) bool {
+	target, err := d.env.Readlink(abs)
+	if err != nil {
+		return false
+	}
+	target = filepath.ToSlash(target)
+	if path.IsAbs(target) || filepath.VolumeName(target) != "" || strings.Contains(target, ":") {
+		return false
+	}
+	p := path.Join(path.Dir(rel), target)
+	return p != ".." && !strings.HasPrefix(p, "../")
 }
 
 // gitReader reads the folders of version control of one bundle. A folder of version control is
@@ -417,7 +474,7 @@ type gitReader struct {
 	env    *env.Env
 	bundle *model.Bundle
 	unread func(model.UnreadEntry)
-	view   func(rel string, data []byte, exec bool)
+	view   func(rel string, data []byte, exec bool) bool
 	// files counts the files looked at, over all folders of version control of the bundle;
 	// dataBytes the bytes of the data files read to parse their layout.
 	files     int

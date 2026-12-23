@@ -42,16 +42,6 @@ func real(set string, first bool) func(t *testing.T) tui.Input {
 	}
 }
 
-// realLookupsOff is a later launch over a fixture home with the online check answered "no".
-func realLookupsOff(set string) func(t *testing.T) tui.Input {
-	return func(t *testing.T) tui.Input {
-		in, _ := realInput(t, set)
-		in.FirstRun = false
-		in.Settings.Lookups = store.LookupsNo
-		return in
-	}
-}
-
 func open(id tui.ScreenID, arg string) func(t *testing.T, m *tui.Model) {
 	return func(t *testing.T, m *tui.Model) {
 		t.Helper()
@@ -134,7 +124,7 @@ var frameCases = []frameCase{
 	{"home-fine-open", demoSecond, then(toLine("У ПОРЯДКУ|FINE"), keys("enter", "right"))},
 	// Every group open, and every group closed.
 	{"home-all-open", demoSecond, then(toLine("У ПОРЯДКУ"), keys("enter"))},
-	{"home-all-closed", demoSecond, then(toLine("ПОГАНЕ"), keys("enter"), toLine("ВАРТО ГЛЯНУТИ"), keys("enter"), toLine("ТВОЇ ЗАСТОСУНКИ"), keys("enter"))},
+	{"home-all-closed", demoSecond, then(toLine("ПОГАНЕ"), keys("enter"), toLine("ВАРТО ГЛЯНУТИ"), keys("enter"), toLine("ВИМКНЕНО"), keys("enter"), toLine("ТВОЇ ЗАСТОСУНКИ"), keys("enter"))},
 	// "2 Застосунки" with the focus in the right pane; then with the menu focused.
 	{"apps-right", demoSecond, then(open(tui.ScreenApps, ""), keys("right"))},
 	{"apps-right-card", demoSecond, then(open(tui.ScreenApps, ""), keys("right", "enter"))},
@@ -187,9 +177,9 @@ var frameCases = []frameCase{
 	{"card-hook-note", real("real-shapes", false), open(tui.ScreenCard, "Claude Code/agent-hub")},
 	// A server started by npx without a version while the online check is off: fine, with the
 	// note of the version and the note that the package was not checked online.
-	{"card-unpinned-lookups-off", realLookupsOff("claude-code-basic"), open(tui.ScreenCard, "Claude Code/example")},
+	{"card-unpinned-lookups-off", fromHome(packagesHome, store.LookupsNo, false), open(tui.ScreenCard, "Claude Code/newest")},
 	// Overview of the same home: the line about the packages not checked online.
-	{"home-lookups-off", realLookupsOff("claude-code-basic"), nil},
+	{"home-lookups-off", fromHome(packagesHome, store.LookupsNo, false), nil},
 	{"card-long-name", real("claude-code-secrets", false), func(t *testing.T, m *tui.Model) {
 		t.Helper()
 		if err := m.Open(tui.ScreenCard, "Claude Code/"+longestName(m)); err != nil {

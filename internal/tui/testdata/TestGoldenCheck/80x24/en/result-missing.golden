@@ -10,10 +10,10 @@
  14:32).
 
  What it will be able to do if you install it
-   lonely · skill: instructions for the agent, what to do and how. Text only.
-   It does not read your files and runs no commands.
-   It does not go online.
-   These are instructions: the agent follows them with its own permissions.
+   This is a skill: text instructions for the agent.
+   I found no scripts, commands or links in it.
+   But the agent does what the text says: it can read files, run commands and
+   go online, with its own permissions.
 
                                                                               ↓
  This cannot be installed from here yet.

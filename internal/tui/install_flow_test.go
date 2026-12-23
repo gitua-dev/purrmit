@@ -219,15 +219,15 @@ func TestInstallOrderAndRetry(t *testing.T) {
 	wantIn(t, m, "Скасовано. Нічого не лишилось.")
 }
 
-// A row changed since asks «Прибрати все одно?»; yes forces it.
+// A row changed since asks before it is removed with the changes; yes forces it.
 func TestInstallUndoForced(t *testing.T) {
 	f := conflictDesktop()
 	m := flowModel(t, f)
 	checkLink(m, demo.LinkOK)
 	act(m, withoutKey...)
 	act(m, "down", "enter")
-	wantIn(t, m, "notes-sync з того часу змінився. Прибрати все одно?", "› Ні, лишити", "Так, прибрати")
-	act(m, "down", "enter")
+	wantSaid(t, m, "notes-sync змінився після встановлення. Прибрати його разом зі змінами? Копії не буде.", "Прибрати", "› Скасувати")
+	act(m, "up", "enter")
 	if len(f.forced) != 1 || f.forced[0] != "inst-1-claude-desktop" {
 		t.Errorf("forced %v", f.forced)
 	}
@@ -245,7 +245,7 @@ func TestInstallHistoryRow(t *testing.T) {
 	wantIn(t, m, "поставлено memory у Claude Code")
 	// Newest first: the install of three days ago is the third row.
 	act(m, "down", "down", "enter")
-	wantIn(t, m, "Повернуто.", "Якщо Claude Code зараз відкритий, перезапусти його", "Це демо: насправді я нічого не змінив.")
+	wantSaid(t, m, "Прибрано.", "Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати", "Це демо: насправді я нічого не змінив.")
 }
 
 // secretKey is the key typed in the tests of the key step.

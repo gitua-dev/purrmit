@@ -9,6 +9,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/check"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/store"
 	"github.com/gitua-dev/purrmit/internal/tui"
 )
@@ -51,9 +52,7 @@ func installOffer(r *check.Report) tui.InstallOffer {
 	}
 	if r.Ext.Kind == model.KindSkill {
 		o.Name = r.Ext.Name
-		if r.Ext.Bundle != nil {
-			o.Binary = len(r.Ext.Bundle.Binary)
-		}
+		o.Unread = present.UnreadInstalled(r.Ext.Bundle)
 		return o
 	}
 	o.Name = r.Ext.Name

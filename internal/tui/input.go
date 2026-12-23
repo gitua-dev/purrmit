@@ -290,9 +290,9 @@ type InstallOffer struct {
 	// Keys are the variables the key step asks for: secret ones in a masked field, required
 	// plain ones in a plain field. Never a value.
 	Keys []check.Key
-	// Binary is how many files of a skill are not text: the "Allow?" screen says they are written
-	// too.
-	Binary int
+	// Unread names the files of a skill that were not read and are written with it, pictures and
+	// fonts aside (present.InstallUnread): the "Allow?" screen says so. "" when there are none.
+	Unread string
 	// Previous is the text a check of the release before a fresh one is started with (the release is
 	// checked before it can be installed); "" when the release is not fresh or the registry named no
 	// release before it.

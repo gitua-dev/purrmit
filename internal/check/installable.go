@@ -69,7 +69,7 @@ func (r *Report) Installable() NotInstallable {
 	}
 	if r.Ext.Kind == model.KindSkill {
 		b := r.Ext.Bundle
-		if b == nil || b.Truncated || len(b.Unfollowed) != 0 {
+		if b.CopyIncomplete() {
 			return NotIncomplete
 		}
 		paths := make([]string, 0, len(b.Files)+len(b.Binary))

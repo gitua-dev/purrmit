@@ -3,6 +3,8 @@ package textfile
 import (
 	"path"
 	"strings"
+
+	"github.com/gitua-dev/purrmit/internal/model"
 )
 
 // Bounds of the code read in the folders of dependencies of one bundle (DependencyCode). They
@@ -34,6 +36,34 @@ func DependencyCode(name string, size int64) bool {
 	}
 	return true
 }
+
+// DependencySearched is how far a file in a folder of dependencies is searched when the bounds of
+// the bundle allow it: whole for code that is read and for a file that is no code, cut for code
+// over the size limit of one script, in part for a package that is not opened.
+func DependencySearched(name string, size int64) model.Searched {
+	base := strings.ToLower(path.Base(name))
+	switch {
+	case size <= 0 || DependencyCode(name, size):
+		return model.SearchedWhole
+	case Package(base):
+		return model.SearchedPart
+	case DependencyCode(name, 1):
+		return model.SearchedCut
+	}
+	return model.SearchedWhole
+}
+
+// DependencyDir reports the path of an unread entry (a folder ends in "/") that is a folder of
+// dependencies or compiled files, not version control.
+func DependencyDir(p string) bool {
+	dir, ok := strings.CutSuffix(p, "/")
+	base := path.Base(dir)
+	return ok && SkippedDir(base) && !MetadataDir(base)
+}
+
+// CompiledDir reports a folder of dependencies (DependencyDir) that holds what an interpreter
+// compiled, not libraries.
+func CompiledDir(p string) bool { return path.Base(strings.TrimSuffix(p, "/")) == "__pycache__" }
 
 // DependencyText is what is looked at of the bytes of such a file: its text, or its byte view
 // when it is not text.

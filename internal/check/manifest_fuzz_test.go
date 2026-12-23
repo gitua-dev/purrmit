@@ -35,7 +35,7 @@ func FuzzManifests(f *testing.F) {
 				t.Fatalf("a package name without its registry: %+v", m)
 			}
 		}
-		out := map[string]*pluginRef{}
+		out := pluginRefs{}
 		readMarketplace(data, PluginClaudeCode, "", out)
 		for dir := range out {
 			if dir == ".." || len(dir) >= 3 && dir[:3] == "../" {

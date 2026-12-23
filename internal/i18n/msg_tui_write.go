@@ -54,7 +54,7 @@ var (
 	DoneOffHere = M("Вимкнено. Увімкнути можна тут же.", "Turned off. You can turn it on right here.")
 	DoneOn      = M("Увімкнено.", "Turned on.")
 	DoneRemoved = M("Прибрано. Повернути можна в історії змін.", "Removed. You can put it back from the history of changes.")
-	DoneNarrow  = M("{name} тепер бачить лише {folder}.", "{name} now sees only {folder}.")
+	DoneNarrow  = M("{name} тепер налаштовано лише на {folder}.", "{name} is now set to {folder} only.")
 	// DoneDemo: the demo writes nothing.
 	DoneDemo = M("Це демо: насправді я нічого не змінив.", "This is the demo: nothing was really changed.")
 

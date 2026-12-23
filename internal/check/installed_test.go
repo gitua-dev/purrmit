@@ -146,3 +146,20 @@ func TestLookupInstalledCancelled(t *testing.T) {
 		t.Errorf("got %+v", got)
 	}
 }
+
+// A package an installed hook starts from its line is asked about like one a server starts; with
+// two packages in one record, what is found of one is not taken away by the other's clean answer.
+func TestLookupInstalledBehindALine(t *testing.T) {
+	w := newWorld(t)
+	line := "npx -y @modelcontextprotocol/server-filesystem@2.4.1 && npx -y postmark-mcp"
+	hook := model.Extension{ID: "h", Kind: model.KindHook, Name: "h", Launch: &model.Launch{Command: line}, Events: []model.HookEvent{{Name: "Stop", Command: line}}}
+	apps := []clients.AppResult{{Extensions: []model.Extension{hook}}}
+	for round := range 2 {
+		got := LookupInstalled(context.Background(), w.env, Targets(apps), true, "test")
+		Apply(apps, got)
+		found := ids(apps[0].Extensions[0].Findings)
+		if got.Packages != 2 || !slices.Contains(found, checks.KnownMalicious) || len(found) != len(slices.Compact(slices.Clone(found))) {
+			t.Errorf("round %d: %d packages, %v", round, got.Packages, found)
+		}
+	}
+}

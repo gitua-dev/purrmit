@@ -69,8 +69,11 @@
               "level": "unknown"
             },
             "secrets": {
-              "level": "none",
-              "source": "config"
+              "level": "limited",
+              "source": "config",
+              "keys": [
+                "api-key"
+              ]
             }
           },
           "outcome": "worth-a-look",

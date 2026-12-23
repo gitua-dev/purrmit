@@ -11,6 +11,7 @@ purrmit check · github.com/modelcontextprotocol/servers/tree/main/src/filesyste
 Що воно зможе, якщо поставиш
   @modelcontextprotocol/server-filesystem · MCP-сервер: програма, яку застосунок запускатиме на твоєму комп'ютері.
   Автор каже: MCP server for filesystem access
+  Разом із ним поставляться інші пакети (5). Їх я не перевіряв.
   Команд не запускає.
   В інтернет не ходить.
   Без запуску програми не визначити, що вона робить із файлами під час роботи.

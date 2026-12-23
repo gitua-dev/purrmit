@@ -49,8 +49,10 @@ type Line struct {
 type Entry struct {
 	ID string `json:"id"`
 	// Name is the product name as its authors write it.
-	Name  string `json:"name"`
-	Match Match  `json:"match"`
+	Name string `json:"name"`
+	// Archived marks a server whose authors no longer maintain it.
+	Archived bool  `json:"archived,omitempty"`
+	Match    Match `json:"match"`
 	// Does is the second sentence of the card: what the server gives the agent.
 	Does Text `json:"does"`
 	// Access holds the lines files, commands, internet and accounts. Secrets always come from

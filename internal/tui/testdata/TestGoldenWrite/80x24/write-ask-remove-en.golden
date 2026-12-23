@@ -12,12 +12,12 @@
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌ This may be fine: sometimes it is an ordinary setting, not a key.
  ▌
-
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  Remove github from Claude Desktop?
- A copy will be kept for 30 days.
+ A copy of the settings, keys included, will be kept for 30 days. If the key
+ may have leaked, replace it at the service.
    Remove
  › Cancel
 

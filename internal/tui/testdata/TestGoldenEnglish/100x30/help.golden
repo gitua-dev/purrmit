@@ -4,7 +4,8 @@
   ✗ bad            signs of harm; better turned off, details on the card
   ▲ worth a look   there is a reason to take a closer look; review it on the card
   ✓ fine           nothing bad found, no answer needed
-  None of the three proves that an extension is harmless.
+  ○ off            not working now; its card shows what was found in it
+  No mark proves that an extension is harmless.
 
   Paste a skill or package link and press Enter. purrmit reads the files without running them and
   shows the result.
@@ -25,6 +26,5 @@
   Esc         back
   1-5         section
   Tab         tab
-  Space       tick
                                                                                                   ↓
   ↑↓ select   ← menu   1-5 section   q quit

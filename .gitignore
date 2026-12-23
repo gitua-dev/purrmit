@@ -4,3 +4,4 @@ __pycache__/
 # A global ignore of settings.local.json must not hide the fixture homes.
 !/tests/fixtures/homes/**/.claude/settings.local.json
 !/tests/fixtures/real/**/.claude/settings.local.json
+/.claude/worktrees/

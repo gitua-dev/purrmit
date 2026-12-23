@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW                  8 extensions · 1 app · lookups on · checked at 14:05
+ ▲ Nothing bad found. There are 3 things worth a look.
+ ✓ Also fine: 5.
+ 6 packages were not checked against databases of malicious packages: the
+ launch commands do not identify exact public releases.
+
+   [-] ▲ WORTH A LOOK                                                         3
+ ──────────────────────────────────────────────────────────────────────────────
+ › ▲ mirror: takes the package from another source
+     Claude Code · Takes the package from another source (npm.example.test).
+   ▲ git: takes the package from another source
+     Claude Code · Takes the package from another source (git.example.test).
+   ▲ extra: launch command could not be read
+     Claude Code · Could not read the launch command to the end: it holds a va…
+
+   [+] ✓ FINE                                                                 5
+ ──────────────────────────────────────────────────────────────────────────────
+   [-] YOUR APPS                                                              1
+ ──────────────────────────────────────────────────────────────────────────────
+   Claude Code  8 extensions  ▲ worth a look: 3
+
+                                                                              ↓
+  ↑↓ select  Enter open / collapse  ← menu  1-5 section  ? help  q quit

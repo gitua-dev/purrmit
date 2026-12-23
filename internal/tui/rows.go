@@ -26,6 +26,10 @@ type row struct {
 	style *lipgloss.Style
 	// tail stands on the right: other apps, a state, the user's answer.
 	tail string
+	// keepTail: the tail is a state the row must not lose; the text is cut before it.
+	keepTail bool
+	// off: the thing is off, its mark is "○" whatever v says.
+	off bool
 }
 
 // columns are the widths shared by the rows of one block. mark is false for a block without the
@@ -49,7 +53,7 @@ const minTail = 10
 func (m *Model) fitColumns(rows []row) columns {
 	var c columns
 	for _, r := range rows {
-		c.mark = c.mark || r.v != model.VerdictNone
+		c.mark = c.mark || r.off || r.v != model.VerdictNone
 		c.nameW = max(c.nameW, present.Width(r.name))
 		c.kindW = max(c.kindW, present.Width(r.kind))
 	}
@@ -105,6 +109,9 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		text = th.truncate(text, max(avail, 1))
 	case textW+sep+tailW <= avail:
 		textCell = avail - tailW
+	case r.keepTail && tailW+sep <= avail/2:
+		text = th.truncate(text, avail-tailW-sep)
+		textCell = avail - tailW
 	case avail-textW-sep >= minTail:
 		tail = th.truncate(tail, avail-textW-sep)
 		textCell = avail - present.Width(tail)
@@ -127,19 +134,25 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		if r.v != model.VerdictNone {
 			symbol = present.Mark(r.v, th.ascii)
 		}
+		if r.off {
+			symbol = present.StatusMark(present.Status{Off: true}, th.ascii)
+		}
 		symbol += " "
 	}
 	if selected {
 		before, v := marker, model.VerdictNone
 		after := lead + kind + text
-		if c.mark && r.v != model.VerdictNone {
+		if c.mark && !r.off && r.v != model.VerdictNone {
 			v, after = r.v, " "+after
 		} else {
 			before += symbol
 		}
 		return th.selected(before, v, after) + gap + th.paint(stDim, tail)
 	}
-	if c.mark && r.v != model.VerdictNone {
+	switch {
+	case c.mark && r.off:
+		symbol = th.paint(stOff, strings.TrimSuffix(symbol, " ")) + " "
+	case c.mark && r.v != model.VerdictNone:
 		symbol = th.mark(r.v) + " "
 	}
 	switch {

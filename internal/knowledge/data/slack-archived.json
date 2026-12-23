@@ -1,6 +1,7 @@
 {
   "id": "slack-archived",
-  "name": "Slack (archived reference server)",
+  "name": "Slack",
+  "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-slack"],
     "docker": ["mcp/slack"]

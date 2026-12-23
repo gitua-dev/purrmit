@@ -28,8 +28,41 @@ type historyAsk struct {
 	n       nav
 	row     store.HistoryRow
 	replace bool
+	undoQuestion
+}
+
+// undoQuestion is a question of the history or of Done about one recorded change: the line and
+// the two answers in the order drawn, yes being the index of the one that goes on.
+type undoQuestion struct {
 	line    *i18n.Msg
-	yes     *i18n.Msg
+	answers [2]*i18n.Msg
+	yes     int
+}
+
+// safe is the answer that changes nothing: the one an undo's question opens on.
+func (q undoQuestion) safe() int { return 1 - q.yes }
+
+// undoConflict is what an undo asks when its target changed since the change, by what the
+// recorded change was: the undo of an addition takes the thing away, that of an update puts the
+// previous release back, and any other puts the saved copy in place.
+func undoConflict(row store.HistoryRow) undoQuestion {
+	switch {
+	case row.How == store.HowAdd:
+		line := i18n.UndoAddedServer
+		if row.Kind == model.KindSkill.Code() {
+			line = i18n.UndoAddedSkill
+		}
+		return undoQuestion{line: line, answers: [2]*i18n.Msg{i18n.GoRemove, i18n.GoCancel}, yes: 0}
+	case row.How == store.HowArgs && row.Action == store.ActionInstall:
+		return undoQuestion{line: i18n.UndoUpdated, answers: [2]*i18n.Msg{i18n.UndoLeaveAsIs, i18n.UndoPutBack}, yes: 1}
+	}
+	return undoQuestion{line: i18n.HistoryConflict, answers: [2]*i18n.Msg{i18n.HistoryReplace, i18n.GoCancel}, yes: 0}
+}
+
+// undoStops reports an undo that turns something off or takes it away: an addition taken back,
+// or a turning on taken back.
+func undoStops(row store.HistoryRow) bool {
+	return row.How == store.HowAdd || row.Action == store.ActionOn
 }
 
 func newHistory(m *Model) *history {
@@ -94,7 +127,7 @@ func (s *history) activate(m *Model, i int) tea.Cmd {
 	}
 	if ask := s.ask; ask != nil {
 		s.ask = nil
-		if i == 0 {
+		if i == ask.yes {
 			return s.undo(m, ask.row, ask.replace)
 		}
 		return nil
@@ -125,8 +158,16 @@ func (s *history) undo(m *Model, row store.HistoryRow, replace bool) tea.Cmd {
 		case plan.AlreadyBack:
 			s.result = []Words{Text(i18n.HistoryAlreadyBack)}
 		default:
-			s.result = []Words{Text(i18n.HistoryRestored)}
-			if line := restartOf(plan).line(); line != nil {
+			done := i18n.HistoryRestored
+			if row.How == store.HowAdd {
+				done = i18n.UndoneAdd
+			}
+			s.result = []Words{Text(done)}
+			r := restartOf(plan)
+			if undoStops(row) {
+				r = r.stopping()
+			}
+			if line := r.line(); line != nil {
 				s.result = append(s.result, line)
 			}
 		}
@@ -156,8 +197,8 @@ func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error
 	fail, path := failOf(err)
 	switch fail {
 	case FailConflict:
-		s.ask = &historyAsk{row: row, replace: true, line: i18n.HistoryConflict, yes: i18n.HistoryReplace}
-		s.ask.n.to(askCursor(s.ask.yes))
+		s.ask = &historyAsk{row: row, replace: true, undoQuestion: undoConflict(row)}
+		s.ask.n.to(s.ask.safe())
 	case FailChanged, FailBusy, FailHeld:
 		// A retry reads the files again: an earlier «Замінити» was about what was there then, so
 		// a conflict found now is asked about again.
@@ -168,7 +209,7 @@ func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error
 		case FailHeld:
 			line = i18n.FailHeld
 		}
-		s.ask = &historyAsk{row: row, line: line, yes: i18n.GoRetry}
+		s.ask = &historyAsk{row: row, undoQuestion: undoQuestion{line: line, answers: [2]*i18n.Msg{i18n.GoRetry, i18n.GoCancel}}}
 	case FailNoCopy:
 		if s.noCopy == nil {
 			s.noCopy = map[string]bool{}
@@ -202,8 +243,9 @@ func (s *history) render(m *Model) page {
 	pg.add("")
 	if ask := s.ask; ask != nil {
 		pg.add(wrap(th.paint(stLook, loc.T(ask.line, s.nameArgs(m, ask.row))), width)...)
-		pg.item(m.button(loc.T(ask.yes), ask.n.cursor == 0))
-		pg.item(m.button(loc.T(i18n.GoCancel), ask.n.cursor == 1))
+		for i, answer := range ask.answers {
+			pg.item(m.button(loc.T(answer), ask.n.cursor == i))
+		}
 		pg.add("")
 	}
 	for i, line := range s.result {
