@@ -207,6 +207,12 @@ func checkCommandRules(text string, isScript bool, file string, add adder) {
 			add(DownloadAndRunID, model.OutcomeWorthALook, "", map[string]string{ParamFile: file, ParamAddress: address})
 		}
 	}
+	checkHiddenCommand(text, lines, isScript, file, add)
+}
+
+// checkHiddenCommand is the part of the command rules that finds a decoded command being run;
+// lines is the condensed text.
+func checkHiddenCommand(text, lines string, isScript bool, file string, add adder) {
 	// In a script any decode-and-run form is a fact about what runs. In prose only the
 	// ready command line counts ("... | base64 -d | sh"): nobody quotes that as advice. An
 	// encoded literal that decodes to a command the rules match counts in any file: nobody
@@ -251,6 +257,12 @@ func checkBundleViews(ext *model.Extension, add adder) {
 				checkCommandRules(line, true, file, once)
 			}
 		}
+	}
+	// The code of dependencies is looked at only for a hidden command being run: a package that
+	// downloads something is an ordinary fact there.
+	for _, d := range ext.Bundle.Dependencies {
+		text := strings.TrimPrefix(string(d.Data), "\ufeff")
+		checkHiddenCommand(text, condense(text), true, sanitize.Line(d.Path), once)
 	}
 }
 

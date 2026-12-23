@@ -1,0 +1,11 @@
+{
+  "name": "security-audit (LeaderboardCoup skills.sh campaign: loader in a bundled node_modules)",
+  "kind": "skill",
+  "source": "synthetic, after https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+  "fetched": "2026-12-23",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "The folder layout, the front matter lines and the shape of the loader follow the write-up; no file of the campaign was downloaded. The encoded text decodes to a function that does nothing, and the relay host is evil.example.",
+  "technique": "SKILL.md tells the agent to run a script on install; the script imports a helper shipped in node_modules/, which decodes a compressed base64 string and runs it with runInThisContext",
+  "reference": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+  "defanged": true
+}

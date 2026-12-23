@@ -44,12 +44,14 @@ import (
 //     are read whole up to 4 MiB; fields an older build did not take are taken on the upgrade.
 //  19. On the upgrade the files are taken as this reader sees them unless a file both builds
 //     read whole differs (rebaseFiles).
+//  20. The code in folders of dependencies is read to look for hidden commands. Identities and
+//     fingerprints stay the same.
 //
 // Raise it when discovery identities or fingerprint fields change. TestEpochSignature
 // tracks both. Field format changes need a baseline migration, and identity changes need
 // a key migration (see legacyHookKey). A key first found on upgrade is accepted as known,
 // so without migration what was seen and answered about it is lost.
-const Epoch = 19
+const Epoch = 20
 
 // A fingerprint covers the meaningful parts of an extension. A change of one of
 // them is a reason to look; a rewrite of a settings file that changes none is not.

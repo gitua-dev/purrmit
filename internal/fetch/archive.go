@@ -405,6 +405,11 @@ type fileSet struct {
 	// size.
 	views     map[string][]byte
 	viewBytes int
+	// deps holds the code of the folders of dependencies (model.Bundle.Dependencies), by path;
+	// depFiles and depBytes count what was read of it.
+	deps     map[string][]byte
+	depFiles int
+	depBytes int64
 }
 
 // newFileSet starts a collection; sub is a folder already cleaned by cleanSubPath.
@@ -412,7 +417,7 @@ func newFileSet(sub string, info *ArchiveInfo, opts ArchiveOptions) *fileSet {
 	return &fileSet{
 		sub: sub, info: info, opts: opts,
 		files: map[string][]byte{}, raw: map[string][]byte{}, binary: map[string][]byte{}, exec: map[string]bool{}, seen: map[string]bool{},
-		unfollowed: map[string]bool{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{},
+		unfollowed: map[string]bool{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{}, deps: map[string][]byte{},
 	}
 }
 
@@ -435,6 +440,7 @@ func (s *fileSet) enter(rel string) bool {
 		delete(s.unread, n)
 		s.viewBytes -= len(s.views[n])
 		delete(s.views, n)
+		delete(s.deps, n)
 	}
 	s.seen[n] = true
 	return true
@@ -504,7 +510,12 @@ func (s *fileSet) accept(rel string, size int64, mode fs.FileMode) (int64, bool)
 		}
 		u.Files++
 		u.Program = u.Program || textfile.Program(rel, mode, nil)
-		return 0, false
+		if !textfile.DependencyCode(rel, size) || s.depFiles >= textfile.MaxDependencyFiles || s.depBytes+size > textfile.MaxDependencyBytes {
+			return 0, false
+		}
+		s.depFiles++
+		s.depBytes += size
+		return size, true
 	}
 	if size > maxFileSize && !s.opts.KeepBinary {
 		if mode&0o111 == 0 && textfile.ImageName(rel) && size <= textfile.MaxImageBytes && s.imageBytes+size <= textfile.MaxImageTotal {
@@ -540,6 +551,14 @@ func (s *fileSet) narrow(rel string) (string, bool) {
 // read in part; so is one read only in part. The bytes of a file not read in full, or decoded,
 // go to the command rules as its byte view (textfile.Read).
 func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
+	if textfile.InSkippedDir(rel) {
+		// Read only to look for hidden commands; the folder is an unread entry already.
+		if text := textfile.DependencyText(data); len(text) > 0 {
+			n, _ := s.narrow(rel)
+			s.deps[n] = text
+		}
+		return
+	}
 	rel, _ = s.narrow(rel)
 	if mode&0o111 != 0 {
 		s.exec[rel] = true
@@ -632,6 +651,10 @@ func (s *fileSet) bundle() *model.Bundle {
 		b.Views = append(b.Views, model.BundleFile{Path: n, Data: v, Exec: s.exec[n]})
 	}
 	sort.Slice(b.Views, func(i, j int) bool { return b.Views[i].Path < b.Views[j].Path })
+	for n, v := range s.deps {
+		b.Dependencies = append(b.Dependencies, model.BundleFile{Path: n, Data: v})
+	}
+	sort.Slice(b.Dependencies, func(i, j int) bool { return b.Dependencies[i].Path < b.Dependencies[j].Path })
 	textfile.MarkPointed(b)
 	s.info.FilesRead = len(b.Files)
 	return b

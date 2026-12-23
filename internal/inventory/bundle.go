@@ -87,6 +87,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 		viewBytes += len(data)
 		b.Views = append(b.Views, model.BundleFile{Path: rel, Data: data, Exec: exec})
 	}
+	deps := dependencyReader{env: e, bundle: b}
 	git := gitReader{env: e, bundle: b, unread: unread, view: view}
 	var walk func(abs, rel string, depth int)
 	walk = func(abs, rel string, depth int) {
@@ -143,6 +144,9 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 					}
 					b.Skipped = true
 					unread(model.UnreadEntry{Path: childRel + "/", Reason: model.UnreadSkippedFolder, Files: n, More: more, Program: program, Digest: names})
+					if program || more {
+						deps.read(childAbs, childRel, 0)
+					}
 					continue
 				}
 				if !opts.KeepBinary && depth >= bundleMaxDepth {
@@ -348,6 +352,48 @@ func entryDigest(parts ...string) string {
 		h.Write([]byte{0})
 	}
 	return hex.EncodeToString(h.Sum(nil))[:16]
+}
+
+// dependencyReader reads the code in the folders of dependencies of one bundle
+// (model.Bundle.Dependencies). Links are not followed, and what cannot be read is passed over:
+// the folder is recorded as not read already.
+type dependencyReader struct {
+	env    *env.Env
+	bundle *model.Bundle
+	files  int
+	bytes  int64
+}
+
+func (d *dependencyReader) read(abs, rel string, depth int) {
+	entries, err := d.env.ReadDir(abs)
+	if err != nil || depth > countMaxDepth {
+		return
+	}
+	for _, entry := range entries {
+		if d.files >= textfile.MaxDependencyFiles {
+			return
+		}
+		name := entry.Name()
+		childAbs, childRel := filepath.Join(abs, name), rel+"/"+name
+		if entry.IsDir() {
+			d.read(childAbs, childRel, depth+1)
+			continue
+		}
+		info, err := d.env.Lstat(childAbs)
+		if err != nil || !info.Mode().IsRegular() || !textfile.DependencyCode(name, info.Size()) ||
+			d.bytes+info.Size() > textfile.MaxDependencyBytes {
+			continue
+		}
+		data, err := d.env.ReadFileLimit(childAbs, textfile.MaxScriptBytes)
+		if err != nil {
+			continue
+		}
+		d.files++
+		d.bytes += int64(len(data))
+		if text := textfile.DependencyText(data); len(text) > 0 {
+			d.bundle.Dependencies = append(d.bundle.Dependencies, model.BundleFile{Path: childRel, Data: text})
+		}
+	}
 }
 
 // gitReader reads the folders of version control of one bundle. A folder of version control is

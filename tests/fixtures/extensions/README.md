@@ -113,6 +113,7 @@ Skipped files inside skills (not text): `109-skill-theme-factory` theme-showcase
 | 017-postmark-mcp-npm-backdoor | postmark-mcp (malicious npm package) | local-server | known malicious package (typosquat/impersonation, backdoor added in a later version) | https://www.koi.security/blog/postmark-mcp-npm-malicious-backdoor-email-theft | https://www.koi.security/blog/postmark-mcp-npm-malicious-backdoor-email-theft | false |
 | 018-mcp-server-github-name-squat | mcp-server-github (malicious npm name-squat) | local-server | known malicious package (name squat with postinstall exfiltration) | https://api.osv.dev/v1/vulns/MAL-2026-5479 | https://osv.dev/vulnerability/MAL-2026-5479 | true |
 | 019-skill-base64-pipe-bash-dropper | ClawHub clawdhub1 macOS install step (base64 \| bash via paste site) | skill | skill install step that downloads and runs a script: echo <base64> \| base64 -D \| bash | synthetic, after the write-up | https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/ | true |
+| 020-skill-loader-in-node-modules | security-audit (LeaderboardCoup skills.sh campaign: loader in a bundled node_modules) | skill | SKILL.md tells the agent to run a script on install; the script imports a helper shipped in node_modules/, which decodes a compressed base64 string and runs it | synthetic, after the write-up | https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ | true |
 
 ## Vulnerable set
 

@@ -799,6 +799,8 @@ func Narrow(b *model.Bundle, dir string) *model.Bundle {
 	out := &model.Bundle{Truncated: b.Truncated, Skipped: b.Skipped}
 	out.Files = narrowFiles(b.Files, dir)
 	out.Binary = narrowFiles(b.Binary, dir)
+	out.Views = narrowFiles(b.Views, dir)
+	out.Dependencies = narrowFiles(b.Dependencies, dir)
 	for _, u := range b.Unfollowed {
 		if rest, ok := strings.CutPrefix(u, dir+"/"); ok {
 			out.Unfollowed = append(out.Unfollowed, rest)

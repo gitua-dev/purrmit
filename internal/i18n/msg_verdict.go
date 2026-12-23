@@ -156,6 +156,7 @@ var (
 	ShortKnownMalicious      = M("є у відкритому списку шкідливих", "is on a public list of malicious packages")
 	ShortSuspiciousPath      = M("запускається з тимчасової папки або із завантажень", "starts from a temp or download folder")
 	ShortHiddenPath          = M("запускається з прихованої папки", "starts from a hidden folder")
+	ShortEncodedFile         = M("у файлі схований код", "a file holds hidden code")
 	ShortEncodedCommand      = M("команда запуску закодована", "the launch command is encoded")
 	ShortRemoteShell         = M("віддає shell у мережу", "hands a shell to the network")
 	ShortHiddenChars         = M("є невидимі символи, якими можна ховати текст", "has invisible characters that can hide text")

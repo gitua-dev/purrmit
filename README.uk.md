@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/banner-uk.png" alt="purrmit: дозволи для розширень AI-агентів, звичайною мовою. Проєкт GitUA." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/banner-uk.png" alt="purrmit: перевірка та дозволи AI-розширень. Проєкт GitUA." width="100%">
 </p>
 
 <p align="center">
@@ -57,8 +57,13 @@ purrmit це один виконуваний файл без залежност�
 your PC": натисни "More info", потім "Run anyway" (в українській Windows ці слова перекладено).
 Роби це лише для архіву, контрольна сума якого збіглася.
 
-Через Scoop: `scoop bucket add gitua-dev https://github.com/gitua-dev/scoop-bucket`, потім
-`scoop install purrmit`.
+Через Scoop: якщо його ще немає, спершу постав [Scoop](https://scoop.sh), потім git
+(`scoop install git`: без нього Scoop не додасть bucket). Далі:
+
+```powershell
+scoop bucket add gitua-dev https://github.com/gitua-dev/scoop-bucket
+scoop install purrmit
+```
 
 </details>
 

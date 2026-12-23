@@ -11,6 +11,8 @@ var (
 	FindEncodedCommand      = M("Команда запуску закодована. Розкодована: «{evidence}»", "The launch command is encoded. Decoded: \"{evidence}\"")
 	FindRemoteShell         = M("Команда запуску віддає shell у мережу: «{evidence}»", "The launch command hands a shell to the network: \"{evidence}\"")
 	FindEncodedUnreadable   = M("Не вдалося розкодувати команду запуску.", "Could not decode the launch command.")
+	FindEncodedFile         = M("У файлі {file} є закодована команда. Розкодована: «{evidence}»", "The file {file} holds an encoded command. Decoded: \"{evidence}\"")
+	FindEncodedFileHidden   = M("Файл {file} розкодовує схований код і запускає його.", "The file {file} decodes hidden code and runs it.")
 	FindHiddenChars         = M("Невидимі символи можуть приховувати текст. Фрагмент: «{evidence}»", "Invisible characters can hide text. Excerpt: \"{evidence}\"")
 	FindHiddenCharsPlain    = M("Є невидимі символи, якими можна ховати текст.", "There are invisible characters that can hide text.")
 	FindInstructionLike     = M("Опис інструмента читається як вказівки для агента: «{evidence}»", "The tool description reads like instructions for the agent: \"{evidence}\"")

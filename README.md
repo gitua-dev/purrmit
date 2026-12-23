@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/banner-en.png" alt="purrmit: plain-language permissions for AI agent extensions. A GitUA project." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/banner-en.png" alt="purrmit: checks and permissions for AI agent extensions. A GitUA project." width="100%">
 </p>
 
 <p align="center">
@@ -55,8 +55,13 @@ with Intel or AMD (`amd64`) or ARM (`arm64`) processors. Expand the instructions
 The program is not signed in v0.1. Without `Unblock-File`, SmartScreen may show "Windows protected
 your PC". Choose "More info", then "Run anyway" only if the archive's checksum matched.
 
-With Scoop: `scoop bucket add gitua-dev https://github.com/gitua-dev/scoop-bucket`, then
-`scoop install purrmit`.
+With Scoop: install [Scoop](https://scoop.sh) first if you do not have it, then git
+(`scoop install git`; Scoop needs it to add a bucket). After that:
+
+```powershell
+scoop bucket add gitua-dev https://github.com/gitua-dev/scoop-bucket
+scoop install purrmit
+```
 
 </details>
 

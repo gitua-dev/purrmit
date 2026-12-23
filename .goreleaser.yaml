@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.0-snapshot+{{ .ShortCommit }}"
+  version_template: "0.1.1-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -55,11 +55,16 @@ homebrew_casks:
     description: Plain-language permissions center for AI agent extensions
     license: Apache-2.0
     # The binary is not signed or notarized: without this, macOS refuses to start it.
+    # Install steps are Homebrew's step language, not Ruby: a path names the staged folder with
+    # the token {{staged_path}}, a step may write only its writable_paths, and a missing quarantine
+    # mark is no failure. goreleaser runs the finished cask through its own templates, so the
+    # token is written as a quoted text here.
     hooks:
       post:
         install_steps: |
           on_macos do
-            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/purrmit"]
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ `{{staged_path}}` }}/purrmit"],
+                writable_paths: ["{{ `{{staged_path}}` }}/purrmit"], must_succeed: false
           end
 
 scoops:
@@ -78,3 +83,30 @@ release:
     owner: gitua-dev
     name: purrmit
   draft: true
+  name_template: "purrmit {{ .Version }}"
+  # The whole text of the release page, written here before the tag: a draft edited by hand can
+  # lose its tag. Rewrite the first part for every release.
+  header: |
+    purrmit now looks for hidden code in the dependency folders that an extension brings with it.
+
+    In December 2026 thousands of fake skills appeared on skills.sh ([JFrog's report](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)). Their loader sat in a `node_modules` folder inside the skill. purrmit 0.1.0 only said that it had not read that folder; 0.1.1 looks into `node_modules`, `venv` and similar folders, and says "I would not install this" when a file there decodes hidden code and runs it. The folder still counts as not read: what else its code does is not known.
+
+    **Also in this release**
+
+    - A finding about hidden code names the file it is in.
+    - For a skill taken out of a repository, files that are not plain text are checked for commands too.
+    - The README says what Scoop needs on Windows.
+
+    **Update**
+
+    - Homebrew: `brew update`, then `brew upgrade purrmit`
+    - Scoop: `scoop update`, then `scoop update purrmit`
+    - Go: `go install github.com/gitua-dev/purrmit/cmd/purrmit@{{ .Tag }}`
+
+    **Install**
+
+    - macOS and Linux with Homebrew: `brew install gitua-dev/tap/purrmit`
+    - Windows with Scoop (git is needed): `scoop bucket add gitua-dev https://github.com/gitua-dev/scoop-bucket`, then `scoop install purrmit`
+    - Or download an archive below and compare it with `checksums.txt`. The program is not signed: the [README](https://github.com/gitua-dev/purrmit#install) shows the steps for Windows SmartScreen and macOS Gatekeeper.
+
+    Found a security problem? Please report it privately, as [SECURITY.md](https://github.com/gitua-dev/purrmit/blob/main/SECURITY.md) says.

@@ -52,6 +52,9 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		t.Text, t.MayBeFine, t.Short = loc.T(i18n.FindHiddenPath, args), loc.T(i18n.FineHiddenPath), loc.T(i18n.ShortHiddenPath)
 	case checks.EncodedCommand:
 		t.Text, t.Short = loc.T(pick(i18n.FindEncodedCommand, i18n.FindEncodedUnreadable), args), loc.T(i18n.ShortEncodedCommand)
+		if f.Params[checks.ParamFile] != "" {
+			t.Text, t.Short = loc.T(pick(i18n.FindEncodedFile, i18n.FindEncodedFileHidden), args), loc.T(i18n.ShortEncodedFile)
+		}
 		if f.Outcome == model.OutcomeWorthALook {
 			// A decoded PowerShell script that stays on this computer.
 			t.MayBeFine = loc.T(i18n.FineEncodedCommand)

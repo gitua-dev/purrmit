@@ -35,6 +35,16 @@ func PluginFiles(b *model.Bundle, partDirs, declared []string) *model.Bundle {
 			own.Files = append(own.Files, f)
 		}
 	}
+	for _, f := range b.Views {
+		if !inside(f.Path) {
+			own.Views = append(own.Views, f)
+		}
+	}
+	for _, f := range b.Dependencies {
+		if !inside(f.Path) {
+			own.Dependencies = append(own.Dependencies, f)
+		}
+	}
 	for _, u := range b.Unread {
 		if !inside(u.Path) {
 			u.Part = u.Part || namedPart(u.Path, declared)

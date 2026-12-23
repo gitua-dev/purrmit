@@ -397,6 +397,11 @@ type Bundle struct {
 	// unread entry of the bundle is such a text of version control. Views are no part of what
 	// the extension is (its identity, its count of files read).
 	Views []BundleFile
+	// Dependencies are the code files of the folders of dependencies (textfile.DependencyCode),
+	// read within their own bounds only to look for hidden commands in them. The folder stays an
+	// unread entry: what its code does is not told, and these files are no part of what the
+	// extension is (its identity, its count of files read, its scripts).
+	Dependencies []BundleFile
 }
 
 // BehindUnfollowed reports a path that is an unfollowed entry or lies under one: a file the
