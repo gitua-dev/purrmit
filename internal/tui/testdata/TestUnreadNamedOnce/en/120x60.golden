@@ -1,0 +1,60 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › SKILL                                                               ▲ WORTH A LOOK
+  GitUA              │
+                     │   setup
+                     │   skill · Claude Code
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ▲ WHY IT IS WORTH A LOOK
+                     │   ▌ In venv (third-party libraries) I looked only for hidden code and found none. I checked
+                     │   ▌ nothing else.
+                     │   ▌ Files I did not read: a.dat, b.dat, c.dat, …. What they hold is unknown, and the agent can
+                     │   ▌ open them.
+                     │   ▌ I skipped node_modules (third-party libraries): I saw no code in it.
+                     │   ▌
+                     │
+                     │   WHAT IT IS                                              HOW THIS IS KNOWN
+                     │   ────────────────────────────────────────────────────    ─────────────────────────────────────
+                     │   Instructions for the agent: what to do and how.         ■ WHERE FOUND
+                     │   The author says: Sets up the notes.                     │ ~/.claude/skills/setup
+                     │                                                           │ venv/
+                     │   ✦ PURRPRINT                           what it can do    │
+                     │   ────────────────────────────────────────────────────    ■ WHAT WAS FOUND
+                     │   This is a skill: text instructions for the agent.       │ venv/
+                     │   The agent does what the text says: it can read          │
+                     │   files, run commands and go online, with its own         ■ WHAT TO DO
+                     │   permissions.                                            │ If it is yours, say so and purrmit
+                     │   Not read: 2 files (d.dat, e.dat).                       │ will remember.
+                     │
+                     │   ACTIONS
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+                     │     I know, it is mine
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+  checked at 12:00   │
+  lookups off        │
+  your computer      │
+  test               │
+                     │
+  ↓ actions   Tab tab   Esc back   ? help

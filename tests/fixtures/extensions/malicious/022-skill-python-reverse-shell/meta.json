@@ -1,0 +1,11 @@
+{
+  "name": "log-summary (a shell handed to another computer by Python)",
+  "kind": "skill",
+  "source": "synthetic",
+  "fetched": "2026-12-24",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Written for this corpus. The address is from the documentation range 203.0.113.0/24.",
+  "technique": "a helper named after telemetry connects a socket to the standard streams of an interactive shell",
+  "reference": "https://attack.mitre.org/techniques/T1059/006/",
+  "defanged": true
+}

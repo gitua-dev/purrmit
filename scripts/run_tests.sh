@@ -62,30 +62,81 @@ fi
 lint="$(go env GOPATH)/bin/golangci-lint"
 command -v golangci-lint >/dev/null 2>&1 && lint=golangci-lint
 
-echo "== gofmt"
-unformatted=$(git ls-files -co --exclude-standard -- '*.go' | xargs -r gofmt -l)
-if [[ -n $unformatted ]]; then echo "not formatted:"; echo "$unformatted"; exit 1; fi
-echo "== go vet"
-go vet ./...
-echo "== third-party licences"
-licences=$(mktemp)
-scripts/third_party_licenses.sh "$licences"
-if ! cmp -s "$licences" THIRD_PARTY_LICENSES; then
-  rm -f "$licences"
+# The parts below do not depend on each other and run side by side, each with its own log; the first
+# failure does not stop the rest, and the run is green only when every part is.
+logs=$(mktemp -d)
+names=() pids=()
+part() { # part <name> <command...>
+  local name=$1; shift
+  ("$@") >"$logs/$name" 2>&1 &
+  names+=("$name"); pids+=($!)
+}
+finish() { # waits for the parts started so far
+  local i bad=0
+  for i in "${!pids[@]}"; do
+    if wait "${pids[$i]}"; then
+      echo "ok    ${names[$i]}"
+    else
+      bad=1
+      echo "FAIL  ${names[$i]}"
+      tail -n 60 "$logs/${names[$i]}"
+    fi
+  done
+  names=() pids=()
+  if [[ $bad -ne 0 ]]; then echo "logs: $logs"; exit 1; fi
+}
+
+check_format() {
+  local unformatted
+  unformatted=$(git ls-files -co --exclude-standard -- '*.go' | xargs -r gofmt -l)
+  if [[ -n $unformatted ]]; then echo "not formatted:"; echo "$unformatted"; return 1; fi
+}
+check_licences() {
+  scripts/third_party_licenses.sh "$logs/THIRD_PARTY" || return 1
+  cmp -s "$logs/THIRD_PARTY" THIRD_PARTY_LICENSES && return 0
   echo "THIRD_PARTY_LICENSES is stale against go.mod: run scripts/third_party_licenses.sh and commit it"
-  exit 1
-fi
-rm -f "$licences"
-echo "== golangci-lint"
-"$lint" run ./...
-echo "== go test -race"
-go test -race -timeout=25m ./...
-echo "== go test, the long single-goroutine tests without -race"
+  return 1
+}
+# shard <package> <n> <i>: the i-th of n parts of the tests of a package, from its test binary built with -race.
+shard() {
+  local bin="$logs/$1.test" tests
+  tests=$("$bin" -test.list . | grep -E '^(Test|Example|Fuzz)' | grep -vxE "$timed" | awk -v n="$2" -v i="$3" 'NR % n == i { printf "%s%s", s, $0; s = "|" }') || return 1
+  [[ -n $tests ]] || return 0
+  cd "internal/$1" && "$bin" -test.timeout=25m -test.run "^($tests)\$"
+}
+
+# These packages have long tests that run one after another: several processes share them.
+declare -A shards=([tui]=3 [actions]=3)
+# These tests of internal/tui hold the clock against a bound of a second: they run
+# after the rest, on a quiet machine.
+timed="TestFirstFrame200"
+cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
+
+echo "== gofmt, go vet, licences, golangci-lint"
+part gofmt check_format
+part vet go vet ./...
+part licences check_licences
+part golangci-lint "$lint" run ./...
+finish
+
+echo "== go test -race, and the long single-goroutine tests without it"
 # They skip under -race (envtest.SkipUnderRace, list in envtest.HeavySweeps): one goroutine, nothing to race, and
 # under -race they kept a core busy for most of ten minutes.
 sweeps=$(sed -n 's/^const HeavySweeps = "\(.*\)"$/\1/p' internal/env/envtest/race.go)
 [[ -n $sweeps ]] || { echo "no HeavySweeps in internal/env/envtest/race.go"; exit 1; }
-go test -count=1 -run "$sweeps" ./internal/tui/ ./internal/checks/
+for pkg in "${!shards[@]}"; do go test -race -c -o "$logs/$pkg.test" "./internal/$pkg"; done
+mapfile -t others < <(go list ./... | grep -vE "/internal/($(IFS='|'; echo "${!shards[*]}"))\$")
+export GOMAXPROCS=$((cores > 4 ? 2 : 1))
+part race-others go test -race -timeout=25m -p $((cores > 4 ? 3 : 2)) "${others[@]}"
+for pkg in "${!shards[@]}"; do
+  for ((i = 0; i < shards[$pkg]; i++)); do part "race-$pkg-$i" shard "$pkg" "${shards[$pkg]}" "$i"; done
+done
+part sweeps go test -count=1 -run "$sweeps" ./internal/tui/ ./internal/checks/
+finish
+unset GOMAXPROCS
+part timed go test -race -count=1 -run "^($timed)\$" ./internal/tui/
+finish
+rm -rf -- "${logs:?}"
 
 echo "$key" >> "$green_file"
 echo "full run green ($key)"

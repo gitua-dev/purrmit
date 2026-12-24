@@ -1,0 +1,9 @@
+{
+  "name": "integration-connectors-troubleshooting",
+  "kind": "skill",
+  "source": "https://github.com/google/skills/blob/1b23be6297ecd234c1c6844b7222c5c2239a0c98/skills/cloud/integration-connectors-troubleshooting/SKILL.md",
+  "fetched": "2026-12-23",
+  "license": "Apache-2.0",
+  "note": "Excerpt: the header of SKILL.md and lines 146-159 of SKILL.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

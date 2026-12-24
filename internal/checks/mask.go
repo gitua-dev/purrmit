@@ -123,7 +123,11 @@ func MaskText(s string) string {
 	lines := logicalLines(s)
 	for i, line := range lines {
 		var m argMasker
-		lines[i] = maskWords(&m, maskTextForms(sanitize.Shown(line)))
+		line = sanitize.Shown(line)
+		if strings.ContainsAny(line, "([{") {
+			line = maskCode(line)
+		}
+		lines[i] = maskWords(&m, maskTextForms(line))
 	}
 	return strings.Join(lines, "\n")
 }

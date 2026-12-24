@@ -1,0 +1,9 @@
+{
+  "name": "declarative-agent-developer",
+  "kind": "skill",
+  "source": "https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/microsoft-365-agents-toolkit/skills/declarative-agent-developer/SKILL.md",
+  "fetched": "2026-12-23",
+  "license": "MIT",
+  "note": "Excerpt: the header of SKILL.md and lines 103-118 of SKILL.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

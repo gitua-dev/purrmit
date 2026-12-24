@@ -1,0 +1,60 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW › SKILL                                                ▲ WORTH A LOOK
+ setup
+ skill · Claude Code
+
+ Summary    Source                                                Tab other tab
+ ━━━━━━━───────────────────────────────────────────────────────────────────────
+
+ ▌
+ ▌ ▲ WHY IT IS WORTH A LOOK
+ ▌ In venv (third-party libraries) I looked only for hidden code and found
+ ▌ none. I checked nothing else.
+ ▌ Files I did not read: a.dat, b.dat, c.dat, …. What they hold is unknown, and
+ ▌ the agent can open them.
+ ▌ I skipped node_modules (third-party libraries): I saw no code in it.
+ ▌
+
+ WHAT IT IS
+ ──────────────────────────────────────────────────────────────────────────────
+ Instructions for the agent: what to do and how.
+ The author says: Sets up the notes.
+
+ ✦ PURRPRINT                                                     what it can do
+ ──────────────────────────────────────────────────────────────────────────────
+ This is a skill: text instructions for the agent.
+ The agent does what the text says: it can read files, run commands and go
+ online, with its own permissions.
+ Not read: 2 files (d.dat, e.dat).
+
+ HOW THIS IS KNOWN
+ ──────────────────────────────────────────────────────────────────────────────
+ ■ WHERE FOUND
+ │ ~/.claude/skills/setup
+ │ venv/
+ │
+ ■ WHAT WAS FOUND
+ │ venv/
+ │
+ ■ WHAT TO DO
+ │ If it is yours, say so and purrmit will remember.
+
+ ACTIONS
+ ──────────────────────────────────────────────────────────────────────────────
+   I know, it is mine
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ↓ actions   Tab tab   Esc back   ? help

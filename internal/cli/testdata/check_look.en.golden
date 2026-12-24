@@ -2,10 +2,11 @@ purrmit check · github.com/kvitka-labs/notes
 
 ▲ I found nothing bad, but there is something worth a look. Read 2 files.
 
-  ▲ Inside         It asks to download and run something from https://get.notes.example/install.sh.
+  ▲ Inside         The file scripts/setup.sh downloads something from https://get.notes.example/install.sh and runs it.
                    This may be fine: ordinary programs are often installed this way.
   ✓ Published by   kvitka-labs · repository 2 years old
   ✓ Version        commit 4f2a91c
+  · Instructions   I cannot judge whether they are honest. Read SKILL.md before you install.
   · Lists          there are no public lists for skills
 
 What it will be able to do if you install it
@@ -14,6 +15,6 @@ What it will be able to do if you install it
   It goes online: get.notes.example.
   The agent does what the text says: it can read files, run commands and go online, with its own permissions.
 
-I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+I ran nothing, I only read.
 
 purrmit: outcome=worth-a-look exit=1

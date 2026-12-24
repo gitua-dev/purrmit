@@ -90,8 +90,30 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 		b.Views = append(b.Views, model.BundleFile{Path: rel, Data: data, Exec: exec})
 		return true
 	}
+	// folderIcon takes the file macOS keeps a folder's icon in (textfile.FinderIcon). Its name
+	// holds a control character, so it is never a file of the extension: empty, it is nothing;
+	// with content it is a file not read, its bytes looked at by the command rules.
+	folderIcon := func(abs, rel string, info fs.FileInfo) {
+		if info.Size() == 0 {
+			return
+		}
+		b.Skipped = true
+		data, err := e.ReadFileHead(abs, bundleMaxFileSize)
+		if err != nil {
+			unread(model.UnreadEntry{Path: rel, Reason: model.UnreadFailed})
+			return
+		}
+		sum := sha256.Sum256(data)
+		digest := entryDigest(sizeFact(info), hex.EncodeToString(sum[:]))
+		if info.Size() > bundleMaxFileSize {
+			b.Truncated = true
+			digest = changeFact(info)
+		}
+		unread(model.UnreadEntry{Path: rel, Reason: model.UnreadBinary, Program: textfile.Program(path.Base(rel), info.Mode(), data), Digest: digest})
+		view(rel, textfile.ByteView(data), info.Mode()&0o111 != 0)
+	}
 	deps := dependencyReader{env: e, bundle: b}
-	git := gitReader{env: e, bundle: b, unread: unread, view: view}
+	git := gitReader{env: e, bundle: b, unread: unread, view: view, folderIcon: folderIcon}
 	var walk func(abs, rel string, depth int)
 	walk = func(abs, rel string, depth int) {
 		entries, err := e.ReadDir(abs)
@@ -146,7 +168,10 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 					}
 					b.Skipped = true
 					// Whatever the names say, the code in it is searched: a runtime loads a file by any name.
-					searched := deps.read(childAbs, childRel, 0)
+					searched := textfile.FolderSearched(childRel+"/", deps.read(childAbs, childRel, 0), !more)
+					// Code is what the search takes for code: a folder without any holds no program,
+					// whatever a name says elsewhere (a type declaration).
+					program = program && searched != model.SearchedNone
 					unread(model.UnreadEntry{Path: childRel + "/", Reason: model.UnreadSkippedFolder, Files: n, More: more, Program: program, Digest: names, Searched: searched})
 					continue
 				}
@@ -158,6 +183,10 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 					continue
 				}
 				walk(childAbs, childRel, depth+1)
+				continue
+			}
+			if textfile.FinderIcon(name) && !checks.HidesCharacters(rel) {
+				folderIcon(childAbs, childRel, info)
 				continue
 			}
 			mode := info.Mode()
@@ -390,7 +419,7 @@ func (d *dependencyReader) read(abs, rel string, depth int) model.Searched {
 	if err != nil {
 		return model.SearchedPart
 	}
-	searched := model.SearchedWhole
+	searched := model.SearchedNone
 	for _, entry := range entries {
 		name := entry.Name()
 		childAbs, childRel := filepath.Join(abs, name), rel+"/"+name
@@ -475,6 +504,8 @@ type gitReader struct {
 	bundle *model.Bundle
 	unread func(model.UnreadEntry)
 	view   func(rel string, data []byte, exec bool) bool
+	// folderIcon takes the file macOS keeps a folder's icon in, as anywhere in the extension.
+	folderIcon func(abs, rel string, info fs.FileInfo)
 	// files counts the files looked at, over all folders of version control of the bundle;
 	// dataBytes the bytes of the data files read to parse their layout.
 	files     int
@@ -526,6 +557,10 @@ func (g *gitReader) walk(abs, rel, inGit string, depth int) {
 				u.Digest = entryDigest(u.Digest, target)
 			}
 			g.unread(u)
+			continue
+		}
+		if textfile.FinderIcon(name) && !checks.HidesCharacters(rel) {
+			g.folderIcon(childAbs, childRel, info)
 			continue
 		}
 		kind := textfile.GitFile(childGit)

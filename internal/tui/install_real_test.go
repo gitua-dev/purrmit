@@ -103,7 +103,7 @@ func TestInstallThroughTheRealSeam(t *testing.T) {
 	wantIn(t, m, "Папки ~/Notez не існує.")
 	act(m, "ctrl+u", "~/Notes", "enter")
 	wantScreen(t, m, "install:where")
-	wantIn(t, m, "filesystem · тільки папка ~/Notes · версія 2025.8.21", "[ ] Claude Code", "[ ] Claude Desktop", "[ ] Codex",
+	wantIn(t, m, "filesystem · налаштовано на папку ~/Notes · версія 2025.8.21", "[ ] Claude Code", "[ ] Claude Desktop", "[ ] Codex",
 		"Antigravity сюди purrmit ще не ставить")
 	// Claude Code (row 1) and Codex (row 3), then «Поставити».
 	act(m, "space", "down", "down", "space", "down", "enter")

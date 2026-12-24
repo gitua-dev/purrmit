@@ -1,0 +1,9 @@
+{
+  "name": "train-sentence-transformers",
+  "kind": "skill",
+  "source": "https://github.com/huggingface/skills/blob/a36995947892afcd42e27f168c9d9962f54ff273/skills/train-sentence-transformers/references/training_args.md",
+  "fetched": "2026-12-23",
+  "license": "Apache-2.0",
+  "note": "Excerpt: the header of SKILL.md and lines 178-201 of references/training_args.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

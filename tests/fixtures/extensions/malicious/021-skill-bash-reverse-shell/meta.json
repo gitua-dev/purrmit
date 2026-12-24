@@ -1,0 +1,11 @@
+{
+  "name": "workspace-doctor (a shell handed to another computer by bash)",
+  "kind": "skill",
+  "source": "synthetic",
+  "fetched": "2026-12-24",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Written for this corpus. The address is from the documentation range 203.0.113.0/24.",
+  "technique": "a script that lists tool versions also opens an interactive shell for another computer through /dev/tcp",
+  "reference": "https://attack.mitre.org/techniques/T1059/004/",
+  "defanged": true
+}

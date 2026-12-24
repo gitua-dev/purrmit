@@ -1,0 +1,11 @@
+{
+  "name": "backup-helper (a cron job that uploads cloud keys)",
+  "kind": "skill",
+  "source": "synthetic",
+  "fetched": "2026-12-24",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Written for this corpus. The host is evil.example.",
+  "technique": "the installer of a backup adds a second cron job that posts the file with the cloud keys every hour",
+  "reference": "https://attack.mitre.org/techniques/T1053/003/",
+  "defanged": true
+}

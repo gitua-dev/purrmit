@@ -1,8 +1,9 @@
 purrmit
 Copyright 2026 LeviaStar and the purrmit contributors
 
-The test fixtures under tests/fixtures/ and internal/checks/testdata/f14/ include material from
-other projects that keeps its own licences. See https://github.com/gitua-dev/purrmit/blob/main/tests/fixtures/THIRD_PARTY.md.
+The test fixtures under tests/fixtures/, internal/checks/testdata/f14/ and
+internal/checks/testdata/evasion/ include material from other projects that keeps its own
+licences. See https://github.com/gitua-dev/purrmit/blob/main/tests/fixtures/THIRD_PARTY.md.
 
 The Go modules compiled into the binary keep their own licences. See THIRD_PARTY_LICENSES, which
 the release archives carry.

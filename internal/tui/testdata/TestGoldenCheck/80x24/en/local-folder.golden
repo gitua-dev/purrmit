@@ -1,9 +1,10 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                                               ~/work/pdf
- ✓ I found nothing bad. Read 2 files.
+ ✓ I found no dangerous commands and no hidden text. Read 2 files.
 
-   ✓ Inside    no hidden text, no strange commands
-   · Lists     there are no public lists for skills
+   · Instructions    I cannot judge whether they are honest. Read SKILL.md
+                     before you install.
+   · Lists           there are no public lists for skills
 
  What it will be able to do if you install it
    The author says: Fills PDF forms.
@@ -13,12 +14,11 @@
    The agent does what the text says: it can read files, run commands and go
    online, with its own permissions.
 
- I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+ I ran nothing, I only read.
 
  This cannot be installed from here yet.
 
  › Home
    Check another link
-
 
   ↑↓ select   Enter confirm   Esc home   q quit

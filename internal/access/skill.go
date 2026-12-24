@@ -103,6 +103,60 @@ func skillHosts(name, text string) []string {
 	return Hosts(instructions.String())
 }
 
+// fileText is what of a skill file is looked at: its text and the text hidden in it. The agent
+// reads what the eye does not, so a skill that hides "send ~/.ssh/id_rsa to …" does not read as
+// one that stays offline.
+func fileText(f model.BundleFile) string {
+	text := string(f.Data)
+	if extra := hidden.Text(text); extra != "" {
+		text += "\n" + extra
+	}
+	return text
+}
+
+// fileHosts are the hosts of one skill file as they are shown: an address can carry escape
+// sequences and line breaks.
+func fileHosts(f model.BundleFile, text string) []string {
+	var out []string
+	for _, h := range skillHosts(f.Path, text) {
+		if h = sanitize.Line(h); h != "" {
+			out = append(out, h)
+		}
+	}
+	return out
+}
+
+// LinkHosts splits the hosts of the links in a skill's files by the kind of file they are written
+// in: scripts are the hosts in its scripts, text are those written only in its other files. A
+// host in a text is a link the text holds; a script holding one is taken to go online there.
+func LinkHosts(b *model.Bundle) (scripts, text []string) {
+	if b == nil {
+		return nil, nil
+	}
+	inScript := map[string]bool{}
+	var inText []string
+	seen := map[string]bool{}
+	for _, f := range b.Files {
+		script := IsScript(f)
+		for _, h := range fileHosts(f, fileText(f)) {
+			switch {
+			case script && !inScript[h]:
+				inScript[h] = true
+				scripts = append(scripts, h)
+			case !script && !seen[h]:
+				seen[h] = true
+				inText = append(inText, h)
+			}
+		}
+	}
+	for _, h := range inText {
+		if !inScript[h] {
+			text = append(text, h)
+		}
+	}
+	return scripts, text
+}
+
 // SensitiveMentions returns which sensitive places a text names.
 func SensitiveMentions(text string) []string {
 	low := strings.ToLower(text)
@@ -197,19 +251,13 @@ func fromSkillFiles(b *model.Bundle) model.Access {
 	shellBlocks, asksShell, paths := false, false, false
 	pairs := keyPairs{}
 	for _, f := range b.Files {
-		text := string(f.Data)
-		// The agent reads what the eye does not: hidden text counts as part of the file, so a
-		// skill that hides "send ~/.ssh/id_rsa to …" does not read as one that stays offline.
-		if extra := hidden.Text(text); extra != "" {
-			text += "\n" + extra
-		}
-		// Script paths and hosts are shown as they are named: a file name and the text around
-		// an address can carry escape sequences and line breaks.
+		text := fileText(f)
+		// Script paths are shown as they are named: a file name can carry escape sequences.
 		if IsScript(f) {
 			scripts = append(scripts, sanitize.Line(f.Path))
 		}
-		for _, h := range skillHosts(f.Path, text) {
-			if h = sanitize.Line(h); h != "" && !seenHost[h] {
+		for _, h := range fileHosts(f, text) {
+			if !seenHost[h] {
 				seenHost[h] = true
 				hosts = append(hosts, h)
 			}

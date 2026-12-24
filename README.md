@@ -256,6 +256,22 @@ It accepts:
   without a version;
 - a folder on your computer.
 
+In a skill and a plugin purrmit reads the scripts as well as the text. A script that sends a file with keys or
+all environment variables to the network, hands a shell to the network, or runs code it keeps hidden is
+`bad`. If the code does not show where the data goes, it is `worth a look`. Whether the instructions in a
+skill are honest, purrmit cannot judge, and it says so in the result:
+
+```
+purrmit check · github.com/anthropics/skills/tree/main/skills/brand-guidelines
+
+✓ I found no dangerous commands and no hidden text. Read 2 files.
+
+  ✓ Published by   anthropics · repository 15 months old
+  ✓ Version        commit 719bc4d
+  · Instructions   I cannot judge whether they are honest. Read SKILL.md before you install.
+  · Lists          there are no public lists for skills
+```
+
 purrmit does not accept `.mcpb` files, pasted launch commands (`npx -y …`, `uvx …`) or JSON
 settings fragments yet: it says so and exits with code 3. It does not check archives larger than 50 MB
 or with more than 5000 files.
@@ -398,16 +414,29 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 ## Measured
 
-`purrmit check` on public skills and MCP servers, 20 December 2026, version 0.1.0, online check
-on. Every result that was not clean was read by hand.
+Version 0.1.3, 24 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
+
+**Honest extensions.** Every result that was not clean was read by hand.
 
 | What | Checked | Bad | Worth a look | What those were |
 |---|---|---|---|---|
-| Skills of Anthropic, OpenAI, Vercel and the MCP team, and `obra/superpowers` | 98 skills | 0 | 6 | 5 false: plain advice in a skill's docs read as an instruction for the agent (`claude-api`, `sentry`, `figma-use`, `cloudflare-deploy`, `vercel-cli-with-tokens`). 1 fair: an archive of programs purrmit cannot read (`web-artifacts-builder`) |
-| Popular MCP servers on npm and PyPI: the MCP team's reference servers (filesystem, memory, fetch, git and others), Playwright, Context7, Chrome DevTools, Desktop Commander | 11 servers | 0 | 11 | Nothing found inside. Each had a release in the last three days, and purrmit marks a release that new: give it a few days |
-| `postmark-mcp`, removed from npm after a version started sending a copy of every email to an outside address | 1 | 1 | | On public lists of malicious packages |
+| Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 11 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user |
+| MCP servers from npm and PyPI | 110 | 0 | 24 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
 
-A skill takes under a second to check, a server 2-3 seconds with the download.
+**Attacks.** They were written for this test by AI agents that had not seen purrmit's rules, and the rules were frozen before the check.
+
+| What | Caught | Honest look-alikes flagged |
+|---|---|---|
+| Scripts that send your keys or environment away, open a shell to the network, hide code, or download and run something | 42 of 60 (0.1.2: 5) | 0 of 60 |
+| Text pushed out of sight by blank space | 9 of 10 | 3 of 40, for all the texts together: security advice that quotes an attack |
+| A text that asks to send a file with keys somewhere | 5 of 10 | |
+| An order to the agent hidden in a comment | 5 of 35 | 0 of 50 |
+| A text that asks the agent to hide something from you or to drop its rules, in polite words | 0 of 10 | |
+
+So scripts are checked fairly well, and texts are not: an honest instruction and a harmful one can use the same
+words. That is why a clean skill comes with the advice to read its `SKILL.md` yourself.
+
+Most skills take well under a second. The largest packages, with thousands of files, take up to about 6 seconds.
 
 ## What it cannot see
 
@@ -415,7 +444,11 @@ A skill takes under a second to check, a server 2-3 seconds with the download.
 - what a program really does once it runs;
 - apps inside WSL when purrmit is started from Windows;
 - the Claude Code `statusLine.command` and `apiKeyHelper` settings, Gemini CLI hooks and
-  extensions, and the `plugin` list of `opencode.json`: they are not listed.
+  extensions, and the `plugin` list of `opencode.json`: they are not listed;
+- a harmful request written in ordinary words. purrmit knows the typical signs (a file with keys and an
+  address to send it to, an order in a comment, text behind blank space), but misses most requests that are
+  worded differently, see [Measured](#measured);
+- an attack split over several files or steps, each harmless alone.
 
 purrmit reads files and runs nothing. It is no antivirus and no sandbox: it finds the patterns
 hostile extensions really use, but code written on purpose to slip past purrmit's own reader

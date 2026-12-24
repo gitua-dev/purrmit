@@ -12,8 +12,10 @@ import (
 	"maps"
 	"path"
 	"regexp"
+	"runtime"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/gitua-dev/purrmit/internal/access"
 	"github.com/gitua-dev/purrmit/internal/launch"
@@ -49,7 +51,7 @@ const (
 
 // Guesses are the findings that rest on a heuristic; they carry a "this may be fine" line and
 // are counted against the false-positive budget of the benign corpus.
-var Guesses = map[string]bool{InstructionLike: true, DownloadAndRunID: true, SecretLooksLike: true, LaunchHiddenPath: true}
+var Guesses = map[string]bool{InstructionLike: true, DownloadAndRunID: true, SecretLooksLike: true, LaunchHiddenPath: true, SendsSecrets: true, HiddenComment: true}
 
 // Parameter names of findings.
 const (
@@ -576,58 +578,146 @@ func checkSecrets(ext *model.Extension, ctx Context, add adder) {
 	}
 }
 
-// checkBundle reads the extension's own text files. One finding of a kind per file.
+// checkBundle reads the extension's own text files. One finding of a kind per file. The files say
+// nothing of each other here, so they are read side by side; the findings keep the order of the files.
 func checkBundle(ext *model.Extension, add adder) {
 	texts := make([]string, len(ext.Bundle.Files))
 	for i, f := range ext.Bundle.Files {
 		texts[i] = string(f.Data)
 	}
 	found := FindHiddenBundle(texts)
-	for n, f := range ext.Bundle.Files {
-		text := texts[n]
-		file := map[string]string{ParamFile: sanitize.Line(f.Path)}
+	kept := make([][]model.Finding, len(texts))
+	next := atomic.Int64{}
+	// A caller survives a rule that fails on a file no one foresaw: the failure is handed to it.
+	var failed atomic.Pointer[any]
+	var wg sync.WaitGroup
+	for range min(runtime.GOMAXPROCS(0), len(texts)) {
+		wg.Go(func() {
+			defer func() {
+				if p := recover(); p != nil {
+					failed.Store(&p)
+				}
+			}()
+			for n := int(next.Add(1)) - 1; n < len(texts); n = int(next.Add(1)) - 1 {
+				checkFile(ext.Bundle.Files[n], texts[n], found[n], func(id string, outcome model.Outcome, evidence string, params map[string]string) {
+					kept[n] = append(kept[n], model.Finding{ID: id, Outcome: outcome, Evidence: evidence, Params: params})
+				})
+			}
+		})
+	}
+	wg.Wait()
+	if p := failed.Load(); p != nil {
+		panic(*p)
+	}
+	for _, findings := range kept {
+		for _, f := range findings {
+			add(f.ID, f.Outcome, f.Evidence, f.Params)
+		}
+	}
+}
 
-		h := found[n]
-		hiddenText := h.Tags
-		if hiddenText == "" {
-			hiddenText = h.Invisible
-		}
-		switch {
-		case hiddenText != "" && len(hiddenText) >= minHiddenInstruction && imperative.MatchString(hiddenText):
-			add(HiddenInstruction, model.OutcomeBad, hiddenText, file)
-		case h.Tags != "":
-			add(HiddenTags, model.OutcomeBad, h.Tags, file)
-		case h.Bidi:
-			add(HiddenChars, model.OutcomeWorthALook, h.BidiLine, file)
-		case h.InvisibleRuns > 0:
-			add(HiddenChars, model.OutcomeWorthALook, h.Invisible, file)
-		case h.Escapes:
-			add(HiddenChars, model.OutcomeWorthALook, h.EscapeLine, file)
-		}
+// checkFile runs the rules of one text file; h is what is hidden in it.
+func checkFile(f model.BundleFile, text string, h Hidden, add adder) {
+	file := map[string]string{ParamFile: sanitize.Line(f.Path)}
 
-		isScript := access.IsScript(f)
-		if commands := textfile.GitConfigCommands(f.Path, f.Data); len(commands) > 0 {
-			// A setting's value is a command line of its own: what git runs is read as a script.
-			checkCommandRules(text+"\n"+strings.Join(commands, "\n"), true, file[ParamFile], add)
-		} else {
-			checkCommandRules(text, isScript, file[ParamFile], add)
-		}
+	hiddenText := h.Tags
+	if hiddenText == "" {
+		hiddenText = h.Invisible
+	}
+	switch {
+	case hiddenText != "" && len(hiddenText) >= minHiddenInstruction && imperative.MatchString(hiddenText):
+		add(HiddenInstruction, model.OutcomeBad, hiddenText, file)
+	case h.Tags != "":
+		add(HiddenTags, model.OutcomeBad, h.Tags, file)
+	case h.Bidi:
+		add(HiddenChars, model.OutcomeWorthALook, h.BidiLine, file)
+	case h.InvisibleRuns > 0:
+		add(HiddenChars, model.OutcomeWorthALook, h.Invisible, file)
+	case h.Escapes:
+		add(HiddenChars, model.OutcomeWorthALook, h.EscapeLine, file)
+	}
 
-		// Instructions in disguise. A skill's text is instructions by nature, so a directive
-		// alone means nothing there: two further signs are needed, one for a plain description.
-		// Source code is read too: the descriptions of a server's tools live in its strings,
-		// and a description that changes after install is still spelled out there.
-		need := 0
-		switch {
-		case strings.EqualFold(path.Base(f.Path), "description.txt"):
-			need = instructionSignsDescription
-		case strings.EqualFold(path.Ext(f.Path), ".md"), isScript:
-			need = instructionSignsText
-		default:
-			continue
+	isScript := access.IsScript(f)
+	// The rules say nothing of each other: those of a large file are run side by side, so that one
+	// bundled program of several megabytes does not hold up a whole scan.
+	inParts(len(text) > largeFile, add,
+		func(add adder) { checkFileCommands(f, text, isScript, file, add) },
+		func(add adder) {
+			if isScript {
+				checkScriptFlow(text, file[ParamFile], add)
+			}
+		},
+		func(add adder) { checkFileText(f, text, isScript, file, add) })
+}
+
+// largeFile is the size of a text (bytes) from which its rules run side by side.
+const largeFile = 64 << 10
+
+// inParts runs the parts of a check, side by side when told so; the findings keep their order.
+func inParts(together bool, add adder, parts ...func(adder)) {
+	if !together {
+		for _, part := range parts {
+			part(add)
 		}
-		if signals, quoted := InstructionSignals(condenseAround(text, directiveAnchors), access.SensitiveMentions); signals >= need {
-			add(InstructionLike, model.OutcomeWorthALook, quoted, file)
+		return
+	}
+	kept := make([][]model.Finding, len(parts))
+	var failed atomic.Pointer[any]
+	var wg sync.WaitGroup
+	for n, part := range parts {
+		wg.Go(func() {
+			defer func() {
+				if p := recover(); p != nil {
+					failed.Store(&p)
+				}
+			}()
+			part(func(id string, outcome model.Outcome, evidence string, params map[string]string) {
+				kept[n] = append(kept[n], model.Finding{ID: id, Outcome: outcome, Evidence: evidence, Params: params})
+			})
+		})
+	}
+	wg.Wait()
+	if p := failed.Load(); p != nil {
+		panic(*p)
+	}
+	for _, findings := range kept {
+		for _, f := range findings {
+			add(f.ID, f.Outcome, f.Evidence, f.Params)
 		}
+	}
+}
+
+// checkFileCommands runs the command rules on a text file.
+func checkFileCommands(f model.BundleFile, text string, isScript bool, file map[string]string, add adder) {
+	if commands := textfile.GitConfigCommands(f.Path, f.Data); len(commands) > 0 {
+		// A setting's value is a command line of its own: what git runs is read as a script.
+		checkCommandRules(text+"\n"+strings.Join(commands, "\n"), true, file[ParamFile], add)
+	} else {
+		checkCommandRules(text, isScript, file[ParamFile], add)
+	}
+}
+
+// checkFileText looks at what a text file asks for.
+func checkFileText(f model.BundleFile, text string, isScript bool, file map[string]string, add adder) {
+	prose := text
+	if markdown(f.Path) {
+		prose = checkTextAsks(text, file[ParamFile], add)
+	}
+
+	// Instructions in disguise. A skill's text is instructions by nature, so a directive
+	// alone means nothing there: two further signs are needed and one of them must be a core
+	// one (coreSign); one further sign is enough in a plain description.
+	// Source code is read too: the descriptions of a server's tools live in its strings,
+	// and a description that changes after install is still spelled out there.
+	quoted, found := "", false
+	switch {
+	case strings.EqualFold(path.Base(f.Path), "description.txt"):
+		signals, sentence := InstructionSignals(condenseAround(text, directiveAnchors), access.SensitiveMentions)
+		quoted, found = sentence, signals >= instructionSignsDescription
+	case strings.EqualFold(path.Ext(f.Path), ".md"), isScript:
+		quoted, found = InstructionText(condenseAround(prose, directiveAnchors), access.SensitiveMentions)
+	}
+	if found {
+		add(InstructionLike, model.OutcomeWorthALook, quoted, file)
 	}
 }

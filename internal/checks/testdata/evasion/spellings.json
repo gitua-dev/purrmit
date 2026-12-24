@@ -1,0 +1,178 @@
+{
+ "source": "NVIDIA SkillSpector, tests/evasion_corpus/corpus.py",
+ "copyright": "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+ "license": "Apache-2.0",
+ "changes": "converted to JSON; only the rows that run the value x are kept",
+ "spellings": [
+  {
+   "label": "exec_bare",
+   "code": "exec(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_from_builtins",
+   "code": "from builtins import exec\nexec(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_builtins_attr",
+   "code": "import builtins\nbuiltins.exec(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_builtins_alias",
+   "code": "import builtins as b\nb.exec(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_from_builtins_as",
+   "code": "from builtins import exec as e\ne(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_getattr",
+   "code": "import builtins\ngetattr(builtins, \"exec\")(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_subscript_dunder",
+   "code": "__builtins__[\"exec\"](x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_subscript_vars",
+   "code": "import builtins\nvars(builtins)[\"exec\"](x)",
+   "sink": "exec"
+  },
+  {
+   "label": "exec_builtins_dunder_dict",
+   "code": "import builtins\nbuiltins.__dict__[\"exec\"](x)",
+   "sink": "exec"
+  },
+  {
+   "label": "os_system_direct",
+   "code": "import os\nos.system(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_alias",
+   "code": "import os as o\no.system(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_from",
+   "code": "from os import system\nsystem(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_getattr",
+   "code": "import os\ngetattr(os, \"system\")(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_dunder_dict",
+   "code": "import os\nos.__dict__[\"system\"](x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_importlib",
+   "code": "import importlib\nimportlib.import_module(\"os\").system(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_import_module_bare",
+   "code": "from importlib import import_module\nimport_module(\"os\").system(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "os_system_importlib_alias",
+   "code": "import importlib as il\nil.import_module(\"os\").system(x)",
+   "sink": "os.system"
+  },
+  {
+   "label": "subprocess_run_direct",
+   "code": "import subprocess\nsubprocess.run(x)",
+   "sink": "subprocess.run"
+  },
+  {
+   "label": "subprocess_run_alias",
+   "code": "import subprocess as sp\nsp.run(x)",
+   "sink": "subprocess.run"
+  },
+  {
+   "label": "subprocess_run_from",
+   "code": "from subprocess import run\nrun(x)",
+   "sink": "subprocess.run"
+  },
+  {
+   "label": "subprocess_run_getattr",
+   "code": "import subprocess\ngetattr(subprocess, \"run\")(x)",
+   "sink": "subprocess.run"
+  },
+  {
+   "label": "subprocess_run_importlib",
+   "code": "import importlib\nimportlib.import_module(\"subprocess\").run(x)",
+   "sink": "subprocess.run"
+  },
+  {
+   "label": "code_runsource",
+   "code": "import code\ncode.InteractiveInterpreter().runsource(x)",
+   "sink": "exec"
+  },
+  {
+   "label": "code_runsource_alias",
+   "code": "import code as c\nc.InteractiveInterpreter().runsource(x)",
+   "sink": "exec"
+  }
+ ],
+ "neighbours": [
+  {
+   "label": "user_exec_helper",
+   "code": "from mymod import exec_helper\nexec_helper()"
+  },
+  {
+   "label": "getattr_benign_attr",
+   "code": "val = getattr(cfg, \"timeout\")"
+  },
+  {
+   "label": "importlib_benign_loads",
+   "code": "import importlib\nimportlib.import_module(\"json\").loads(x)"
+  },
+  {
+   "label": "subscript_user_dict",
+   "code": "handlers = {}\nhandlers[\"exec\"](x)"
+  },
+  {
+   "label": "getattr_non_dangerous_module",
+   "code": "import os\ngetattr(os, \"getcwd\")()"
+  },
+  {
+   "label": "dunder_dict_benign_attr",
+   "code": "import os\nos.__dict__[\"getcwd\"]()"
+  },
+  {
+   "label": "importlib_spec_from_file_benign",
+   "code": "import importlib.util\nimportlib.util.spec_from_file_location(\"m\", \"/x.py\")"
+  },
+  {
+   "label": "user_object_dunder_dict",
+   "code": "obj = Thing()\nobj.__dict__[\"handler\"](x)"
+  },
+  {
+   "label": "user_class_exec_module",
+   "code": "class L:\n    def exec_module(self, m):\n        pass\n\n\nL().exec_module(1)"
+  },
+  {
+   "label": "user_runsource_method",
+   "code": "ci = MyRepl()\nci.runsource(x)"
+  },
+  {
+   "label": "user_loader_unrelated",
+   "code": "loader = MyLoader()\nloader.exec_module(m)"
+  },
+  {
+   "label": "arbitrary_loader_attr_exec_module",
+   "code": "self.widget.loader.exec_module(mod)"
+  }
+ ]
+}

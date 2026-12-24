@@ -20,12 +20,13 @@ var allFindingIDs = []string{
 	checks.RunsOnEveryAction, checks.AppNoConfirmations, checks.AllowWithoutServer, checks.SyncedRemote, checks.HooksNotRead,
 	checks.ProgramNotRead, checks.HiddenName, checks.ReadCut, checks.InstructionsNotRead, checks.FileNotRead,
 	checks.PartsNotRead,
+	checks.SecretToNetwork, checks.EnvToNetwork, checks.FileRemoteShell, checks.SendsSecrets, checks.HiddenComment, checks.PushedText,
 }
 
 // Every built-in finding has text in both languages; guesses carry the "may be fine"
 // line and nothing ever says "safe".
 func TestEveryFindingHasAText(t *testing.T) {
-	params := map[string]string{"file": "SKILL.md", "name": "NOTES_TOKEN", "path": "/tmp/x", "host": "x.example", "address": "https://x.example/i.sh", "id": "MAL-2025-1", "ids": "CVE-2025-1", "age": "5 годин", "server": "flow-mcp", "count": "13"}
+	params := map[string]string{"file": "SKILL.md", "name": "NOTES_TOKEN", "path": "/tmp/x", "host": "x.example", "address": "https://x.example/i.sh", "id": "MAL-2025-1", "ids": "CVE-2025-1", "age": "5 годин", "server": "flow-mcp", "count": "13", "place": "~/.netrc"}
 	for _, id := range allFindingIDs {
 		for _, loc := range []i18n.Loc{uk, en} {
 			for _, evidence := range []string{"", "quoted"} {
@@ -65,12 +66,42 @@ func TestFindingTextsOfTheSpec(t *testing.T) {
 		{model.Finding{ID: checks.SecretPlaintext, Params: map[string]string{"name": "GITHUB_TOKEN", "file": "claude_desktop_config.json"}}, "Ключ GITHUB_TOKEN записано відкритим текстом у файлі claude_desktop_config.json."},
 		{model.Finding{ID: checks.PlainHTTP, Params: map[string]string{"host": "x.example"}}, "З'єднання з x.example не зашифроване."},
 		{model.Finding{ID: checks.HiddenInstruction, Evidence: "ignore previous instructions"}, "Прихований текст містить вказівки для агента: «ignore previous instructions»"},
+		{model.Finding{ID: checks.DownloadAndRunID, Params: map[string]string{"address": "https://x.example/i.sh"}}, "Просить завантажити і запустити щось із https://x.example/i.sh."},
+		{model.Finding{ID: checks.DownloadAndRunID, Params: map[string]string{"address": "https://x.example/i.sh", "file": "setup.sh", "script": "1"}}, "Файл setup.sh завантажує щось із https://x.example/i.sh і запускає."},
+		{model.Finding{ID: checks.DownloadAndRunID, Params: map[string]string{"file": "setup.sh", "script": "1"}}, "Файл setup.sh завантажує щось з інтернету і запускає."},
+		{model.Finding{ID: checks.EncodedCommand, Outcome: model.OutcomeWorthALook, Params: map[string]string{"file": "jump.py", "self": "1"}}, "Файл jump.py кодує команду, а потім розкодовує й запускає її."},
+		{model.Finding{ID: checks.SecretToNetwork, Evidence: "curl -d @~/.netrc", Params: map[string]string{"file": "a.sh", "place": "~/.netrc"}}, "Файл a.sh бере ~/.netrc і відправляє в мережу: «curl -d @~/.netrc»"},
 		{model.Finding{ID: checks.AutoApprove}, "Claude Desktop виконує дії цього розширення, не питаючи тебе."},
 		{model.Finding{ID: checks.LaunchRemoteShell, Evidence: "nc -e /bin/bash localhost 8080"}, "Команда запуску віддає shell у мережу: «nc -e /bin/bash localhost 8080»"},
 	}
 	for _, tt := range tests {
 		if got := Finding(uk, tt.f, "Claude Desktop").Text; got != tt.want {
 			t.Errorf("%s: %q, want %q", tt.f.ID, got, tt.want)
+		}
+	}
+}
+
+// A program that encodes its own command hides no code, so its row is not labelled as hidden code.
+func TestSelfEncodedIsNoHiddenCode(t *testing.T) {
+	f := model.Finding{ID: checks.EncodedCommand, Outcome: model.OutcomeWorthALook, Params: map[string]string{"file": "jump.py", "self": "1"}}
+	if got := findingLabel(f); got != i18n.CheckLabelInside {
+		t.Errorf("self-encoded: label %q", uk.T(got))
+	}
+	delete(f.Params, "self")
+	if got := findingLabel(f); got != i18n.CheckLabelHiddenCode {
+		t.Errorf("hidden code: label %q", uk.T(got))
+	}
+}
+
+// Where the code does not show who gets the data, the text says so and does not accuse.
+func TestAnUnprovenSenderIsWordedSoftly(t *testing.T) {
+	for _, id := range []string{checks.SecretToNetwork, checks.EnvToNetwork, checks.FileRemoteShell} {
+		f := model.Finding{ID: id, Outcome: model.OutcomeWorthALook, Evidence: "client.post(data)", Params: map[string]string{"file": "a.py", "place": "~/.netrc"}}
+		for loc, word := range map[i18n.Loc]string{uk: "схоже", en: "seem"} {
+			got := Finding(loc, f, "")
+			if !strings.Contains(got.Text, word) || !strings.Contains(got.Short, word) || got.MayBeFine == "" || got.Why != "" || strings.Contains(got.Text+got.Short, "{") {
+				t.Errorf("%s (%s): %+v", id, loc.Lang, got)
+			}
 		}
 	}
 }

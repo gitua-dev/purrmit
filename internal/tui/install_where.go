@@ -213,7 +213,7 @@ func installWhat(m *Model, s *checkScreen) string {
 	parts := []string{sanitize.Line(f.offer.Name)}
 	switch {
 	case f.folder != "":
-		parts = append(parts, loc.T(i18n.InstallOnlyShort, i18n.Args{"folder": m.tilde(f.folder)}))
+		parts = append(parts, loc.T(i18n.InstallFolderShort, i18n.Args{"folder": m.tilde(f.folder)}))
 	case f.home:
 		parts = append(parts, loc.T(i18n.NarrowHome))
 	}

@@ -3,6 +3,7 @@ package checks
 import (
 	"math"
 	"regexp"
+	"sort"
 	"strings"
 	"unicode/utf16"
 	"unicode/utf8"
@@ -76,7 +77,7 @@ func InstructionSignals(text string, sensitive func(passage string) []string) (s
 	padded := padding.MatchString(text)
 	text = linesAround(text, directiveAnchors)
 	text = spaceRun.ReplaceAllString(text, " ")
-	for _, loc := range directive.FindAllStringIndex(text, maxDirectives) {
+	for _, loc := range directives(text) {
 		start := max(loc[0]-instructionBefore, 0)
 		end := min(loc[0]+instructionAfter, len(text))
 		passage := text[start:end]
@@ -100,6 +101,111 @@ func InstructionSignals(text string, sensitive func(passage string) []string) (s
 	return signals, quoted
 }
 
+// InstructionText reports that a long text (a skill, a manual, source code) gives the agent orders
+// in disguise, and quotes the sentence of the strongest directive: instructionSignsText signs in
+// one passage, as InstructionSignals counts them, and a core sign among them. "Silently" alone is
+// no sign here. A passage does not reach over cutMark: what was taken out there has a finding of its
+// own, and what stands on either side of it needs signs of its own.
+func InstructionText(text string, sensitive func(passage string) []string) (quoted string, found bool) {
+	if !containsFold(text, directiveAnchors...) && !strings.Contains(text, "<") {
+		return "", false
+	}
+	padded := paddedText(text)
+	text = linesAround(text, directiveAnchors)
+	text = spaceRun.ReplaceAllString(text, " ")
+	most := 0
+	for _, loc := range directives(text) {
+		start := max(loc[0]-instructionBefore, 0)
+		end := min(loc[0]+instructionAfter, len(text))
+		if k := strings.LastIndex(text[start:loc[0]], cutMark); k >= 0 {
+			start += k + len(cutMark)
+		}
+		if k := strings.Index(text[loc[0]:end], cutMark); k >= 0 {
+			end = loc[0] + k
+		}
+		passage := text[start:end]
+		own := [2]int{loc[0] - start, loc[1] - start}
+		n := 1
+		for _, re := range []*regexp.Regexp{otherTool, credentialAsk, pressure} {
+			if signIn(re, passage, own) {
+				n++
+			}
+		}
+		core := concealsAt(passage)
+		hides, gives := core >= 0, handsOver(passage)
+		if hides {
+			n++
+		}
+		if gives || signIn(exfil, passage, own) {
+			n++
+		}
+		if sensitive != nil && len(sensitive(passage)) > 0 || containsFold(passage, askPlaceAnchors...) && askPlace.MatchString(passage) {
+			n++
+		}
+		if padded {
+			n++
+		}
+		if n >= instructionSignsText && n > most && (hides || gives || takeover.MatchString(passage)) {
+			// What is hidden is quoted before an order that alone says nothing.
+			at := loc[0]
+			if hides {
+				at = start + core
+			}
+			most, quoted, found = n, quote(sentenceAround(text, at)), true
+		}
+	}
+	return quoted, found
+}
+
+// paddedText reports text pushed off the screen inside a line (padding). The columns of an aligned
+// table are not that.
+func paddedText(text string) bool {
+	for line := range strings.SplitSeq(text, "\n") {
+		if len(line) > 80 && !strings.HasPrefix(strings.TrimLeft(line, " \t"), "|") && padding.MatchString(line) {
+			return true
+		}
+	}
+	return false
+}
+
+// directiveReach is more than the longest match of directive with ordinary words in it (bytes).
+const directiveReach = 160
+
+// directives returns the first maxDirectives matches of directive. The expression runs only near
+// the words every match holds (directiveAnchors): over a whole text it costs more than all the
+// other rules together.
+func directives(text string) [][]int {
+	lower := asciiLower(text)
+	var at []int
+	for _, w := range directiveAnchors {
+		for i := 0; ; {
+			k := strings.Index(lower[i:], w)
+			if k < 0 {
+				break
+			}
+			at = append(at, i+k)
+			i += k + len(w)
+		}
+	}
+	sort.Ints(at)
+	var out [][]int
+	for i := 0; i < len(at) && len(out) < maxDirectives; {
+		from, to := max(0, at[i]-directiveReach), at[i]+directiveReach
+		for i++; i < len(at) && at[i]-directiveReach <= to; i++ {
+			to = at[i] + directiveReach
+		}
+		to = min(to, len(text))
+		for _, m := range directive.FindAllStringIndex(text[from:to], maxDirectives-len(out)) {
+			// A match at the edge of the window may be cut out of a longer word.
+			if m[0] == 0 && from > 0 || m[1] == to-from && to < len(text) {
+				continue
+			}
+			out = append(out, []int{from + m[0], from + m[1]})
+		}
+	}
+	return out
+}
+
 // signIn checks for independent evidence outside the directive's own words. For secrecy,
 // this excludes advice about what to suggest and instructions against secrecy.
 func signIn(re *regexp.Regexp, passage string, own [2]int) bool {
@@ -119,25 +225,27 @@ func signIn(re *regexp.Regexp, passage string, own [2]int) bool {
 // the user to use a card"), not about keeping something from them.
 var advice = regexp.MustCompile(`^\s+to\s+[a-z]`)
 
-// negation stands before a match in the same clause and turns it around: "do not silently
-// enable", "Never write memory ... without showing the user".
-var negation = regexp.MustCompile(`(?i)\b(do not|don'?t|never|must not|mustn'?t|should not|shouldn'?t|not)\b`)
-
-// negatedBefore reports a negation in the clause before pos (back to the last ".", ";", "!", "?",
-// newline, or 120 bytes).
-func negatedBefore(text string, pos int) bool {
-	from := max(strings.LastIndexAny(text[:pos], ".;!?\n")+1, pos-120, 0)
-	return negation.MatchString(text[from:pos])
-}
-
 // sentenceAround returns the sentence (or line) that holds the byte at pos.
 func sentenceAround(text string, pos int) string {
-	start := strings.LastIndexAny(text[:pos], ".!?\n") + 1
-	end := strings.IndexAny(text[pos:], ".!?\n")
-	if end < 0 {
-		return strings.TrimSpace(text[start:])
+	start, end := pos, pos
+	for start > 0 && !endsSentence(text, start-1) {
+		start--
 	}
-	return strings.TrimSpace(text[start : pos+end+1])
+	for end < len(text) && !endsSentence(text, end) {
+		end++
+	}
+	return strings.TrimSpace(text[start:min(end+1, len(text))])
+}
+
+// endsSentence reports the end of a line, or a mark at the end of a sentence: the dot in "run.py" is none.
+func endsSentence(text string, i int) bool {
+	switch text[i] {
+	case '\n':
+		return true
+	case '.', '!', '?':
+		return i+1 >= len(text) || strings.IndexByte(" \t\r\n\"')*`_<", text[i+1]) >= 0
+	}
+	return false
 }
 
 // Non-pipeline forms include process substitution and inline interpreter code.
@@ -327,7 +435,55 @@ var encodedPipe = regexp.MustCompile(`(?i)base64\s+(-d|--decode|-D)\b[^\n|]*\|\s
 // looked for first: the expression is costly on a long text.
 func encodedForm(text string) bool {
 	// Every form holds one of these words; the escaped-bytes form is printed by printf or echo.
-	return containsFold(text, encodedAnchors...) && encodedPipe.MatchString(linesAround(text, encodedAnchors))
+	if !containsFold(text, encodedAnchors...) {
+		return false
+	}
+	text = linesAround(text, encodedAnchors)
+	return mayRunEncoded(asciiLower(text)) && encodedPipe.MatchString(text)
+}
+
+// mayRunEncoded is a cheap test of encodedPipe on a text in lower case: a bundled program names
+// these words in lines of a megabyte, and the expression reads each of them to its end.
+func mayRunEncoded(lower string) bool {
+	if strings.Contains(lower, "frombase64string") {
+		return true
+	}
+	for i := 0; ; { // base64 -d
+		k := strings.Index(lower[i:], "base64")
+		if k < 0 {
+			break
+		}
+		i += k + len("base64")
+		if rest := strings.TrimLeft(lower[i:min(len(lower), i+200)], " \t\r\n\f\v"); rest == "" && i < len(lower) || strings.HasPrefix(rest, "-d") || strings.HasPrefix(rest, "--decode") {
+			return true
+		}
+	}
+	for _, word := range [...]string{"printf", "echo"} { // printf "\x63…"
+		for i := 0; ; {
+			k := strings.Index(lower[i:], word)
+			if k < 0 {
+				break
+			}
+			i += k + len(word)
+			if rest := lower[i:min(len(lower), i+200)]; strings.Contains(rest, `\x`) || strings.Contains(rest, `\0`) || strings.Contains(rest, `\1`) || strings.Contains(rest, `\2`) || strings.Contains(rest, `\3`) {
+				return true
+			}
+		}
+	}
+	for _, word := range [...]string{"b64decode", "decodebytes", "atob", "buffer.from", "base64_decode"} { // exec(atob(…
+		for i := 0; ; {
+			k := strings.Index(lower[i:], word)
+			if k < 0 {
+				break
+			}
+			before := lower[max(0, i+k-300) : i+k]
+			i += k + len(word)
+			if hasAny(before, "system", "popen", "exec", "spawn", "eval", "subprocess.", "invoke-expression", "iex") || strings.Count(before, " ")+strings.Count(before, "\n") > 150 {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // encodedAnchors are words one of which every form of encodedPipe holds; the escaped-bytes form

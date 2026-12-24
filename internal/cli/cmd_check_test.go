@@ -80,8 +80,10 @@ func TestCheckGolden(t *testing.T) {
 			if strings.Contains(out, "\x1b") {
 				t.Errorf("%s %s: colour codes in a plain check", tc.name, lang)
 			}
+			// "Небезпечних" (dangerous) is the one word with the root that promises nothing.
+			said := strings.ReplaceAll(strings.ToLower(out), "небезпечн", "")
 			for _, word := range []string{"безпечн", "safe"} {
-				if strings.Contains(strings.ToLower(out), word) {
+				if strings.Contains(said, word) {
 					t.Errorf("%s %s: says %q", tc.name, lang, word)
 				}
 			}

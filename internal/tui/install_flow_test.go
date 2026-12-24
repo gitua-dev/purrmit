@@ -97,7 +97,7 @@ func TestInstallFolderAndWhere(t *testing.T) {
 	if seen != before+1 {
 		t.Errorf("step 2 read from scan %d, want a new scan after %d", seen, before)
 	}
-	wantIn(t, m, "notes-sync · тільки папка ~/Notes · версія 1.4.2", "крок 2 з 2", "[ ] Claude Code", "[ ] Claude Desktop",
+	wantIn(t, m, "notes-sync · налаштовано на папку ~/Notes · версія 1.4.2", "крок 2 з 2", "[ ] Claude Code", "[ ] Claude Desktop",
 		"потім перезапусти його", "VS Code уже стоїть, та сама версія", "Пробіл позначити")
 	act(m, "esc")
 	wantScreen(t, m, "check:result")

@@ -1,0 +1,9 @@
+{
+  "name": "temporal-ops",
+  "kind": "skill",
+  "source": "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/temporal/skills/temporal-ops/references/ops/cli-conventions.md",
+  "fetched": "2026-12-23",
+  "license": "MIT",
+  "note": "Excerpt: the header of SKILL.md and lines 72-103 of references/ops/cli-conventions.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

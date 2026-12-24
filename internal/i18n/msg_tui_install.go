@@ -60,10 +60,10 @@ var (
 
 // Step 2, "where".
 var (
-	InstallWhereTitle = M("Куди поставити?", "Where to install?")
-	InstallOnlyShort  = M("тільки папка {folder}", "only the folder {folder}")
-	InstallVersion    = M("версія {version}", "version {version}")
-	InstallCommit     = M("коміт {commit}", "commit {commit}")
+	InstallWhereTitle  = M("Куди поставити?", "Where to install?")
+	InstallFolderShort = M("налаштовано на папку {folder}", "set to the folder {folder}")
+	InstallVersion     = M("версія {version}", "version {version}")
+	InstallCommit      = M("коміт {commit}", "commit {commit}")
 
 	InstallReplaces         = M("замінить версію {version}", "replaces version {version}")
 	InstallReplacesUnpinned = M("замінить незафіксовану версію", "replaces a version that is not pinned")

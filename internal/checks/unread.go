@@ -53,6 +53,9 @@ const (
 	// HowSearched: folders of dependencies searched whole for hidden code, none found. ParamFile
 	// names folders only.
 	HowSearched = "searched"
+	// HowNoCode: folders of libraries listed to their end with no code in them: there was
+	// nothing to search.
+	HowNoCode = "no-code"
 	// HowSearchedRest: the same, and hidden code was found there: this is about the rest.
 	HowSearchedRest = "searched-rest"
 	// HowSearchedCut: folders of dependencies searched only up to a limit.
@@ -147,7 +150,7 @@ func checkUnread(ext *model.Extension, out *[]model.Finding) {
 		switch {
 		case u.Reason == model.UnreadHiddenName:
 			add(model.Finding{ID: HiddenName, Params: map[string]string{ParamName: SpelledName(u.Path)}})
-		case id != "" && !HidesCharacters(u.Path):
+		case id != "" && (!HidesCharacters(u.Path) || u.Reason != model.UnreadLink && finderIcon(u.Path)):
 			// A name that hides characters is a finding of its own (checkNames) and is told there.
 			groups = addUnread(groups, id, u, found)
 		}
@@ -200,6 +203,9 @@ func howUnread(u model.UnreadEntry, found []model.Finding) string {
 	case model.UnreadSkippedFolder:
 		if !textfile.DependencyDir(u.Path) {
 			return ""
+		}
+		if textfile.NoCodeSeen(u) {
+			return HowNoCode
 		}
 		switch u.Searched {
 		case model.SearchedCut:
@@ -307,11 +313,12 @@ func NotListed(unread []model.UnreadEntry) []model.Finding {
 
 // checkNames finds the names with a control, bidi or other invisible character among the files
 // that were read or listed: the same rule an archive's names have (HiddenName). A folder with such
-// a name is told once, not for each file in it.
+// a name is told once, not for each file in it. The file macOS keeps a folder's icon in is no
+// such name (finderIcon); a link of that name is.
 func checkNames(b *model.Bundle, add func(model.Finding)) {
 	told := map[string]bool{}
-	name := func(p string) {
-		if !HidesCharacters(p) {
+	name := func(p string, link bool) {
+		if !HidesCharacters(p) || !link && finderIcon(p) {
 			return
 		}
 		// Down to the last part of the path that hides something.
@@ -324,16 +331,22 @@ func checkNames(b *model.Bundle, add func(model.Finding)) {
 		}
 	}
 	for _, f := range b.Files {
-		name(f.Path)
+		name(f.Path, false)
 	}
 	for _, u := range b.Unread {
 		if u.Reason != model.UnreadHiddenName {
-			name(u.Path)
+			name(u.Path, u.Reason == model.UnreadLink)
 		}
 	}
 	for _, f := range b.Dependencies {
-		name(f.Path)
+		name(f.Path, false)
 	}
+}
+
+// finderIcon reports the path of a file macOS keeps a folder's icon in (textfile.FinderIcon), in
+// folders whose own names hide nothing.
+func finderIcon(p string) bool {
+	return !strings.HasSuffix(p, "/") && textfile.FinderIcon(path.Base(p)) && !HidesCharacters(path.Dir(p))
 }
 
 // HidesCharacters reports a name with a control, bidi or other invisible character. A tab is
@@ -411,7 +424,13 @@ func checkCommandRules(text string, isScript bool, file string, add adder) {
 	// Notepad) write one, and the rules read the line as the shell does, from its first word.
 	text = strings.TrimPrefix(text, "\ufeff")
 	lines := condense(text)
-	if address, found := DownloadAndRun(lines); found {
+	address, found := DownloadAndRun(lines)
+	if found && isScript {
+		if code, ok := withoutComments(text, file); ok {
+			address, found = DownloadAndRun(condense(code))
+		}
+	}
+	if found {
 		// In a script this is a fact about what runs. In prose it is common install advice,
 		// so it counts only when the address is a paste site, a shortener or a bare IP.
 		shady := false
@@ -419,7 +438,11 @@ func checkCommandRules(text string, isScript bool, file string, add adder) {
 			shady = shady || ShadyHost(host)
 		}
 		if isScript || shady {
-			add(DownloadAndRunID, model.OutcomeWorthALook, "", map[string]string{ParamFile: file, ParamAddress: address})
+			params := map[string]string{ParamFile: file, ParamAddress: address}
+			if isScript {
+				params[ParamScript] = "1"
+			}
+			add(DownloadAndRunID, model.OutcomeWorthALook, "", params)
 		}
 	}
 	checkHiddenCommand(text, lines, isScript, file, add)
@@ -428,20 +451,41 @@ func checkCommandRules(text string, isScript bool, file string, add adder) {
 // checkHiddenCommand is the part of the command rules that finds a decoded command being run;
 // lines is the condensed text.
 func checkHiddenCommand(text, lines string, isScript bool, file string, add adder) {
+	evidence, found := hiddenCommand(text, lines, isScript)
+	if !found {
+		return
+	}
+	params := map[string]string{ParamFile: file}
+	if isScript {
+		if _, own := ownEncoding(text, file); own {
+			params[ParamSelf] = "1"
+			add(EncodedCommand, model.OutcomeWorthALook, "", params)
+			return
+		}
+	}
+	add(EncodedCommand, model.OutcomeBad, evidence, params)
+}
+
+// hiddenCommand reports a decoded command being run and, when it can be read, what it decodes to.
+func hiddenCommand(text, lines string, isScript bool) (evidence string, found bool) {
 	// In a script any decode-and-run form is a fact about what runs. In prose only the
 	// ready command line counts ("... | base64 -d | sh"): nobody quotes that as advice. An
 	// encoded literal that decodes to a command the rules match counts in any file: nobody
 	// encodes advice either.
 	if encodedLive(lines) && (isScript || HasEncodedShellPipe(lines)) {
 		decoded, _ := DecodeCommand(lines, false)
-		add(EncodedCommand, model.OutcomeBad, decoded, map[string]string{ParamFile: file})
-	} else if decoded, found := decodedCommand(text, 0); found {
-		add(EncodedCommand, model.OutcomeBad, quote(decoded), map[string]string{ParamFile: file})
-	} else if decoded, found := decodedRun(text); found && isScript {
-		// A decoded value run through a variable is code in a script; quoted in prose it is
-		// an example.
-		add(EncodedCommand, model.OutcomeBad, decoded, map[string]string{ParamFile: file})
+		return decoded, true
 	}
+	if decoded, found := decodedCommand(text, 0); found {
+		return quote(decoded), true
+	}
+	if !isScript {
+		source, found := encodedInProse(text)
+		return quote(decodedSource(source)), found
+	}
+	// A decoded value run through a variable is code in a script; quoted in prose it is an
+	// example.
+	return decodedRun(text)
 }
 
 // checkBundleViews runs the checks of the files of a bundle (checkBundle), and then the command
@@ -471,6 +515,9 @@ func checkBundleViews(ext *model.Extension, add adder) {
 			if len(line) >= minCommandLine {
 				checkCommandRules(line, true, file, once)
 			}
+		}
+		if ext.Kind != model.KindLocalServer {
+			checkScriptFlow(string(v.Data), file, once)
 		}
 	}
 	// The code of dependencies is looked at only for a hidden command being run: a package that

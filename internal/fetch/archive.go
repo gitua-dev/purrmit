@@ -256,7 +256,7 @@ func readTarGz(ctx context.Context, br *bufio.Reader, sub string, st *capState, 
 		if info.UnpackedBytes > MaxUnpackedBytes {
 			return nil, &TooLargeError{Limit: LimitUnpacked, Max: MaxUnpackedBytes}
 		}
-		rel, why := cleanEntryName(hdr.Name, true)
+		rel, why := cleanFileName(hdr.Name, true)
 		if why != 0 {
 			info.SkippedUnsafe++
 			files.unsafe(rel, why, mode)
@@ -335,7 +335,7 @@ func readZip(ctx context.Context, br *bufio.Reader, sub string, info *ArchiveInf
 		if info.UnpackedBytes > MaxUnpackedBytes {
 			return nil, &TooLargeError{Limit: LimitUnpacked, Max: MaxUnpackedBytes}
 		}
-		rel, why := cleanEntryName(f.Name, false)
+		rel, why := cleanFileName(f.Name, false)
 		if why != 0 {
 			info.SkippedUnsafe++
 			files.unsafe(rel, why, mode)
@@ -580,6 +580,11 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 		}
 		return
 	}
+	if folderIcon(rel) {
+		rel, _ = s.narrow(rel)
+		s.addFolderIcon(rel, data, mode, partial)
+		return
+	}
 	rel, _ = s.narrow(rel)
 	if mode&0o111 != 0 {
 		s.exec[rel] = true
@@ -633,6 +638,21 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 	}
 }
 
+// addFolderIcon takes the file of a folder's icon: never a file of the extension, nothing when
+// empty, else a file not read whose bytes the command rules look at.
+func (s *fileSet) addFolderIcon(rel string, data []byte, mode fs.FileMode, partial bool) {
+	if len(data) == 0 && !partial {
+		return
+	}
+	s.skipped = true
+	if partial {
+		s.info.SkippedTooBig++
+		s.cut = true
+	}
+	s.unread[rel] = &model.UnreadEntry{Path: rel, Reason: model.UnreadBinary, Files: 1, Program: textfile.Program(path.Base(rel), mode, data)}
+	s.view(rel, textfile.ByteView(data))
+}
+
 // view keeps the byte view of a file, within textfile.MaxViewBytes; past it the reading is cut
 // there and false is returned.
 func (s *fileSet) view(rel string, data []byte) bool {
@@ -675,6 +695,11 @@ func (s *fileSet) bundle() *model.Bundle {
 		}
 	}
 	for _, u := range s.unread {
+		if u.Reason == model.UnreadSkippedFolder && textfile.DependencyDir(u.Path) {
+			// The same rules as for a folder on this computer (internal/inventory).
+			u.Searched = textfile.FolderSearched(u.Path, u.Searched, true)
+			u.Program = u.Program && u.Searched != model.SearchedNone
+		}
 		b.Unread = append(b.Unread, *u)
 	}
 	sort.Slice(b.Unread, func(i, j int) bool { return b.Unread[i].Path < b.Unread[j].Path })
@@ -730,6 +755,22 @@ func cleanEntryName(name string, stripRoot bool) (string, model.UnreadReason) {
 		return cleaned, model.UnreadHiddenName
 	}
 	return cleaned, 0
+}
+
+// cleanFileName is cleanEntryName for a regular file: the name macOS gives the file of a
+// folder's icon is read, its control character being no sign of hiding.
+func cleanFileName(name string, stripRoot bool) (string, model.UnreadReason) {
+	rel, why := cleanEntryName(name, stripRoot)
+	if why == model.UnreadHiddenName && folderIcon(rel) {
+		why = 0
+	}
+	return rel, why
+}
+
+// folderIcon reports the path of the file of a folder's icon (textfile.FinderIcon) in folders
+// whose own names hide nothing.
+func folderIcon(rel string) bool {
+	return textfile.FinderIcon(path.Base(rel)) && !checks.HidesCharacters(path.Dir(rel))
 }
 
 // isCommitHash reports a full 40-character hexadecimal commit hash.

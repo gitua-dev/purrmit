@@ -184,6 +184,9 @@ var (
 	CanNoFiles           = M("Твоїх файлів не читає.", "It does not read your files.")
 	CanNoCommands        = M("Команд не запускає.", "It runs no commands.")
 	CanNoInternet        = M("В інтернет не ходить.", "It does not go online.")
+
+	// CanSkillLinks words the addresses written in a skill's text, as opposed to in its scripts.
+	CanSkillLinks = M("У тексті є посилання на {hosts}.", "The text links to {hosts}.")
 )
 
 // The shell of the interface: the

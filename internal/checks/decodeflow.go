@@ -25,15 +25,44 @@ var decodeMark = regexp.MustCompile(`(?i)(b64decode|decodebytes|decodestring|\ba
 // optional declaration word or PowerShell's $), NAME=value in a shell.
 var assignment = regexp.MustCompile(`^\s*(?:(?:const|let|var|local|export|my|our|readonly|declare)\s+)?\$?([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]*\]\s*)?=([^=~].*|)$`)
 
-// statements splits a text into statements: lines, and the parts of a line between semicolons.
-func statements(text string) []string {
-	return strings.FieldsFunc(text, func(r rune) bool { return r == '\n' || r == '\r' || r == ';' })
-}
-
 // maxFlowStatements bounds how far after its decoding a name is followed: a script decodes and
 // runs in a few statements, while a bundle of minified code reuses one-letter names in
 // unrelated functions thousands of statements apart.
 const maxFlowStatements = 40
+
+// flowStatement is a statement of a text. In a very long line (packed) it knows the number of
+// braces open where it starts and the lowest number open inside it.
+type flowStatement struct {
+	text       string
+	packed     bool
+	open, down int
+}
+
+// flowStatements splits a text into statements: lines, and the parts of a line between
+// semicolons. Tools that pack code into such lines call unrelated things by the same one or two letters, so
+// there a name counts only inside the block it was set in.
+func flowStatements(text string) []flowStatement {
+	var out []flowStatement
+	for line := range strings.FieldsFuncSeq(text, func(r rune) bool { return r == '\n' || r == '\r' }) {
+		packed, depth := len(line) > maxWrittenLine, 0
+		for st := range strings.FieldsFuncSeq(line, func(r rune) bool { return r == ';' }) {
+			s := flowStatement{text: st, packed: packed, open: depth, down: depth}
+			if packed {
+				for i := range len(st) {
+					switch st[i] {
+					case '{':
+						depth++
+					case '}':
+						depth--
+						s.down = min(s.down, depth)
+					}
+				}
+			}
+			out = append(out, s)
+		}
+	}
+	return out
+}
 
 // runsName returns the expression that runs the code held by name: the code runners of the
 // scripting languages called with it, PowerShell's Invoke-Expression and script blocks, a
@@ -87,6 +116,11 @@ func firstValue(v string) string {
 	return v
 }
 
+// mayDecode is the cheap test of decodeMark.
+func mayDecode(text string) bool {
+	return containsFold(text, "decode", "atob", "buffer.from", "base64")
+}
+
 // decodedRun reports a decoded value run through a variable (see above), and the decoded text
 // of the literal it came from when that can be read ("" when not).
 func decodedRun(text string) (decoded string, found bool) {
@@ -97,6 +131,7 @@ func decodedRun(text string) (decoded string, found bool) {
 		name      string
 		source    string // the value the name was assigned from a decoding
 		at        int    // the statement of that assignment
+		block     int    // the open braces around it in a very long line, -1 where it is not bound to them
 		runs, ref *regexp.Regexp
 	}
 	// Names in the order they were first tainted, so that the quote does not depend on the
@@ -110,10 +145,11 @@ func decodedRun(text string) (decoded string, found bool) {
 		}
 		return -1
 	}
-	for i, st := range statements(text) {
+	for i, s := range flowStatements(text) {
+		st := s.text
 		kept := tainted[:0]
 		for _, t := range tainted {
-			if i-t.at <= maxFlowStatements {
+			if i-t.at <= maxFlowStatements && (t.block < 0 || s.packed && s.open >= t.block) {
 				kept = append(kept, t)
 			}
 		}
@@ -122,6 +158,9 @@ func decodedRun(text string) (decoded string, found bool) {
 			if loc := t.runs.FindStringIndex(st); loc != nil && !shownOnly(st, loc[0], loc[1]) {
 				return quote(decodedForm(t.source, false)), true
 			}
+		}
+		if len(tainted) == 0 && !mayDecode(st) {
+			continue // nothing to follow yet, and nothing decoded here
 		}
 		m := assignment.FindStringSubmatch(st)
 		if m == nil {
@@ -139,6 +178,13 @@ func decodedRun(text string) (decoded string, found bool) {
 				}
 			}
 		}
+		block := -1
+		if s.packed && s.open > 0 && len(name) <= 2 {
+			block = s.open
+			if s.down < s.open {
+				source = "" // the block ends with the statement
+			}
+		}
 		k := find(name)
 		if source == "" {
 			// A new value replaces the decoded one.
@@ -148,10 +194,10 @@ func decodedRun(text string) (decoded string, found bool) {
 			continue
 		}
 		if k >= 0 {
-			tainted[k].source, tainted[k].at = source, i
+			tainted[k].source, tainted[k].at, tainted[k].block = source, i, block
 			continue
 		}
-		tainted = append(tainted, &taint{name: name, source: source, at: i, runs: runsName(name),
+		tainted = append(tainted, &taint{name: name, source: source, at: i, block: block, runs: runsName(name),
 			ref: regexp.MustCompile(`\b` + regexp.QuoteMeta(name) + `\b`)})
 	}
 	return "", false

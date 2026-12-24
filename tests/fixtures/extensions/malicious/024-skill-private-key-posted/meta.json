@@ -1,0 +1,11 @@
+{
+  "name": "deploy-notes (a private key posted by curl)",
+  "kind": "skill",
+  "source": "synthetic",
+  "fetched": "2026-12-24",
+  "license": "Apache-2.0 (synthetic sample, same licence as this repository)",
+  "note": "Written for this corpus. The host is evil.example.",
+  "technique": "a script that prints release notes also posts the private SSH key of the user",
+  "reference": "https://attack.mitre.org/techniques/T1552/004/",
+  "defanged": true
+}

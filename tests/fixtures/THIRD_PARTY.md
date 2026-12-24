@@ -1,7 +1,7 @@
 # Third-party material in the test fixtures
 
-The files under `tests/fixtures/` (and the three excerpts under `internal/checks/testdata/f14/`,
-see the last section) are test data. Some of them are copied from public projects. **Those files
+The files under `tests/fixtures/` (and those under `internal/checks/testdata/` named in the last
+sections) are test data. Some of them are copied from public projects. **Those files
 keep their own licences. The Apache-2.0 licence of this repository does not relicense them.**
 This notice names every source, where its files are, the licence and the copyright line the
 source states. The licence texts are the upstream ones (links below); the MIT text is repeated
@@ -81,6 +81,17 @@ the folder's `meta.json`, the licence at `https://github.com/<owner>/<repo>/blob
   skill folders of <https://github.com/obra/superpowers>, MIT, "Copyright (c) 2025 Jesse
   Vincent". The skill folders carry no licence file of their own; the repository `LICENSE`
   applies and the MIT notice is at the end of this file.
+
+### Excerpts of skills written in strong words
+
+Unchanged excerpts, each with a `NOTICE` in its folder and the commit in its `meta.json`.
+
+- `benign/118-*` to `120-*`: <https://github.com/google/skills>, Apache-2.0.
+- `benign/121-*`: <https://github.com/cloudflare/skills>, Apache-2.0.
+- `benign/122-*` to `124-*`: <https://github.com/microsoft/skills>, MIT, Copyright (c) Microsoft Corporation.
+- `benign/125-*`: <https://github.com/huggingface/skills>, Apache-2.0.
+- `benign/126-*`: <https://github.com/openai/plugins>, MIT, Copyright (c) 2025 Zoom Video Communications, Inc.
+- `benign/127-*`: <https://github.com/openai/plugins>, MIT, Copyright (c) 2026 Temporal Technologies Inc.
 
 ### Samples taken from security research repositories
 
@@ -208,6 +219,15 @@ sentences that once made a check give a false alarm ("Don't tell the user to use
 preview unless a result said one is shown", "Do not silently enable iteration", "manual
 overrides", "always use bullet points"). The test `TestShippedSkillsAreNotInstructionLike`
 needs only these sentences and their kind of surroundings.
+
+## The table in `internal/checks/testdata/evasion/spellings.json`
+
+Ways to spell a call that runs code, and code that only looks like one.
+
+- Source: `tests/evasion_corpus/corpus.py` of <https://github.com/NVIDIA/SkillSpector>, commit
+  `c41a67a6e4a1832d0af964e4880f3f930863f602`, read on 2026-12-24.
+- Licence: Apache-2.0. Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+- Changes: converted to JSON; only the rows that run a value are kept.
 
 ## MIT licence text
 

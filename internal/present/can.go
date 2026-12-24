@@ -4,6 +4,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/gitua-dev/purrmit/internal/access"
 	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -237,6 +238,12 @@ func knownSentences(loc i18n.Loc, ext *model.Extension, class canClass) []string
 			if w.found == nil {
 				continue
 			}
+			if class == canSkill && line == model.LineInternet && al.Detail.Kind == model.DetailHosts {
+				if said := skillLinks(loc, ext, al); len(said) > 0 {
+					can = append(can, said...)
+					continue
+				}
+			}
 			if s := w.found(loc, ext, line, al); s != "" {
 				can = append(can, s)
 			}
@@ -283,7 +290,7 @@ func contradicted(ext *model.Extension, line model.Line, al model.AccessLine) bo
 		return false
 	}
 	return slices.ContainsFunc(ext.Findings, func(f model.Finding) bool {
-		return f.ID == checks.DownloadAndRunID || f.ID == checks.EncodedCommand || f.ID == checks.LaunchRemoteShell
+		return f.ID == checks.DownloadAndRunID || f.ID == checks.EncodedCommand || f.ID == checks.LaunchRemoteShell || f.ID == checks.FileRemoteShell
 	})
 }
 
@@ -294,6 +301,22 @@ func sendsSentence(loc i18n.Loc, ext *model.Extension, line model.Line, al model
 		return canSentence(loc, ext, line, al)
 	}
 	return loc.T(i18n.CanSends, i18n.Args{"app": AppName(ext.Client), "host": checks.MaskValue(ext.Remote.Host())})
+}
+
+// skillLinks words the hosts of a skill by where they are written: its scripts go online there,
+// its text only links to them. Nothing when the files of the record hold none.
+func skillLinks(loc i18n.Loc, ext *model.Extension, al model.AccessLine) []string {
+	scripts, text := access.LinkHosts(ext.Bundle)
+	var out []string
+	if len(scripts) > 0 {
+		out = append(out, canSentence(loc, ext, model.LineInternet, model.AccessLine{
+			Level: al.Level, Source: al.Source, Detail: model.Detail{Kind: model.DetailHosts, Values: scripts},
+		}))
+	}
+	if len(text) > 0 {
+		out = append(out, loc.T(i18n.CanSkillLinks, i18n.Args{"hosts": Detail(loc, model.Detail{Kind: model.DetailHosts, Values: text})}))
+	}
+	return out
 }
 
 // skillFiles says nothing of a skill's files read from its own files with no detail: that a

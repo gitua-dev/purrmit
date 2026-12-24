@@ -16,6 +16,18 @@ var (
 		"Поганого не знайшов, але є на що глянути.",
 		"I found nothing bad, but there is something worth a look.")
 	CheckVerdictBad = M("Не раджу це ставити.", "I would not install this.")
+	// CheckVerdictNoCommands and CheckVerdictNoCommandsRead: the headline of a skill, or of a
+	// plugin with a skill, promises only what was looked for; its text is for the user to judge.
+	CheckVerdictNoCommands = M(
+		"Небезпечних команд і прихованого тексту не знайшов.",
+		"I found no dangerous commands and no hidden text.")
+	CheckVerdictNoCommandsRead = M(
+		"У прочитаному небезпечних команд і прихованого тексту не знайшов.",
+		"In what I read I found no dangerous commands and no hidden text.")
+	// CheckVerdictReadFirst: something was found in the text the agent will follow.
+	CheckVerdictReadFirst = M(
+		"Не став, поки не прочитаєш, що я знайшов.",
+		"Do not install this until you have read what I found.")
 )
 
 // The checklist: labels and what a fact that was obtained says.
@@ -24,6 +36,17 @@ var (
 	CheckLabelVersion   = M("Версія", "Version")
 	CheckLabelLists     = M("Списки", "Lists")
 	CheckLabelInside    = M("Що всередині", "Inside")
+	// CheckLabelInstructions is the text the agent follows; CheckLabelNotRead the files of a
+	// server, a package or a plugin that were not read.
+	CheckLabelInstructions = M("Вказівки", "Instructions")
+	CheckLabelNotRead      = M("Не прочитав", "Not read")
+
+	CheckInstructionsSkill = M(
+		"Чи вони чесні, я не оцінюю. Перечитай SKILL.md, перш ніж ставити.",
+		"I cannot judge whether they are honest. Read SKILL.md before you install.")
+	CheckInstructionsPlugin = M(
+		"Чи вони чесні, я не оцінюю. Перечитай тексти його скілів, перш ніж ставити.",
+		"I cannot judge whether they are honest. Read the texts of its skills before you install.")
 
 	CheckRepoAge      = M("{owner} · репозиторію {age}", "{owner} · repository {age} old")
 	CheckRepoNoAge    = M("{owner}", "{owner}")
@@ -175,6 +198,8 @@ var (
 	CheckClosing          = M(
 		"Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе».",
 		"I ran nothing, I only read. \"Found nothing bad\" does not mean \"harmless\".")
+	// CheckClosingRead closes a check of a skill, whose headline already says what was looked for.
+	CheckClosingRead = M("Нічого не запускав, лише читав.", "I ran nothing, I only read.")
 )
 
 // The states in which a check cannot finish.

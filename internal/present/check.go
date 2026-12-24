@@ -57,6 +57,10 @@ func CheckFrom(loc i18n.Loc, r *check.Report) string {
 
 // CheckVerdict is the verdict line of a check: the verdict and, unless it is bad, how many files
 // were read. A bad one names its reason when it is hidden code: the count would only distract.
+// A finding about the text the agent will follow (ReadFirst) asks to read it before anything
+// else; a skill's line says only what was looked for, because whether its text is honest is not
+// judged. The unread files of a skill are named after the count, those of anything else have a
+// row of their own.
 func CheckVerdict(loc i18n.Loc, r *check.Report) string {
 	var head string
 	switch v := r.Verdict(); v {
@@ -69,12 +73,25 @@ func CheckVerdict(loc i18n.Loc, r *check.Report) string {
 			return head
 		}
 	case model.VerdictLook:
-		head = loc.T(i18n.CheckVerdictLook)
-		if onlyUnchecked(r) {
+		switch {
+		case ReadFirst(r):
+			head = loc.T(i18n.CheckVerdictReadFirst)
+		case !onlyUnchecked(r):
+			head = loc.T(i18n.CheckVerdictLook)
+		case holdsSkill(r):
+			head = loc.T(i18n.CheckVerdictNoCommandsRead)
+		default:
 			head = loc.T(i18n.CheckVerdictUnchecked)
 		}
 	default:
-		head = loc.T(i18n.CheckVerdictOK)
+		switch {
+		case !holdsSkill(r):
+			head = loc.T(i18n.CheckVerdictOK)
+		case CheckIncomplete(r):
+			head = loc.T(i18n.CheckVerdictNoCommandsRead)
+		default:
+			head = loc.T(i18n.CheckVerdictNoCommands)
+		}
 	}
 	read := i18n.CheckFilesRead
 	switch {
@@ -89,7 +106,7 @@ func CheckVerdict(loc i18n.Loc, r *check.Report) string {
 	if p := r.Package; p != nil && p.Removed != nil {
 		files = loc.T(i18n.CheckRemovedFiles, i18n.Args{"registry": p.Registry})
 	}
-	if line := NotRead(loc, r.Unread); line != "" {
+	if line := NotRead(loc, r.Unread); line != "" && !unreadHasRow(r) {
 		files += " " + line
 	}
 	return head + " " + files
@@ -199,6 +216,12 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 	if version != "" && !versionShown {
 		ok = append(ok, CheckRow{Verdict: model.VerdictOK, Label: loc.T(i18n.CheckLabelVersion), Lines: []string{version}})
 	}
+	if row, ok := notReadRow(loc, r); ok {
+		none = append(none, row)
+	}
+	if holdsSkill(r) && r.Verdict() != model.VerdictBad {
+		none = append(none, instructionsRow(loc, r))
+	}
 	switch r.Lists {
 	case check.ListsNotApplicable:
 		if r.Plugin != nil {
@@ -224,7 +247,9 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 	if len(names) > 0 {
 		none = append(none, CheckRow{Verdict: model.VerdictNone, Label: loc.T(i18n.CheckLabelInside), Lines: names})
 	}
-	if !inside && len(names) == 0 && (pkg == nil || pkg.Removed == nil) {
+	// A skill has no clean row: the headline says it, and the row about its text says what was
+	// not judged.
+	if !inside && len(names) == 0 && !holdsSkill(r) && (pkg == nil || pkg.Removed == nil) {
 		clean := i18n.CheckInsideClean
 		if CheckIncomplete(r) {
 			clean = i18n.CheckInsideCleanRead
@@ -517,8 +542,12 @@ func serverLaunchLine(loc i18n.Loc, sv *check.Server) string {
 // CheckClosing supplies the last line for "nothing bad found" and "worth a look".
 // It never calls a result "safe" and returns "" when the bad result's choices suffice.
 func CheckClosing(loc i18n.Loc, r *check.Report) string {
-	if r.Verdict() == model.VerdictBad {
+	switch {
+	case r.Verdict() == model.VerdictBad:
 		return ""
+	case holdsSkill(r) || ReadFirst(r):
+		// The other line quotes a headline that these do not have.
+		return loc.T(i18n.CheckClosingRead)
 	}
 	return loc.T(i18n.CheckClosing)
 }

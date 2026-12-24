@@ -484,6 +484,9 @@ type WriteError struct {
 	Fail WriteFail
 	// Path is the file (FailProtected, FailHeld) or the folder (FailNoFolder), as the user reads it.
 	Path string
+	// Replaces (FailConflict): the undo would also take away what the user changed since, not
+	// only what purrmit wrote.
+	Replaces bool
 	// Err is the cause, for tests and logs; never shown.
 	Err error
 }

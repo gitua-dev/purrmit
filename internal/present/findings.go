@@ -58,7 +58,9 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		if f.Params[checks.ParamFile] != "" {
 			t.Text, t.Short = loc.T(pick(i18n.FindEncodedFile, i18n.FindEncodedFileHidden), args), loc.T(i18n.ShortEncodedFile)
 		}
-		if f.Outcome == model.OutcomeWorthALook {
+		if f.Params[checks.ParamSelf] != "" {
+			t.Text, t.MayBeFine, t.Short = loc.T(i18n.FindSelfEncoded, args), loc.T(i18n.FineSelfEncoded), loc.T(i18n.ShortSelfEncoded)
+		} else if f.Outcome == model.OutcomeWorthALook {
 			// A decoded PowerShell script that stays on this computer.
 			t.MayBeFine = loc.T(i18n.FineEncodedCommand)
 		} else {
@@ -69,6 +71,27 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		}
 	case checks.LaunchRemoteShell:
 		t.Text, t.Why, t.Short = loc.T(i18n.FindRemoteShell, args), loc.T(i18n.WhyRemoteShell), loc.T(i18n.ShortRemoteShell)
+	case checks.SecretToNetwork:
+		t.Text, t.Why, t.Short = loc.T(i18n.FindSecretToNetwork, args), loc.T(i18n.WhySecretToNetwork), loc.T(i18n.ShortSecretToNetwork)
+		if f.Outcome == model.OutcomeWorthALook {
+			t = FindingText{Text: loc.T(i18n.FindSecretMaybeSent, args), MayBeFine: loc.T(i18n.FineMaybeSent), Short: loc.T(i18n.ShortSecretMaybeSent)}
+		}
+	case checks.EnvToNetwork:
+		t.Text, t.Why, t.Short = loc.T(i18n.FindEnvToNetwork, args), loc.T(i18n.WhyEnvToNetwork), loc.T(i18n.ShortEnvToNetwork)
+		if f.Outcome == model.OutcomeWorthALook {
+			t = FindingText{Text: loc.T(i18n.FindEnvMaybeSent, args), MayBeFine: loc.T(i18n.FineMaybeSent), Short: loc.T(i18n.ShortEnvMaybeSent)}
+		}
+	case checks.FileRemoteShell:
+		t.Text, t.Why, t.Short = loc.T(i18n.FindFileRemoteShell, args), loc.T(i18n.WhyRemoteShell), loc.T(i18n.ShortFileRemoteShell)
+		if f.Outcome == model.OutcomeWorthALook {
+			t = FindingText{Text: loc.T(i18n.FindFileMaybeRemoteShell, args), MayBeFine: loc.T(i18n.FineMaybeRemoteShell), Short: loc.T(i18n.ShortFileMaybeRemoteShell)}
+		}
+	case checks.SendsSecrets:
+		t.Text, t.MayBeFine, t.Short = loc.T(i18n.FindSendsSecrets, args), loc.T(i18n.FineSendsSecrets), loc.T(i18n.ShortSendsSecrets)
+	case checks.HiddenComment:
+		t.Text, t.MayBeFine, t.Short = loc.T(i18n.FindHiddenComment, args), loc.T(i18n.FineHiddenComment), loc.T(i18n.ShortHiddenComment)
+	case checks.PushedText:
+		t.Text, t.Why, t.Short = loc.T(i18n.FindPushedText, args), loc.T(i18n.WhyPushedText), loc.T(i18n.ShortPushedText)
 	case checks.HiddenChars:
 		t.Text, t.Short = loc.T(pick(i18n.FindHiddenChars, i18n.FindHiddenCharsPlain), args), loc.T(i18n.ShortHiddenChars)
 	case checks.InstructionLike:
@@ -80,7 +103,12 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		}
 	case checks.DownloadAndRunID:
 		msg := i18n.FindDownloadAndRun
-		if f.Params[checks.ParamAddress] == "" {
+		switch noAddress := f.Params[checks.ParamAddress] == ""; {
+		case f.Params[checks.ParamScript] != "" && noAddress:
+			msg = i18n.FindScriptDownloadsAny
+		case f.Params[checks.ParamScript] != "":
+			msg = i18n.FindScriptDownloads
+		case noAddress:
 			msg = i18n.FindDownloadAndRunAny
 		}
 		t.Text, t.MayBeFine, t.Short = loc.T(msg, args), loc.T(i18n.FineDownloadAndRun), loc.T(i18n.ShortDownloadAndRun)

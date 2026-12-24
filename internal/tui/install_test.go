@@ -16,6 +16,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/check"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/demo"
+	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/store"
@@ -236,6 +237,8 @@ type installCase struct {
 	fake   func() *fakeInstall
 	keys   []string
 	screen string
+	// report replaces the demo's check with a report made by hand.
+	report func(*env.Env) *check.Report
 }
 
 const keyNotes = "NOTES_TOKEN"
@@ -307,6 +310,12 @@ var installCases = []installCase{
 	{name: "step1-bad", link: demo.LinkBad, screen: "check:result"},
 	{name: "step1-bad-sure", link: demo.LinkBad, keys: []string{"down", "down", "enter"}, screen: "check:result"},
 	{name: "step1-skill-media", link: demo.LinkSeveral, keys: []string{"enter"}, screen: "check:result"},
+	// Something in the skill's text has to be read first: the cursor waits on «Не ставити».
+	{name: "step1-read-first", link: handLink, screen: "check:result", fake: offerOnly(tui.InstallOffer{}),
+		report: func(e *env.Env) *check.Report { return handSkill(e, hiddenComment) }},
+	// A plugin with a skill: the app installs it itself.
+	{name: "step1-plugin", link: "github.com/acme/notes", screen: "check:result", fake: notOffer(check.NotPlugin),
+		report: func(e *env.Env) *check.Report { return handPlugin(e) }},
 	// No install: one line by the reason.
 	{name: "not-server", link: demo.LinkOK, fake: notOffer(check.NotServer), screen: "check:result"},
 	{name: "not-incomplete", link: demo.LinkOK, fake: notOffer(check.NotIncomplete), screen: "check:result"},
@@ -365,6 +374,9 @@ func runInstallCase(t *testing.T, c installCase, w, h int, locale string, mutate
 		f = c.fake()
 	}
 	in := installInput(locale, f)
+	if c.report != nil {
+		answering(&in, c.report)
+	}
 	if mutate != nil {
 		mutate(&in)
 	}

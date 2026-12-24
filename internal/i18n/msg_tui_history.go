@@ -20,8 +20,12 @@ var (
 	HistoryAlreadyBack = M("Зараз усе як до зміни.", "It is already as it was before the change.")
 	HistoryConflict    = M("{name} з того часу змінився. Замінити його збереженою копією?", "{name} has changed since then. Replace it with the saved copy?")
 	HistoryReplace     = M("Замінити", "Replace")
-	HistoryBlocked     = M("Уже є новий {name}. Прибери його, щоб повернути попередній.", "A new {name} already exists. Remove it to restore the previous one.")
-	HistoryAlready     = M("Цю зміну вже повернуто.", "This change has already been undone.")
-	HistoryGone        = M("копії немає", "no copy")
-	HistoryNoCopy      = M("Копії цієї зміни вже немає, тому повернути її не вийде.", "The copy of this change is gone, so it cannot be put back.")
+	// HistoryOwnChange and HistoryPutBack: the undo of a switch or of a narrowing whose entry
+	// changed since writes back only what purrmit had written.
+	HistoryOwnChange = M("{name} з того часу змінився. Повернути лише те, що змінив purrmit?", "{name} has changed since then. Put back only what purrmit changed?")
+	HistoryPutBack   = M("Повернути", "Put back")
+	HistoryBlocked   = M("Уже є новий {name}. Прибери його, щоб повернути попередній.", "A new {name} already exists. Remove it to restore the previous one.")
+	HistoryAlready   = M("Цю зміну вже повернуто.", "This change has already been undone.")
+	HistoryGone      = M("копії немає", "no copy")
+	HistoryNoCopy    = M("Копії цієї зміни вже немає, тому повернути її не вийде.", "The copy of this change is gone, so it cannot be put back.")
 )

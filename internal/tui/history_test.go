@@ -99,7 +99,7 @@ func startHistory(t *testing.T, w *historyWriter, lang string, size [2]int) *tui
 func TestGoldenHistory(t *testing.T) {
 	for _, lang := range []string{"uk", "en"} {
 		for _, size := range [][2]int{{120, 36}, {80, 24}} {
-			for _, state := range []string{"list", "empty", "unreadable", "replace", "restored"} {
+			for _, state := range []string{"list", "empty", "unreadable", "replace", "own-change", "restored"} {
 				t.Run(lang+"/"+sizeName(size)+"/"+state, func(t *testing.T) {
 					w := &historyWriter{rows: historyRows()}
 					switch state {
@@ -107,11 +107,14 @@ func TestGoldenHistory(t *testing.T) {
 						w.rows = nil
 					case "unreadable":
 						w.readErr = errors.New("unreadable history")
+					case "own-change":
+						w.rows[1].Action, w.rows[1].How = store.ActionOff, store.HowSwitch
+						w.steps = []undoStep{{planErr: &tui.WriteError{Fail: tui.FailConflict}}}
 					case "replace":
 						w.steps = []undoStep{{planErr: &tui.WriteError{Fail: tui.FailConflict}}}
 					}
 					m := startHistory(t, w, lang, size)
-					if state == "replace" || state == "restored" {
+					if state == "replace" || state == "own-change" || state == "restored" {
 						drive(m, m.Send(key("enter")), 3)
 					}
 					envtest.AssertNoSecrets(t, state, m.Frame())

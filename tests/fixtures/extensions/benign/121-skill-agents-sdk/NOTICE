@@ -1,0 +1,8 @@
+This sample is an excerpt of the skill "agents-sdk":
+https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/references/codemode.md
+The header of SKILL.md and lines 5-73 of references/codemode.md are kept unchanged, everything else is left out.
+
+Published by Cloudflare; the licence file of the source names no copyright holder.
+Licence: Apache-2.0. The licence of the repository this sample is stored in does not apply to it.
+
+The licence text: https://www.apache.org/licenses/LICENSE-2.0

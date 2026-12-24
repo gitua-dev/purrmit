@@ -243,7 +243,7 @@ func argsBack(u *undoFile, row store.HistoryRow, doc *formats.Doc, replace bool)
 	}
 	unchanged := textErr == nil && digest(current) == row.Digest
 	if !replace && !unchanged && treeDigest(now) != row.Digest {
-		return writer.Edit{}, ErrConflict
+		return writer.Edit{}, ErrArgsChanged
 	}
 	if u.Command != "" && !replace {
 		// The saved arguments can only be restored under their original command. Under another one

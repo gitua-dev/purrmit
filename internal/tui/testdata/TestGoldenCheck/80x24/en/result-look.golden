@@ -3,8 +3,8 @@
  ▲ I found nothing bad, but there is something worth a look. Read 3 files from
    the package.
 
-   ▲ Inside          It asks to download and run something from
-                     https://get.notes.example/install.sh.
+   ▲ Inside          The file scripts/install.sh downloads something from
+                     https://get.notes.example/install.sh and runs it.
                      This may be fine: ordinary programs are often installed
                      this way.
    ▲ Version         2.4.1 from November 27

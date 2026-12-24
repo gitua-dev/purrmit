@@ -2,8 +2,8 @@
  ПЕРЕВІРКА            npmjs.com/package/@modelcontextprotocol/server-filesystem
  [!] Поганого не знайшов, але є на що глянути. Прочитав 3 файли пакета.
 
-   [!] Що всередині    Просить завантажити і запустити щось із
-                       https://get.notes.example/install.sh.
+   [!] Що всередині    Файл scripts/install.sh завантажує щось із
+                       https://get.notes.example/install.sh і запускає.
                        Це може бути нормально: так часто ставлять звичайні
                        програми.
    [!] Версія          2.4.1 від 27 листопада

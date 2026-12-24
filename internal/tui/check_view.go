@@ -79,6 +79,7 @@ func (s *checkScreen) renderResult(m *Model) page {
 	r := s.report
 	now := m.in.Env.Now()
 	tw := min(m.contentWidth(), textWidthMax)
+	s.flow.place(s)
 	pg := page{right: m.headerRight(r.Address), keys: []hint{
 		{keyArrows, i18n.KeySelect}, {keyEnter, i18n.KeyConfirm}, {keyEsc, i18n.KeyToHome}, {"q", i18n.KeyQuit},
 	}}

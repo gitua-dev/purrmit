@@ -1,0 +1,9 @@
+{
+  "name": "azure-deploy",
+  "kind": "skill",
+  "source": "https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-deploy/references/pre-deploy-checklist.md",
+  "fetched": "2026-12-23",
+  "license": "MIT",
+  "note": "Excerpt: the header of SKILL.md and lines 188-231 of references/pre-deploy-checklist.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

@@ -201,7 +201,7 @@ func writeError(e *env.Env, err error, file string) *tui.WriteError {
 		// A refusal of the system a reader on the way did not name.
 		fail = tui.FailHeld
 	}
-	we := &tui.WriteError{Fail: fail, Err: err}
+	we := &tui.WriteError{Fail: fail, Err: err, Replaces: errors.Is(err, actions.ErrArgsChanged)}
 	if fail == tui.FailProtected || fail == tui.FailHeld || fail == tui.FailLink {
 		we.Path = e.TildePath(file)
 	}

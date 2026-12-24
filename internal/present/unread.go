@@ -1,6 +1,7 @@
 package present
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/gitua-dev/purrmit/internal/check"
@@ -23,7 +24,7 @@ const maxNotReadName = 60
 // inert entry (a picture, a font) is known and is not named. "" when nothing is left to say. A
 // hidden character of a name is spelled out, never printed.
 func NotRead(loc i18n.Loc, unread []model.UnreadEntry) string {
-	var part, searched, searchedCut, stopped, rest []model.UnreadEntry
+	var part, searched, searchedCut, noCode, stopped, rest []model.UnreadEntry
 	for _, u := range unread {
 		switch {
 		case !u.CouldChange():
@@ -33,6 +34,8 @@ func NotRead(loc i18n.Loc, unread []model.UnreadEntry) string {
 			searched = append(searched, u)
 		case searchedFolder(u):
 			searchedCut = append(searchedCut, u)
+		case textfile.NoCodeSeen(u):
+			noCode = append(noCode, u)
 		case u.Stop():
 			stopped = append(stopped, u)
 		default:
@@ -48,6 +51,9 @@ func NotRead(loc i18n.Loc, unread []model.UnreadEntry) string {
 	add(i18n.NotReadPart, part)
 	add(i18n.NotReadSearched, searched)
 	add(i18n.NotReadSearchedCut, searchedCut)
+	if len(noCode) > 0 {
+		out = append(out, loc.T(i18n.FindNoCode, i18n.Args{"dir": unreadNames(loc, noCode)}))
+	}
 	if len(rest) > 0 {
 		n, more := (&model.Bundle{Unread: rest}).UnreadFiles()
 		args := i18n.Args{"names": unreadNames(loc, rest)}
@@ -109,7 +115,7 @@ func unreadNames(loc i18n.Loc, unread []model.UnreadEntry) string {
 	var names []string
 	for _, u := range ordered[:min(len(ordered), notReadNames)] {
 		p := u.Path
-		if searchedFolder(u) {
+		if searchedFolder(u) || textfile.NoCodeSeen(u) {
 			p = strings.TrimSuffix(p, "/")
 		}
 		names = append(names, Truncate(checks.SpelledName(p), maxNotReadName))
@@ -186,6 +192,9 @@ func unreadFinding(loc i18n.Loc, f model.Finding, args i18n.Args) (t FindingText
 	args["dir"] = strings.ReplaceAll(strings.TrimSuffix(file, "/"), "/, ", ", ")
 	var text, short *i18n.Msg
 	switch f.Params[checks.ParamHow] {
+	case checks.HowNoCode:
+		// The files of such a folder were not read, and nothing in them was searched.
+		text, short = i18n.FindNoCode, i18n.ShortFileNotRead
 	case checks.HowSearched:
 		text, short = i18n.FindSearched, i18n.ShortSearched
 		if compiled {
@@ -229,7 +238,7 @@ func CheckLabel(f model.Finding) *i18n.Msg {
 	switch {
 	case checks.Unchecked(f.ID):
 		return i18n.CheckLabelUnchecked
-	case f.ID == checks.EncodedCommand && f.Params[checks.ParamFile] != "":
+	case f.ID == checks.EncodedCommand && f.Params[checks.ParamFile] != "" && f.Params[checks.ParamSelf] == "":
 		return i18n.CheckLabelHiddenCode
 	}
 	return i18n.CheckLabelInside
@@ -252,4 +261,24 @@ func Unopened(loc i18n.Loc, f *check.Failure) string {
 		return ""
 	}
 	return loc.T(i18n.FindFailed, i18n.Args{"file": f.Unopened})
+}
+
+// Unnamed are the entries that none of the findings names: what was not read is said once. A nil
+// finding names nothing.
+func Unnamed(unread []model.UnreadEntry, findings []*model.Finding) []model.UnreadEntry {
+	named := map[string]bool{}
+	stopped := false
+	for _, f := range findings {
+		if f == nil || !checks.Unchecked(f.ID) && f.ID != checks.HiddenName {
+			continue
+		}
+		for _, name := range append(strings.Split(f.Params[checks.ParamFile], ", "), f.Params[checks.ParamName]) {
+			named[strings.TrimSuffix(name, "/")] = true
+		}
+		// A listing stops once in each folder on the way up; the finding names the first.
+		stopped = stopped || f.Params[checks.ParamHow] == checks.HowStopped
+	}
+	return slices.DeleteFunc(slices.Clone(unread), func(u model.UnreadEntry) bool {
+		return stopped && u.Stop() || named[strings.TrimSuffix(checks.SpelledName(u.Path), "/")]
+	})
 }

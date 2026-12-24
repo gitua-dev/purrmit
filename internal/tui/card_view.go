@@ -323,7 +323,7 @@ func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []st
 	}
 	if ext.Bundle != nil {
 		// What was not read stands with what it can: it is why a line is not known.
-		if line := present.NotRead(loc, ext.Bundle.Unread); line != "" {
+		if line := present.NotRead(loc, c.unnamed(m, ext)); line != "" {
 			sentences = append(sentences, wrap(line, w)...)
 		}
 	}
@@ -358,6 +358,25 @@ func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []st
 		table = append(table, strings.TrimRight(line, " "))
 	}
 	return sentences, table
+}
+
+// unnamed are the entries of what was not read that no reason on the card names: a folder or a
+// file is said once. A reason about a part of a plugin names paths of the part, not of the
+// plugin, and hides nothing here.
+func (c *card) unnamed(m *Model, ext *model.Extension) []model.UnreadEntry {
+	app, judged := c.judged(m)
+	// The reasons the callout words: the open ones, and the settled ones where nothing is open.
+	reasons, settled := verdict.Behind(app, judged)
+	if judged.Judgement.Verdict <= model.VerdictOK {
+		reasons = append(reasons, settled...)
+	}
+	var findings []*model.Finding
+	for _, r := range reasons {
+		if r.ExtID == "" || r.ExtID == judged.ID {
+			findings = append(findings, r.Finding)
+		}
+	}
+	return present.Unnamed(ext.Bundle.Unread, findings)
 }
 
 // purrprint is the section "✦ PURRPRINT": the sentences, then the table; nothing when neither.

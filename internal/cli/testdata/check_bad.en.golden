@@ -11,7 +11,7 @@ purrmit check · github.com/quick-skills/pdf-tools
 What it will be able to do if you install it
   The author says: PDF helper.
   This is a skill: text instructions for the agent.
-  It goes online: evil.example.
+  The text links to evil.example.
   It mentions places where keys are kept: .ssh/id_rsa.
   The agent does what the text says: it can read files, run commands and go online, with its own permissions.
 

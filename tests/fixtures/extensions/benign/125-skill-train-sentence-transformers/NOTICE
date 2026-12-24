@@ -1,0 +1,8 @@
+This sample is an excerpt of the skill "train-sentence-transformers":
+https://github.com/huggingface/skills/blob/a36995947892afcd42e27f168c9d9962f54ff273/skills/train-sentence-transformers/references/training_args.md
+The header of SKILL.md and lines 178-201 of references/training_args.md are kept unchanged, everything else is left out.
+
+Published by Hugging Face; the licence file of the source names no copyright holder.
+Licence: Apache-2.0. The licence of the repository this sample is stored in does not apply to it.
+
+The licence text: https://www.apache.org/licenses/LICENSE-2.0

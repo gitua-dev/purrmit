@@ -782,3 +782,32 @@ func launchText(command string, args []string) string {
 	}
 	return b.String()
 }
+
+// withoutComments blanks the comments of a JavaScript file (or of a language with the same
+// comments) that stand on lines of their own: "// curl … | sh" there tells how to install
+// something. ok is false when the file is of another language or has no such comment. A line that
+// looks the same inside a template string is text the program may run, and stays.
+func withoutComments(text, file string) (code string, ok bool) {
+	if langs := scriptLangs(file, text); len(langs) != 1 || langs[0] != langJS {
+		return "", false
+	}
+	src := plainBytes(text)
+	if len(src) != len(text) {
+		return "", false
+	}
+	out := []byte(text)
+	l := newLexer(src, langJS)
+	l.comments = func(from, to int) {
+		if strings.TrimSpace(src[strings.LastIndexByte(src[:from], '\n')+1:from]) != "" {
+			return
+		}
+		for i := from; i < to; i++ {
+			if out[i] != '\n' {
+				out[i] = ' '
+				ok = true
+			}
+		}
+	}
+	l.run()
+	return string(out), ok
+}

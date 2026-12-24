@@ -48,12 +48,15 @@ import (
 //     fingerprints stay the same.
 //  21. An unread entry says how far it was searched, and no permission is not a limit.
 //     Identities and fingerprints stay the same.
+//  22. Scripts are read for what they send and run. The empty file macOS keeps a folder's icon in
+//     is no file of a skill: one that had it shows as changed once, which is better than taking all
+//     files anew and missing a real change. Identities stay the same.
 //
 // Raise it when discovery identities or fingerprint fields change. TestEpochSignature
 // tracks both. Field format changes need a baseline migration, and identity changes need
 // a key migration (see legacyHookKey). A key first found on upgrade is accepted as known,
 // so without migration what was seen and answered about it is lost.
-const Epoch = 21
+const Epoch = 22
 
 // A fingerprint covers the meaningful parts of an extension. A change of one of
 // them is a reason to look; a rewrite of a settings file that changes none is not.

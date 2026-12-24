@@ -1,10 +1,10 @@
 purrmit check · github.com/acme/pdf-skill
 
-✓ I found nothing bad. Read 2 files.
+✓ I found no dangerous commands and no hidden text. Read 2 files.
 
   ✓ Published by   acme · repository 2 years old
   ✓ Version        commit 4f2a91c
-  ✓ Inside         no hidden text, no strange commands
+  · Instructions   I cannot judge whether they are honest. Read SKILL.md before you install.
   · Lists          there are no public lists for skills
 
 What it will be able to do if you install it
@@ -13,6 +13,6 @@ What it will be able to do if you install it
   I found no internet links, but a script can go online without them.
   The agent does what the text says: it can read files, run commands and go online, with its own permissions.
 
-I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+I ran nothing, I only read.
 
 purrmit: outcome=nothing-bad exit=0

@@ -263,10 +263,68 @@ func encodedPayloads(text string, yield func(string) bool) {
 		if budget < 0 {
 			return
 		}
+		if len(line) > maxWrittenLine {
+			for _, piece := range escapeGroups(line) {
+				// A command that can be read as it is written is not hidden by the escapes
+				// around it.
+				if s := decodeEscapes(piece); s != "" && !commandInPlain(piece) && !yield(s) {
+					return
+				}
+			}
+			continue
+		}
 		if s := decodeEscapes(line); s != "" && !yield(s) {
 			return
 		}
 	}
+}
+
+const (
+	// escapeGap is how far apart two escapes of one hidden text can be, escapeMargin how much
+	// of the line around them belongs to it.
+	escapeGap    = 200
+	escapeMargin = 256
+)
+
+// escapeGroups returns the parts of a very long line with enough byte escapes close to each
+// other. Such a line is a whole program packed by a tool: escapes in its texts (a dash, a
+// colour) say nothing about a command that stands somewhere else in it.
+func escapeGroups(line string) []string {
+	var out []string
+	first, last, n := -1, 0, 0
+	flush := func() {
+		if n >= minEscapes {
+			out = append(out, strings.ToValidUTF8(line[max(0, first-escapeMargin):min(len(line), last+escapeMargin)], " "))
+		}
+		first, n = -1, 0
+	}
+	for i := strings.IndexByte(line, '\\'); i >= 0 && i < len(line); {
+		l := escapeLen(line, i)
+		if l > 0 {
+			if first >= 0 && i-last > escapeGap {
+				flush()
+			}
+			if first < 0 {
+				first = i
+			}
+			n++
+			last = i + l
+		}
+		i += max(l, 1)
+		next := strings.IndexByte(line[i:], '\\')
+		if next < 0 {
+			break
+		}
+		i += next
+	}
+	flush()
+	return out
+}
+
+// commandInPlain reports a command the rules match in the text as it is written.
+func commandInPlain(text string) bool {
+	_, hit := DownloadAndRun(text)
+	return hit || encodedForm(text)
 }
 
 // encodedOptionValues calls yield with the decoded bytes of each value of PowerShell's

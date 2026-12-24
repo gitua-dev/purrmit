@@ -16,6 +16,10 @@ var (
 	FindSearched = M(
 		"У {dir} (сторонні бібліотеки) шукав лише схований код і не знайшов. Іншого не перевіряв.",
 		"In {dir} (third-party libraries) I looked only for hidden code and found none. I checked nothing else.")
+	// FindNoCode: nothing in the folder is code, so nothing in it was searched.
+	FindNoCode = M(
+		"{dir} (сторонні бібліотеки) пропустив: коду там не побачив.",
+		"I skipped {dir} (third-party libraries): I saw no code in it.")
 	// FindSearchedRest: hidden code was found in the folder and is a finding of its own.
 	FindSearchedRest = M(
 		"У решті {dir} (сторонні бібліотеки) шукав лише схований код, іншого не перевіряв.",

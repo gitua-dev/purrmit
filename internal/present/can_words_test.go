@@ -107,9 +107,9 @@ func TestCanWords(t *testing.T) {
 		{
 			name: "three scripts and a link", ext: skillOf("SKILL.md", "See https://docs.example.com/x.\n", "a.py", script, "b.py", script, "c.py", script),
 			uk: []string{"Це скіл: текстова інструкція для агента і 3 скрипти (a.py, b.py, c.py), які агент може запустити.",
-				"Ходить в інтернет: docs.example.com.", ownUK},
+				"У тексті є посилання на docs.example.com.", ownUK},
 			en: []string{"This is a skill: text instructions for the agent and 3 scripts (a.py, b.py, c.py) the agent can run.",
-				"It goes online: docs.example.com.", ownEN},
+				"The text links to docs.example.com.", ownEN},
 		},
 		{
 			name: "five scripts",

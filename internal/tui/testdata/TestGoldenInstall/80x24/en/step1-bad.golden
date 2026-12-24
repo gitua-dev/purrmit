@@ -14,7 +14,7 @@
    The author says: Convert and upload PDF files.
    This is a skill: text instructions for the agent and 2 scripts
    (scripts/convert.py, scripts/upload.py) the agent can run.
-   It goes online: evil.example.
+   The text links to evil.example.
    It mentions places where keys are kept: .ssh/id_rsa.
                                                                               ↓
  › Do not install

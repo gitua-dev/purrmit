@@ -38,20 +38,46 @@ func DependencyCode(name string, size int64) bool {
 }
 
 // DependencySearched is how far a file in a folder of dependencies is searched when the bounds of
-// the bundle allow it: whole for code that is read and for a file that is no code, cut for code
-// over the size limit of one script, in part for a package that is not opened.
+// the bundle allow it: whole for code that is read, cut for code over the size limit of one
+// script, in part for a package that is not opened, and not at all for a file that is no code.
+// A folder in which every file is no code is so told apart from one that was searched
+// (NoCodeSeen).
 func DependencySearched(name string, size int64) model.Searched {
 	base := strings.ToLower(path.Base(name))
 	switch {
-	case size <= 0 || DependencyCode(name, size):
+	case size <= 0 && FinderIcon(path.Base(name)):
+		return model.SearchedNone
+	case size <= 0 && DependencyCode(name, 1), DependencyCode(name, size):
 		return model.SearchedWhole
 	case Package(base):
 		return model.SearchedPart
 	case DependencyCode(name, 1):
 		return model.SearchedCut
 	}
-	return model.SearchedWhole
+	return model.SearchedNone
 }
+
+// FolderSearched is how far a folder of dependencies was searched, searched being the highest
+// of its files (DependencySearched). A folder of compiled files, and one whose files were not all
+// listed (listed false), says nothing of having no code: it counts as searched.
+func FolderSearched(dir string, searched model.Searched, listed bool) model.Searched {
+	if !listed || CompiledDir(dir) {
+		return max(searched, model.SearchedWhole)
+	}
+	return searched
+}
+
+// NoCodeSeen reports a folder of libraries whose files were listed to the end with no code among
+// them: nothing of it was searched because there was nothing to search, and it holds no program.
+func NoCodeSeen(u model.UnreadEntry) bool {
+	// A part or a program a manifest names that was never reached carries no search either.
+	return u.Reason == model.UnreadSkippedFolder && u.Searched == model.SearchedNone && DependencyDir(u.Path) &&
+		!CompiledDir(u.Path) && !u.More && !u.Program && !u.Entry && !u.Part && !u.Parts
+}
+
+// FinderIcon reports the name of the file macOS keeps the icon of a folder in: "Icon" and a
+// carriage return, exactly. It is usually empty, and the control character in it hides nothing.
+func FinderIcon(name string) bool { return name == "Icon\r" }
 
 // DependencyDir reports the path of an unread entry (a folder ends in "/") that is a folder of
 // dependencies or compiled files, not version control.

@@ -3,8 +3,8 @@
   GitUA              │
                      │   ▲ I found nothing bad, but there is something worth a look. Read 4 files from the package.
                      │
-   1 Overview        │     ▲ Inside          It asks to download and run something from
-   2 Apps            │                       https://get.notes.example/install.sh.
+   1 Overview        │     ▲ Inside          The file scripts/postinstall.sh downloads something from
+   2 Apps            │                       https://get.notes.example/install.sh and runs it.
  · 3 Check           │                       This may be fine: ordinary programs are often installed this way.
    4 Settings        │     ▲ Version         1.5.0 from December 4
    5 Help            │                       This version is 5 hours old. Recent releases sometimes turn out to be

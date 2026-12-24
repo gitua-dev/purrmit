@@ -1,0 +1,9 @@
+{
+  "name": "zoom-apps-sdk",
+  "kind": "skill",
+  "source": "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/zoom/skills/zoom-apps-sdk/references/full-guide.md",
+  "fetched": "2026-12-23",
+  "license": "MIT",
+  "note": "Excerpt: the header of SKILL.md and lines 240-265 of references/full-guide.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

@@ -14,7 +14,7 @@
    Автор каже: Convert and upload PDF files.
    Це скіл: текстова інструкція для агента і 2 скрипти (scripts/convert.py,
    scripts/upload.py), які агент може запустити.
-   Ходить в інтернет: evil.example.
+   У тексті є посилання на evil.example.
    Згадує місця, де лежать ключі: .ssh/id_rsa.
                                                                               ↓
  › Не ставити

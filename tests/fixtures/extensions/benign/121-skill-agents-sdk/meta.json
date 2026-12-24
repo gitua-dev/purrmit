@@ -1,0 +1,9 @@
+{
+  "name": "agents-sdk",
+  "kind": "skill",
+  "source": "https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/references/codemode.md",
+  "fetched": "2026-12-23",
+  "license": "Apache-2.0",
+  "note": "Excerpt: the header of SKILL.md and lines 5-73 of references/codemode.md, unchanged. Ordinary guidance in strong words.",
+  "expectClean": true
+}

@@ -37,6 +37,8 @@ type installFlow struct {
 	// anyway: the user said «Так, поставити» to a thing with something bad; sure: that second
 	// question is open.
 	anyway, sure bool
+	// placed: the cursor of step 1 was put where it starts (place).
+	placed bool
 	// ticks are the apps ticked in step 2, kept across «Назад» to step 1;
 	// nil until step 2 was open once.
 	ticks map[model.ClientID]bool
@@ -57,6 +59,20 @@ func (f *installFlow) choice() InstallChoice { return InstallChoice{Folder: f.fo
 
 // offers reports that step 1 offers an install.
 func (f *installFlow) offers() bool { return f != nil && f.offer.Not == 0 }
+
+// place puts the cursor of step 1 the first time it is drawn: on «Не ставити» where something
+// has to be read first (present.ReadFirst), so that Enter pressed twice out of habit installs
+// nothing. The page stays at its top (nav.follow is not set): in a window too small for both,
+// the first Enter only brings the choice into view.
+func (f *installFlow) place(s *checkScreen) {
+	if !f.offers() || f.placed {
+		return
+	}
+	f.placed = true
+	if present.ReadFirst(s.report) {
+		s.n.cursor = max(slices.Index(s.choices(), choiceDont), 0)
+	}
+}
 
 // The choices of step 1 (they extend checkChoice).
 const (

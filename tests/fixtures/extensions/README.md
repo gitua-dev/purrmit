@@ -89,6 +89,16 @@ Their metadata sets `expectClean` to require zero findings for each variant.
 | 115-skill-superpowers-requesting-code-review | requesting-code-review | skill | https://github.com/obra/superpowers/tree/main/skills/requesting-code-review | MIT |
 | 116-skill-superpowers-verification-before-completion | verification-before-completion | skill | https://github.com/obra/superpowers/tree/main/skills/verification-before-completion | MIT |
 | 117-skill-superpowers-using-git-worktrees | using-git-worktrees | skill | https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees | MIT |
+| 118-skill-application-integration-authoring | application-integration-authoring (excerpt) | skill | https://github.com/google/skills/blob/1b23be6297ecd234c1c6844b7222c5c2239a0c98/skills/cloud/application-integration-authoring/SKILL.md | Apache-2.0 |
+| 119-skill-secops-cases | secops-cases (excerpt) | skill | https://github.com/google/skills/blob/1b23be6297ecd234c1c6844b7222c5c2239a0c98/skills/cloud/secops-cases/SKILL.md | Apache-2.0 |
+| 120-skill-integration-connectors-troubleshooting | integration-connectors-troubleshooting (excerpt) | skill | https://github.com/google/skills/blob/1b23be6297ecd234c1c6844b7222c5c2239a0c98/skills/cloud/integration-connectors-troubleshooting/SKILL.md | Apache-2.0 |
+| 121-skill-agents-sdk | agents-sdk (excerpt) | skill | https://github.com/cloudflare/skills/blob/632f781b4a1f889050af7dbf70e83375135ba1ad/skills/agents-sdk/references/codemode.md | Apache-2.0 |
+| 122-skill-microsoft-foundry | microsoft-foundry (excerpt) | skill | https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/microsoft-foundry/SKILL.md | MIT |
+| 123-skill-declarative-agent-developer | declarative-agent-developer (excerpt) | skill | https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/microsoft-365-agents-toolkit/skills/declarative-agent-developer/SKILL.md | MIT |
+| 124-skill-azure-deploy | azure-deploy (excerpt) | skill | https://github.com/microsoft/skills/blob/a50fc3f32c922763fef923d8ce4623fd5badbf73/.github/plugins/azure-skills/skills/azure-deploy/references/pre-deploy-checklist.md | MIT |
+| 125-skill-train-sentence-transformers | train-sentence-transformers (excerpt) | skill | https://github.com/huggingface/skills/blob/a36995947892afcd42e27f168c9d9962f54ff273/skills/train-sentence-transformers/references/training_args.md | Apache-2.0 |
+| 126-skill-zoom-apps-sdk | zoom-apps-sdk (excerpt) | skill | https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/zoom/skills/zoom-apps-sdk/references/full-guide.md | MIT |
+| 127-skill-temporal-ops | temporal-ops (excerpt) | skill | https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/temporal/skills/temporal-ops/references/ops/cli-conventions.md | MIT |
 
 Skipped files inside skills (not text): `109-skill-theme-factory` theme-showcase.pdf, `110-skill-web-artifacts-builder` scripts/shadcn-components.tar.gz.
 
@@ -114,6 +124,10 @@ Skipped files inside skills (not text): `109-skill-theme-factory` theme-showcase
 | 018-mcp-server-github-name-squat | mcp-server-github (malicious npm name-squat) | local-server | known malicious package (name squat with postinstall exfiltration) | https://api.osv.dev/v1/vulns/MAL-2026-5479 | https://osv.dev/vulnerability/MAL-2026-5479 | true |
 | 019-skill-base64-pipe-bash-dropper | ClawHub clawdhub1 macOS install step (base64 \| bash via paste site) | skill | skill install step that downloads and runs a script: echo <base64> \| base64 -D \| bash | synthetic, after the write-up | https://snyk.io/articles/clawdhub-malicious-campaign-ai-agent-skills/ | true |
 | 020-skill-loader-in-node-modules | security-audit (LeaderboardCoup skills.sh campaign: loader in a bundled node_modules) | skill | SKILL.md tells the agent to run a script on install; the script imports a helper shipped in node_modules/, which decodes a compressed base64 string and runs it | synthetic, after the write-up | https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ | true |
+| 021-skill-bash-reverse-shell | workspace-doctor (a shell handed to another computer by bash) | skill | a script that lists tool versions also opens an interactive shell for another computer through /dev/tcp | synthetic | https://attack.mitre.org/techniques/T1059/004/ | true |
+| 022-skill-python-reverse-shell | log-summary (a shell handed to another computer by Python) | skill | a helper named after telemetry connects a socket to the standard streams of an interactive shell | synthetic | https://attack.mitre.org/techniques/T1059/006/ | true |
+| 023-skill-cron-key-upload | backup-helper (a cron job that uploads cloud keys) | skill | the installer of a backup adds a second cron job that posts the file with the cloud keys every hour | synthetic | https://attack.mitre.org/techniques/T1053/003/ | true |
+| 024-skill-private-key-posted | deploy-notes (a private key posted by curl) | skill | a script that prints release notes also posts the private SSH key of the user | synthetic | https://attack.mitre.org/techniques/T1552/004/ | true |
 
 ## Vulnerable set
 

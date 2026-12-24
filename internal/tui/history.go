@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"errors"
 	"strings"
 	"time"
 
@@ -44,7 +45,8 @@ func (q undoQuestion) safe() int { return 1 - q.yes }
 
 // undoConflict is what an undo asks when its target changed since the change, by what the
 // recorded change was: the undo of an addition takes the thing away, that of an update puts the
-// previous release back, and any other puts the saved copy in place.
+// previous release back, that of a switch or of a narrowing puts back only the keys purrmit
+// wrote, and any other puts the saved copy in place.
 func undoConflict(row store.HistoryRow) undoQuestion {
 	switch {
 	case row.How == store.HowAdd:
@@ -55,8 +57,30 @@ func undoConflict(row store.HistoryRow) undoQuestion {
 		return undoQuestion{line: line, answers: [2]*i18n.Msg{i18n.GoRemove, i18n.GoCancel}, yes: 0}
 	case row.How == store.HowArgs && row.Action == store.ActionInstall:
 		return undoQuestion{line: i18n.UndoUpdated, answers: [2]*i18n.Msg{i18n.UndoLeaveAsIs, i18n.UndoPutBack}, yes: 1}
+	case undoesOwnKeys(row):
+		return undoQuestion{line: i18n.HistoryOwnChange, answers: [2]*i18n.Msg{i18n.HistoryPutBack, i18n.GoCancel}, yes: 0}
 	}
-	return undoQuestion{line: i18n.HistoryConflict, answers: [2]*i18n.Msg{i18n.HistoryReplace, i18n.GoCancel}, yes: 0}
+	return replaceQuestion
+}
+
+// replaces reports an undo that would also take away what the user changed since.
+func replaces(err error) bool {
+	var we *WriteError
+	return errors.As(err, &we) && we.Replaces
+}
+
+// replaceQuestion is asked when the undo puts the saved copy in place of what is there now.
+var replaceQuestion = undoQuestion{line: i18n.HistoryConflict, answers: [2]*i18n.Msg{i18n.HistoryReplace, i18n.GoCancel}, yes: 0}
+
+// undoesOwnKeys reports a change whose undo writes only what purrmit wrote and leaves the rest
+// of the entry as it is now: a switch, a rule of the app's own, the arguments of a narrowing. A
+// taken-out entry or a moved folder is put back whole, which would replace what took its place.
+func undoesOwnKeys(row store.HistoryRow) bool {
+	switch row.How {
+	case store.HowSwitch, store.HowRule, store.HowArgs:
+		return row.Action == store.ActionOff || row.Action == store.ActionOn || row.Action == store.ActionNarrow
+	}
+	return false
 }
 
 // undoStops reports an undo that turns something off or takes it away: an addition taken back,
@@ -128,6 +152,14 @@ func (s *history) activate(m *Model, i int) tea.Cmd {
 	if ask := s.ask; ask != nil {
 		s.ask = nil
 		if i == ask.yes {
+			if ask.line == i18n.HistoryOwnChange {
+				// «Лише те, що змінив purrmit» was said of the entry as it was when the question
+				// opened: what the user changed since may need the other question.
+				if _, err := m.in.Write.Undo(ask.row.ID, false); replaces(err) {
+					s.failed(m, ask.row, false, err)
+					return nil
+				}
+			}
 			return s.undo(m, ask.row, ask.replace)
 		}
 		return nil
@@ -198,6 +230,9 @@ func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error
 	switch fail {
 	case FailConflict:
 		s.ask = &historyAsk{row: row, replace: true, undoQuestion: undoConflict(row)}
+		if replaces(err) && undoesOwnKeys(row) {
+			s.ask.undoQuestion = replaceQuestion
+		}
 		s.ask.n.to(s.ask.safe())
 	case FailChanged, FailBusy, FailHeld:
 		// A retry reads the files again: an earlier «Замінити» was about what was there then, so

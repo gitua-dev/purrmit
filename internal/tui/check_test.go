@@ -197,6 +197,19 @@ var checkCases = []checkCase{
 		w.file("work/pdf/SKILL.md", "---\nname: pdf\ndescription: Fills PDF forms.\n---\nRun scripts/fill.py.\n")
 		w.file("work/pdf/scripts/fill.py", "print(1)\n")
 	}},
+	// A plugin with a skill and nothing found: its texts are not judged.
+	{name: "plugin-ok", link: "github.com/acme/notes", lookups: true, screen: "check:result", setup: func(w *world) {
+		w.skillRepo("acme", "notes", w.env.Now().AddDate(-2, 0, 0), map[string]string{
+			".claude-plugin/plugin.json": `{"name": "notes", "description": "Keeps notes of a session."}`,
+			"skills/summarize/SKILL.md":  "---\nname: summarize\n---\nSummarize the session.\n",
+		})
+	}},
+	// A server with a file nobody read: it has a row, not a place in the verdict line.
+	{name: "server-unread", link: "~/work/srv", lookups: true, screen: "check:result", setup: func(w *world) {
+		w.file("work/srv/package.json", srvManifest)
+		w.file("work/srv/index.ts", srvIndex)
+		w.file("work/srv/data/sample.json.gz", "\x1f\x8b\x08\x00\x00\x00")
+	}},
 	// A folder with nothing purrmit knows in it.
 	{name: "local-nothing", link: "~/work/empty", lookups: true, screen: "check:failed", setup: func(w *world) {
 		w.file("work/empty/readme.md", "x")

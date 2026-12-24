@@ -77,7 +77,7 @@ func TestCheckANulByteIsNotInert(t *testing.T) {
 		}
 	}
 	code, out, _ = checkFolder(t, "media", map[string]string{"SKILL.md": unreadSkillText, "assets/logo.png": tinyPNG})
-	if code != ExitOK || !strings.Contains(out, "I found no scripts, commands or links in it.") || !strings.Contains(out, "no hidden text, no strange commands\n") {
+	if code != ExitOK || !strings.Contains(out, "I found no scripts, commands or links in it.") || !strings.Contains(out, "I found no dangerous commands and no hidden text. Read 1 file.\n") {
 		t.Errorf("an image: exit %d\n%s", code, out)
 	}
 	// A font is data by its signature: nothing a skill runs.
@@ -109,7 +109,7 @@ func TestCheckCompressedDataIsNoProgram(t *testing.T) {
 	e, _ := pkgWorld(t, kyiv("2026-12-06T10:00:00Z"), false)
 	writeHome(t, e, map[string]string{"work/srv/package.json": srvManifest, "work/srv/index.js": srvIndex, "work/srv/data/sample.json.gz": "\x1f\x8b\x08\x00\x00\x00"})
 	_, out, _ := run(t, e, "check", "~/work/srv", "--lang", "en")
-	if strings.Contains(out, "Scripts or programs") || !strings.Contains(out, "Not read: 1 file (data/sample.json.gz).") {
+	if strings.Contains(out, "Scripts or programs") || !strings.Contains(out, "· Not read   data/sample.json.gz\n") {
 		t.Errorf("%s", out)
 	}
 	if strings.Contains(out, "no hidden text, no strange commands\n") || !strings.Contains(out, "no hidden text, no strange commands in what I read") {
@@ -152,7 +152,7 @@ func TestCheckVersionControlIsNotSilent(t *testing.T) {
 	}
 	code, out, _ = checkFolder(t, "clone", clone)
 	if code != ExitOK || strings.Contains(out, "Not read") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
-		!strings.Contains(out, "no hidden text, no strange commands\n") {
+		!strings.Contains(out, "I found no dangerous commands and no hidden text. Read 1 file.\n") {
 		t.Errorf("a clone: exit %d\n%s", code, out)
 	}
 }

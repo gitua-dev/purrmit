@@ -14,6 +14,7 @@ package actions
 import (
 	"bytes"
 	"errors"
+	"fmt"
 	"slices"
 
 	"github.com/gitua-dev/purrmit/internal/env"
@@ -48,6 +49,9 @@ var (
 	// where the entry changed since purrmit left it. The interface asks «Замінити його
 	// збереженою копією?» and prepares again with replace.
 	ErrConflict = errors.New("actions: the entry changed since purrmit left it")
+	// ErrArgsChanged is the ErrConflict of narrowed arguments changed since: they go back as one
+	// array, so the undo would also take away what the user changed in them.
+	ErrArgsChanged = fmt.Errorf("%w: its arguments", ErrConflict)
 	// ErrNoFile: the settings file a copy goes back into is gone. purrmit does not create an
 	// app's main settings file from one entry.
 	ErrNoFile = errors.New("actions: the settings file is gone")

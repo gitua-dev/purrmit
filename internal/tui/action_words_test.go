@@ -75,6 +75,12 @@ var (
 		"{name} has changed since then. Replace it with the saved copy?",
 	}
 
+	askOwn = byLang{
+		"{name} з того часу змінився. Повернути лише те, що змінив purrmit?",
+		"{name} has changed since then. Put back only what purrmit changed?",
+	}
+	putBackWord = byLang{"Повернути", "Put back"}
+
 	resultRemoved  = byLang{"Прибрано.", "Removed."}
 	resultRestored = byLang{"Повернуто.", "Restored."}
 
@@ -100,10 +106,10 @@ var undoKinds = []struct {
 	{"added remote server", store.ActionInstall, store.HowAdd, "remote-server", askAddedServer, removeWord, cancelWord, false, resultRemoved, true},
 	{"added skill", store.ActionInstall, store.HowAdd, "skill", askAddedSkill, removeWord, cancelWord, false, resultRemoved, true},
 	{"updated", store.ActionInstall, store.HowArgs, "local-server", askUpdated, yesPutBack, noLeave, true, resultRestored, false},
-	{"narrowed", store.ActionNarrow, store.HowArgs, "local-server", askOther, replaceWord, cancelWord, false, resultRestored, false},
-	{"switched off", store.ActionOff, store.HowSwitch, "local-server", askOther, replaceWord, cancelWord, false, resultRestored, false},
-	{"switched on", store.ActionOn, store.HowSwitch, "local-server", askOther, replaceWord, cancelWord, false, resultRestored, true},
-	{"ruled off", store.ActionOff, store.HowRule, "skill", askOther, replaceWord, cancelWord, false, resultRestored, false},
+	{"narrowed", store.ActionNarrow, store.HowArgs, "local-server", askOwn, putBackWord, cancelWord, false, resultRestored, false},
+	{"switched off", store.ActionOff, store.HowSwitch, "local-server", askOwn, putBackWord, cancelWord, false, resultRestored, false},
+	{"switched on", store.ActionOn, store.HowSwitch, "local-server", askOwn, putBackWord, cancelWord, false, resultRestored, true},
+	{"ruled off", store.ActionOff, store.HowRule, "skill", askOwn, putBackWord, cancelWord, false, resultRestored, false},
 	{"taken out", store.ActionOff, store.HowTakeOut, "local-server", askOther, replaceWord, cancelWord, false, resultRestored, false},
 	{"removed", store.ActionRemove, store.HowTakeOut, "local-server", askOther, replaceWord, cancelWord, false, resultRestored, false},
 	{"moved", store.ActionRemove, store.HowMove, "skill", askOther, replaceWord, cancelWord, false, resultRestored, false},
@@ -137,14 +143,18 @@ func TestUndoWordsByChange(t *testing.T) {
 						if k.noFirst {
 							first, second = second, first
 						}
-						if f := plain(m); strings.LastIndex(f, first) >= strings.LastIndex(f, second) {
+						// The rows below carry an answer word of their own: look above them only.
+						if f, _, _ := strings.Cut(plain(m), "14:05"); strings.LastIndex(f, first) >= strings.LastIndex(f, second) {
 							t.Fatalf("order, want %q before %q:\n%s", first, second, f)
 						}
 						// The question opens on the answer that changes nothing.
 						lineOf(t, m, "› "+k.no.in(lang))
 						other(t, m, k.noFirst, k.yes.in(lang))
 						drive(m, m.Send(key("enter")), 3)
-						if len(w.calls) != 2 || !w.calls[1].replace || w.applies != 1 {
+						// Where the question promises to touch only purrmit's own change, the answer looks at
+						// the entry once more before it writes.
+						last := len(w.calls) - 1
+						if last < 1 || last > 2 || !w.calls[last].replace || last == 2 && w.calls[1].replace || w.applies != 1 {
 							t.Fatalf("yes: calls %v, applies %d\n%s", w.calls, w.applies, plain(m))
 						}
 					}

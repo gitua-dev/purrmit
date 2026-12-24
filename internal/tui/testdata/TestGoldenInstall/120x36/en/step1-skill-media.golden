@@ -1,11 +1,11 @@
                      │
   ◢●●◣ PURRMIT       │   CHECK  github.com/kvitka-labs/skills/tree/4…f9a0b1c2d3e4f5a6/skills/notes-export  step 1 of 2
   GitUA              │
-                     │   ✓ I found nothing bad. Read 1 file.
+                     │   ✓ I found no dangerous commands and no hidden text. Read 1 file.
                      │
    1 Overview        │     ✓ Published by    kvitka-labs · repository 2 years old
    2 Apps            │     ✓ Version         commit 4f2a91c
- · 3 Check           │     ✓ Inside          no hidden text, no strange commands
+ · 3 Check           │     · Instructions    I cannot judge whether they are honest. Read SKILL.md before you install.
    4 Settings        │     · Lists           there are no public lists for skills
    5 Help            │
                      │   What it will be able to do if you install it
@@ -15,7 +15,7 @@
                      │     But the agent does what the text says: it can read files, run commands and go online, with
                      │     its own permissions.
                      │
-                     │   I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+                     │   I ran nothing, I only read.
                      │
                      │   › Install
                      │     Do not install
