@@ -2,8 +2,10 @@
   <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/banner-en.png" alt="purrmit: checks and permissions for AI agent extensions. A GitUA project." width="100%">
 </p>
 
+<h1 align="center">purrmit: see and check what your AI agents have installed</h1>
+
 <p align="center">
-  <a href="https://github.com/gitua-dev/purrmit/releases"><img alt="Release" src="https://img.shields.io/badge/release-v0.1.0-3FB4F5?style=flat-square"></a>
+  <a href="https://github.com/gitua-dev/purrmit/releases"><img alt="Release" src="https://img.shields.io/github/v/release/gitua-dev/purrmit?style=flat-square&label=release&color=3FB4F5"></a>
   <a href="https://github.com/gitua-dev/purrmit/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gitua-dev/purrmit/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/runs%20on-Windows%20·%20macOS%20·%20Linux-4A5266?style=flat-square">
   <a href="https://github.com/gitua-dev/purrmit/blob/main/LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/licence-Apache--2.0-FFD045?style=flat-square"></a>
