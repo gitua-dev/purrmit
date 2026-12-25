@@ -12,16 +12,16 @@ var (
 		"Claude Code's switch of a server acts in one project only.")
 	// AskNoSwitchHook: Claude Code turns all hooks off or none.
 	AskNoSwitchHook = M(
-		"У Claude Code немає вимикача для одного хука.",
-		"Claude Code has no switch for a single hook.")
+		"Claude Code не вміє вимикати один хук, тому я приберу {name} з його налаштувань і збережу копію. Якщо передумаєш, повернеш його в «Історії змін».",
+		"Claude Code cannot turn off a single hook, so I will take {name} out of its settings and keep a copy. If you change your mind, put it back from \"History of changes\".")
+	// AskTakeOut follows AskNoSwitch or AskNoSwitchServer.
 	AskTakeOut = M(
-		"{name} буде прибрано з налаштувань {app}. Копія лишиться, повернути можна одним натиском.",
-		"{name} will be removed from {app} settings. A copy stays available for one-key restore.")
-	// AskNoSwitchSkill and AskMove: a skill is moved into purrmit's store.
-	AskNoSwitchSkill = M("У {app} немає вимикача для скіла.", "{app} has no switch for a skill.")
-	AskMove          = M(
-		"Папка {name} перейде до сховища purrmit. Її можна повернути одним натиском.",
-		"The folder {name} will move to purrmit storage. Restore it with one key.")
+		"Я приберу {name} з налаштувань {app} і збережу копію. Якщо передумаєш, повернеш його в «Історії змін».",
+		"I will take {name} out of the settings of {app} and keep a copy. If you change your mind, put it back from \"History of changes\".")
+	// AskMove: a skill is moved into purrmit's store.
+	AskMove = M(
+		"{app} не вміє вимикати скіли, тому я заберу папку {name} до себе. Якщо передумаєш, повернеш її в «Історії змін».",
+		"{app} cannot turn skills off, so I will take the folder {name} into my own storage. If you change your mind, put it back from \"History of changes\".")
 	AskRemove     = M("Прибрати {name} з {app}?", "Remove {name} from {app}?")
 	AskRemoveKeep = M("Копія зберігатиметься 30 днів.", "A copy will be kept for 30 days.")
 	// AskTeam: a file in a project's folder.
@@ -41,7 +41,7 @@ var (
 		"Щоб змінити його там, запусти purrmit у папці проєкту.",
 		"To change it there, start purrmit in that project's folder.")
 
-	GoTurnOff = M("Вимкнути так", "Turn it off")
+	GoTurnOff = M("Так, вимкнути", "Yes, turn it off")
 	GoRemove  = M("Прибрати", "Remove")
 	GoRetry   = M("Спробувати ще", "Try again")
 	GoCancel  = M("Скасувати", "Cancel")

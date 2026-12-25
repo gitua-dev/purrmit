@@ -150,10 +150,15 @@ func (c *card) question(m *Model, app *clients.AppResult, ext *model.Extension, 
 		lines = append(lines, Text(i18n.AskRemove, i18n.Args{"name": name, "app": appName}), Text(keep))
 		return lines, i18n.GoRemove
 	case a == ActionTurnOff && plan.How == store.HowTakeOut:
-		lines = append(lines, noSwitch(app, ext), Text(i18n.AskTakeOut, i18n.Args{"name": name, "app": appName}))
+		args := i18n.Args{"name": name, "app": appName}
+		if app.Spec.ID == "claude-code" && ext.Kind == model.KindHook {
+			lines = append(lines, Text(i18n.AskNoSwitchHook, args))
+		} else {
+			lines = append(lines, noSwitch(app, ext), Text(i18n.AskTakeOut, args))
+		}
 		return lines, i18n.GoTurnOff
 	case a == ActionTurnOff && plan.How == store.HowMove:
-		lines = append(lines, Text(i18n.AskNoSwitchSkill, i18n.Args{"app": appName}), Text(i18n.AskMove, i18n.Args{"name": name}))
+		lines = append(lines, Text(i18n.AskMove, i18n.Args{"name": name, "app": appName}))
 		return lines, i18n.GoTurnOff
 	}
 	if there := stayThere(m, ext, a); there != nil {
@@ -182,8 +187,6 @@ func holdsKeys(ext *model.Extension) bool {
 func noSwitch(app *clients.AppResult, ext *model.Extension) Words {
 	if app.Spec.ID == "claude-code" {
 		switch ext.Kind {
-		case model.KindHook:
-			return Text(i18n.AskNoSwitchHook)
 		case model.KindLocalServer, model.KindRemoteServer:
 			return Text(i18n.AskNoSwitchServer)
 		}

@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.3-snapshot+{{ .ShortCommit }}"
+  version_template: "0.1.4-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,26 +87,27 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    purrmit now reads what the scripts of a skill do, and no longer promises more than it checked.
+    Every screen now says what happened, how bad it is and what to press. An ordinary update is no longer a warning.
 
-    **Scripts**
+    **Updates**
 
-    - A script in a skill, a plugin or a package is bad when it sends a file with keys or all environment variables to the network, hands a shell to the network, or runs code it keeps hidden. Before, a skill with such a script could read "nothing bad found".
-    - Where the code does not show who gets the data, it is worth a look, not bad.
+    - An extension whose files or version changed, with the same launch command, address and keys and nothing suspicious in the new files, is now `↑ updated`: a quiet group in the Overview and one "All good" for all of them. Before, each one was "worth a look".
+    - A new launch command is still a question. The card shows it right above the buttons, also when it belongs to a part of a plugin.
+    - The notes Claude Code leaves in plugin folders while it runs are no longer taken for a change.
 
     **Texts**
 
-    - New things worth a look: a request to send a file with keys somewhere, an order to the agent hidden in a comment, text pushed out of sight by blank space.
-    - Far fewer false alarms: ordinary strong words in a long manual are no longer called covert instructions. On 1390 public skills: 0 bad, 11 worth a look.
-    - A clean skill now says "I found no dangerous commands and no hidden text" and advises you to read its `SKILL.md`: whether instructions are honest, purrmit cannot judge.
+    - The reason comes with advice: what to do if you know the extension and what to do if you do not. The answer is now simply "Confirm".
+    - Long names and titles go on to a second line instead of being cut.
+    - The card of a skill or server that sends something out now has a line about the internet.
 
     **Smaller things**
 
-    - After a finding that needs reading, the cursor starts on "Do not install".
-    - Undoing a change of an entry that has changed since then puts back only what purrmit changed.
-    - Files that were not read have a row of their own.
+    - "Restore" in the history asks first if something bad was found in what you put back.
+    - Texts up to 4 MB are read whole, so fewer extensions are marked only because a file was too long.
+    - The demo (`purrmit --demo`) shows updated extensions too.
 
-    After the update, an extension you already have can get a new mark. Harmful requests in ordinary words still go unnoticed more often than not: the [README](https://github.com/gitua-dev/purrmit#measured) has the numbers.
+    Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first. On macOS the notes of Claude Code were not tested, so a plugin there may still show as updated after a session.
 
     **Update**
 

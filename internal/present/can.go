@@ -7,6 +7,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/access"
 	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/i18n"
+	"github.com/gitua-dev/purrmit/internal/launch"
 	"github.com/gitua-dev/purrmit/internal/model"
 )
 
@@ -175,7 +176,7 @@ func Can(loc i18n.Loc, ext *model.Extension) []CanLine {
 
 // skillLines words a skill: what it is, with the scripts it brings; that nothing runs or links
 // out in it only when both were looked for in every file (what was not read is said by the row or
-// the line on unread files); and what the agent can do anyway.
+// the line on unread files); and, dim, that the text itself is not judged.
 func skillLines(loc i18n.Loc, ext *model.Extension, known []string) []CanLine {
 	commands, internet := ext.Access[model.LineCommands], ext.Access[model.LineInternet]
 	var scripts []string
@@ -187,8 +188,7 @@ func skillLines(loc i18n.Loc, ext *model.Extension, known []string) []CanLine {
 		head = loc.N(i18n.CanSkillScripts, len(scripts), i18n.Args{"names": list(loc, masked(scripts))})
 	}
 	out := []CanLine{{Text: head}}
-	nothing := commands.Level == model.LevelNone && internet.Level == model.LevelNone
-	if nothing {
+	if commands.Level == model.LevelNone && internet.Level == model.LevelNone {
 		out = append(out, CanLine{Text: loc.T(i18n.CanSkillNothing)})
 	}
 	if len(scripts) > 0 && internet.Level == model.LevelNone {
@@ -197,11 +197,7 @@ func skillLines(loc i18n.Loc, ext *model.Extension, known []string) []CanLine {
 	for _, s := range known {
 		out = append(out, CanLine{Text: s})
 	}
-	last := i18n.CanSkillDoes
-	if nothing {
-		last = i18n.CanSkillStill
-	}
-	return append(out, CanLine{Text: loc.T(last)})
+	return append(out, CanLine{Text: loc.T(i18n.CanSkillText), Quiet: true})
 }
 
 // withWords name the lines after "із" in the "not known" sentence.
@@ -262,7 +258,11 @@ func knownSentences(loc i18n.Loc, ext *model.Extension, class canClass) []string
 				can = append(can, loc.T(w.none))
 				continue
 			}
-			cannot = append(cannot, loc.T(w.none))
+			none := w.none
+			if none == i18n.CanNoInternet && fetchedEachTime(ext) {
+				none = i18n.CanNoInternetFetched
+			}
+			cannot = append(cannot, loc.T(none))
 		}
 	}
 	if noFiles && noCommands {
@@ -272,6 +272,16 @@ func knownSentences(loc i18n.Loc, ext *model.Extension, class canClass) []string
 		cannot = append(cannot, loc.T(i18n.CanReferenceCalmer))
 	}
 	return append(can, cannot...)
+}
+
+// fetchedEachTime reports a server whose launch downloads the latest version from a public registry
+// each time (npx, uvx and the like with no version fixed).
+func fetchedEachTime(ext *model.Extension) bool {
+	if !slices.ContainsFunc(ext.Findings, func(f model.Finding) bool { return f.ID == checks.Unpinned }) {
+		return false
+	}
+	runner := launch.Parse(ext.Launch).Runner
+	return runner == launch.RunnerNpm || runner == launch.RunnerPyPI
 }
 
 // sameMention reports a files line that names the same places as the keys line: the sentence on
@@ -378,6 +388,9 @@ func canSentence(loc i18n.Loc, _ *model.Extension, line model.Line, al model.Acc
 	case model.LineInternet:
 		if al.Detail.Kind == model.DetailHost && len(al.Detail.Values) > 0 {
 			return loc.T(i18n.CanInternetHost, i18n.Args{"host": al.Detail.Values[0]})
+		}
+		if al.Detail.Kind == model.DetailSomewhere {
+			return loc.T(i18n.CanInternetSomewhere)
 		}
 		return with(i18n.CanInternetDetail, i18n.CanInternetAny, i18n.CanInternetSome)
 	case model.LineAccounts:

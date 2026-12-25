@@ -21,8 +21,8 @@ func TestCheckListsOffWording(t *testing.T) {
 		label       string
 		status, how string
 	}{
-		{uk, "Списки", "онлайн-перевірка вимкнена", "Щоб увімкнути онлайн-перевірку, відкрий Налаштування › Онлайн-перевірка пакетів."},
-		{en, "Lists", "the online check is off", "To turn the online check on, open Settings › Online check of packages."},
+		{uk, "Бази загроз", "онлайн-перевірка вимкнена", "Щоб увімкнути онлайн-перевірку, відкрий Налаштування › Онлайн-перевірка пакетів."},
+		{en, "Threat databases", "the online check is off", "To turn the online check on, open Settings › Online check of packages."},
 	} {
 		rows := CheckRows(tc.loc, r, time.Time{})
 		i := slices.IndexFunc(rows, func(row CheckRow) bool { return row.Label == tc.label })
@@ -173,7 +173,7 @@ func TestUnreadHookTrail(t *testing.T) {
 	} {
 		rec.Events = []model.HookEvent{{Name: "Stop"}}
 		get := func() []TrailStep {
-			return Trail(tc.loc, e, rec, []string{e.Home + "/settings.json"}, reason, model.VerdictLook)
+			return Trail(tc.loc, e, rec, []string{e.Home + "/settings.json"}, reason, model.VerdictLook, NextHere)
 		}
 		seen := func(step TrailStep) bool { return step.Kind == TrailSeen }
 		if slices.ContainsFunc(get(), seen) {

@@ -106,6 +106,10 @@ var (
 	DetailAccount   = M("твій акаунт {service}", "your {service} account")
 	// DetailAgentData: an HTTP hook gets what the agent reads and writes.
 	DetailAgentData = M("те, що бачить агент", "what the agent sees")
+	// DetailSomewhere follows LevelGoes: a script or the launch goes online, and what was read does
+	// not say where to.
+	DetailSomewhere = M("куди саме, невідомо", "where to is unknown")
+	LevelGoes       = M("ходить", "goes online")
 	DetailAccounts  = M("твої акаунти: {services}", "your accounts: {services}")
 	DetailScripts   = P(
 		Forms{One: "{n} скрипт: {names}", Few: "{n} скрипти: {names}", Many: "{n} скриптів: {names}"},

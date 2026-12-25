@@ -144,8 +144,8 @@ func TestSyncedBundleFingerprintIgnoresTextEncoding(t *testing.T) {
 			encoded.Bundle.Files[1].Data = append(encoded.Bundle.Files[1].Data, '!')
 			apps = world(encoded)
 			s.Judge(apps)
-			reasons := apps[0].Extensions[0].Judgement.Reasons
-			if len(reasons) != 1 || reasons[0].ID != model.ReasonChanged || !slices.Equal(reasons[0].Changed, []string{FieldFiles}) {
+			j := apps[0].Extensions[0].Judgement
+			if len(j.Reasons) != 0 || j.Update == nil || !slices.Equal(j.Update.Changed, []string{FieldFiles}) {
 				t.Errorf("meaningful edit newline=%q bom=%q did not report changed files", newline, bom)
 			}
 		}
@@ -173,8 +173,8 @@ func TestLegacyBundleMigratesWhenItemReturns(t *testing.T) {
 	changed.Bundle = &model.Bundle{Files: []model.BundleFile{{Path: "SKILL.md", Data: []byte("# Edited\n")}}}
 	apps := world(changed)
 	Open(e).Judge(apps)
-	if got := reasonIDs(apps[0].Extensions[0].Judgement); got != "changed look" {
-		t.Fatalf("legacy answer covered a changed skill: %q", got)
+	if j := apps[0].Extensions[0].Judgement; reasonIDs(j) != "look" || j.Update == nil {
+		t.Fatalf("legacy answer covered a changed skill: %q, update %v", reasonIDs(j), j.Update != nil)
 	}
 
 	apps = world(skill)

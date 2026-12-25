@@ -2,11 +2,9 @@
  OVERVIEW › MCP SERVER                                                   ✓ FINE
  local-weather
  MCP server · Claude Code
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ✓ FINE
  ▌ Confirmed today. Already known:
  ▌ The key api-key is written in plain text in the file .claude.json.
@@ -20,5 +18,7 @@
  ──────────────────────────────────────────────────────────────────────────────
  It gets 1 key: api-key.
  Without running the program, there is no way to tell what it does with files,
+ commands, the internet and accounts.
+ This is a program: technically it can do anything you can. Here is only what
                                                                               ↓
   ↑↓ select   Tab tab   Esc back   ? help

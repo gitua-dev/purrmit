@@ -2,18 +2,18 @@
  OVERVIEW › HOOK                                                         ✓ FINE
  audit
  hook · Claude Code, Codex, Antigravity
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ✓ FINE
- ▌ Nothing bad was found.
+ ▌ I found nothing bad.
  ▌
 
  WHAT IT IS
  ──────────────────────────────────────────────────────────────────────────────
  A command that Claude Code runs by itself on certain events.
+ It fires on 1 event: before an action of the agent (Bash).
+
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────

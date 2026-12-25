@@ -139,6 +139,41 @@ func TestLetterFormsWithJoiner(t *testing.T) {
 	}
 }
 
+// A table of letter forms kept as one JSON string: the entries are joined by a written tab, so
+// the character before a joiner is the letter of that escape.
+func TestLetterFormsJoinedByWrittenTabs(t *testing.T) {
+	for _, sep := range []string{`\t`, `\n`, `\r`} {
+		var text strings.Builder
+		text.WriteString(`{"others": {"texts": "`)
+		for _, r := range "ؠءآأؤإئابةتثجحخدذرزسشصضطظعغفقكلمنهوىي" {
+			l := string(r)
+			text.WriteString(l + sep + "\u200D" + l + sep + l + "\u200D" + sep + "\u200D" + l + "\u200D" + sep)
+		}
+		text.WriteString(`"}}`)
+		if h := Find(text.String()); h.Any() {
+			t.Errorf("letter forms joined by %s read as hidden: %+v", sep, h)
+		}
+	}
+}
+
+// A joiner beside a digit of a joining script makes no form of a letter.
+func TestJoinerBesideDigit(t *testing.T) {
+	for _, s := range []string{"\\t\u200D\u0661", "\\t\u200D\u0967", " \u200D\u0661", "\u0661\u200D "} {
+		if Find(strings.Repeat(s, minInvisibleSpread)).InvisibleRuns == 0 {
+			t.Errorf("missed %q", s)
+		}
+	}
+}
+
+// A letter is a letter when no escape stands behind it.
+func TestJoinerAfterPlainLetter(t *testing.T) {
+	for _, s := range []string{"t\u200Dم ", `\\t` + "\u200Dم ", "at\u200Dم ", `\x` + "\u200Dم ", "t\u200Da "} {
+		if Find(strings.Repeat(s, minInvisibleSpread)).InvisibleRuns == 0 {
+			t.Errorf("missed %q", s)
+		}
+	}
+}
+
 func TestUnexpectedInvisibleContext(t *testing.T) {
 	for _, s := range []string{"é\u200Cé", "α\u200Dβ", "ж\u2060я", "م\u200Da", "م\u200C ", "م\u200Bم", "م\u200Dक", "👩\u200Da", "!\uFE0F"} {
 		if Find(strings.Repeat(s, minInvisibleSpread)).InvisibleRuns == 0 {

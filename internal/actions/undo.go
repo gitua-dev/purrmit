@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/formats"
 	"github.com/gitua-dev/purrmit/internal/store"
@@ -132,6 +133,20 @@ func undoRemoveCopy(e *env.Env, row store.HistoryRow) (*Change, error) {
 // only marks the row undone, and the screens report that no write was needed.
 func (c *Change) AlreadyBack() bool {
 	return c.undo != "" && c.plan == nil && c.move == nil && c.skill == nil && c.add == nil
+}
+
+// After is e as the undo of a removal, a turn-off or a rewriting would leave it, for reading only:
+// the app's own reader finds in it what comes back. nil when the undo changes nothing the app reads.
+func (c *Change) After(e *env.Env) *env.Env {
+	switch {
+	case c.plan != nil:
+		return e.WithFile(c.plan.Path, c.plan.After)
+	case c.move != nil:
+		if info, err := e.Lstat(c.move.from); err == nil {
+			return e.WithFolder(c.move.to, clients.MovedFolder(e, info, c.move.from, c.move.to))
+		}
+	}
+	return nil
 }
 
 // errAlreadyBack: the file is already as it was before the change (the user did it by hand); the

@@ -11,6 +11,8 @@
  ▌ Claude Desktop allows the "Bypass permissions" mode. In a session set to it the agent acts
  ▌ without asking you.
  ▌ This is a setting of the app itself, not of one extension.
+ ▌ If you know what this is and you need it, confirm it: I will not ask again until it changes.
+ ▌ If not, turn it off in the app itself.
  ▌
 
  WHAT IT MEANS
@@ -19,12 +21,10 @@
  changes and deletes files by itself, and you see no request before it.
  Handy when you trust the task. Risky if the agent reads someone else's text with instructions:
  it will follow them without stopping.
-
                                                                                                   ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────────────────────────
-   I know, I need it this way
+   Confirm
    Back
-
 
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

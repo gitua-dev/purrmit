@@ -15,7 +15,19 @@ const (
 	answerKeep = store.AnswerKeep
 )
 
-// record gives an answer about every record of an item, says "Запам'ятав." and goes back.
+// acceptUpdates takes the things at refs as they are now for the accepted state and says said,
+// or that the memory could not be written.
+func (m *Model) acceptUpdates(refs []verdict.Ref, said Words) {
+	if m.in.AcceptUpdates == nil {
+		return
+	}
+	m.flash = said
+	if err := m.in.AcceptUpdates(m.inv.Apps, refs); err != nil {
+		m.flash = Text(i18n.RememberFailed)
+	}
+}
+
+// record gives an answer about every record of an item, says "Підтверджено." and goes back.
 func (m *Model) record(refs []verdict.Ref, kind string) {
 	if m.in.Answer == nil {
 		return

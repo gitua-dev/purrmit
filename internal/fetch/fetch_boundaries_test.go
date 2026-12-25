@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // Redirects
@@ -193,7 +194,7 @@ func TestColonInANameIsRead(t *testing.T) {
 }
 
 func TestDuplicatesTheLastEntryDecides(t *testing.T) {
-	big := strings.Repeat("a", maxFileSize+1)
+	big := strings.Repeat("a", textfile.MaxScriptBytes+1)
 	tests := []struct {
 		name    string
 		entries []tarEntry
@@ -209,7 +210,7 @@ func TestDuplicatesTheLastEntryDecides(t *testing.T) {
 		{"binary then text", []tarEntry{{name: "r/a.txt", body: "a\x00b"}, {name: "r/a.txt", body: "new"}},
 			map[string]string{"a.txt": "new"}, nil, 1, 0},
 		{"text then one over the limit", []tarEntry{{name: "r/a.txt", body: "old"}, {name: "r/a.txt", body: big}},
-			map[string]string{"a.txt": big[:maxFileSize]}, nil, 1, 1},
+			map[string]string{"a.txt": big[:textfile.MaxScriptBytes]}, nil, 1, 1},
 		{"text then a symbolic link", []tarEntry{{name: "r/a.txt", body: "old"}, {name: "r/a.txt", typeflag: tar.TypeSymlink, link: "/etc/passwd"}},
 			nil, nil, 1, 0},
 		{"text then a device", []tarEntry{{name: "r/a.txt", body: "old"}, {name: "r/a.txt", typeflag: tar.TypeChar}},

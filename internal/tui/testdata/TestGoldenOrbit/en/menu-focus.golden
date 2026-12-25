@@ -8,11 +8,11 @@
    3 Check                 3 extensions                    ─────────────────────────────────────────────────────────────────────────
    4 Settings                                              ▌ ✗ pdf-tools      has hidden text with instructions for the agent
    5 Help                  VS Code                  ▲ 1      ✓ api-docs       text only
-                           3 extensions                      ✓ sql-helper     text and 4 scripts
+                           3 extensions                      ↑ sql-helper     updated: changed SKILL.md, added seed.sh
                                                              ✓ commit-writer  text and 2 scripts
                            Codex                    ▲ 1      ✓ log-triage     text only
                            4 extensions                      ✓ refactor       text only
-                                                             ✓ doc-style      text only
+                                                             ↑ doc-style      updated: changed SKILL.md
                            Antigravity                ✓      ✓ test-runner    text and 1 script
                            2 extensions · view only          ✓ pdf-skill      text and 1 script
 

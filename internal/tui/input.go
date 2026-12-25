@@ -4,7 +4,7 @@
 //
 // The interface only shows and asks. It never parses a file and never writes one: the inventory
 // comes in through Input.Load already judged (internal/verdict), settings go out through
-// Input.Save, the user's answers through Input.Answer, and every later flow (link check, the
+// Input.Save, the user's answers through Input.Answer and Input.AcceptUpdates, and every later flow (link check, the
 // agent skill, card actions, "why it does not work") plugs in through the seams declared in this
 // file and the screen registry in screens.go. It never judges: verdicts, reasons and rows are
 // worded only by internal/present.
@@ -93,9 +93,14 @@ type Input struct {
 
 	// Answer records the user's answer about an item of the scan Load returned (every record of
 	// it: refs point into apps) and judges the scan again in place: verdict.Session.Answer.
-	// kind is store.AnswerMine ("Знаю, це моє") or store.AnswerKeep ("Лишити попри це"). nil
+	// kind is store.AnswerMine ("Підтвердити") or store.AnswerKeep ("Лишити попри це"). nil
 	// keeps answers nowhere.
 	Answer func(apps []clients.AppResult, refs []verdict.Ref, kind string) error
+
+	// AcceptUpdates takes the things at refs as they are now for the accepted state: the answer
+	// to an ordinary update (verdict.Session.AcceptUpdates), for one thing or for all of them at
+	// once, and judges the scan again in place. nil keeps no such answer: none is offered.
+	AcceptUpdates func(apps []clients.AppResult, refs []verdict.Ref) error
 
 	// Check checks the link the user pasted: what check.Run does, with lookups as the
 	// settings on screen say. progress is told when
@@ -184,6 +189,9 @@ type CardActions struct {
 type Writer struct {
 	// Offer is what a card offers, read when the card opens and after each change.
 	Offer func(app *clients.AppResult, ext *model.Extension) CardActions
+	// TurnsOff reports whether purrmit has a way to turn the record off at all; it reads no
+	// file. The advice of a thing worth a look depends on it.
+	TurnsOff func(ext *model.Extension) bool
 	// Prepare plans an action of a card other than ActionNarrow.
 	Prepare func(app *clients.AppResult, ext *model.Extension, a Action) (*Plan, error)
 	// Folders are the folders a server is given now, as its file writes them (`Зараз:` of
@@ -195,6 +203,10 @@ type Writer struct {
 	History func() ([]store.HistoryRow, error)
 	// Undo plans «Повернути» of a history row; replace is the answer «Замінити» to FailConflict.
 	Undo func(id string, replace bool) (*Plan, error)
+	// Back is what «Повернути» of a history row would leave in its app, found and checked like a
+	// record of a scan but not judged; nil when that cannot be told or nothing comes back. A nil
+	// Back (the demo): the record of the scan stands for it.
+	Back func(row store.HistoryRow) *model.Extension
 	// Demo is set when nothing is ever written: results say so.
 	Demo bool
 	// Install installs from a checked link. nil: a check offers no

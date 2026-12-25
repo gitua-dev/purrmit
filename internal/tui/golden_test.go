@@ -82,7 +82,7 @@ func toLine(text string) func(t *testing.T, m *tui.Model) {
 	}
 }
 
-// answerAll says "Знаю, це моє" to every item of home, one after the other, through the screens.
+// answerAll says "Підтвердити" to every item of home, one after the other, through the screens.
 func answerAll(t *testing.T, m *tui.Model) {
 	t.Helper()
 	for range 20 {

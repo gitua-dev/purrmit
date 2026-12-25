@@ -2,15 +2,15 @@ purrmit check · pypi.org/project/mcp-server-fetch
 
 ✓ I found nothing bad. Read 14 files from the package.
 
-  ✓ Published by   dsp · package 2 years old
-  ✓ Version        2026.11.27 from November 27
-  ✓ Inside         no hidden text, no strange commands
-  · Lists          the online check is off
-                   To turn the online check on, open Settings › Online check of packages.
+  ✓ Published by       dsp · package 2 years old
+  ✓ Version            2026.11.27 from November 27
+  ✓ Inside             no hidden text, no strange commands
+  · Threat databases   the online check is off
+                       To turn the online check on, open Settings › Online check of packages.
 
 What it will be able to do if you install it
   mcp-server-fetch · MCP server: a program the app will run on your computer.
-  The author says: A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs
+  The author says: "A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs"
   It brings other packages with it (8). I did not check them.
   It goes online: any address.
   It does not read your files and runs no commands.

@@ -51,8 +51,12 @@ func (s *helpScreen) render(m *Model) page {
 	offPlain := present.StatusMark(off, th.ascii) + " " + strings.ToLower(present.StatusWord(loc, off))
 	offLabel := " " + th.paint(stOff, present.StatusMark(off, th.ascii)) + " " + strings.ToLower(present.StatusWord(loc, off)) + spaces(max(wordW-present.Width(offPlain), 0)+3)
 	pg.add(hanging(offLabel, 1+wordW+3, loc.T(i18n.HelpOff), tw)...)
+	updated := strings.ToLower(loc.T(i18n.GroupUpdated))
+	updatedW := present.Width(present.UpdateMark(th.ascii) + " " + updated)
+	pg.add(hanging(" "+th.updateMark()+" "+updated+spaces(max(wordW-updatedW, 0)+3), 1+wordW+3, loc.T(i18n.HelpUpdated), tw)...)
 	pg.add(indent(" ", wrap(loc.T(i18n.HelpNoVerdict), tw-1))...)
 	pg.add("")
+	pg.head(th.paint(stHeading, loc.T(i18n.HelpCheckTitle)))
 	pg.add(indent(" ", wrap(loc.T(i18n.HelpCheck), tw-1))...)
 
 	// Levels live only on a card, and they describe: they never make a verdict.
@@ -96,7 +100,7 @@ func (s *helpScreen) render(m *Model) page {
 		{keyEsc, loc.T(i18n.KeyBack)},
 		{keySection, loc.T(i18n.KeySection)},
 		{"Tab", loc.T(i18n.KeyTab)},
-		{loc.T(i18n.KeySpace), loc.T(i18n.KeyTick)},
+		{loc.T(i18n.KeySpace), loc.T(i18n.HelpTick)},
 		{"/", loc.T(i18n.KeySearch)},
 		{",", loc.T(i18n.KeySettings)},
 		{"?", loc.T(i18n.KeyHelp)},

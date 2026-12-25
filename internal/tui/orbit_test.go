@@ -281,7 +281,7 @@ func TestNoCat(t *testing.T) {
 	}
 	first := start(t, demoInput(), 134, 40)
 	press(first, "esc")
-	if f := plain(first); !strings.Contains(f, "Привіт. Знайшов 27 розширень у 5 застосунках. Чотири варто глянути.") {
+	if f := plain(first); !strings.Contains(f, "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще чотири варто") {
 		t.Errorf("the greeting:\n%s", f)
 	}
 }
@@ -293,14 +293,14 @@ func TestCardTabs(t *testing.T) {
 		t.Fatal(err)
 	}
 	essence := plain(m)
-	for _, s := range []string{"ЧОМУ ВАРТО ГЛЯНУТИ", "ВАРТО ЗНАТИ", "ЩО ЦЕ", "✦ PURRPRINT", "ЗВІДКИ ЦЕ ВІДОМО", "ДЕ ЗНАЙДЕНО", "ЩО РОБИТИ", "ЩО ЗРОБИТИ", "  Знаю, це моє", "● широко"} {
+	for _, s := range []string{"ЧОМУ ВАРТО ГЛЯНУТИ", "ВАРТО ЗНАТИ", "ЩО ЦЕ", "✦ PURRPRINT", "ЗВІДКИ ЦЕ ВІДОМО", "ДЕ ЗНАЙДЕНО", "Якщо ні, вимкни.", "ЩО ЗРОБИТИ", "  Підтвердити", "● широко"} {
 		if !strings.Contains(essence, s) {
 			t.Errorf("Суть has no %q:\n%s", s, essence)
 		}
 	}
 	press(m, "tab")
 	source := plain(m)
-	for _, s := range []string{"Запуск", "~/.agent-hub/hooks/agent-hub-hook claude", "Файли", "дія агента не вдалася (Bash)", "Знаю, це моє"} {
+	for _, s := range []string{"Запуск", "~/.agent-hub/hooks/agent-hub-hook claude", "Файли", "дія агента не вдалася (Bash)", "Підтвердити"} {
 		if !strings.Contains(strings.Join(strings.Fields(source), " "), s) {
 			t.Errorf("Джерело has no %q:\n%s", s, source)
 		}
@@ -333,11 +333,11 @@ func TestClicksInBothLayouts(t *testing.T) {
 		m.Send(tea.MouseClickMsg{X: x, Y: lineOf(t, m, "agent-hub: з'явився вчора"), Button: tea.MouseLeft})
 		wantScreen(t, m, "card:claude-code:agent-hub")
 		m.Send(tea.MouseClickMsg{X: x, Y: lineOf(t, m, "Вимкнути"), Button: tea.MouseLeft})
-		if !strings.Contains(plain(m), "Вимкнути так") {
+		if !strings.Contains(plain(m), "Так, вимкнути") {
 			t.Errorf("%v: a click on an action asks first:\n%s", size, plain(m))
 		}
 		m.Send(tea.MouseClickMsg{X: x, Y: lineOf(t, m, "Скасувати"), Button: tea.MouseLeft})
-		m.Send(tea.MouseClickMsg{X: x, Y: lineOf(t, m, "Знаю, це моє"), Button: tea.MouseLeft})
+		m.Send(tea.MouseClickMsg{X: x, Y: lineOf(t, m, "Підтвердити"), Button: tea.MouseLeft})
 		wantScreen(t, m, "home")
 		if size[0] >= 112 {
 			// A click in the pane chooses nothing.

@@ -11,7 +11,8 @@ import (
 	"github.com/gitua-dev/purrmit/internal/tui"
 )
 
-// changedSkillModel is a throwaway home: one skill seen once, then changed.
+// changedSkillModel is a throwaway home: one skill seen once, then changed so that it asks to
+// download and run something: worth a look, and updated too.
 func changedSkillModel(t *testing.T, w, h int) *tui.Model {
 	t.Helper()
 	_, e := realInput(t, "empty")
@@ -28,25 +29,30 @@ func changedSkillModel(t *testing.T, w, h int) *tui.Model {
 	}
 	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\none\n")
 	start(t, secondLaunch(inputFor(e)), w, h)
-	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\ntwo\n")
+	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\n"+downloadAndRun+"\n")
 	write("scripts/pack.py", "print(1)\n")
 	m := start(t, secondLaunch(inputFor(e)), w, h)
 	toLine("purrmit-f6-test")(t, m)
 	return m
 }
 
-// At 112×30 (112×29 here: the sandbox has no line about WSL) the pane of the skill needed one row more than the window gave and
-// dropped the end of "Якщо це твоє, скажи, і я purrmit запам'ятає." without a sign, while the tip about
-// links under the list kept its rows. The tip gives its rows to the pane first.
+// The pane of the skill needs more rows than the list beside it. In a window where they are
+// there only without the tip about links under the list, the tip gives them to the pane: it
+// repeats the sidebar, the pane says what the thing is. (112×39 here: the sandbox has no line about
+// WSL.)
 func TestPaneTakesTheTipsRows(t *testing.T) {
-	m := changedSkillModel(t, 112, 29)
+	const tip = "Збираєшся щось поставити агенту? Спершу покажи мені."
+	m := changedSkillModel(t, 112, 39)
 	f := ansi.Strip(m.Frame())
-	if !strings.Contains(f, "purrmit запам'ятає.") || !strings.Contains(f, "Enter відкрити картку з діями") {
-		t.Errorf("the pane is still cut at 112×29:\n%s", f)
+	if !strings.Contains(f, "застосунку.") || !strings.Contains(f, "Enter відкрити картку з діями") {
+		t.Errorf("the pane is still cut at 112×39:\n%s", f)
+	}
+	if strings.Contains(f, tip) {
+		t.Errorf("the tip kept rows the pane needs:\n%s", f)
 	}
 	// A window where both fit keeps the tip.
 	m = changedSkillModel(t, 134, 40)
-	if f := ansi.Strip(m.Frame()); !strings.Contains(f, "Збираєшся щось поставити агенту? Спершу покажи мені.") {
+	if f := ansi.Strip(m.Frame()); !strings.Contains(f, tip) {
 		t.Errorf("the tip is gone where there is room:\n%s", f)
 	}
 }
@@ -115,7 +121,7 @@ func TestBadCardSafeChoiceFirst(t *testing.T) {
 	m = start(t, secondLaunch(demoInput()), 134, 40)
 	toLine("agent-hub")(t, m)
 	press(m, "enter", "down")
-	if sel := chosenLine(m); !strings.Contains(sel, "Знаю, це моє") {
+	if sel := chosenLine(m); !strings.Contains(sel, "Підтвердити") {
 		t.Errorf("first ↓ on a card worth a look chose %q", sel)
 	}
 }

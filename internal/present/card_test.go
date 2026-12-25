@@ -75,7 +75,7 @@ func TestFixedLineAndAuthor(t *testing.T) {
 		FixedLine(uk, model.KindPlugin) != "" {
 		t.Error("skill, remote, plugin")
 	}
-	if AuthorSays(uk, "  ") != "" || AuthorSays(uk, "Syncs notes.") != "Автор каже: Syncs notes." {
+	if AuthorSays(uk, "  ") != "" || AuthorSays(uk, "Syncs notes.") != "Автор каже: «Syncs notes.»" {
 		t.Error("author")
 	}
 }

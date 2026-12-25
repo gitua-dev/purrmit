@@ -14,7 +14,7 @@ import (
 
 const (
 	everyActionNote = "Запускається на кожну дію агента, тож бачить усе, що він робить."
-	lookupsOffLine  = "не перевірено за базами шкідливих: онлайн-перевірка вимкнена."
+	lookupsOffLine  = "не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена."
 )
 
 // A hook program whose only finding is that it runs on every action is fine: home lists it
@@ -41,7 +41,7 @@ func TestHookWithOnlyTheNoteIsFine(t *testing.T) {
 	if verdictAt < 0 || notesAt < verdictAt || !strings.Contains(card, "- "+everyActionNote) {
 		t.Errorf("the card: the verdict, then the note:\n%s", card)
 	}
-	if strings.Contains(card, "Знаю, це моє") || strings.Contains(card, "ЧОМУ ВАРТО ГЛЯНУТИ") {
+	if strings.Contains(card, "Підтвердити") || strings.Contains(card, "ЧОМУ ВАРТО ГЛЯНУТИ") {
 		t.Errorf("a note asks for an answer:\n%s", card)
 	}
 }
@@ -78,14 +78,14 @@ func TestOverviewSaysPackagesNotCheckedOnline(t *testing.T) {
 	}
 	noBuild := homeInput(packagesHome(t), store.LookupsNo, false)
 	noBuild.Lookups = false
-	if f := plain(start(t, noBuild, 120, 36)); strings.Contains(f, "не перевірено за базами") {
+	if f := plain(start(t, noBuild, 120, 36)); strings.Contains(f, "не звірено з базами") {
 		t.Errorf("a build without the check: the line is shown:\n%s", f)
 	}
 	shipped := tui.Input{Locale: localeUK, Version: "test", Color: true, Settings: store.Defaults()}
 	demo.Fill(&shipped)
 	d := start(t, shipped, 120, 36)
 	press(d, "esc")
-	if f := plain(d); strings.Contains(f, "не перевірено за базами") {
+	if f := plain(d); strings.Contains(f, "не звірено з базами") {
 		t.Errorf("the demo: the line is shown:\n%s", f)
 	}
 }

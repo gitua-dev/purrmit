@@ -10,6 +10,8 @@
    5 Help            │   ▌
                      │   ▌ ▲ WHY IT IS WORTH A LOOK
                      │   ▌ Takes the package from another source (npm.example.test).
+                     │   ▌ If you know what this is and you need it, confirm it: I will not ask again until it changes.
+                     │   ▌ If not, turn it off in the app itself.
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -20,21 +22,19 @@
                      │   ─────────────────────────────────────────────────────────────    ──────────────────────────────────────────
                      │   A program that Claude Code runs on your computer.                ■ WHERE FOUND
                      │                                                                    │ ~/.claude.json
-                     │   ✦ PURRPRINT                                    what it can do    │
-                     │   ─────────────────────────────────────────────────────────────    ■ WHAT TO DO
-                     │   This is a program: technically it can do anything you can.       │ If it is yours, say so and purrmit will
-                     │   Without running the program, there is no way to tell what it     │ remember.
+                     │   ✦ PURRPRINT                                    what it can do
+                     │   ─────────────────────────────────────────────────────────────
+                     │   This is a program: technically it can do anything you can.
+                     │   Without running the program, there is no way to tell what it
                      │   does with files, commands, the internet and accounts.
                      │
                      │   Secrets   · none                                from settings
                      │
                      │   ACTIONS
                      │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-                     │   Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
-                     │
-  checked at 14:05   │     I know, it is mine
+  checked at 14:05   │   Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
   lookups on         │
-  your computer      │
+  your computer      │     Confirm
   test               │
                      │
   ↓ actions   Tab tab   Esc back   ? help

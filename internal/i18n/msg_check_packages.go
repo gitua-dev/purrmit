@@ -3,8 +3,8 @@ package i18n
 // The verdict line of a check, and the packages a plugin starts.
 var (
 	CheckVerdictBadHiddenCode = M(
-		"Не раджу це ставити: всередині схований код.",
-		"I would not install this: there is hidden code inside.")
+		"Не став це: всередині схований код.",
+		"Do not install this: there is hidden code inside.")
 	CheckVerdictUnchecked = M(
 		"Поганого не знайшов, але перевірив не все.",
 		"I found nothing bad, but I did not check everything.")

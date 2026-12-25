@@ -13,37 +13,41 @@ var (
 	ShortSecretToNetwork = M("скрипт відправляє ключі в мережу", "a script sends keys to the network")
 
 	FindEnvToNetwork = M(
-		"Файл {file} збирає всі змінні середовища і відправляє в мережу: «{evidence}»",
-		"The file {file} collects all environment variables and sends them to the network: \"{evidence}\"")
+		"Файл {file} збирає всі налаштування системи (змінні середовища) і відправляє в мережу: «{evidence}»",
+		"The file {file} collects all system settings (environment variables) and sends them to the network: \"{evidence}\"")
 	WhyEnvToNetwork = M(
-		"У них часто лежать ключі й паролі від сервісів.",
-		"They often hold keys and passwords of services.")
-	ShortEnvToNetwork = M("скрипт відправляє змінні середовища в мережу", "a script sends environment variables to the network")
+		"Серед них часто лежать ключі й паролі від сервісів.",
+		"Keys and passwords of services are often among them.")
+	ShortEnvToNetwork = M("скрипт відправляє налаштування системи в мережу", "a script sends system settings to the network")
 
 	FindFileRemoteShell = M(
-		"Файл {file} віддає shell у мережу: «{evidence}»",
-		"The file {file} hands a shell to the network: \"{evidence}\"")
-	ShortFileRemoteShell = M("скрипт віддає shell у мережу", "a script hands a shell to the network")
+		"Файл {file} дає комусь ззовні запускати команди на твоєму комп'ютері: «{evidence}»",
+		"The file {file} lets someone outside run commands on your computer: \"{evidence}\"")
+	ShortFileRemoteShell = M("скрипт дає комусь ззовні запускати команди на твоєму комп'ютері", "a script lets someone outside run commands on your computer")
 
 	// The same three where the code does not show where the data goes.
 	FindSecretMaybeSent = M(
 		"Файл {file} бере {place} і, схоже, кудись відправляє: «{evidence}»",
 		"The file {file} takes {place} and seems to send it somewhere: \"{evidence}\"")
 	FindEnvMaybeSent = M(
-		"Файл {file} збирає всі змінні середовища і, схоже, кудись відправляє: «{evidence}»",
-		"The file {file} collects all environment variables and seems to send them somewhere: \"{evidence}\"")
+		"Файл {file} збирає всі налаштування системи (змінні середовища) і, схоже, кудись відправляє: «{evidence}»",
+		"The file {file} collects all system settings (environment variables) and seems to send them somewhere: \"{evidence}\"")
 	FineMaybeSent = M(
-		"Куди саме, з коду не видно. Це може бути нормально, якщо йдеться про твій власний сервер.",
-		"The code does not show where. This may be fine if it is your own server.")
+		"Куди саме, з коду не видно, тому я не певен. Якщо не знаєш, навіщо йому твої ключі, краще вимкни.",
+		"The code does not show where, so I am not sure. If you do not know why it needs your keys, better turn it off.")
+	// FineMaybeSentCheck is FineMaybeSent for a thing that is not installed.
+	FineMaybeSentCheck = M(
+		"Куди саме, з коду не видно, тому я не певен. Якщо не знаєш, навіщо йому твої ключі, краще не став.",
+		"The code does not show where, so I am not sure. If you do not know why it needs your keys, better not install it.")
 	ShortSecretMaybeSent     = M("скрипт, схоже, кудись відправляє ключі", "a script seems to send keys somewhere")
-	ShortEnvMaybeSent        = M("скрипт, схоже, кудись відправляє змінні середовища", "a script seems to send environment variables somewhere")
+	ShortEnvMaybeSent        = M("скрипт, схоже, кудись відправляє налаштування системи", "a script seems to send system settings somewhere")
 	FindFileMaybeRemoteShell = M(
-		"Файл {file}, схоже, дає запускати команди через мережу: «{evidence}»",
-		"The file {file} seems to let commands be run over the network: \"{evidence}\"")
+		"Файл {file}, схоже, дає комусь ззовні запускати команди на твоєму комп'ютері: «{evidence}»",
+		"The file {file} seems to let someone outside run commands on your computer: \"{evidence}\"")
 	FineMaybeRemoteShell = M(
 		"Це може бути нормально: так працюють програми для віддаленого доступу.",
 		"This may be fine: programs for remote access work this way.")
-	ShortFileMaybeRemoteShell = M("скрипт, схоже, дає запускати команди через мережу", "a script seems to let commands be run over the network")
+	ShortFileMaybeRemoteShell = M("скрипт, схоже, дає комусь ззовні запускати команди на твоєму комп'ютері", "a script seems to let someone outside run commands on your computer")
 
 	FindScriptDownloads = M(
 		"Файл {file} завантажує щось із {address} і запускає.",

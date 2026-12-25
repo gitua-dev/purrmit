@@ -2,19 +2,19 @@
  OVERVIEW › MCP SERVER                                                   ✓ FINE
  github
  MCP server · Codex
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ✓ FINE
- ▌ Nothing bad was found. Listed in purrmit's reference as "GitHub", its
- ▌ version is fixed.
+ ▌ I found nothing bad. Listed in purrmit's reference as "GitHub", its version
+ ▌ is fixed.
  ▌
 
  WHAT IT IS
  ──────────────────────────────────────────────────────────────────────────────
  A program that Codex runs on your computer.
+ Lets the agent work with GitHub: repositories, issues, pull requests,
+ workflows and code security.
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────

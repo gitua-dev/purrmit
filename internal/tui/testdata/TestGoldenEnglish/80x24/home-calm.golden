@@ -1,14 +1,18 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                26 extensions · 5 apps · lookups on · checked at 14:05
  ✓ Nothing bad among the turned on, nothing new since last time.
-   Last answer: agent-hub, today.
+   Last confirmed: agent-hub, today.
+ ↑ Updated: 3. Nothing suspicious found in the updates.
  Bad ones among the turned off: 1. See the card before turning one on.
 
-   [+] ✓ FINE                                                                23
+   [+] ↑ UPDATED                                                              3
  ──────────────────────────────────────────────────────────────────────────────
- › [-] ○ OFF                                                                  3
+ › [+] ✓ FINE                                                                20
  ──────────────────────────────────────────────────────────────────────────────
-   ○ runner       MCP server · Codex  something bad in it, turned off by purrm…
+   [-] ○ OFF                                                                  3
+ ──────────────────────────────────────────────────────────────────────────────
+   ○ runner       MCP server · Codex
+                  something bad in it, turned off by purrmit
    ○ quick-notes  MCP server · Claude Desktop             turned off by purrmit
    ○ docs         MCP server · Codex                                        off
 
@@ -16,9 +20,5 @@
  ──────────────────────────────────────────────────────────────────────────────
    Claude Code     15 extensions  ✓ fine
    Claude Desktop  3 extensions   ✓ fine
-   VS Code         3 extensions   ✓ fine
-   Codex           4 extensions   ✓ fine, except what is off
-   Antigravity     2 extensions   ✓ fine                              view only
-
- Remembered.                                                                  ↓
+ Confirmed.                                                                   ↓
   ↑↓ select  Enter open / collapse  ← menu  1-5 section  ? help  q quit

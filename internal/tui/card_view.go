@@ -31,7 +31,11 @@ func (c *card) render(m *Model) page {
 	tw := min(cw, textWidthMax)
 	refs := c.refs(m)
 	_, judged := c.judged(m)
-	pg := page{right: th.statusBadge(loc, present.StatusOf(judged.Judgement)), keys: []hint{
+	badge := th.statusBadge(loc, present.StatusOf(judged.Judgement))
+	if update, _ := c.update(m); update != nil {
+		badge = th.updateBadge(loc)
+	}
+	pg := page{right: badge, keys: []hint{
 		{keyArrows, i18n.KeySelect}, {keyEnter, i18n.KeyRun}, {"Tab", i18n.KeyTab}, {keyEsc, i18n.KeyBack}, {"?", i18n.KeyHelp},
 	}}
 	if c.n.cursor < 0 {
@@ -45,7 +49,9 @@ func (c *card) render(m *Model) page {
 	// The name in full, however long, then what it is and where.
 	pg.add(wrap(th.paint(stBold, present.Name(loc, ext)), tw)...)
 	pg.add(wrap(th.paint(stDim, m.kindLine(ext, strings.Join(c.appNames(m, refs), ", "))), tw)...)
-	pg.add("")
+	if !m.low() {
+		pg.add("")
+	}
 	pg.add(c.tabs(m, cw)...)
 	pg.add("")
 	if c.tab == tabSource {
@@ -109,8 +115,27 @@ func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Ex
 	status := present.StatusOf(judged.Judgement)
 	v := status.Verdict
 	tw := min(cw, textWidthMax)
-	steps := m.reasonTrail(japp, judged, refs)
-	pg.add(m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), c.verdictLines(m, tw-2, !saysNext(steps)))...)
+	update, _ := c.update(m)
+	var trail []cardStep
+	lastStep := verdictStyle(v)
+	if update != nil {
+		_, files := m.reasonRecord(japp, judged, refs, *update)
+		trail, lastStep = m.updateSteps(files), stUpdate
+		pg.add(m.callout(lineSurf, stUpdate, th.updateHead(loc), m.updateLines(update, tw-2))...)
+	} else {
+		steps := m.reasonTrail(japp, judged, refs)
+		trail = m.trailSteps(steps)
+		lines := c.verdictLines(m, tw-2, m.nextAfter(steps, refs))
+		if also := m.alsoUpdated(judged, refs); also != "" {
+			lines = append(lines, wrap(also, tw-2)...)
+		}
+		block := m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), lines)
+		if m.low() {
+			// The empty row over the head: what to do stands under it and has to be on screen.
+			block = block[1:]
+		}
+		pg.add(block...)
+	}
 	pg.add("")
 	if notes := present.Notes(loc, ext, app.Spec.Name, m.online()); len(notes) > 0 {
 		// Facts worth knowing, with nothing to do about them: under the verdict, never in it.
@@ -127,7 +152,6 @@ func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Ex
 		pg.add("")
 	}
 
-	trail := m.trailSteps(steps)
 	if trail == nil && ext.TakenOut != "" {
 		// Turned off by a take-out: nothing to trace, but where it was and where its copy is
 		// kept stand where the trail stands, so the card keeps its layout.
@@ -144,7 +168,7 @@ func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Ex
 			left = append(left, c.purrprint(m, ext, lw)...)
 			right := m.titled(i18n.CardHowISaw, "", rw)
 			at := len(right)
-			steps, heads := m.drawStepsHeads(trail, v, rw, trailCut)
+			steps, heads := m.drawStepsHeads(trail, lastStep, rw, trailCut)
 			right = append(right, steps...)
 			// A row whose right half is the label of a step is a title of the rows below it:
 			// never alone at the bottom (entries 1, 6).
@@ -181,7 +205,7 @@ func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Ex
 			pg.add("")
 			pg.add(m.titled(i18n.CardHowISaw, "", tw)...)
 			// The label of a step is a title of its lines: never alone at the bottom (entries 1, 6).
-			lines, heads := m.drawStepsHeads(trail, v, tw, trailCut)
+			lines, heads := m.drawStepsHeads(trail, lastStep, tw, trailCut)
 			for i, l := range lines {
 				if heads[i] {
 					pg.head(l)
@@ -246,8 +270,8 @@ func (m *Model) callout(bg lineBG, st lipgloss.Style, head string, lines []strin
 }
 
 // verdictLines are the sentences of the callout, wrapped to w cells (present.VerdictLines). next
-// adds the next step: it is said once, in the trail when the card shows one.
-func (c *card) verdictLines(m *Model, w int, next bool) []string {
+// is the next step, NextNone where the trail says it.
+func (c *card) verdictLines(m *Model, w int, next present.NextStep) []string {
 	app, ext := c.judged(m)
 	var out []string
 	for _, line := range present.VerdictLines(m.loc, app, ext, m.in.Env.Now(), next) {
@@ -260,6 +284,12 @@ func (c *card) verdictLines(m *Model, w int, next bool) []string {
 	}
 	return out
 }
+
+// low reports a window with few rows (80x24), where a card gives up empty rows for its text.
+func (m *Model) low() bool { return m.h < lowRows }
+
+// lowRows is the least height with room for the empty rows of a card.
+const lowRows = 28
 
 // titled is a section title over w cells.
 func (m *Model) titled(title *i18n.Msg, note string, w int) []string {
@@ -309,6 +339,13 @@ func (c *card) what(m *Model, app *clients.AppResult, ext *model.Extension, w in
 	return out
 }
 
+// detailBeside is the most lines a detail of the table takes in its own column; detailMax is the
+// widest it gets.
+const (
+	detailBeside = 3
+	detailMax    = 40
+)
+
 // can is "Що може" in sentences and the table of the lines whose level is known, w cells wide.
 // Levels are white, plain or dim, never a warning colour.
 func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []string) {
@@ -340,14 +377,22 @@ func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []st
 		levelW = max(levelW, present.Width(th.levelSymbol(a.Level)+" "+present.CardLineLevel(loc, ext, l)))
 		sourceW = max(sourceW, present.Width(present.Source(loc, a.Source)))
 	}
-	detailW := min(max(w-nameW-3-levelW-3-sourceW-3, 8), 40)
+	detailW := min(max(w-nameW-3-levelW-3-sourceW-3, 8), detailMax)
 	for _, l := range known {
 		a := ext.Access[l]
 		words := present.CardLineLevel(loc, ext, l)
 		plain := th.levelSymbol(a.Level) + " " + words
 		level := th.levelWords(a.Level, words) + strings.Repeat(" ", levelW-present.Width(plain))
 		name := th.pad(present.CardLineName(loc, ext, l), nameW)
-		detail := th.pad(present.Detail(loc, a.Detail), detailW)
+		// What a detail has no room for goes on below, under itself; a long one (the names of many
+		// scripts) stands below as a whole, from the column of the level, where names have room.
+		text, under := present.Detail(loc, a.Detail), nameW+3+levelW+3
+		details := th.titleLines(text, detailW)
+		if room := w - nameW - 3; len(details) > detailBeside && room > detailW {
+			under = nameW + 3
+			details = append([]string{""}, th.titleLines(text, min(room, detailMax))...)
+		}
+		detail := th.pad(details[0], detailW)
 		source := present.Source(loc, a.Source)
 		var line string
 		if a.Level == model.LevelNone {
@@ -356,6 +401,12 @@ func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []st
 			line = name + "   " + level + "   " + detail + "   " + th.paint(stDim, source)
 		}
 		table = append(table, strings.TrimRight(line, " "))
+		for _, more := range details[1:] {
+			if a.Level == model.LevelNone {
+				more = th.paint(stDim, more)
+			}
+			table = append(table, spaces(under)+more)
+		}
 	}
 	return sentences, table
 }
@@ -395,14 +446,49 @@ func (c *card) purrprint(m *Model, ext *model.Extension, w int) []string {
 	return out
 }
 
-// reasonTrail is the trail of the first open reason of a record; nil for something fine.
+// reasonTrail is the trail of the first open reason of a record; nil for something fine. What to do
+// is not in it: it stands right under the reason, where no window hides it. Only the block of a
+// kept thing says that it was kept instead, so there the trail has it.
 func (m *Model) reasonTrail(app *clients.AppResult, ext *model.Extension, refs []verdict.Ref) []present.TrailStep {
 	j := ext.Judgement
 	if j.Verdict <= model.VerdictOK || len(j.Reasons) == 0 {
 		return nil
 	}
 	rec, files := m.reasonRecord(app, ext, refs, j.Reasons[0])
-	return present.Trail(m.loc, m.in.Env, rec, files, j.Reasons[0], j.Verdict)
+	steps := present.Trail(m.loc, m.in.Env, rec, files, j.Reasons[0], j.Verdict, m.nextStep(refs))
+	if j.Kept {
+		return steps
+	}
+	return slices.DeleteFunc(steps, func(s present.TrailStep) bool { return s.Kind == present.TrailDo })
+}
+
+// nextStep is where a thing is turned off: here when purrmit has a way for one of its records (for
+// a part of a plugin the plugin's), else in its app.
+func (m *Model) nextStep(refs []verdict.Ref) present.NextStep {
+	if m.in.Write == nil || m.in.Write.TurnsOff == nil {
+		return present.NextInApp
+	}
+	for _, ref := range refs {
+		app := &m.inv.Apps[ref.App]
+		ext := &app.Extensions[ref.Ext]
+		if ext.Parent != "" {
+			if owner := findExt(app, ext.Parent); owner != nil {
+				ext = owner
+			}
+		}
+		if app.Spec.Writable && ext.Scope != model.ScopeManaged && m.in.Write.TurnsOff(ext) {
+			return present.NextHere
+		}
+	}
+	return present.NextInApp
+}
+
+// nextAfter is the next step for the sentences of a thing: none when its trail says it.
+func (m *Model) nextAfter(steps []present.TrailStep, refs []verdict.Ref) present.NextStep {
+	if saysNext(steps) {
+		return present.NextNone
+	}
+	return m.nextStep(refs)
 }
 
 // saysNext reports a trail that ends with the next step.
@@ -436,18 +522,19 @@ func (m *Model) drawTrail(steps []present.TrailStep, v model.Verdict, w, cut int
 }
 
 // cardStep is one step of the right column of a card: its label and lines; the lines of a step
-// of paths break between the parts of a path.
+// of paths break between the parts of a path. A whole step is never cut.
 type cardStep struct {
 	label string
 	lines []string
 	paths bool
+	whole bool
 }
 
-// trailSteps words the steps of a trail; nil for none.
+// trailSteps words the steps of a trail; nil for none. What to do is never cut.
 func (m *Model) trailSteps(trail []present.TrailStep) []cardStep {
 	var out []cardStep
 	for _, s := range trail {
-		out = append(out, cardStep{label: present.TrailLabel(m.loc, s.Kind), lines: s.Lines, paths: s.Kind == present.TrailWhere})
+		out = append(out, cardStep{label: present.TrailLabel(m.loc, s.Kind), lines: s.Lines, paths: s.Kind == present.TrailWhere, whole: s.Kind == present.TrailDo})
 	}
 	return out
 }
@@ -466,12 +553,13 @@ func (c *card) keptSteps(m *Model, ext *model.Extension) []cardStep {
 // drawSteps draws the steps as squares on a vertical line, the last one in the colour of the
 // verdict; each step keeps at most cut lines, the last one ending with "…" when more was cut.
 func (m *Model) drawSteps(steps []cardStep, v model.Verdict, w, cut int) []string {
-	out, _ := m.drawStepsHeads(steps, v, w, cut)
+	out, _ := m.drawStepsHeads(steps, verdictStyle(v), w, cut)
 	return out
 }
 
-// drawStepsHeads is drawSteps that also says which lines are the labels of the steps.
-func (m *Model) drawStepsHeads(steps []cardStep, v model.Verdict, w, cut int) ([]string, map[int]bool) {
+// drawStepsHeads is drawSteps that also says which lines are the labels of the steps, with the
+// style of the last square given.
+func (m *Model) drawStepsHeads(steps []cardStep, last lipgloss.Style, w, cut int) ([]string, map[int]bool) {
 	th := m.th
 	heads := map[int]bool{}
 	line := stDim
@@ -482,7 +570,7 @@ func (m *Model) drawStepsHeads(steps []cardStep, v model.Verdict, w, cut int) ([
 	for i, s := range steps {
 		sq := th.paint(stBar, "■")
 		if i == len(steps)-1 {
-			sq = th.paint(verdictStyle(v), "■")
+			sq = th.paint(last, "■")
 		}
 		heads[len(out)] = true
 		out = append(out, sq+" "+th.paint(stDim, strings.ToUpper(s.label)))
@@ -495,9 +583,9 @@ func (m *Model) drawStepsHeads(steps []cardStep, v model.Verdict, w, cut int) ([
 			}
 			lines = append(lines, wrap(l, max(w-2, 8))...)
 		}
-		if len(lines) > cut {
-			last := lines[cut-1]
-			lines = append(lines[:cut-1], th.truncate(last+"……", min(present.Width(last)+1, max(w-2, 8))))
+		if len(lines) > cut && !s.whole {
+			end := lines[cut-1]
+			lines = append(lines[:cut-1], th.truncate(end+"……", min(present.Width(end)+1, max(w-2, 8))))
 		}
 		for _, l := range lines {
 			out = append(out, th.paint(line, "│")+" "+l)

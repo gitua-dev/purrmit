@@ -439,7 +439,7 @@ func TestCheckDemo(t *testing.T) {
 	}{
 		{demo.LinkOK, "check:result", "✓ Поганого не знайшов."},
 		{demo.LinkLook, "check:result", "▲ Поганого не знайшов, але є на що глянути."},
-		{demo.LinkBad, "check:result", "✗ Не раджу це ставити."},
+		{demo.LinkBad, "check:result", "✗ Не став це: знайшов погане."},
 		{demo.LinkSeveral, "check:several", "У цьому репозиторії 4 скіли."},
 		{demo.LinkOffline, "check:failed", "Немає з'єднання з pypi.org."},
 		{"github.com/nobody/nothing", "check:failed", "Не можу відкрити це посилання."},

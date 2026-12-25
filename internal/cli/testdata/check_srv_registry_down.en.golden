@@ -11,7 +11,7 @@ I could not find out: whether it is on the public lists (npm did not answer).
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
   Only the repository files were checked. The package @modelcontextprotocol/server-filesystem on npm was not checked.
-  The author says: MCP server for filesystem access
+  The author says: "MCP server for filesystem access"
   This is a program: technically it can do anything you can.
   Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.
 

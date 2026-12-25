@@ -14,13 +14,13 @@
                      │     ▲ git: takes the package from another source
                      │       Claude Code · Takes the package from another source (git.…     Takes the package from another source
                      │                                                                      (npm.example.test).
-                     │     ▲ extra: launch command could not be read
-                     │       Claude Code · Could not read the launch command to the en…     ■ WHERE FOUND
-                     │                                                                      │ ~/.claude.json
-                     │     [+] ✓ FINE                                                 5     │
-                     │   ──────────────────────────────────────────────────────────────     ■ WHAT TO DO
-                     │     [-] YOUR APPS                                              1     │ If it is yours, say so and purrmit
-                     │   ──────────────────────────────────────────────────────────────     │ will remember.
+                     │     ▲ extra: I cannot read the launch command                        If you know what this is and you need
+                     │       Claude Code · I cannot read this launch command to the en…     it, confirm it: I will not ask again
+                     │                                                                      until it changes. If not, turn it off
+                     │     [+] ✓ FINE                                                 5     in the app itself.
+                     │   ──────────────────────────────────────────────────────────────
+                     │     [-] YOUR APPS                                              1     ■ WHERE FOUND
+                     │   ──────────────────────────────────────────────────────────────     │ ~/.claude.json
                      │     Claude Code  8 extensions  ▲ worth a look: 3
                      │                                                                      Enter open the card with actions
                      │

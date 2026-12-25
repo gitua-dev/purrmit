@@ -28,10 +28,10 @@ func TestNoCodeFolderWords(t *testing.T) {
 		line   string
 	}{
 		{i18n.UK, ".venv, node_modules (сторонні бібліотеки) пропустив: коду там не побачив.",
-			"У venv (сторонні бібліотеки) шукав лише схований код і не знайшов.",
+			"У venv (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
 			"У venv шукав лише схований код. .venv, node_modules (сторонні бібліотеки) пропустив: коду там не побачив."},
 		{i18n.EN, "I skipped .venv, node_modules (third-party libraries): I saw no code in it.",
-			"In venv (third-party libraries) I looked only for hidden code and found none.",
+			"In venv (third-party libraries) I only checked for code disguised on purpose. I found none.",
 			"In venv I looked only for hidden code. I skipped .venv, node_modules (third-party libraries): I saw no code in it."},
 	} {
 		loc := i18n.Loc{Lang: tc.lang}

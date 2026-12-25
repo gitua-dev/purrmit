@@ -13,6 +13,7 @@ var functionStart = regexp.MustCompile(`^[a-zA-Z_][a-zA-Z_0-9]*\(\)\{?$`)
 // CheckedCommands keeps argument boundaries when a shell runs its positional
 // parameters. The first argument after the code is $0, outside "$@".
 func CheckedCommands(line string, args, positional []string) ([]model.Launch, bool) {
+	line = cmdLine(line)
 	commands := HookLaunches(line, args)
 	words, doubt := Scan(line)
 	whole := line

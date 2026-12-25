@@ -301,9 +301,12 @@ func (m *Model) extRow(app *clients.AppResult, ext *model.Extension, withKind bo
 	if withKind {
 		r.kind = present.Kind(loc, ext.Kind)
 	}
-	if v := ext.Judgement.Verdict; v > model.VerdictOK {
+	switch v := ext.Judgement.Verdict; {
+	case v > model.VerdictOK:
 		r.v = v
-	} else {
+	case ext.Judgement.Updated():
+		r.update = true
+	default:
 		r.dim, r.off = true, ext.Judgement.Off
 	}
 	if m.in.Hints != nil && len(m.in.Hints(ext)) > 0 && (ext.Kind != model.KindPlugin || len(present.Children(app, ext.ID)) == 0) {

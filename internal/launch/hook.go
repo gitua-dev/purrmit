@@ -82,7 +82,7 @@ func dropCase(cmds [][]string, arms []bool) [][]string {
 // the handler's own list of arguments, when it has one, belongs to the first command. A command
 // of variables alone is a launch without a program.
 func HookLaunches(command string, args []string) []model.Launch {
-	cmds := SplitCommands(command)
+	cmds := SplitCommands(cmdLine(command))
 	if len(cmds) == 0 {
 		return nil
 	}
@@ -207,12 +207,15 @@ func HookProgram(command string, args []string) (key, name string) {
 }
 
 func hookProgram(command string, args []string) (key, name string) {
-	if Doubtful(command) || !Modeled(command) {
+	// read is the line as the readers take it (cmdLine); command, the line as written, stays
+	// the key of a line that names nothing.
+	read := cmdLine(command)
+	if Doubtful(read) || !Modeled(read) {
 		// A word picked from a line shells read differently may be a part of a value
 		// (`PGPASSWORD=my\ key psql`): the line is named by nothing in it.
 		return lineKey(command, args), ""
 	}
-	cmds := SplitCommands(command)
+	cmds := SplitCommands(read)
 	if len(cmds) == 0 {
 		cmds = [][]string{nil}
 	}

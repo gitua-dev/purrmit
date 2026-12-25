@@ -11,6 +11,8 @@
                      │   ▌ ▲ WHY IT IS WORTH A LOOK
                      │   ▌ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
                      │   ▌ This may be fine: sometimes it is an ordinary setting, not a key.
+                     │   ▌ If you know what this is and you need it, confirm it: I will not ask again until it
+                     │   ▌ changes. If not, turn it off.
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -24,8 +26,6 @@
                      │   Lets the agent work with GitHub repositories: read      │ ~/.config/Claude/
                      │   and change files, issues and pull requests.             │ claude_desktop_config.json
                      │                                                           │
-                     │   ✦ PURRPRINT                           what it can do    ■ WHAT WAS FOUND
-                     │   ────────────────────────────────────────────────────    │ GITHUB_PERSONAL_ACCESS_TOKEN
                      │                                                                                               ↓
                      │   ACTIONS
   checked at 14:05   │   ─────────────────────────────────────────────────────────────────────────────────────────────

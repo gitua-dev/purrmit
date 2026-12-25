@@ -58,6 +58,9 @@ func inputFor(e *env.Env) tui.Input {
 		Answer: func(apps []clients.AppResult, refs []verdict.Ref, kind string) error {
 			return session.Answer(apps, refs, kind)
 		},
+		AcceptUpdates: func(apps []clients.AppResult, refs []verdict.Ref) error {
+			return session.AcceptUpdates(apps, refs)
+		},
 		Acknowledge: func(apps []clients.AppResult, before map[string]map[string]string) {
 			_ = session.Acknowledge(apps, before)
 		},

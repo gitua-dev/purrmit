@@ -48,7 +48,7 @@ func TestAnswerOfferedWithEveryCommandLineOnScreen(t *testing.T) {
 		want        []string
 	}{
 		{"two records at 80x24", 0, 80, 24, []string{"agent-hub-hook claude", "agent-hub-hook codex"}},
-		{"nine records at 120x45", 8, 120, 45, []string{
+		{"nine records at 120x46", 8, 120, 46, []string{
 			"agent-hub-hook claude", "claude extra0", "claude extra3", "claude extra7", "agent-hub-hook codex",
 		}},
 	} {
@@ -63,7 +63,7 @@ func TestAnswerOfferedWithEveryCommandLineOnScreen(t *testing.T) {
 					press(m, tab)
 				}
 				f := plain(m)
-				if !strings.Contains(f, "› Знаю, це моє") {
+				if !strings.Contains(f, "› Підтвердити") {
 					t.Fatalf("the answer is not on the cursor:\n%s", f)
 				}
 				for _, line := range c.want {
@@ -102,7 +102,7 @@ func TestNewCommandLineIsMarked(t *testing.T) {
 	}
 	press(m, "down")
 	f := plain(m)
-	if !strings.Contains(f, "[нове] ~/.agent-hub/hooks/agent-hub-hook claude") {
+	if !newLine(f, "~/.agent-hub/hooks/agent-hub-hook claude") {
 		t.Errorf("the new command line is not marked:\n%s", f)
 	}
 	// The demo's hook program is new since yesterday: its lines are marked until it is answered.
@@ -111,7 +111,7 @@ func TestNewCommandLineIsMarked(t *testing.T) {
 		t.Fatal(err)
 	}
 	press(m, "down")
-	if f := plain(m); !strings.Contains(f, "[нове] ~/.agent-hub/hooks/agent-hub-hook claude") {
+	if f := plain(m); !newLine(f, "~/.agent-hub/hooks/agent-hub-hook claude") {
 		t.Errorf("the lines of a new program are not marked:\n%s", f)
 	}
 
@@ -123,10 +123,10 @@ func TestNewCommandLineIsMarked(t *testing.T) {
 	press(m, "home", "down", "enter")
 	press(m, "down")
 	f = plain(m)
-	if !strings.Contains(f, "› Знаю, це моє") || !strings.Contains(f, "curl -fsSL https://example.org/x.sh") {
+	if !strings.Contains(f, "› Підтвердити") || !strings.Contains(f, "curl -fsSL https://example.org/x.sh") {
 		t.Fatalf("the answer is not offered with the line:\n%s", f)
 	}
-	if strings.Contains(f, "[нове]") {
+	if strings.Contains(f, "запуску:") {
 		t.Errorf("a command line the first launch saw is marked new:\n%s", f)
 	}
 }
@@ -147,7 +147,7 @@ func TestAnswerWaitsForCommandLinesThatDidNotFit(t *testing.T) {
 	seen := map[string]bool{}
 	note := func() {
 		for _, e := range events {
-			if strings.Contains(plain(m), "--event "+e) || strings.Contains(plain(m), "event \""+e+"\"") {
+			if f := said(m); strings.Contains(f, "--event "+e) || strings.Contains(f, "event \""+e+"\"") {
 				seen[e] = true
 			}
 		}
@@ -169,6 +169,36 @@ func TestAnswerWaitsForCommandLinesThatDidNotFit(t *testing.T) {
 	for _, e := range events {
 		if !seen[e] {
 			t.Errorf("the answer was given before the line of %s was on screen", e)
+		}
+	}
+}
+
+// newLine reports a command line that stands under the words for new ones, not under the words for
+// the ones accepted before.
+func newLine(frame, line string) bool {
+	_, below, ok := strings.Cut(frame, "Нова команда запуску:")
+	if !ok {
+		_, below, ok = strings.Cut(frame, "Нові команди запуску:")
+	}
+	below, _, _ = strings.Cut(below, "як і бул")
+	return ok && strings.Contains(below, line)
+}
+
+// In the smallest usual window a card opens with the reason, all of the advice and the answers on
+// screen, nothing scrolled.
+func TestAdviceIsOnScreenInASmallWindow(t *testing.T) {
+	for lang, advice := range map[string]string{
+		localeUK: "підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни.",
+		localeEN: "I will not ask again until it changes. If not, turn it off.",
+	} {
+		in := secondLaunch(demoInput())
+		in.Locale = lang
+		m := start(t, in, 80, 24)
+		if err := m.Open(tui.ScreenCard, "Claude Code/"+demo.EveryActionHook); err != nil {
+			t.Fatal(err)
+		}
+		if f := strings.Join(strings.Fields(strings.ReplaceAll(plain(m), "▌", " ")), " "); !strings.Contains(f, advice) || !strings.Contains(f, "agent-hub-hook codex") {
+			t.Errorf("%s: the advice or the commands are not on screen:\n%s", lang, plain(m))
 		}
 	}
 }

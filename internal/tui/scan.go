@@ -1,6 +1,8 @@
 package tui
 
 import (
+	"strings"
+
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/present"
@@ -45,8 +47,7 @@ func (m *Model) greeting() string {
 		return ""
 	}
 	// The things worth a look home lists under the verdict line, one per thing however many apps
-	// have it. Bad ones are not counted here: the verdict line right below names them
-	// (it once read "Шість варто глянути" over "Є погане: 1. І ще 5 речей").
+	// have it. Bad ones are named first and never counted among them.
 	look, bad := 0, 0
 	for _, it := range verdict.Items(m.inv.Apps) {
 		switch it.Verdict {
@@ -61,12 +62,27 @@ func (m *Model) greeting() string {
 		return s
 	}
 	switch {
-	case look > 0:
-		return s + " " + loc.N(i18n.GreetLook, look, i18n.Args{"count": present.NumberWord(loc, look)})
-	case bad > 0, m.lookupPhase == lookupsRunning, m.lookupPhase == lookupsIncomplete:
-		// The verdict line right below names the bad ones, or says the
-		// lookups still run or lacked answers: nothing is final then.
+	case bad+look > 0:
+		return s + " " + greetingCounts(loc, bad, look)
+	case m.lookupPhase == lookupsRunning, m.lookupPhase == lookupsIncomplete:
+		// The verdict line right below says the lookups still run or lacked answers: nothing is
+		// final then.
 		return s
 	}
 	return s + " " + loc.T(i18n.GreetNothing)
+}
+
+// greetingCounts is the sentence of the greeting on what was found: the bad things first, then the
+// ones worth a look. One of the two is more than zero.
+func greetingCounts(loc i18n.Loc, bad, look int) string {
+	switch {
+	case look == 0:
+		return loc.N(i18n.GreetBad, bad, i18n.Args{"count": present.NumberWord(loc, bad)})
+	case bad == 0:
+		return loc.N(i18n.GreetLook, look, i18n.Args{"count": present.NumberWord(loc, look)})
+	}
+	return loc.N(i18n.GreetAndLook, look, i18n.Args{
+		"bad":   loc.N(i18n.GreetBadPart, bad, i18n.Args{"count": present.NumberWord(loc, bad)}),
+		"count": strings.ToLower(present.NumberWord(loc, look)),
+	})
 }

@@ -68,6 +68,18 @@ func Read(data []byte, cut bool) Reading {
 	return Reading{Text: data[:n], Read: true}
 }
 
+// LongText reports a file over MaxOtherBytes that is text (Read) as far as one text is read
+// (MaxScriptBytes). cut is true when data is only the first part of the file. One whose first
+// MaxOtherBytes alone are text is none: it is read as far as those, like any other file.
+func LongText(data []byte, cut bool) bool {
+	first := data[:min(len(data), MaxOtherBytes)]
+	if !Read(first, cut || len(first) < len(data)).Read {
+		return false
+	}
+	text := data[:min(len(data), MaxScriptBytes)]
+	return len(text) == len(first) || Read(text, cut || len(text) < len(data)).Read
+}
+
 // validUTF8 reports bytes that are valid UTF-8, and how many of them are whole characters: with
 // cut, a character cut in two at the end is left out.
 func validUTF8(b []byte, cut bool) (int, bool) {

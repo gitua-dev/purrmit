@@ -68,6 +68,9 @@ type Env struct {
 	// projects are folders of projects a write is made in (WithProject): links above one are the
 	// user's own, as links above the home are (ResolveForWrite).
 	projects []string
+	// view, when set, shows files as a planned change would leave them (WithFile, WithFolder); such
+	// an Env changes nothing.
+	view *view
 }
 
 // WriteJailVar names the variable that confines every write of a real Env to one directory
@@ -340,7 +343,7 @@ func (e *Env) check(path string) (string, error) {
 		}
 		path = filepath.Join(e.Cwd, path)
 	}
-	path = filepath.Clean(path)
+	path = e.shown(filepath.Clean(path))
 	if e.jail == "" {
 		return path, nil
 	}
@@ -364,7 +367,8 @@ func (e *Env) ReadDir(path string) ([]fs.DirEntry, error) {
 	if err != nil {
 		return nil, err
 	}
-	return os.ReadDir(p)
+	entries, err := os.ReadDir(p)
+	return e.placed(p, entries), err
 }
 
 // RealPath resolves the links in a path (symbolic links, and junctions on Windows), so that two

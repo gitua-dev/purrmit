@@ -79,14 +79,14 @@ var CardConfirmedKnown = M("Підтверджено {date}. Про це вже 
 // The notes of a package the online check does not ask about, whether it is on or off.
 var (
 	NoteNoExactVersion = M(
-		"Пакет не перевірено за базами шкідливих: у команді запуску немає точної версії.",
+		"Пакет не звірено з базами шкідливих пакетів: у команді запуску немає точної версії.",
 		"The package was not checked against malware databases: the launch command names no exact version.")
 	NoteOtherRegistry = M(
-		"Пакет не перевірено за базами шкідливих: він не з публічного реєстру.",
+		"Пакет не звірено з базами шкідливих пакетів: він не з публічного реєстру.",
 		"The package was not checked against malware databases: it is not from the public registry.")
 	// NoteLaunchNotRead: the launch has a part purrmit does not read, so which package it starts
 	// is not certain even when it names a version.
 	NoteLaunchNotRead = M(
-		"Пакет не перевірено за базами шкідливих: команду запуску не розібрано.",
+		"Пакет не звірено з базами шкідливих пакетів: не можу розібрати команду запуску.",
 		"The package was not checked against malware databases: the launch command could not be read.")
 )

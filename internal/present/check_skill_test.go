@@ -88,7 +88,7 @@ const (
 	headLook      = "Поганого не знайшов, але є на що глянути. Прочитав 2 файли."
 	headUnchecked = "Поганого не знайшов, але перевірив не все. Прочитав 2 файли."
 	headReadFirst = "Не став, поки не прочитаєш, що я знайшов. Прочитав 2 файли."
-	headBad       = "Не раджу це ставити."
+	headBad       = "Не став це: знайшов погане."
 
 	closingShort = "Нічого не запускав, лише читав."
 	closingLong  = "Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе»."
@@ -100,10 +100,10 @@ const (
 	rowVersion      = "▲ Версія"
 	rowUnchecked    = "▲ Перевірив не все"
 	rowClean        = "✓ Що всередині"
-	rowListsChecked = "✓ Списки"
-	rowInstructions = "· Вказівки"
+	rowListsChecked = "✓ Бази загроз"
+	rowInstructions = "· Текст для агента"
 	rowNotRead      = "· Не прочитав"
-	rowLists        = "· Списки"
+	rowLists        = "· Бази загроз"
 )
 
 // The verdict line, the checklist and the closing line by what was checked, what came of it,
@@ -226,10 +226,10 @@ func TestCheckScreenWords(t *testing.T) {
 		row  string
 		want string
 	}{
-		{uk, checked(aSkill, nil), "Вказівки", "Чи вони чесні, я не оцінюю. Перечитай SKILL.md, перш ніж ставити."},
-		{en, checked(aSkill, nil), "Instructions", "I cannot judge whether they are honest. Read SKILL.md before you install."},
-		{uk, checked(aPlugin, nil), "Вказівки", "Чи вони чесні, я не оцінюю. Перечитай тексти його скілів, перш ніж ставити."},
-		{en, checked(aPlugin, nil), "Instructions", "I cannot judge whether they are honest. Read the texts of its skills before you install."},
+		{uk, checked(aSkill, nil), "Текст для агента", "Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файл SKILL.md."},
+		{en, checked(aSkill, nil), "Text for the agent", "I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md."},
+		{uk, checked(aPlugin, nil), "Текст для агента", "Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файли SKILL.md його скілів."},
+		{en, checked(aPlugin, nil), "Text for the agent", "I do not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills."},
 		{uk, checked(aServer, []model.UnreadEntry{unreadFile}), "Не прочитав", "x.dat"},
 		{en, checked(aServer, []model.UnreadEntry{unreadFile}), "Not read", "x.dat"},
 		{uk, checked(aServer, long), "Не прочитав", "a.bin, b.bin, c.bin, …|Прочитав не до кінця: big.md. У node_modules шукав лише схований код."},

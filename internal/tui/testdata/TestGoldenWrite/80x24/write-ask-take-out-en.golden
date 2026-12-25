@@ -2,23 +2,23 @@
  OVERVIEW › MCP SERVER                                           ▲ WORTH A LOOK
  github
  MCP server · Claude Desktop
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ▲ WHY IT IS WORTH A LOOK
  ▌ This looks like a key: a long random value named
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌ This may be fine: sometimes it is an ordinary setting, not a key.
+ ▌ If you know what this is and you need it, confirm it: I will not ask again
+ ▌ until it changes. If not, turn it off.
  ▌
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  Claude Desktop has no switch for it.
- github will be removed from Claude Desktop settings. A copy stays available
- for one-key restore.
- › Turn it off
+ I will take github out of the settings of Claude Desktop and keep a copy. If
+ you change your mind, put it back from "History of changes".
+ › Yes, turn it off
    Cancel
 
   ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

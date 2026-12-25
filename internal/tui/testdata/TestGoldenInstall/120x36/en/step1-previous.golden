@@ -3,19 +3,19 @@
   GitUA              │
                      │   ▲ I found nothing bad, but there is something worth a look. Read 4 files from the package.
                      │
-   1 Overview        │     ▲ Inside          The file scripts/postinstall.sh downloads something from
-   2 Apps            │                       https://get.notes.example/install.sh and runs it.
- · 3 Check           │                       This may be fine: ordinary programs are often installed this way.
-   4 Settings        │     ▲ Version         1.5.0 from December 4
-   5 Help            │                       This version is 5 hours old. Recent releases sometimes turn out to be
-                     │                       fake.
-                     │                       Previous version: 1.4.2 from October 12.
-                     │     ✓ Published by    kvitka-labs · package 2 years old · 12k downloads a week
-                     │     ✓ Lists           no match in public malware or vulnerability lists
+   1 Overview        │     ▲ Inside              The file scripts/postinstall.sh downloads something from
+   2 Apps            │                           https://get.notes.example/install.sh and runs it.
+ · 3 Check           │                           This may be fine: ordinary programs are often installed this way.
+   4 Settings        │     ▲ Version             1.5.0 from December 4
+   5 Help            │                           This version is 5 hours old. Recent releases sometimes turn out to be
+                     │                           fake.
+                     │                           Previous version: 1.4.2 from October 12.
+                     │     ✓ Published by        kvitka-labs · package 2 years old · 12k downloads a week
+                     │     ✓ Threat databases    not among the known malicious or vulnerable packages
                      │
                      │   What it will be able to do if you install it
                      │     notes-sync · MCP server: a program the app will run on your computer.
-                     │     The author says: Syncs your notes with the Notes service.
+                     │     The author says: "Syncs your notes with the Notes service."
                      │     This is a program: technically it can do anything you can.
                      │     Without running the program, there is no way to tell what it does with files, commands, the
                      │     internet and accounts.

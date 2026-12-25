@@ -34,7 +34,7 @@ func TestEpochSignature(t *testing.T) {
 		"internal/verdict/fingerprint.go", "internal/env/env.go", "internal/model/codes.go",
 		"internal/inventory/bundle.go", "internal/textfile/*.go",
 		// A hook's identity follows its program name and key.
-		"internal/launch/hook.go", "internal/launch/words.go",
+		"internal/launch/hook.go", "internal/launch/caret.go", "internal/launch/words.go",
 	} {
 		paths, err := filepath.Glob(filepath.Join(repo, filepath.FromSlash(pattern)))
 		if err != nil || len(paths) == 0 {

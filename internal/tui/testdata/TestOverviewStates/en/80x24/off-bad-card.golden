@@ -2,11 +2,9 @@
  OVERVIEW › MCP SERVER                                                    ○ OFF
  runner
  MCP server · Codex
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ○ OFF
  ▌ It is off now. Before you turn it on, note this:
  ▌ It starts from a temporary or a download folder: ~/.cache/tmp/run.sh.
@@ -15,10 +13,12 @@
  WHAT IT IS
  ──────────────────────────────────────────────────────────────────────────────
  A program that Codex runs on your computer.
+
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
    Turn on
    Remove
+
 
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

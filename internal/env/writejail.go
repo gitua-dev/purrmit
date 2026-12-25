@@ -11,6 +11,9 @@ import (
 // the tree that points out of it must not carry a write out (the throwaway home of
 // scripts/sandbox.sh is a copy of a fixture, and fixtures hold links on purpose).
 func (e *Env) checkWrite(path string) (string, error) {
+	if e.view != nil {
+		return "", ErrView
+	}
 	p, err := e.check(path)
 	if err != nil {
 		return "", err

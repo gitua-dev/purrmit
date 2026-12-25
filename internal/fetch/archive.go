@@ -23,8 +23,6 @@ import (
 // Limits of reading the files inside an archive. The skip and text rules are shared with
 // internal/inventory/bundle.go through internal/textfile.
 const (
-	// maxFileSize: a text file above it is not kept and the bundle says it was cut short.
-	maxFileSize = 1 << 20
 	// maxNameLen bounds an entry name.
 	maxNameLen = 4096
 	// rawSlack is what the decompressed stream may carry above MaxUnpackedBytes: tar headers and
@@ -380,7 +378,7 @@ var errSizeMismatch = errors.New("entry is longer than it declares")
 
 // fileSet collects the kept files of an archive, and the entries it did not read.
 type fileSet struct {
-	// imageBytes counts the bytes of the images over maxFileSize read whole to parse them.
+	// imageBytes counts the bytes of the images over textfile.MaxOtherBytes read whole to parse them.
 	imageBytes int64
 	sub        string
 	info       *ArchiveInfo
@@ -518,19 +516,21 @@ func (s *fileSet) accept(rel string, size int64, mode fs.FileMode) (int64, bool)
 		s.depBytes += size
 		return size, true
 	}
-	if size > maxFileSize && !s.opts.KeepBinary {
-		if mode&0o111 == 0 && textfile.ImageName(rel) && size <= textfile.MaxImageBytes && s.imageBytes+size <= textfile.MaxImageTotal {
+	if size > textfile.MaxOtherBytes && !s.opts.KeepBinary {
+		if wholeImage(rel, size, mode) && s.imageBytes+size <= textfile.MaxImageTotal {
 			// An image is read whole to parse it (textfile.Inert), within its own bounds.
 			s.imageBytes += size
 			return size, true
 		}
-		if textfile.Program(rel, mode, nil) {
-			// A script is read up to its own bound: it is what runs.
-			return min(size, textfile.MaxScriptBytes), true
-		}
-		return maxFileSize, true
+		// As far as one text is read: whether it is one, its bytes say (add).
+		return min(size, textfile.MaxScriptBytes), true
 	}
 	return size, true
+}
+
+// wholeImage reports an image over the limit of a file that is not text, small enough to be parsed.
+func wholeImage(rel string, size int64, mode fs.FileMode) bool {
+	return mode&0o111 == 0 && textfile.ImageName(rel) && size <= textfile.MaxImageBytes
 }
 
 // dependencies is the entry of the skipped folder rel lies in, made when it is the first file of
@@ -589,9 +589,14 @@ func (s *fileSet) add(rel string, data []byte, mode fs.FileMode, partial bool) {
 	if mode&0o111 != 0 {
 		s.exec[rel] = true
 	}
-	limit := maxFileSize
-	if textfile.Program(rel, mode, nil) {
+	limit := textfile.MaxOtherBytes
+	switch {
+	case len(data) <= limit:
+	case textfile.Program(rel, mode, nil), textfile.LongText(data, partial):
 		limit = textfile.MaxScriptBytes
+	case !s.opts.KeepBinary && !wholeImage(rel, int64(len(data)), mode):
+		// Neither a script nor text: no more of it is looked at.
+		data, partial = data[:limit], true
 	}
 	cut := partial || len(data) > limit
 	r := textfile.Read(data[:min(len(data), limit)], cut)

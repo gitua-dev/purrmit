@@ -84,7 +84,7 @@ func TestCheckedBeforeInstall(t *testing.T) {
 		t.Fatalf("Enter did not open the card: %s\n%s", m.Screen(), plain(m))
 	}
 	card := plain(m)
-	if !strings.Contains(card, "Перевірено перед встановленням сьогодні.") || strings.Contains(card, "Знаю, це моє") {
+	if !strings.Contains(card, "Перевірено перед встановленням сьогодні.") || strings.Contains(card, "Підтвердити") {
 		t.Fatalf("card: want the line and no question:\n%s", card)
 	}
 	t.Run("card", func(t *testing.T) { goldenFrame(t, card) })

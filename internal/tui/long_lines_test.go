@@ -34,8 +34,6 @@ func TestLongCommandRowsLoseNothing(t *testing.T) {
 					l = right
 				}
 				l = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(l), "Запуск"))
-				// A line of a new record carries the mark before it.
-				l = strings.TrimSpace(strings.TrimPrefix(l, "[нове]"))
 				if strings.HasPrefix(l, "node") || strings.HasPrefix(l, "/") || strings.HasSuffix(l, ".json") || l == "on" || strings.HasPrefix(l, "8/") {
 					seen.WriteString(strings.ReplaceAll(l, " ", ""))
 				}

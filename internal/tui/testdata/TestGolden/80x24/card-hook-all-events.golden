@@ -2,7 +2,6 @@
  ОГЛЯД › ХУК                                                    ▲ ВАРТО ГЛЯНУТИ
  agent-hub
  хук · Claude Code, Codex
-
  Суть    Джерело                                               Tab інша вкладка
  ────────━━━━━━━───────────────────────────────────────────────────────────────
 
@@ -13,10 +12,11 @@
                                                                               ↓
  ЩО ЗРОБИТИ
  ──────────────────────────────────────────────────────────────────────────────
- Запуск   [нове] ~/.agent-hub/hooks/agent-hub-hook claude
-          [нове] ~/.agent-hub/hooks/agent-hub-hook codex
+ Нові команди запуску:
+   ~/.agent-hub/hooks/agent-hub-hook claude
+   ~/.agent-hub/hooks/agent-hub-hook codex
 
-   Знаю, це моє
+   Підтвердити
    Вимкнути в Claude Code
    Прибрати в Claude Code
    Вимкнути в Codex

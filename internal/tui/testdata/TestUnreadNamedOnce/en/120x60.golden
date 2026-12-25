@@ -9,29 +9,29 @@
    4 Settings        │
    5 Help            │   ▌
                      │   ▌ ▲ WHY IT IS WORTH A LOOK
-                     │   ▌ In venv (third-party libraries) I looked only for hidden code and found none. I checked
-                     │   ▌ nothing else.
+                     │   ▌ In venv (third-party libraries) I only checked for code disguised on purpose. I found none.
                      │   ▌ Files I did not read: a.dat, b.dat, c.dat, …. What they hold is unknown, and the agent can
                      │   ▌ open them.
                      │   ▌ I skipped node_modules (third-party libraries): I saw no code in it.
+                     │   ▌ If you know what this is and you need it, confirm it: I will not ask again until it
+                     │   ▌ changes. If not, turn it off in the app itself.
                      │   ▌
                      │
                      │   WHAT IT IS                                              HOW THIS IS KNOWN
                      │   ────────────────────────────────────────────────────    ─────────────────────────────────────
                      │   Instructions for the agent: what to do and how.         ■ WHERE FOUND
-                     │   The author says: Sets up the notes.                     │ ~/.claude/skills/setup
+                     │   The author says: "Sets up the notes."                   │ ~/.claude/skills/setup
                      │                                                           │ venv/
                      │   ✦ PURRPRINT                           what it can do    │
                      │   ────────────────────────────────────────────────────    ■ WHAT WAS FOUND
                      │   This is a skill: text instructions for the agent.       │ venv/
-                     │   The agent does what the text says: it can read          │
-                     │   files, run commands and go online, with its own         ■ WHAT TO DO
-                     │   permissions.                                            │ If it is yours, say so and purrmit
-                     │   Not read: 2 files (d.dat, e.dat).                       │ will remember.
+                     │   I do not judge whether the text itself is honest:
+                     │   the agent does what it says.
+                     │   Not read: 2 files (d.dat, e.dat).
                      │
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────
-                     │     I know, it is mine
+                     │     Confirm
                      │
                      │
                      │

@@ -9,10 +9,11 @@ import (
 	"testing"
 
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 func TestArchiveBinaryLimitsAndDuplicates(t *testing.T) {
-	font := "\x00" + strings.Repeat("font", maxFileSize/4)
+	font := "\x00" + strings.Repeat("font", textfile.MaxOtherBytes/4)
 	image := "\x89PNG\x00"
 	files := []model.BundleFile{
 		{Path: "SKILL.md", Data: []byte("# Skill")},

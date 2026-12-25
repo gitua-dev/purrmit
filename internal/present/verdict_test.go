@@ -56,7 +56,7 @@ func TestHomeLine(t *testing.T) {
 		t.Errorf("a calm home has no rest line: %q", got)
 	}
 	now := time.Date(2026, 12, 6, 12, 0, 0, 0, time.UTC)
-	if got := HomeLast(uk, verdict.Summary{LastName: "agent-hub", LastAnswered: now.AddDate(0, 0, -2)}, now); got != "Остання відповідь: agent-hub, 4 грудня." {
+	if got := HomeLast(uk, verdict.Summary{LastName: "agent-hub", LastAnswered: now.AddDate(0, 0, -2)}, now); got != "Останнє підтвердження: agent-hub, 4 грудня." {
 		t.Errorf("%q", got)
 	}
 }
@@ -214,7 +214,7 @@ func TestReason(t *testing.T) {
 		t.Errorf("new: %+v", got)
 	}
 	got = Reason(uk, model.Reason{ID: model.ReasonChanged, Changed: []string{verdict.FieldCommand, verdict.FieldEvents}}, "VS Code", now)
-	if got.Short != "змінилось: команда запуску, події" || got.Lines[0] != "Зміни в розширенні: команда запуску, події." {
+	if got.Short != "інша команда запуску, інші події" || got.Lines[0] != "Змінилось: команда запуску, події." {
 		t.Errorf("changed: %+v", got)
 	}
 	for _, f := range verdict.Fields {
@@ -227,8 +227,11 @@ func TestReason(t *testing.T) {
 	if got.Short != "сервера вже немає, а дозвіл без запитань лишився" || got.Lines[0] != "flow-mcp ніде не налаштований, а його дії досі дозволені без запитань." {
 		t.Errorf("finding: %+v", got)
 	}
-	if Next(uk, model.VerdictOK) != "" || Next(uk, model.VerdictLook) == "" || Next(uk, model.VerdictBad) == "" {
+	if Next(uk, model.VerdictOK, NextHere) != "" || Next(uk, model.VerdictLook, NextHere) == "" || Next(uk, model.VerdictBad, NextHere) == "" || Next(uk, model.VerdictLook, NextNone) != "" {
 		t.Error("a next step for what is not fine, none for what is")
+	}
+	if here, there := Next(uk, model.VerdictLook, NextHere), Next(uk, model.VerdictLook, NextInApp); !strings.HasSuffix(here, " Якщо ні, вимкни.") || !strings.HasSuffix(there, " Якщо ні, вимкни це в самому застосунку.") {
+		t.Errorf("where to turn it off: %q, %q", here, there)
 	}
 }
 

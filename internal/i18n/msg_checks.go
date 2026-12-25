@@ -9,12 +9,13 @@ var (
 	FindSuspiciousPath      = M("Запускається з тимчасової папки або із завантажень: {path}.", "It starts from a temporary or a download folder: {path}.")
 	FindHiddenPath          = M("Запускається з прихованої папки: {path}.", "It starts from a hidden folder: {path}.")
 	FindEncodedCommand      = M("Команда запуску закодована. Розкодована: «{evidence}»", "The launch command is encoded. Decoded: \"{evidence}\"")
-	FindRemoteShell         = M("Команда запуску віддає shell у мережу: «{evidence}»", "The launch command hands a shell to the network: \"{evidence}\"")
+	FindRemoteShell         = M("Команда запуску дає комусь ззовні запускати команди на твоєму комп'ютері: «{evidence}»", "The launch command lets someone outside run commands on your computer: \"{evidence}\"")
 	FindEncodedUnreadable   = M("Не вдалося розкодувати команду запуску.", "Could not decode the launch command.")
 	FindEncodedFile         = M("У файлі {file} є закодована команда. Розкодована: «{evidence}»", "The file {file} holds an encoded command. Decoded: \"{evidence}\"")
 	FindEncodedFileHidden   = M("Файл {file} розкодовує схований код і запускає його.", "The file {file} decodes hidden code and runs it.")
 	FindHiddenChars         = M("Невидимі символи можуть приховувати текст. Фрагмент: «{evidence}»", "Invisible characters can hide text. Excerpt: \"{evidence}\"")
 	FindHiddenCharsPlain    = M("Є невидимі символи, якими можна ховати текст.", "There are invisible characters that can hide text.")
+	FindHiddenCharsFile     = M("У файлі {file} є невидимі символи, якими можна ховати текст.", "The file {file} has invisible characters that can hide text.")
 	FindInstructionLike     = M("Опис інструмента читається як вказівки для агента: «{evidence}»", "The tool description reads like instructions for the agent: \"{evidence}\"")
 	FindInstructionLikeText = M("Фрагмент у {file} схожий на приховані вказівки для агента: «{evidence}»", "A passage in {file} reads like covert instructions for the agent: \"{evidence}\"")
 	FindDownloadAndRun      = M("Просить завантажити і запустити щось із {address}.", "It asks to download and run something from {address}.")
@@ -40,7 +41,6 @@ var (
 	WhyHidden         = M("Агент його прочитає, а ти ні.", "The agent will read it and you will not.")
 	WhyKnownMalicious = M("Його вже ловили на шкідливих діях.", "It has already been caught doing harm.")
 	WhySuspiciousPath = M("Звичайні програми так не ставлять, а шкідливі часто ховаються саме там.", "Ordinary programs are not installed this way, and harmful ones often hide there.")
-	WhyRemoteShell    = M("З іншого кінця з'єднання можна виконувати команди на твоєму комп'ютері.", "Whoever is on the other end of the connection can run commands on your computer.")
 	WhyEncodedCommand = M("Команди кодують, коли не хочуть, щоб їх прочитали.", "Commands get encoded when someone does not want them read.")
 
 	// The "this may be fine" line of the guesses.

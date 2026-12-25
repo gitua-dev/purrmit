@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW                                                                             25 extensions · 4 apps
+  GitUA              │
+                     │   ▲ Nothing bad found. There are 3 things worth a look.
+                     │   ↑ Updated: 5. Nothing suspicious found in the updates.
+ · 1 Overview        │   ✓ Also fine: 18.
+   2 Apps            │
+   3 Check           │     [-] ▲ WORTH A LOOK                                         3
+   4 Settings        │   ──────────────────────────────────────────────────────────────     pdf
+   5 Help            │     ▲ flow-mcp: the server is gone, the permission without           skill · Claude Code
+                     │       asking stayed
+                     │       Claude Code · flow-mcp is configured nowhere, and its act…     ↑ UPDATED
+                     │
+                     │     ▲ Claude Desktop: the mode without questions is allowed          File changes: changed SKILL.md, added
+                     │       Claude Desktop · Claude Desktop allows the "Bypass permis…     EXAMPLES.md.
+                     │                                                                      I found nothing suspicious after the
+                     │     ▲ changelog: asks to download and run something from the         update.
+                     │       internet
+                     │       Codex · It asks to download and run something from https:…     ■ WHERE FOUND
+                     │                                                                      │ ~/.claude/skills/synced/acct-main/
+                     │     [-] ↑ UPDATED                                              5     │ pdf
+                     │   ──────────────────────────────────────────────────────────────     │
+                     │     All good         remember all 5; they move to "Fine"             ■ WHAT TO DO
+                     │     ↑ release-notes  skill · Claude Code    changed SKILL.md         │ Nothing to do: extensions update
+                     │     ↑ docx           skill · Claude Code    changed SKILL.md         │ from time to time, that is normal.
+                     │   › ↑ pdf            skill · Claude Code                             │ Choose "OK" and purrmit will compare
+                     │                      changed SKILL.md, added EXAMPLES.md             │ with this version from now on.
+                     │     ↑ review-kit     plugin · Codex
+                     │                      new version, changed SKILL.md                   Enter open the card with actions
+                     │     ↑ summarize      skill · config · Antigravity
+                     │                      changed SKILL.md
+                     │
+                     │     [+] ✓ FINE                                                18
+                     │   ──────────────────────────────────────────────────────────────
+  checked at 14:05   │     [-] YOUR APPS                                              4
+  lookups on         │   ──────────────────────────────────────────────────────────────
+  your computer      │     Claude Code     10 extensions  ▲ worth a look: 1
+  test               │     Claude Desktop  no extensions  ▲ worth a look: 1
+                     │                                                                                                             ↓
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

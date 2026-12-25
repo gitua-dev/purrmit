@@ -117,7 +117,7 @@ func TestTurnOffAndOnDesktop(t *testing.T) {
 	}
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
-	wantIn(t, m, "У Claude Desktop немає вимикача.", "github буде прибрано з налаштувань Claude Desktop.", "› Вимкнути так", "Скасувати")
+	wantIn(t, m, "У Claude Desktop немає вимикача.", "Я приберу github з налаштувань Claude Desktop і збережу копію.", "› Так, вимкнути", "Скасувати")
 	if read(t, desktopConfig(e)) != before {
 		t.Fatal("the question wrote something")
 	}
@@ -152,7 +152,7 @@ func TestCancelWritesNothing(t *testing.T) {
 		t.Fatal("a cancelled question wrote")
 	}
 	wantScreen(t, m, "card:claude-desktop:github")
-	if strings.Contains(plain(m), "Вимкнути так") {
+	if strings.Contains(plain(m), "Так, вимкнути") {
 		t.Errorf("the question is still open:\n%s", plain(m))
 	}
 }
@@ -336,7 +336,7 @@ func TestLinkedFile(t *testing.T) {
 	}
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
-	if strings.Contains(plain(m), "Вимкнути так") {
+	if strings.Contains(plain(m), "Так, вимкнути") {
 		do(m, "enter")
 	}
 	if !strings.Contains(read(t, real), `"github"`) {
@@ -357,7 +357,7 @@ func TestHookActionsPerApp(t *testing.T) {
 	codexBefore := read(t, filepath.Join(e.Home, ".codex", "config.toml"))
 	choose(t, m, "Вимкнути в Claude Code")
 	do(m, "enter")
-	wantIn(t, m, "У Claude Code немає вимикача для одного хука.")
+	wantIn(t, m, "Claude Code не вміє вимикати один хук, тому я приберу audit з його налаштувань")
 	do(m, "enter")
 	if read(t, filepath.Join(e.Home, ".codex", "config.toml")) != codexBefore {
 		t.Error("turning off in Claude Code changed Codex")
@@ -706,7 +706,7 @@ func TestPluginSwitchSaysProjectsItDoesNotReach(t *testing.T) {
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
 	wantIn(t, m, "У цих проєктах розширення лишиться увімкненим", "за їхніми налаштуваннями: ~/work/app.",
-		"Щоб змінити його там, запусти purrmit у папці проєкту.", "› Вимкнути так")
+		"Щоб змінити його там, запусти purrmit у папці проєкту.", "› Так, вимкнути")
 	do(m, "enter")
 	user := read(t, filepath.Join(e.Home, ".claude", "settings.json"))
 	if !strings.Contains(user, `"deploy-tools@acme-tools": false`) {

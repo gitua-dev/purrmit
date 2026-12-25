@@ -194,6 +194,21 @@ type cursor struct {
 	lineMarks, wordSoft int
 }
 
+// afterEscape reports whether the character right before the cursor is the letter of the escape
+// of a tab or a line break, as a string in JSON or in code writes it: `t`, `n` or `r` after an
+// odd number of backslashes.
+func (c *cursor) afterEscape() bool {
+	i := c.i - 1
+	if i < 1 || strings.IndexByte("tnr", c.text[i]) < 0 {
+		return false
+	}
+	slashes := 0
+	for j := i - 1; j >= 0 && c.text[j] == '\\'; j-- {
+		slashes++
+	}
+	return slashes%2 == 1
+}
+
 // ordinary reports whether the carrier r at the cursor stands in a place where ordinary text
 // has it.
 func (c *cursor) ordinary(r rune) bool {
@@ -221,9 +236,16 @@ func (c *cursor) ordinary(r rune) bool {
 		// Between two letters of a script that joins them; a joiner (not a non-joiner) also at
 		// one side of such a letter with no letter on the other: a table of letter forms writes
 		// the initial form as letter + ZWJ and the final form as ZWJ + letter.
+		// The letter of a written escape (`\t`, `\n`, `\r`) is the separator it stands for: a
+		// table kept as a JSON string writes its tabs that way.
+		letterBefore := unicode.IsLetter(base) && !c.afterEscape()
 		for _, script := range joiningScripts {
 			inBase, inNext := unicode.Is(script, base), unicode.Is(script, next)
-			if inBase && inNext || r == 0x200D && (inBase && !unicode.IsLetter(next) || inNext && !unicode.IsLetter(base)) {
+			if inBase && inNext {
+				return true
+			}
+			// A form of a letter: a digit or a sign of the script has none.
+			if r == 0x200D && (inBase && unicode.IsLetter(base) && !unicode.IsLetter(next) || inNext && unicode.IsLetter(next) && !letterBefore) {
 				return true
 			}
 		}

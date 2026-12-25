@@ -76,12 +76,11 @@ func TestAnswerFlowConverges(t *testing.T) {
 				tm.Send(key("home"))
 				tm.Send(key("down"))
 				tm.Send(key("enter"))
-				// Nothing is chosen as a card opens: ↓ chooses "Знаю, це моє", or
-				// "Знаю, мені так треба" for a switch of an app.
+				// Nothing is chosen as a card opens: ↓ chooses "Підтвердити".
 				tm.Send(key("down"))
-				wait("› Знаю, ")
+				wait("› Підтвердити")
 				tm.Send(key("enter"))
-				wait("Запам'ятав.")
+				wait("Підтверджено.")
 			}
 			tm.Send(key("q"))
 			tm.WaitFinished(t, teatest.WithFinalTimeout(2*time.Second))
@@ -98,7 +97,7 @@ func TestAnswerFlowConverges(t *testing.T) {
 			if line := homeVerdict(t, again); !strings.HasPrefix(line, "✓ Усе спокійно.") {
 				t.Fatalf("a relaunch forgot the answers: %q", line)
 			}
-			if !strings.Contains(plain(again), "Остання відповідь:") {
+			if !strings.Contains(plain(again), "Останнє підтвердження:") {
 				t.Errorf("the calm home names the last answer:\n%s", plain(again))
 			}
 		})
@@ -156,7 +155,7 @@ func TestRealShapesItems(t *testing.T) {
 	}
 }
 
-// "Знаю, це моє" changes the counts and the rows at once: home has one item less, the row on the
+// "Підтвердити" changes the counts and the rows at once: home has one item less, the row on the
 // app's screen reads "ти підтвердив", in both apps of a hook program.
 func TestAnswerShowsAtOnce(t *testing.T) {
 	m := start(t, secondLaunch(demoInput()), 160, 40)
@@ -165,7 +164,7 @@ func TestAnswerShowsAtOnce(t *testing.T) {
 	}
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	if f := plain(m); !strings.Contains(f, "Запам'ятав.") || !strings.Contains(f, "І ще 3 речі") || strings.Contains(f, "agent-hub:") {
+	if f := plain(m); !strings.Contains(f, "Підтверджено.") || !strings.Contains(f, "І ще 3 речі") || strings.Contains(f, "agent-hub:") {
 		t.Fatalf("home after the answer:\n%s", f)
 	}
 	for _, app := range []string{"Claude Code", "Codex"} {
@@ -178,7 +177,7 @@ func TestAnswerShowsAtOnce(t *testing.T) {
 		press(m, "esc")
 	}
 	press(m, "j")
-	if strings.Contains(plain(m), "Запам'ятав.") {
+	if strings.Contains(plain(m), "Підтверджено.") {
 		t.Error("the line goes with the next key")
 	}
 }
@@ -261,7 +260,7 @@ func TestKeepNeedsTwoPressesAndStaysBad(t *testing.T) {
 		t.Fatal(err)
 	}
 	f := plain(m)
-	if strings.Contains(f, "Знаю, це моє") || !strings.Contains(f, "Лишити попри це") || strings.Contains(f, "› Лишити попри це") {
+	if strings.Contains(f, "Підтвердити") || !strings.Contains(f, "Лишити попри це") || strings.Contains(f, "› Лишити попри це") {
 		t.Fatalf("a bad thing offers only to keep it, nothing chosen yet:\n%s", f)
 	}
 	press(m, "enter")
@@ -310,7 +309,7 @@ func TestKeepNeedsTwoPressesAndStaysBad(t *testing.T) {
 	if err := m.Open(tui.ScreenCard, name); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); strings.Contains(f, "Знаю, це моє") || strings.Contains(f, "Лишити попри це") || !strings.Contains(f, "Лишено попри погане") {
+	if f := plain(m); strings.Contains(f, "Підтвердити") || strings.Contains(f, "Лишити попри це") || !strings.Contains(f, "Лишено попри погане") {
 		t.Errorf("the card of a kept bad thing:\n%s", f)
 	}
 }
@@ -354,7 +353,7 @@ func TestAnswersOffered(t *testing.T) {
 	if err := m.Open(tui.ScreenCard, "Claude Code/"+demo.EveryActionHook); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); strings.Contains(f, "Знаю, це моє") || !strings.Contains(f, "  Вимкнути") {
+	if f := plain(m); strings.Contains(f, "Підтвердити") || !strings.Contains(f, "  Вимкнути") {
 		t.Errorf("without Input.Answer no answer is offered:\n%s", f)
 	}
 
@@ -364,16 +363,16 @@ func TestAnswersOffered(t *testing.T) {
 	if !strings.HasPrefix(m.Screen(), "card:") {
 		t.Fatalf("the first item opens a card: %s", m.Screen())
 	}
-	if f := plain(m); !strings.Contains(f, "  Знаю, це моє") || !strings.Contains(f, "Змінити це можна лише в самому застосунку") {
+	if f := plain(m); !strings.Contains(f, "  Підтвердити") || !strings.Contains(f, "Змінити це можна лише в самому застосунку") {
 		t.Errorf("a read-only app still offers the answer:\n%s", f)
 	}
 
-	// The switch of an app answers in its own words and offers "Назад".
+	// The switch of an app offers the same answer and "Назад".
 	m = start(t, secondLaunch(demoInput()), 100, 40)
 	if err := m.Open(tui.ScreenCard, "Claude Desktop/bypass-permissions-mode"); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); !strings.Contains(f, "  Знаю, мені так треба") || !strings.Contains(f, "   Назад") || strings.Contains(f, "Знаю, це моє") {
+	if f := plain(m); !strings.Contains(f, "  Підтвердити") || !strings.Contains(f, "   Назад") {
 		t.Errorf("the switch:\n%s", f)
 	}
 	press(m, "down", "down", "enter")
@@ -511,12 +510,12 @@ func TestCardShowsTheCommandsWhereTheAnswerIsOffered(t *testing.T) {
 	}
 	press(m, "home")
 	f := plain(m)
-	if !strings.Contains(f, "Знаю, це моє") {
+	if !strings.Contains(f, "Підтвердити") {
 		t.Fatalf("the card offers no answer:\n%s", f)
 	}
-	// A line marked new may wrap after "hook": the argument of each app starts a row or follows it.
+	// A line may wrap anywhere between two words.
 	for _, app := range []string{`claude --event`, `hook "codex"`} {
-		if !strings.Contains(f, app) {
+		if !strings.Contains(said(m), app) {
 			t.Errorf("the first tab offers the answer without the command line with %s:\n%s", app, f)
 		}
 	}

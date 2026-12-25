@@ -25,15 +25,16 @@ var narrowable = map[string][]string{
 // Writer is the demo's way to the actions: the texts of every step, no file touched.
 func Writer() *tui.Writer {
 	return &tui.Writer{
-		Offer:   offer,
-		Prepare: prepare,
-		Folders: func(_ *clients.AppResult, e *model.Extension) []string { return narrowable[e.Name] },
-		Narrow:  narrow,
-		History: func() ([]store.HistoryRow, error) { return history(), nil },
-		Undo:    undo,
-		Demo:    true,
-		Install: Installer(),
-		Skill:   SkillWriter(),
+		Offer:    offer,
+		TurnsOff: func(e *model.Extension) bool { return e.Synced == nil && e.Kind != model.KindSetting },
+		Prepare:  prepare,
+		Folders:  func(_ *clients.AppResult, e *model.Extension) []string { return narrowable[e.Name] },
+		Narrow:   narrow,
+		History:  func() ([]store.HistoryRow, error) { return history(), nil },
+		Undo:     undo,
+		Demo:     true,
+		Install:  Installer(),
+		Skill:    SkillWriter(),
 	}
 }
 

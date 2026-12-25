@@ -23,6 +23,8 @@ import (
 const (
 	groupBad  = "home/bad"
 	groupLook = "home/look"
+	// groupUpdated holds the ordinary updates nobody answered yet.
+	groupUpdated = "home/updated"
 	// groupChecked holds what was checked with purrmit before it was installed.
 	groupChecked = "home/checked"
 	groupFine    = "home/fine"
@@ -104,10 +106,12 @@ type groupHead struct {
 	// v is the verdict whose mark the header carries; VerdictNone for none.
 	v model.Verdict
 	// off: the header carries the mark of what is off instead.
-	off   bool
-	title string
-	count int
-	open  bool
+	off bool
+	// updated: the header carries the mark of an ordinary update instead.
+	updated bool
+	title   string
+	count   int
+	open    bool
 	// flagged gives the keys of the bad and worth-a-look things in the group now; it is called
 	// only when the group is closed (toggleGroup), not for every frame.
 	flagged func() []string
@@ -195,6 +199,8 @@ func (t theme) arrow(open bool) string {
 // headMark is the symbol in the header of a group; "" for none.
 func (t theme) headMark(g groupHead) string {
 	switch {
+	case g.updated:
+		return t.updateMark()
 	case g.off:
 		return t.paint(stOff, present.StatusMark(present.Status{Off: true}, t.ascii))
 	case g.v != model.VerdictNone:

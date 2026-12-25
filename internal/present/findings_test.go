@@ -72,7 +72,7 @@ func TestFindingTextsOfTheSpec(t *testing.T) {
 		{model.Finding{ID: checks.EncodedCommand, Outcome: model.OutcomeWorthALook, Params: map[string]string{"file": "jump.py", "self": "1"}}, "Файл jump.py кодує команду, а потім розкодовує й запускає її."},
 		{model.Finding{ID: checks.SecretToNetwork, Evidence: "curl -d @~/.netrc", Params: map[string]string{"file": "a.sh", "place": "~/.netrc"}}, "Файл a.sh бере ~/.netrc і відправляє в мережу: «curl -d @~/.netrc»"},
 		{model.Finding{ID: checks.AutoApprove}, "Claude Desktop виконує дії цього розширення, не питаючи тебе."},
-		{model.Finding{ID: checks.LaunchRemoteShell, Evidence: "nc -e /bin/bash localhost 8080"}, "Команда запуску віддає shell у мережу: «nc -e /bin/bash localhost 8080»"},
+		{model.Finding{ID: checks.LaunchRemoteShell, Evidence: "nc -e /bin/bash localhost 8080"}, "Команда запуску дає комусь ззовні запускати команди на твоєму комп'ютері: «nc -e /bin/bash localhost 8080»"},
 	}
 	for _, tt := range tests {
 		if got := Finding(uk, tt.f, "Claude Desktop").Text; got != tt.want {
@@ -93,13 +93,33 @@ func TestSelfEncodedIsNoHiddenCode(t *testing.T) {
 	}
 }
 
+// Something installed is turned off, something only checked is not installed; and hidden
+// characters are said with the file they are in where it is known.
+func TestFindingWordsFitThePlace(t *testing.T) {
+	f := model.Finding{ID: checks.SecretToNetwork, Outcome: model.OutcomeWorthALook, Params: map[string]string{"file": "a.py", "place": "~/.netrc"}}
+	if got := Finding(uk, f, "Codex").MayBeFine; !strings.HasSuffix(got, "краще вимкни.") {
+		t.Errorf("installed: %q", got)
+	}
+	if got := Finding(uk, f, "").MayBeFine; !strings.HasSuffix(got, "краще не став.") {
+		t.Errorf("checked: %q", got)
+	}
+	f = model.Finding{ID: checks.HiddenChars, Outcome: model.OutcomeWorthALook}
+	if got := Finding(uk, f, "").Text; got != "Є невидимі символи, якими можна ховати текст." {
+		t.Errorf("no file: %q", got)
+	}
+	f.Params = map[string]string{checks.ParamFile: "SKILL.md"}
+	if got := Finding(uk, f, "").Text; got != "У файлі SKILL.md є невидимі символи, якими можна ховати текст." {
+		t.Errorf("a file: %q", got)
+	}
+}
+
 // Where the code does not show who gets the data, the text says so and does not accuse.
 func TestAnUnprovenSenderIsWordedSoftly(t *testing.T) {
 	for _, id := range []string{checks.SecretToNetwork, checks.EnvToNetwork, checks.FileRemoteShell} {
 		f := model.Finding{ID: id, Outcome: model.OutcomeWorthALook, Evidence: "client.post(data)", Params: map[string]string{"file": "a.py", "place": "~/.netrc"}}
 		for loc, word := range map[i18n.Loc]string{uk: "схоже", en: "seem"} {
 			got := Finding(loc, f, "")
-			if !strings.Contains(got.Text, word) || !strings.Contains(got.Short, word) || got.MayBeFine == "" || got.Why != "" || strings.Contains(got.Text+got.Short, "{") {
+			if !strings.Contains(got.Text, word) || !strings.Contains(got.Short, word) || got.MayBeFine == "" || (got.Why != "") != (id == checks.EnvToNetwork) || strings.Contains(got.Text+got.Short, "{") {
 				t.Errorf("%s (%s): %+v", id, loc.Lang, got)
 			}
 		}

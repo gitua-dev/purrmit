@@ -20,12 +20,12 @@ var unreadSamples = []struct {
 }{
 	{"dependencies searched whole",
 		model.UnreadEntry{Path: "node_modules/", Reason: model.UnreadSkippedFolder, Files: 7, Program: true, Searched: model.SearchedWhole},
-		"У node_modules (сторонні бібліотеки) шукав лише схований код і не знайшов. Іншого не перевіряв.",
-		"In node_modules (third-party libraries) I looked only for hidden code and found none. I checked nothing else."},
+		"У node_modules (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
+		"In node_modules (third-party libraries) I only checked for code disguised on purpose. I found none."},
 	{"compiled files searched whole",
 		model.UnreadEntry{Path: "lib/__pycache__/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true, Searched: model.SearchedWhole},
-		"У lib/__pycache__ (скомпільовані файли Python) шукав лише схований код і не знайшов. Іншого не перевіряв.",
-		"In lib/__pycache__ (compiled Python files) I looked only for hidden code and found none. I checked nothing else."},
+		"У lib/__pycache__ (скомпільовані файли Python) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
+		"In lib/__pycache__ (compiled Python files) I only checked for code disguised on purpose. I found none."},
 	{"dependencies past the limits",
 		model.UnreadEntry{Path: "venv/", Reason: model.UnreadSkippedFolder, Files: 1000, More: true, Program: true, Searched: model.SearchedCut},
 		"Папка venv завелика: схований код шукав лише в частині файлів. Що в решті, невідомо.",
@@ -40,12 +40,12 @@ var unreadSamples = []struct {
 		"Files I did not read: .git/. What they hold is unknown, and the agent can open them."},
 	{"too big",
 		model.UnreadEntry{Path: "big.md", Reason: model.UnreadTooBig, Files: 1},
-		"big.md завеликий, прочитав лише початок. Що далі, невідомо.",
-		"big.md is too large, I read only the beginning. The rest is unknown."},
+		"big.md завеликий: прочитав лише початок, а решту не бачив. Якщо там є щось погане, я цього не помічу.",
+		"big.md is too large: I read only the beginning and did not see the rest. If there is something bad in it, I will not notice."},
 	{"a script too big",
 		model.UnreadEntry{Path: "run.sh", Reason: model.UnreadTooBig, Files: 1, Program: true},
-		"run.sh завеликий, прочитав лише початок. Що далі, невідомо.",
-		"run.sh is too large, I read only the beginning. The rest is unknown."},
+		"run.sh завеликий: прочитав лише початок, а решту не бачив. Якщо там є щось погане, я цього не помічу.",
+		"run.sh is too large: I read only the beginning and did not see the rest. If there is something bad in it, I will not notice."},
 	{"a program",
 		model.UnreadEntry{Path: "tool.bin", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedWhole},
 		"tool.bin: це програма, а не текст. Шукав у ній лише команди, що вона робить, невідомо.",
@@ -231,15 +231,15 @@ func TestUnreadSentencesForSeveral(t *testing.T) {
 		ext    *model.Extension
 		uk, en string
 	}{
-		{at(big, "a.md", "b.sh"), "Завеликі файли, прочитав лише початок: a.md, b.sh. Що далі, невідомо.",
-			"Files that are too large, I read only the beginning: a.md, b.sh. The rest is unknown."},
+		{at(big, "a.md", "b.sh"), "Завеликі файли, прочитав лише початок, а решту не бачив: a.md, b.sh. Якщо там є щось погане, я цього не помічу.",
+			"Files that are too large, I read only the beginning and did not see the rest: a.md, b.sh. If there is something bad in them, I will not notice."},
 		{at(exe, "a.exe", "b.exe"), "a.exe, b.exe: це програми, а не текст. Шукав у них лише команди, що вони роблять, невідомо.",
 			"a.exe, b.exe are programs, not text. I searched them only for commands; what they do is unknown."},
 		{at(deps, "a/node_modules/", "venv/"), "Папки a/node_modules, venv завеликі: схований код шукав лише в частині файлів. Що в решті, невідомо.",
 			"The folders a/node_modules, venv are too large: I looked for hidden code in only some of their files. The rest is unknown."},
 		{at(whole, "a/node_modules/", "b/node_modules/", "c/node_modules/", "d/node_modules/"),
-			"У a/node_modules, b/node_modules, c/node_modules, … (сторонні бібліотеки) шукав лише схований код і не знайшов. Іншого не перевіряв.",
-			"In a/node_modules, b/node_modules, c/node_modules, … (third-party libraries) I looked only for hidden code and found none. I checked nothing else."},
+			"У a/node_modules, b/node_modules, c/node_modules, … (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
+			"In a/node_modules, b/node_modules, c/node_modules, … (third-party libraries) I only checked for code disguised on purpose. I found none."},
 	} {
 		if got := unreadTexts(uk, tc.ext); len(got) != 1 || got[0] != tc.uk {
 			t.Errorf("uk: %q\nwant %q", got, tc.uk)
@@ -271,10 +271,10 @@ func TestHiddenCodeInDependenciesTexts(t *testing.T) {
 	}{
 		{uk, []string{"Файл node_modules/probe/index.js розкодовує схований код і запускає його.", "Так роблять, коли не хочуть, щоб код прочитали.",
 			"У решті node_modules (сторонні бібліотеки) шукав лише схований код, іншого не перевіряв.",
-			"У tools/node_modules (сторонні бібліотеки) шукав лише схований код і не знайшов. Іншого не перевіряв."}},
+			"У tools/node_modules (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов."}},
 		{en, []string{"The file node_modules/probe/index.js decodes hidden code and runs it.", "This is done when someone does not want the code to be read.",
 			"In the rest of node_modules (third-party libraries) I looked only for hidden code and checked nothing else.",
-			"In tools/node_modules (third-party libraries) I looked only for hidden code and found none. I checked nothing else."}},
+			"In tools/node_modules (third-party libraries) I only checked for code disguised on purpose. I found none."}},
 	} {
 		first := Finding(tc.loc, fs[0], "")
 		got := []string{first.Text, first.Why, Finding(tc.loc, fs[1], "").Text, Finding(tc.loc, fs[2], "").Text}

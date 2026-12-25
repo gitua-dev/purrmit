@@ -3,15 +3,17 @@
  What the marks mean
   ✗ bad            signs of harm; better turned off, details on the card
   ▲ worth a look   there is a reason to take a closer look; review it on the card
-  ✓ fine           nothing bad found, no answer needed
+  ✓ fine           nothing bad found, nothing to confirm
   ○ off            not working now; its card shows what was found in it
+  ↑ updated        its files or version changed, nothing suspicious found
   No mark proves that an extension is harmless.
 
+ Check before you install
   Paste a skill or package link and press Enter. purrmit reads the files without running them and
   shows the result.
 
  Access levels on a card
-  ● wide      takes everything on this line: the whole home folder, any command
+  ● wide      no limits: the whole home folder, any command
   ◐ limited   only what is named: one folder, one service, a few keys
   · none      no access
   A level only describes what an extension can do. On its own it does not make it bad.
@@ -24,7 +26,5 @@
   ↑↓ or j k   select
   Enter       open
   Esc         back
-  1-5         section
-  Tab         tab
                                                                                                   ↓
   ↑↓ select   ← menu   1-5 section   q quit

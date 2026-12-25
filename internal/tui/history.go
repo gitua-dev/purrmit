@@ -2,16 +2,20 @@ package tui
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/gitua-dev/purrmit/internal/check"
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
 	"github.com/gitua-dev/purrmit/internal/store"
+	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
 type history struct {
@@ -29,6 +33,10 @@ type historyAsk struct {
 	n       nav
 	row     store.HistoryRow
 	replace bool
+	// bad is the reason in the question about something bad; nil for every other question.
+	bad Words
+	// asked: that question was answered with yes since the press, so it is not asked again.
+	asked bool
 	undoQuestion
 }
 
@@ -71,6 +79,9 @@ func replaces(err error) bool {
 
 // replaceQuestion is asked when the undo puts the saved copy in place of what is there now.
 var replaceQuestion = undoQuestion{line: i18n.HistoryConflict, answers: [2]*i18n.Msg{i18n.HistoryReplace, i18n.GoCancel}, yes: 0}
+
+// badQuestion is asked before an undo brings back a working thing in which something bad is found.
+var badQuestion = undoQuestion{line: i18n.UndoBad, answers: [2]*i18n.Msg{i18n.ConfirmNo, i18n.UndoPutBack}, yes: 1}
 
 // undoesOwnKeys reports a change whose undo writes only what purrmit wrote and leaves the rest
 // of the entry as it is now: a switch, a rule of the app's own, the arguments of a narrowing. A
@@ -156,30 +167,39 @@ func (s *history) activate(m *Model, i int) tea.Cmd {
 				// «Лише те, що змінив purrmit» was said of the entry as it was when the question
 				// opened: what the user changed since may need the other question.
 				if _, err := m.in.Write.Undo(ask.row.ID, false); replaces(err) {
-					s.failed(m, ask.row, false, err)
+					s.failed(m, ask.row, false, ask.asked, err)
 					return nil
 				}
 			}
-			return s.undo(m, ask.row, ask.replace)
+			return s.undo(m, ask.row, ask.replace, ask.asked)
 		}
 		return nil
 	}
 	if i < 0 || i >= len(s.rows) || !s.canRestore(m, s.rows[i]) {
 		return nil
 	}
-	return s.undo(m, s.rows[i], false)
+	return s.undo(m, s.rows[i], false, false)
 }
 
-func (s *history) undo(m *Model, row store.HistoryRow, replace bool) tea.Cmd {
+// undo runs «Повернути» of row. Something bad that would come back to work is asked about before
+// anything else; asked is that question answered with yes.
+func (s *history) undo(m *Model, row store.HistoryRow, replace, asked bool) tea.Cmd {
 	s.result, s.restored = nil, false
 	plan, err := m.in.Write.Undo(row.ID, replace)
+	if !asked && goesOn(plan, err) {
+		if bad := m.badBack(row); bad != nil {
+			s.ask = &historyAsk{row: row, replace: replace, bad: bad, asked: true, undoQuestion: badQuestion}
+			s.ask.n.to(s.ask.safe())
+			return nil
+		}
+	}
 	if err != nil {
-		s.failed(m, row, replace, err)
+		s.failed(m, row, replace, asked, err)
 		return nil
 	}
 	return m.write(plan, func(m *Model, err error) {
 		if err != nil {
-			s.failed(m, row, replace, err)
+			s.failed(m, row, replace, asked, err)
 			return
 		}
 		s.reload(m, row.ID)
@@ -209,6 +229,75 @@ func (s *history) undo(m *Model, row store.HistoryRow, replace bool) tea.Cmd {
 	})
 }
 
+// goesOn reports an undo that writes something, now or after one more answer of the user.
+func goesOn(plan *Plan, err error) bool {
+	if err == nil {
+		return !plan.AlreadyBack
+	}
+	switch fail, _ := failOf(err); fail {
+	case FailConflict, FailChanged, FailBusy, FailHeld:
+		return true
+	}
+	return false
+}
+
+// badBack is the short form of the first bad reason of the working thing an undo of row brings
+// back, as the lists and the checks have it now; nil when there is none.
+func (m *Model) badBack(row store.HistoryRow) Words {
+	if undoStops(row) || row.FromOff {
+		return nil
+	}
+	a := slices.IndexFunc(m.inv.Apps, func(app clients.AppResult) bool { return string(app.Spec.ID) == row.App })
+	if a < 0 {
+		return nil
+	}
+	app := &m.inv.Apps[a]
+	var reasons []model.Reason
+	if ext := m.recordOff(app, row); ext != nil {
+		reasons, _ = verdict.Behind(app, ext)
+	} else if m.in.Write.Back != nil {
+		back := m.in.Write.Back(row)
+		if back == nil {
+			return nil
+		}
+		// The answers of the lookups are kept by the place of an app in the scan.
+		apps := make([]clients.AppResult, len(m.inv.Apps))
+		apps[a].Extensions = []model.Extension{*back}
+		check.Apply(apps, m.lookups)
+		if j := verdict.Check(&apps[a].Extensions[0]); !j.Off {
+			reasons = j.Reasons
+		}
+	}
+	for _, r := range reasons {
+		if r.Verdict == model.VerdictBad {
+			return func(loc i18n.Loc) string { return present.Reason(loc, r, app.Spec.Name, m.in.Env.Now()).Short }
+		}
+	}
+	return nil
+}
+
+// recordOff is the record of the scan an undo of row turns on again: the one purrmit took out, or the
+// one it switched off. nil for any other change: what comes back is then not what the scan has.
+func (m *Model) recordOff(app *clients.AppResult, row store.HistoryRow) *model.Extension {
+	for i := range app.Extensions {
+		ext := &app.Extensions[i]
+		switch {
+		case m.in.Write.Back == nil:
+			if ext.Kind.Code() == row.Kind && ext.Name == row.Name {
+				return ext
+			}
+		case row.Action != store.ActionOff:
+		case row.How == store.HowTakeOut || row.How == store.HowMove:
+			if ext.TakenOut == row.ID {
+				return ext
+			}
+		case row.Ext != "" && ext.ID == row.Ext:
+			return ext
+		}
+	}
+	return nil
+}
+
 // reload keeps the selected change when it is still listed and shows the result above the rows.
 func (s *history) reload(m *Model, id string) {
 	s.load(m)
@@ -225,11 +314,11 @@ func (s *history) showResult() {
 	s.n.scroll, s.n.follow = 0, false
 }
 
-func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error) {
+func (s *history) failed(m *Model, row store.HistoryRow, replace, asked bool, err error) {
 	fail, path := failOf(err)
 	switch fail {
 	case FailConflict:
-		s.ask = &historyAsk{row: row, replace: true, undoQuestion: undoConflict(row)}
+		s.ask = &historyAsk{row: row, replace: true, asked: asked, undoQuestion: undoConflict(row)}
 		if replaces(err) && undoesOwnKeys(row) {
 			s.ask.undoQuestion = replaceQuestion
 		}
@@ -244,7 +333,7 @@ func (s *history) failed(m *Model, row store.HistoryRow, replace bool, err error
 		case FailHeld:
 			line = i18n.FailHeld
 		}
-		s.ask = &historyAsk{row: row, undoQuestion: undoQuestion{line: line, answers: [2]*i18n.Msg{i18n.GoRetry, i18n.GoCancel}}}
+		s.ask = &historyAsk{row: row, asked: asked, undoQuestion: undoQuestion{line: line, answers: [2]*i18n.Msg{i18n.GoRetry, i18n.GoCancel}}}
 	case FailNoCopy:
 		if s.noCopy == nil {
 			s.noCopy = map[string]bool{}
@@ -277,7 +366,11 @@ func (s *history) render(m *Model) page {
 	pg.add(wrap(th.paint(stDim, loc.T(i18n.HistoryCopies)), width)...)
 	pg.add("")
 	if ask := s.ask; ask != nil {
-		pg.add(wrap(th.paint(stLook, loc.T(ask.line, s.nameArgs(m, ask.row))), width)...)
+		args := s.nameArgs(m, ask.row)
+		if ask.bad != nil {
+			args["short"] = ask.bad(loc)
+		}
+		pg.add(wrap(th.paint(stLook, loc.T(ask.line, args)), width)...)
 		for i, answer := range ask.answers {
 			pg.item(m.button(loc.T(answer), ask.n.cursor == i))
 		}

@@ -116,7 +116,7 @@ func checkPaneAndCard(t *testing.T, m *tui.Model, name string, c judgedCase) {
 	if off != (strings.HasPrefix(badge, "○ ") && strings.HasPrefix(head, "○ ")) {
 		t.Errorf("%s: off is %v, the badge %q, the head %q", name, off, badge, head)
 	}
-	calm := strings.Contains(text, "Поганого не знайдено") || strings.Contains(text, "Nothing bad was found")
+	calm := strings.Contains(text, "Поганого не знайшов") || strings.Contains(text, "прихованого тексту не знайшов") || strings.Contains(text, "I found no") || strings.Contains(text, "I found nothing bad")
 	if calm && (len(c.findings) > 0 || !c.known && c.answer == "") {
 		t.Errorf("%s: calm over a reason: %q", name, text)
 	}

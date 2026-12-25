@@ -165,7 +165,7 @@ func TestTypingGoesToLinkField(t *testing.T) {
 // Clicks open what they hit, the wheel moves the selection, a click on the crumbs goes back, a
 // click on a group header opens or closes it.
 func TestMouse(t *testing.T) {
-	for _, size := range [][2]int{{134, 40}, {80, 40}} {
+	for _, size := range [][2]int{{134, 46}, {80, 46}} {
 		m := start(t, secondLaunch(demoInput()), size[0], size[1])
 		x := 4
 		if size[0] >= 112 {
@@ -538,7 +538,7 @@ func TestFineGroupCountsItsRows(t *testing.T) {
 		}
 	}
 	m := start(t, secondLaunch(demoInput()), 120, 36)
-	if rows, count := m.FineCounts(); rows != 20 || count != 20 {
+	if rows, count := m.FineCounts(); rows != 17 || count != 17 {
 		t.Errorf("demo: %d rows, count %d", rows, count)
 	}
 }
@@ -547,7 +547,7 @@ func TestFineGroupCountsItsRows(t *testing.T) {
 // bad ones are named by the verdict line below it.
 func TestGreeting(t *testing.T) {
 	look := start(t, demoInput(), 99, 36)
-	if !strings.Contains(plain(look), "Привіт. Знайшов 27 розширень у 5 застосунках. Чотири варто глянути.") {
+	if !strings.Contains(plain(look), "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще чотири варто") {
 		t.Errorf("findings:\n%s", plain(look))
 	}
 	clean := demoWith(func(inv *inventory.Inventory) {
@@ -573,12 +573,31 @@ func TestGreeting(t *testing.T) {
 		}
 		inv.Apps[0].Extensions[0].Findings = []model.Finding{{ID: "known-malicious", Outcome: model.OutcomeBad, Params: map[string]string{"id": "MAL-2025-1"}}}
 	})
-	if f := plain(start(t, bad, 99, 36)); strings.Contains(f, "Поганого не бачу") || !strings.Contains(f, "Привіт. Знайшов 25 розширень у 5 застосунках.") {
+	if f := plain(start(t, bad, 99, 36)); strings.Contains(f, "Поганого не бачу") || !strings.Contains(f, "Привіт. Знайшов 25 розширень у 5 застосунках. Одне погане.") {
 		t.Errorf("one bad thing:\n%s", f)
+	}
+	// The words of the counts, in every plural form.
+	for _, c := range []struct {
+		bad, look int
+		uk, en    string
+	}{
+		{1, 1, "Одне погане, ще одне варто глянути.", "One is bad, one more is worth a look."},
+		{2, 2, "Два погані, ще два варто глянути.", "Two are bad, two more are worth a look."},
+		{5, 5, "П'ять поганих, ще п'ять варто глянути.", "Five are bad, five more are worth a look."},
+		{12, 0, "12 поганих.", "12 are bad."},
+		{21, 21, "21 погане, ще 21 варто глянути.", "21 are bad, 21 more are worth a look."},
+		{0, 2, "Два варто глянути.", "Two are worth a look."},
+	} {
+		if got := tui.GreetingCounts(i18n.Loc{Lang: i18n.UK}, c.bad, c.look); got != c.uk {
+			t.Errorf("%d bad, %d to look at: %q, want %q", c.bad, c.look, got, c.uk)
+		}
+		if got := tui.GreetingCounts(i18n.Loc{Lang: i18n.EN}, c.bad, c.look); got != c.en {
+			t.Errorf("%d bad, %d to look at: %q, want %q", c.bad, c.look, got, c.en)
+		}
 	}
 	en := demoInput()
 	en.Locale = localeEN
-	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Hi. I found 27 extensions in 5 apps. Four are worth a look.") {
+	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Hi. I found 27 extensions in 5 apps. One is bad, four more are worth a look.") {
 		t.Errorf("english:\n%s", f)
 	}
 }
@@ -618,7 +637,7 @@ func TestTallCardKeepsVerdictAndChoice(t *testing.T) {
 		wantScreen(t, m, "card:claude-code:agent-hub")
 		first := plain(m)
 		// The top of the card: the verdict block, the note under it, and the choice held below.
-		for _, s := range []string{"▲ ЧОМУ ВАРТО ГЛЯНУТИ", "ВАРТО ЗНАТИ", "Знаю, це моє"} {
+		for _, s := range []string{"▲ ЧОМУ ВАРТО ГЛЯНУТИ", "ВАРТО ЗНАТИ", "Підтвердити"} {
 			if !strings.Contains(first, s) {
 				t.Fatalf("%v: the card opens with its verdict block and its choice, no %q:\n%s", size, s, first)
 			}
@@ -635,7 +654,7 @@ func TestTallCardKeepsVerdictAndChoice(t *testing.T) {
 		look := func() {
 			t.Helper()
 			f := plain(m)
-			if !strings.Contains(f, "Знаю, це моє") {
+			if !strings.Contains(f, "Підтвердити") {
 				t.Fatalf("%v: the choice left the window:\n%s", size, f)
 			}
 			for _, l := range strings.Split(f, "\n") {
@@ -667,14 +686,14 @@ func TestTallCardKeepsVerdictAndChoice(t *testing.T) {
 		// marker and the footer's Enter differ, and nothing else.
 		body := func(f string) string {
 			lines := strings.Split(strings.TrimRight(f, "\n"), "\n")
-			return strings.Replace(strings.Join(lines[:len(lines)-1], "\n"), "› Знаю, це моє", "  Знаю, це моє", 1)
+			return strings.Replace(strings.Join(lines[:len(lines)-1], "\n"), "› Підтвердити", "  Підтвердити", 1)
 		}
 		if got := plain(m); body(got) != body(first) {
 			t.Errorf("%v: Up returns to the top of the card:\n%s", size, got)
 		}
 
 		// A click on the choice held at the bottom answers, as Enter does.
-		m.Send(tea.MouseClickMsg{X: 6, Y: lineOf(t, m, "› Знаю, це моє"), Button: tea.MouseLeft})
+		m.Send(tea.MouseClickMsg{X: 6, Y: lineOf(t, m, "› Підтвердити"), Button: tea.MouseLeft})
 		wantScreen(t, m, "home")
 		if line := homeVerdict(t, m); !strings.Contains(line, "Є 2 речі") {
 			t.Errorf("%v: after the answer: %q", size, line)

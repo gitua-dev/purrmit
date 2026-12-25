@@ -12,5 +12,8 @@ func (e *Env) ReadFileHead(path string, n int64) ([]byte, error) {
 		return nil, err
 	}
 	defer func() { _ = f.Close() }()
+	if data, planned := e.planned(f.Name()); planned {
+		return data[:min(int64(len(data)), n)], nil
+	}
 	return io.ReadAll(io.LimitReader(f, n))
 }

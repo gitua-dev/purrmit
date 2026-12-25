@@ -139,6 +139,46 @@ func TestProgram(t *testing.T) {
 	}
 }
 
+// A long text is one whose bytes are text as far as one text is read; a character cut in two at
+// either limit, and what stands past the last one, are not held against it.
+func TestLongText(t *testing.T) {
+	letters := func(n int) []byte { return bytes.Repeat([]byte("a"), n) }
+	join := func(parts ...[]byte) []byte { return bytes.Join(parts, nil) }
+	for name, c := range map[string]struct {
+		data []byte
+		cut  bool
+		want bool
+	}{
+		"short":                        {[]byte("a"), false, true},
+		"whole":                        {letters(MaxScriptBytes), false, true},
+		"a letter over the first part": {join(letters(MaxOtherBytes-1), []byte("ї"), letters(10)), false, true},
+		"a letter over the limit":      {join(letters(MaxScriptBytes-1), []byte("ї")), false, true},
+		"zero past the limit":          {join(letters(MaxScriptBytes), []byte{0}), false, true},
+		"zero at the start":            {join([]byte{0}, letters(MaxOtherBytes)), false, false},
+		"zero after the first part":    {join(letters(MaxOtherBytes), []byte{0}), false, false},
+		"a letter cut at the end":      {join(letters(MaxOtherBytes), []byte("ї")[:1]), true, true},
+		"half a letter at the end":     {join(letters(MaxOtherBytes), []byte("ї")[:1]), false, false},
+	} {
+		if got := LongText(c.data, c.cut); got != c.want {
+			t.Errorf("%s: %v, want %v", name, got, c.want)
+		}
+	}
+}
+
+// FuzzLongText: a file whose first part is text is a long text exactly when all of it is text.
+func FuzzLongText(f *testing.F) {
+	for _, seed := range []string{"", "a", "\x00", "ї", "\xd1", "\xff\xfe"} {
+		f.Add([]byte(seed))
+	}
+	first := bytes.Repeat([]byte("a"), MaxOtherBytes-2)
+	f.Fuzz(func(t *testing.T, tail []byte) {
+		data := append(first[:len(first):len(first)], tail...)
+		if len(data) <= MaxScriptBytes && LongText(data, false) != Read(data, false).Read {
+			t.Fatalf("a long text ends in %q", tail)
+		}
+	})
+}
+
 // FuzzRead: whatever the bytes, the reader does not panic and gives valid UTF-8, leaves text
 // that needs no decoding as it is, and its byte view keeps no NUL byte and no short line.
 func FuzzRead(f *testing.F) {

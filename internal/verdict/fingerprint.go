@@ -51,12 +51,18 @@ import (
 //  22. Scripts are read for what they send and run. The empty file macOS keeps a folder's icon in
 //     is no file of a skill: one that had it shows as changed once, which is better than taking all
 //     files anew and missing a real change. Identities stay the same.
+//  23. A text is read whole as far as a script is. Nothing is migrated: an extension with a text
+//     the older build read in part shows once as an ordinary update, and the files epoch stays,
+//     so a real change made before the upgrade is not taken in silence. The hook line an agent
+//     manager writes on Windows (launch: guardedCall) is known by the script it calls, not by
+//     its line: its key is new, and as a key first found on the upgrade it is accepted as
+//     known, so an answer given about its line is not carried over.
 //
 // Raise it when discovery identities or fingerprint fields change. TestEpochSignature
 // tracks both. Field format changes need a baseline migration, and identity changes need
 // a key migration (see legacyHookKey). A key first found on upgrade is accepted as known,
 // so without migration what was seen and answered about it is lost.
-const Epoch = 22
+const Epoch = 23
 
 // A fingerprint covers the meaningful parts of an extension. A change of one of
 // them is a reason to look; a rewrite of a settings file that changes none is not.
@@ -141,7 +147,7 @@ func Fingerprint(e *env.Env, ext *model.Extension) map[string]string {
 // whatever reader made them.
 func bundleDigest(bundle *model.Bundle, normalize func([]byte) []byte, unread bool) string {
 	files := make([]string, 0, len(bundle.Files)+len(bundle.Unread))
-	for _, f := range bundle.Files {
+	for _, f := range ownFiles(bundle) {
 		data := f.Data
 		if normalize != nil {
 			data = normalize(data)

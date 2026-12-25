@@ -1,10 +1,12 @@
 package tui
 
 import (
+	"slices"
 	"strings"
 
 	"github.com/charmbracelet/x/ansi"
 
+	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
@@ -12,9 +14,10 @@ import (
 // and its card draw them w cells wide, for the test that the two are the same.
 func (m *Model) PaneVerdict(app, ext, w int) (badge, text string) {
 	lines := m.itemPreview(verdict.Item{Refs: []verdict.Ref{{App: app, Ext: ext}}}, w)
-	// The name, the kind, a blank line, the badge, a blank line, then the sentences.
-	badge = strings.TrimSpace(ansi.Strip(lines[3]))
-	for _, l := range lines[5:] {
+	// The name and the kind, a blank line, the badge, a blank line, then the sentences.
+	head := slices.Index(lines, "") + 1
+	badge = strings.TrimSpace(ansi.Strip(lines[head]))
+	for _, l := range lines[head+2:] {
 		if l == "" {
 			break
 		}
@@ -43,3 +46,6 @@ func (m *Model) CardVerdict(app, ext int) (badge, head, text string) {
 	}
 	return badge, head, strings.TrimSpace(text)
 }
+
+// GreetingCounts is the sentence of the greeting on what was found.
+func GreetingCounts(loc i18n.Loc, bad, look int) string { return greetingCounts(loc, bad, look) }

@@ -27,7 +27,7 @@ func TestUnreadSkillCard(t *testing.T) {
 	m := start(t, in, 100, 40)
 	open(tui.ScreenCard, "Claude Code/setup")(t, m)
 	card := plain(m)
-	if want := "У venv (сторонні бібліотеки) шукав лише схований код і не знайшов."; !strings.Contains(card, want) {
+	if want := "У venv (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов."; !strings.Contains(card, want) {
 		t.Fatalf("card lacks %q:\n%s", want, card)
 	}
 	for _, never := range []string{"У venv шукав лише схований код.", "Не прочитав", "команд не запускає", "Команд не запускає", "лише текст", "Скриптів, команд і посилань", "Але агент зробить"} {

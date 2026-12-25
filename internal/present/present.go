@@ -164,6 +164,8 @@ func Detail(loc i18n.Loc, d model.Detail) string {
 		return loc.T(i18n.DetailInProcess)
 	case model.DetailAgentData:
 		return loc.T(i18n.DetailAgentData)
+	case model.DetailSomewhere:
+		return loc.T(i18n.DetailSomewhere)
 	}
 	return ""
 }

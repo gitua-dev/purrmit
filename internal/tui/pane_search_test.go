@@ -28,13 +28,13 @@ func TestPaneNotCutByShortList(t *testing.T) {
 	}
 	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\none\n")
 	start(t, secondLaunch(inputFor(e)), 134, 40)
-	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\ntwo\n")
+	write("SKILL.md", "---\nname: purrmit-f6-test\ndescription: Test.\n---\n"+downloadAndRun+"\n")
 	write("scripts/pack.py", "print(1)\n")
 
 	m := start(t, secondLaunch(inputFor(e)), 134, 40)
 	toLine("purrmit-f6-test")(t, m)
 	f := paneText(m)
-	for _, s := range []string{"у файлах: змінено SKILL.md, додано scripts/pack.py.", "ДЕ ЗНАЙДЕНО", "Enter відкрити картку з діями"} {
+	for _, s := range []string{"Також оновилось: змінено SKILL.md, додано scripts/pack.py.", "ДЕ ЗНАЙДЕНО", "Enter відкрити картку з діями"} {
 		if !strings.Contains(f, s) {
 			t.Errorf("the pane lost %q:\n%s", s, plain(m))
 		}

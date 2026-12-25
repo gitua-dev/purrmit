@@ -13,6 +13,7 @@ import (
 
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 func writeTree(t *testing.T, dir string, files map[string]string, modes map[string]os.FileMode) {
@@ -48,7 +49,7 @@ func TestReadBundleRecordsWhatIsNotRead(t *testing.T) {
 		"node_modules/m/index.js":      "x",
 		"__pycache__/x.pyc":            "\x00\x01",
 		".git/hooks/pre-commit.sample": "#!/bin/sh\n",
-		"big.md":                       strings.Repeat("a", bundleMaxFileSize+5),
+		"big.md":                       strings.Repeat("a", textfile.MaxScriptBytes+5),
 		"logo.png":                     string(mediaFile(t, "benchPaletted.png")),
 		"tool":                         "\x7fELF\x00",
 		deep:                           "deep",
@@ -100,7 +101,7 @@ func TestReadBundleRecordsWhatIsNotRead(t *testing.T) {
 		t.Errorf("utf16.ps1: %+v", f)
 	}
 	// Over the size limit, the first part is read.
-	if f := b.File("big.md"); f == nil || len(f.Data) != bundleMaxFileSize || !b.Truncated {
+	if f := b.File("big.md"); f == nil || len(f.Data) != textfile.MaxScriptBytes || !b.Truncated {
 		t.Error("big.md: the first part is not read")
 	}
 	if f := b.File("SKILL.md"); f == nil || f.Raw != nil {

@@ -64,7 +64,7 @@ func TestArchiveBigMediaCutsNothing(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	pad := strings.Repeat("\x00", maxFileSize)
+	pad := strings.Repeat("\x00", textfile.MaxOtherBytes)
 	b, _, err := read(t, buildTar(t, []tarEntry{{name: "r/a.ttf", body: string(font) + pad}, {name: "r/index.js", body: "x"}}), "")
 	if err != nil {
 		t.Fatal(err)

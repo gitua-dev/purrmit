@@ -27,5 +27,8 @@ func CardLineLevel(loc i18n.Loc, ext *model.Extension, line model.Line) string {
 	if line == model.LineFiles && level == model.LevelUnknown && localHTTPHook(ext) {
 		return loc.T(i18n.CardFilesUnknown)
 	}
+	if line == model.LineInternet && ext.Access[line].Detail.Kind == model.DetailSomewhere {
+		return loc.T(i18n.LevelGoes)
+	}
 	return Level(loc, level)
 }

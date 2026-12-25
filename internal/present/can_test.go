@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/gitua-dev/purrmit/internal/checks"
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
 )
@@ -59,7 +60,7 @@ func TestCan(t *testing.T) {
 		{"skill", skill, []string{
 			"Це скіл: текстова інструкція для агента і 2 скрипти (fill.py, merge.py), які агент може запустити.",
 			"Посилань в інтернет не знайшов, але скрипт може виходити в мережу й без них.",
-			"Агент зробить те, що написано в тексті: може читати файли, запускати команди й ходити в інтернет. Дозволи в нього свої.",
+			"(quiet) Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано.",
 		}},
 		{"allow rule", model.Extension{Kind: model.KindAllowRule}, []string{
 			"Сам дозвіл нічого не запускає: він лише дає серверу з такою назвою діяти без запитань.",
@@ -138,17 +139,30 @@ func TestGroups(t *testing.T) {
 // knows.
 func TestFineWhyAndAnswers(t *testing.T) {
 	pinned := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp@1.0.14"}}}
-	if got := FineWhy(uk, &pinned); !strings.HasPrefix(got, "Поганого не знайдено. Є в довіднику purrmit як «") || !strings.HasSuffix(got, ", версія зафіксована.") {
+	if got := FineWhy(uk, &clients.AppResult{}, &pinned); !strings.HasPrefix(got, "Поганого не знайшов. Є в довіднику purrmit як «") || !strings.HasSuffix(got, ", версія зафіксована.") {
 		t.Errorf("known and pinned: %q", got)
 	}
 	loose := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp"}}}
-	if got := FineWhy(uk, &loose); strings.Contains(got, "версія") || !strings.Contains(got, "в довіднику purrmit") {
+	if got := FineWhy(uk, &clients.AppResult{}, &loose); strings.Contains(got, "версія") || !strings.Contains(got, "в довіднику purrmit") {
 		t.Errorf("known, not pinned: %q", got)
 	}
-	if got := FineWhy(uk, &model.Extension{Kind: model.KindSkill}); got != "Поганого не знайдено." {
+	if got := FineWhy(uk, &clients.AppResult{}, &model.Extension{Kind: model.KindHook}); got != "Поганого не знайшов." {
 		t.Errorf("unknown: %q", got)
 	}
-	if got := FineWhy(en, &model.Extension{}); got != "Nothing bad was found." {
+	const looked = "Небезпечних команд і прихованого тексту не знайшов."
+	plugin := model.Extension{ID: "p", Kind: model.KindPlugin}
+	app := clients.AppResult{Extensions: []model.Extension{plugin, {ID: "p/s", Parent: "p", Kind: model.KindSkill}}}
+	if got := FineWhy(uk, &app, &app.Extensions[1]); got != looked {
+		t.Errorf("a skill: %q", got)
+	}
+	if got := FineWhy(uk, &app, &plugin); got != looked {
+		t.Errorf("a plugin with a skill: %q", got)
+	}
+	app.Extensions[1].Kind = model.KindHook
+	if got := FineWhy(uk, &app, &plugin); got != "Поганого не знайшов." {
+		t.Errorf("a plugin with a hook only: %q", got)
+	}
+	if got := FineWhy(en, &clients.AppResult{}, &model.Extension{}); got != "I found nothing bad." {
 		t.Errorf("en: %q", got)
 	}
 	now := time.Date(2026, 12, 4, 14, 0, 0, 0, time.UTC)

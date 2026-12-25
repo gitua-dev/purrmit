@@ -3,16 +3,15 @@ from GitHub: github.com/anthropics/skills/tree/4f2a91c/skills/pdf
 
 ✓ I found no dangerous commands and no hidden text. Read 2 files.
 
-  ✓ Published by   anthropics · repository 2 years old
-  ✓ Version        commit 4f2a91c
-  · Instructions   I cannot judge whether they are honest. Read SKILL.md before you install.
-  · Lists          there are no public lists for skills
+  ✓ Published by         anthropics · repository 2 years old
+  ✓ Version              commit 4f2a91c
+  · Text for the agent   I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
+  · Threat databases     there are none for skills
 
 What it will be able to do if you install it
-  The author says: Fills PDF forms.
+  The author says: "Fills PDF forms."
   This is a skill: text instructions for the agent and 1 script (scripts/fill.py) the agent can run.
   I found no internet links, but a script can go online without them.
-  The agent does what the text says: it can read files, run commands and go online, with its own permissions.
 
 I ran nothing, I only read.
 

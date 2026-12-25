@@ -2,15 +2,15 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem
 
 ✓ I found nothing bad. Read 14 files from the package.
 
-  ✓ Published by   @modelcontextprotocol · package 2 years old · published through GitHub Actions
-  ✓ Version        2.4.1 from November 27
-  ✓ Inside         no hidden text, no strange commands
-  · Lists          the online check is off
-                   To turn the online check on, open Settings › Online check of packages.
+  ✓ Published by       @modelcontextprotocol · package 2 years old · published through GitHub Actions
+  ✓ Version            2.4.1 from November 27
+  ✓ Inside             no hidden text, no strange commands
+  · Threat databases   the online check is off
+                       To turn the online check on, open Settings › Online check of packages.
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
-  The author says: MCP server for filesystem access
+  The author says: "MCP server for filesystem access"
   It brings other packages with it (5). I did not check them.
   Secrets  limited · 1 key: NOTES_TOKEN · per the author
   It runs no commands.

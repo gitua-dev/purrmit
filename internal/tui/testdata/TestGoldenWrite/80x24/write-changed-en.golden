@@ -2,15 +2,15 @@
  OVERVIEW › MCP SERVER                                           ▲ WORTH A LOOK
  github
  MCP server · Claude Desktop
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ▲ WHY IT IS WORTH A LOOK
  ▌ This looks like a key: a long random value named
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌ This may be fine: sometimes it is an ordinary setting, not a key.
+ ▌ If you know what this is and you need it, confirm it: I will not ask again
+ ▌ until it changes. If not, turn it off.
  ▌
 
                                                                               ↓

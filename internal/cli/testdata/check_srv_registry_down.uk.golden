@@ -11,7 +11,7 @@ purrmit check · github.com/acme/fs
 Що воно зможе, якщо поставиш
   @modelcontextprotocol/server-filesystem · MCP-сервер: програма, яку застосунок запускатиме на твоєму комп'ютері.
   Перевірено лише файли репозиторію. Пакет @modelcontextprotocol/server-filesystem на npm не перевірено.
-  Автор каже: MCP server for filesystem access
+  Автор каже: «MCP server for filesystem access»
   Це програма: технічно вона може все, що можеш ти.
   Без запуску програми не визначити, що вона робить із файлами, командами, інтернетом, акаунтами і ключами під час роботи.
 

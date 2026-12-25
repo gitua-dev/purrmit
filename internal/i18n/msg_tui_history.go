@@ -10,7 +10,7 @@ var (
 	HistoryNarrowedTo = M("{name}: доступ у {app} звужено до {folder}", "{name}: access in {app} narrowed to {folder}")
 	HistoryRestore    = M("Повернути", "Restore")
 	HistoryUndone     = M("повернуто {when}", "restored {when}")
-	HistoryCopies     = M("Копії зберігаються 30 днів у твоїй домашній папці. У них можуть бути ключі.", "Copies are kept for 30 days in your home folder. They may hold keys.")
+	HistoryCopies     = M("Копії зберігаються 30 днів у папці purrmit. У них можуть бути ключі.", "Copies are kept for 30 days in purrmit's folder. They may hold keys.")
 	HistoryEmpty      = M("Змін ще не було.", "No changes yet.")
 	HistoryReadError  = M("Не вдалося прочитати історію змін. Файл не змінено.", "Could not read the history of changes. The file was left unchanged.")
 	HistoryRestored   = M("Повернуто.", "Restored.")

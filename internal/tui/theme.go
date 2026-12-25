@@ -74,6 +74,8 @@ var (
 	stBad  = lipgloss.NewStyle().Foreground(colBad).Bold(true)
 	stLook = lipgloss.NewStyle().Foreground(colLook).Bold(true)
 	stOK   = lipgloss.NewStyle().Foreground(colFine).Bold(true)
+	// An ordinary update is calm: the accent colour, never the one of a verdict.
+	stUpdate = lipgloss.NewStyle().Foreground(colBlue).Bold(true)
 	// Levels describe, they do not warn: white and bold, plain, dim.
 	stWide = lipgloss.NewStyle().Foreground(colLevelHi).Bold(true)
 	stNone = lipgloss.NewStyle().Foreground(colDim)
@@ -136,6 +138,9 @@ func (t theme) mark(v model.Verdict) string {
 	return t.paint(verdictStyle(v), present.Mark(v, t.ascii))
 }
 
+// updateMark is the symbol of an ordinary update in its calm colour (↑, or [^]).
+func (t theme) updateMark() string { return t.paint(stUpdate, present.UpdateMark(t.ascii)) }
+
 // markWidth is the width of a verdict symbol in this theme.
 func (t theme) markWidth() int { return present.Width(present.Mark(model.VerdictOK, t.ascii)) }
 
@@ -153,20 +158,25 @@ func (t theme) rule(w int) string {
 // selection background (lineSel). v is VerdictNone for a row without a symbol; before is the
 // text in front of the symbol (it starts with the marker), after the rest.
 func (t theme) selected(before string, v model.Verdict, after string) string {
+	mark := ""
+	if v != model.VerdictNone {
+		mark = t.mark(v)
+	}
+	return t.selectedMarked(before, mark, after)
+}
+
+// selectedMarked is selected with the painted symbol given: the mark of a verdict, the one of an
+// update, or "" for none.
+func (t theme) selectedMarked(before, mark, after string) string {
 	if !t.color {
-		if v == model.VerdictNone {
-			return before + after
-		}
-		return before + present.Mark(v, t.ascii) + after
+		return before + mark + after
 	}
 	m := t.marker()
 	out := before
 	if strings.HasPrefix(before, m) {
 		out = t.markerPainted() + t.paint(stBold, before[len(m):])
 	}
-	if v != model.VerdictNone {
-		out += t.mark(v)
-	}
+	out += mark
 	if after != "" {
 		out += t.paint(stBold, after)
 	}

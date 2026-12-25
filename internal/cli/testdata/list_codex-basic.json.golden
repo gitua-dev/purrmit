@@ -1,9 +1,10 @@
 {
-  "schema": 1,
+  "schema": 2,
   "verdict": "worth-a-look",
   "bad": 0,
   "worth_a_look": 2,
   "bad_kept": 0,
+  "updated": 0,
   "lookups": "off",
   "apps": [
     {

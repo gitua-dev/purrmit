@@ -56,6 +56,9 @@ type Reason struct {
 	// ReasonChanged with "command" in Changed: a line not among them is the new one. Nil when the
 	// memory has none to compare with.
 	KnownLines []string
+	// Unread is set for ReasonChanged when nothing but the files or the version changed, and it is a
+	// question only because files that count were not read to the end.
+	Unread bool
 	// Since is when the extension was first seen, for ReasonNew.
 	Since time.Time
 }
@@ -65,7 +68,7 @@ type Judgement struct {
 	Verdict Verdict
 	// Reasons are the open reasons, worst first. Empty for VerdictOK.
 	Reasons []Reason
-	// Settled are the reasons the user answered ("Знаю, це моє"); they no longer count.
+	// Settled are the reasons the user answered ("Підтвердити"); they no longer count.
 	Settled []Reason
 	// Notes are the findings worth knowing (model.OutcomeNote): shown on the card, never counted.
 	Notes []Reason
@@ -80,10 +83,19 @@ type Judgement struct {
 	// Off is true when the app does not load the extension now. Its reasons are still listed
 	// (they matter again if it is turned on) but the verdict is VerdictOK.
 	Off bool
+	// Update is set when only the files or the version differ from what was last accepted, which
+	// is what an update of an extension looks like. It carries what changed (ID ReasonChanged,
+	// Verdict VerdictOK), is not among Reasons and is never counted: the verdict of such a thing
+	// comes from its findings alone. A plugin carries the updates of its parts merged into one.
+	Update *Reason
 }
 
 // Open reports whether something still waits for the user's answer.
 func (j Judgement) Open() bool { return j.Verdict > VerdictOK && !j.Kept }
+
+// Updated reports an ordinary update: the files or the version changed, nothing else did,
+// nothing bad or worth a look is open, and the app loads the extension.
+func (j Judgement) Updated() bool { return j.Update != nil && j.Verdict == VerdictOK && !j.Off }
 
 // FileChange is what changed among the files of an extension since the user last accepted them:
 // paths inside its folder, sorted and sanitized. A removed file is only counted: the memory keeps
@@ -92,4 +104,7 @@ type FileChange struct {
 	Changed []string
 	Added   []string
 	Removed int
+	// Unread: among Changed and Added is an entry that was not read to the end and is not known
+	// to be inert, so no check looked at what is new in it.
+	Unread bool
 }

@@ -219,7 +219,7 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 	if row, ok := notReadRow(loc, r); ok {
 		none = append(none, row)
 	}
-	if holdsSkill(r) && r.Verdict() != model.VerdictBad {
+	if judgesNoText(r) {
 		none = append(none, instructionsRow(loc, r))
 	}
 	switch r.Lists {
@@ -441,6 +441,10 @@ func CheckWhat(loc i18n.Loc, r *check.Report) []string {
 		out = append(out, s)
 	}
 	for _, l := range Can(loc, ext) {
+		if judgesNoText(r) && l.Text == loc.T(i18n.CanSkillText) {
+			// The checklist has a row that says it.
+			continue
+		}
 		out = append(out, l.Text)
 	}
 	return out

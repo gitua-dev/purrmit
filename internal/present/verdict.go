@@ -34,6 +34,15 @@ func Mark(v model.Verdict, ascii bool) string {
 	return ""
 }
 
+// UpdateMark is the symbol of an ordinary update (model.Judgement.Updated): ↑, and [^] for a
+// console without Unicode. It stands where a verdict mark would, in a calm colour.
+func UpdateMark(ascii bool) string {
+	if ascii {
+		return "[^]"
+	}
+	return "↑"
+}
+
 // VerdictWord is the name of a verdict ("у порядку", "варто глянути", "погане").
 func VerdictWord(loc i18n.Loc, v model.Verdict) string {
 	switch v {
@@ -159,7 +168,12 @@ type ReasonText struct {
 	Short string
 	// Lines are the full sentences: what it is, then why it matters or why it may be fine.
 	Lines []string
+	// repeats is how many of the first lines say no more than Short.
+	repeats int
 }
+
+// Under are the sentences that stand under Short: those that add to it.
+func (t ReasonText) Under() []string { return t.Lines[min(t.repeats, len(t.Lines)):] }
 
 // Reason formats the accompanying reason. A verdict always carries its reason. app is the display name
 // of the app the extension belongs to.
@@ -180,12 +194,30 @@ func Reason(loc i18n.Loc, r model.Reason, app string, now time.Time) ReasonText 
 	return ReasonText{Short: t.Short, Lines: FindingLines(loc, *r.Finding, app)}
 }
 
-// Next says what to do about a verdict and returns "" for "fine".
-func Next(loc i18n.Loc, v model.Verdict) string {
+// NextStep is whether a verdict is followed by what to do about it, and where a thing is turned
+// off.
+type NextStep uint8
+
+// NextNone adds no step: a trail says it. NextHere is for a thing purrmit can turn off, NextInApp
+// for one it cannot.
+const (
+	NextNone NextStep = iota
+	NextHere
+	NextInApp
+)
+
+// Next says what to do about a verdict; "" for "fine" and for NextNone.
+func Next(loc i18n.Loc, v model.Verdict, step NextStep) string {
+	if step == NextNone {
+		return ""
+	}
 	switch v {
 	case model.VerdictBad:
 		return loc.T(i18n.NextBad)
 	case model.VerdictLook:
+		if step == NextInApp {
+			return loc.T(i18n.NextLookInApp)
+		}
 		return loc.T(i18n.NextLook)
 	}
 	return ""
@@ -326,9 +358,13 @@ func What(loc i18n.Loc, e *env.Env, app *clients.AppResult, ext *model.Extension
 }
 
 // RowText is the middle of a list row: the worst open reason when the extension is not fine
-// ("запускається при кожній дії агента"), else what it is.
+// ("запускається при кожній дії агента"), what an ordinary update changed ("оновилось: змінено
+// SKILL.md"), else what it is.
 func RowText(loc i18n.Loc, e *env.Env, app *clients.AppResult, ext *model.Extension) string {
 	j := ext.Judgement
+	if j.Updated() {
+		return loc.T(i18n.ShortUpdated, i18n.Args{"what": Update(loc, j.Update).What})
+	}
 	if j.Verdict > model.VerdictOK && len(j.Reasons) > 0 {
 		name := ""
 		if app != nil {
@@ -442,47 +478,98 @@ func ItemName(app *clients.AppResult, ext *model.Extension) string {
 // changedText formats a changed reason. With per-file digests it names the changed
 // files in the reason line and in the short text if only files changed.
 func changedText(loc i18n.Loc, r model.Reason) ReasonText {
-	var what, others []string
+	var short, what []string
 	for _, f := range r.Changed {
 		m := i18n.ChangedFields[f]
 		if m == nil {
 			continue
 		}
-		what = append(what, loc.T(m))
+		short = append(short, loc.T(i18n.ShortChangedFields[f]))
 		if f != "files" || r.Files == nil {
-			others = append(others, loc.T(m))
+			what = append(what, loc.T(m))
 		}
 	}
-	short := loc.T(i18n.ShortChanged, i18n.Args{"what": strings.Join(what, ", ")})
-	fc := r.Files
+	out := ReasonText{Short: strings.Join(short, ", "), repeats: 1}
+	if len(what) > 0 {
+		out.Lines = append(out.Lines, loc.T(i18n.ReasonChanged, i18n.Args{"what": strings.Join(what, ", ")}))
+	}
+	if fc := r.Files; fc != nil {
+		files, line := fileParts(loc, fc, 5), i18n.ReasonFilesAlso
+		if len(what) == 0 {
+			line = i18n.ReasonFilesOnly
+			if named := append(slices.Clone(fc.Changed), fc.Added...); len(named) > 0 {
+				out.Short = loc.N(i18n.ShortFilesChanged, len(named), i18n.Args{"names": names(loc, named, 3)})
+			} else {
+				out.Short = loc.N(i18n.ShortFilesRemoved, fc.Removed)
+			}
+		}
+		out.Lines = append(out.Lines, loc.T(line, i18n.Args{"parts": files}))
+	}
+	if r.Unread {
+		out.Lines = append(out.Lines, loc.T(i18n.ReasonUpdateNotRead))
+	}
+	return out
+}
+
+// HomeUpdated is the line of the ordinary updates under the verdict of the computer; "" when
+// there are none.
+func HomeUpdated(loc i18n.Loc, s verdict.Summary) string {
+	if s.Updated == 0 {
+		return ""
+	}
+	return loc.T(i18n.HomeUpdated, i18n.Args{"n": s.Updated})
+}
+
+// UpdateText is the wording of an ordinary update (model.Judgement.Update).
+type UpdateText struct {
+	// What names what changed, for a row: no capital, no full stop ("нова версія, змінено
+	// SKILL.md"). At most three file names per kind of change.
+	What string
+	// Lines are the full sentences of the card: the new version and the files, up to five names
+	// per kind of change.
+	Lines []string
+}
+
+// Update formats an ordinary update. Files without a digest per file in the memory are told
+// without their names.
+func Update(loc i18n.Loc, r *model.Reason) UpdateText {
+	if r == nil {
+		return UpdateText{}
+	}
+	var what, line []string
+	if slices.Contains(r.Changed, "version") {
+		what = append(what, loc.T(i18n.UpdateNewVersion))
+		line = append(line, loc.T(i18n.UpdateVersionLine))
+	}
+	if slices.Contains(r.Changed, "files") {
+		if short, long := fileParts(loc, r.Files, 3), fileParts(loc, r.Files, 5); short != "" {
+			what = append(what, short)
+			line = append(line, loc.T(i18n.ReasonFilesOnly, i18n.Args{"parts": long}))
+		} else {
+			what = append(what, loc.T(i18n.UpdateFilesUnnamed))
+			line = append(line, loc.T(i18n.UpdateFilesUnnamedLine))
+		}
+	}
+	return UpdateText{What: strings.Join(what, ", "), Lines: []string{strings.Join(line, " ")}}
+}
+
+// fileParts names what changed among the files ("змінено a.md, додано b.md, прибрано 1 файл"),
+// at most limit names per kind of change; "" when nothing can be named.
+func fileParts(loc i18n.Loc, fc *model.FileChange, limit int) string {
 	if fc == nil {
-		return ReasonText{Short: short, Lines: []string{loc.T(i18n.ReasonChanged, i18n.Args{"what": strings.Join(what, ", ")})}}
+		return ""
 	}
 	var parts []string
 	if len(fc.Changed) > 0 {
-		parts = append(parts, loc.T(i18n.FilesPartChanged, i18n.Args{"names": names(loc, fc.Changed, 5)}))
+		parts = append(parts, loc.T(i18n.FilesPartChanged, i18n.Args{"names": names(loc, fc.Changed, limit)}))
 	}
 	if len(fc.Added) > 0 {
-		parts = append(parts, loc.T(i18n.FilesPartAdded, i18n.Args{"names": names(loc, fc.Added, 5)}))
+		parts = append(parts, loc.T(i18n.FilesPartAdded, i18n.Args{"names": names(loc, fc.Added, limit)}))
 	}
 	if fc.Removed > 0 {
 		parts = append(parts, loc.N(i18n.FilesPartRemoved, fc.Removed))
 	}
-	files := strings.Join(parts, ", ")
-	if len(others) == 0 {
-		named := append(slices.Clone(fc.Changed), fc.Added...)
-		switch {
-		case len(named) > 0:
-			short = loc.N(i18n.ShortFilesChanged, len(named), i18n.Args{"names": names(loc, named, 3)})
-		default:
-			short = loc.N(i18n.ShortFilesRemoved, fc.Removed)
-		}
-		return ReasonText{Short: short, Lines: []string{loc.T(i18n.ReasonFilesOnly, i18n.Args{"parts": files})}}
-	}
-	return ReasonText{Short: short, Lines: []string{
-		loc.T(i18n.ReasonChanged, i18n.Args{"what": strings.Join(others, ", ")}),
-		loc.T(i18n.ReasonFilesAlso, i18n.Args{"parts": files}),
-	}}
+	return strings.Join(parts, ", ")
 }
 
 // names joins file names, at most limit of them, the rest counted ("SKILL.md, a.md і ще 2").

@@ -109,7 +109,7 @@ func TestNoteOfAPackageNotLookedUp(t *testing.T) {
 			}
 			// The line of Overview counts the package exactly when its card has the note.
 			lines := NotAskedLines(uk, []clients.AppResult{{Extensions: []model.Extension{*tc.ext}}}, online, i18n.LookupsOffWhereTUI)
-			if (len(lines) == 1) != (want != nil) || len(lines) == 1 && !strings.HasPrefix(lines[0], "1 пакет не перевірено за базами шкідливих: ") {
+			if (len(lines) == 1) != (want != nil) || len(lines) == 1 && !strings.HasPrefix(lines[0], "1 пакет не звірено з базами шкідливих пакетів: ") {
 				t.Errorf("%s, online %d: lines %q", tc.name, online, lines)
 			}
 			if len(lines) == 1 && strings.Contains(lines[0], "Увімкнути") != (want == i18n.NoteLookupsOff) {

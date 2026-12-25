@@ -103,7 +103,7 @@ func fixture(set string) func(*testing.T) *env.Env {
 
 var (
 	noneFound = []string{"0 розширень", "розширень немає", "розширень поки немає", "0 extensions", "no extensions"}
-	allCalm   = []string{"✓ У ПОРЯДКУ", "✓ FINE", "Поганого не знайдено", "Nothing bad was found"}
+	allCalm   = []string{"✓ У ПОРЯДКУ", "✓ FINE", "Поганого не знайшов", "I found nothing bad"}
 )
 
 var stateCases = []stateCase{
@@ -141,21 +141,21 @@ var stateCases = []stateCase{
 		[]string{"○ OFF", "It is off now. Before you turn it on, note this:"},
 		allCalm},
 	{"off-fine-card", demoSecond, open(tui.ScreenCard, "Claude Desktop/quick-notes"),
-		[]string{"○ ВИМКНЕНО", "Поганого не знайдено."}, []string{"○ OFF", "Nothing bad was found."},
+		[]string{"○ ВИМКНЕНО", "Поганого не знайшов."}, []string{"○ OFF", "I found nothing bad."},
 		[]string{"✓ У ПОРЯДКУ", "✓ FINE"}},
 	{"off-bad-overview", demoSecond, nil,
-		[]string{"Серед вимкнених є погане: 1. Перш ніж вмикати, глянь у картку.", "✓ Решта 20 у порядку, вимкнено 3.", "○ ВИМКНЕНО 3"},
-		[]string{"Bad ones among the turned off: 1. See the card before turning one on.", "✓ Also fine: 20. Off: 3.", "○ OFF 3"},
+		[]string{"Серед вимкнених є погане: 1. Перш ніж вмикати, глянь у картку.", "↑ Оновилось: 3.", "✓ Решта 17 у порядку, вимкнено 3."},
+		[]string{"Bad ones among the turned off: 1. See the card before turning one on.", "↑ Updated: 3.", "✓ Also fine: 17. Off: 3."},
 		nil},
 	{"off-bad-row", demoSecond, toLine("○ runner"),
-		[]string{"runner MCP-сервер · Codex є погане, вимкнено"}, []string{"runner MCP server · Codex something bad in it, turned off by purrmit"},
+		[]string{"○ ВИМКНЕНО 3", "runner MCP-сервер · Codex є погане, вимкнено"}, []string{"○ OFF 3", "runner MCP server · Codex something bad in it, turned off by purrmit"},
 		nil},
 	{"off-plugin-card", fromHome(offPlugin, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/night-kit"),
 		[]string{"○ ВИМКНЕНО", "Зараз вимкнене. Перш ніж увімкнути, зваж на це:", "Запускається з тимчасової папки або із завантажень: /tmp/run.sh."},
 		[]string{"○ OFF", "It is off now. Before you turn it on, note this:"},
 		allCalm},
 	{"off-plugin-part-card", fromHome(offPlugin, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/night"),
-		[]string{"○ ВИМКНЕНО", "Поганого не знайдено."}, []string{"○ OFF", "Nothing bad was found."},
+		[]string{"○ ВИМКНЕНО", "Небезпечних команд і прихованого тексту не знайшов."}, []string{"○ OFF", "I found no dangerous commands and no hidden text."},
 		[]string{"✓ У ПОРЯДКУ", "✓ FINE"}},
 	{"off-plugin-overview", fromHome(offPlugin, store.LookupsYes, false), toLine("○ night-kit"),
 		[]string{"Серед вимкнених є погане: 1.", "night-kit плагін · Claude Code є погане, вимкнено", "Серед увімкнених поганого не знайдено, нового з минулого разу немає.", "✓ у порядку, крім вимкненого"},
@@ -165,22 +165,22 @@ var stateCases = []stateCase{
 	{"known-card", fromHome(answered, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/local-weather"),
 		[]string{"✓ У ПОРЯДКУ", "Підтверджено сьогодні. Про це вже відомо:", "Ключ api-key записано відкритим текстом у файлі .claude.json."},
 		[]string{"✓ FINE", "Confirmed today. Already known:"},
-		[]string{"Поганого не знайдено", "Nothing bad was found"}},
+		[]string{"Поганого не знайшов", "I found nothing bad"}},
 
 	{"unasked-overview", fromHome(packagesHome, store.LookupsYes, false), nil,
-		[]string{"6 пакетів не перевірено за базами шкідливих: у команді запуску немає точної версії з публічного реєстру."},
+		[]string{"6 пакетів не звірено з базами шкідливих пакетів: у команді запуску немає точної версії з публічного реєстру."},
 		[]string{"6 packages were not checked against databases of malicious packages: the launch commands do not identify exact public releases."},
 		[]string{"онлайн-перевірка вимкнена"}},
 	{"unasked-overview-off", fromHome(packagesHome, store.LookupsNo, false), nil,
-		[]string{"2 пакети не перевірено за базами шкідливих: онлайн-перевірка вимкнена.", "6 пакетів не перевірено за базами шкідливих: у команді запуску"},
+		[]string{"2 пакети не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена.", "6 пакетів не звірено з базами шкідливих пакетів: у команді запуску"},
 		[]string{"2 packages were not checked against databases of malicious packages: the online check is off.", "6 packages were not checked"},
 		nil},
 	{"unasked-range-card", fromHome(packagesHome, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/range"),
-		[]string{"Пакет не перевірено за базами шкідливих: у команді запуску немає точної версії."},
+		[]string{"Пакет не звірено з базами шкідливих пакетів: у команді запуску немає точної версії."},
 		[]string{"The package was not checked against malware databases: the launch command names no exact version."},
 		nil},
 	{"unasked-mirror-card", fromHome(packagesHome, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/mirror"),
-		[]string{"Пакет не перевірено за базами шкідливих: він не з публічного реєстру."},
+		[]string{"Пакет не звірено з базами шкідливих пакетів: він не з публічного реєстру."},
 		[]string{"The package was not checked against malware databases: it is not from the public registry."},
 		nil},
 }
@@ -264,7 +264,7 @@ func TestUnaskedSilentWithoutLookups(t *testing.T) {
 	in := homeInput(packagesHome(t), store.LookupsYes, false)
 	in.Lookups = false
 	m := start(t, in, 100, 30)
-	if f := plain(m); strings.Contains(f, "не перевірено за базами") {
+	if f := plain(m); strings.Contains(f, "не звірено з базами") {
 		t.Errorf("Overview:\n%s", f)
 	}
 }

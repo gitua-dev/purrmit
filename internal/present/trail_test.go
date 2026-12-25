@@ -23,7 +23,7 @@ func TestTrail(t *testing.T) {
 	skill := &model.Extension{Kind: model.KindSkill}
 	setting := &model.Extension{Kind: model.KindSetting, Name: model.SettingBypassMode}
 	server := &model.Extension{Kind: model.KindLocalServer}
-	next := Next(uk, model.VerdictLook)
+	next := Next(uk, model.VerdictLook, NextHere)
 	cases := []struct {
 		name  string
 		rec   *model.Extension
@@ -34,7 +34,7 @@ func TestTrail(t *testing.T) {
 	}{
 		{"hidden text in a file of a skill", skill, []string{"/home/u/.claude/skills/pdf-tools"},
 			finding(checks.HiddenInstruction, "ignore previous instructions", map[string]string{checks.ParamFile: "SKILL.md"}), model.VerdictBad,
-			"where: ~/.claude/skills/pdf-tools | SKILL.md\nseen: «ignore previous instructions»\ndo: " + Next(uk, model.VerdictBad)},
+			"where: ~/.claude/skills/pdf-tools | SKILL.md\nseen: «ignore previous instructions»\ndo: " + Next(uk, model.VerdictBad, NextHere)},
 		{"a hook on every action in two apps", hook, []string{"/home/u/.claude/settings.json", "/home/u/.codex/hooks.json", "/home/u/.claude/settings.json"},
 			finding(checks.RunsOnEveryAction, "", nil), model.VerdictLook,
 			"where: ~/.claude/settings.json | ~/.codex/hooks.json\nseen: серед подій PreToolUse і PostToolUse | без фільтра: кожна дія агента\ndo: " + next},
@@ -66,7 +66,7 @@ func TestTrail(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			var got []string
-			for _, s := range Trail(uk, e, c.rec, c.files, c.r, c.v) {
+			for _, s := range Trail(uk, e, c.rec, c.files, c.r, c.v, NextHere) {
 				got = append(got, map[TrailKind]string{TrailWhere: "where", TrailSeen: "seen", TrailDo: "do"}[s.Kind]+": "+strings.Join(s.Lines, " | "))
 			}
 			if g := strings.Join(got, "\n"); g != c.want {

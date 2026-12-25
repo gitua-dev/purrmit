@@ -120,7 +120,7 @@ func TestListGolden(t *testing.T) {
 		var doc struct {
 			Schema int `json:"schema"`
 		}
-		if err := json.Unmarshal([]byte(out), &doc); err != nil || doc.Schema != 1 {
+		if err := json.Unmarshal([]byte(out), &doc); err != nil || doc.Schema != 2 {
 			t.Errorf("%s json: schema %d, %v", set, doc.Schema, err)
 		}
 		if strings.Contains(out, e.Home) {

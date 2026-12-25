@@ -2,6 +2,7 @@ package demo
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 
@@ -86,14 +87,14 @@ func TestDemoCoversEveryCase(t *testing.T) {
 // The demo tells the story of the frames, judged by the real verdict function: one bad skill,
 // four things worth a look (a hook program on 26 events in two apps that appeared yesterday, an
 // allow rule left for a server that is gone, the switch of Claude Desktop, a server new since
-// yesterday), a plugin from the account that is fine with a note, and a known server that is
-// fine. Answers work in memory.
+// yesterday), a plugin and two skills that were updated, a plugin from the account that is fine
+// with a note, and a known server that is fine. Answers work in memory.
 func TestDemoStory(t *testing.T) {
 	var in tui.Input
 	Fill(&in)
 	inv := in.Load(nil)
 	sum := verdict.Machine(inv.Apps)
-	if sum.Bad != 1 || sum.Look != 4 || sum.Kept != 0 {
+	if sum.Bad != 1 || sum.Look != 4 || sum.Kept != 0 || sum.Updated != 3 {
 		t.Fatalf("verdict %+v", sum)
 	}
 	items := verdict.Items(inv.Apps)
@@ -124,6 +125,22 @@ func TestDemoStory(t *testing.T) {
 	}
 	if after := verdict.Machine(inv.Apps); after.Look != 3 {
 		t.Errorf("after an answer: %+v", after)
+	}
+	var names, changed []string
+	var refs []verdict.Ref
+	for _, th := range verdict.UpdatedThings(inv.Apps) {
+		e := &inv.Apps[th.Refs[0].App].Extensions[th.Refs[0].Ext]
+		names, changed = append(names, e.Name), append(changed, strings.Join(e.Judgement.Update.Changed, "+"))
+		refs = append(refs, th.Refs...)
+	}
+	if !slices.Equal(names, []string{"superpowers", UpdatedSkill, restyledSkill}) || !slices.Equal(changed, []string{"version", "files", "files"}) {
+		t.Errorf("the updates: %v, changed %v", names, changed)
+	}
+	if err := in.AcceptUpdates(inv.Apps, refs); err != nil {
+		t.Fatal(err)
+	}
+	if after := verdict.Machine(inv.Apps); after.Updated != 0 || after.Look != 3 {
+		t.Errorf("after the answer for the updates: %+v", after)
 	}
 	if err := in.Answer(inv.Apps, items[0].Refs, store.AnswerMine); !errors.Is(err, verdict.ErrBad) {
 		t.Errorf("bad is never answered away: %v", err)

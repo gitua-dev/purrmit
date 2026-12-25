@@ -19,7 +19,7 @@ const forgetAfter = 180 * 24 * time.Hour
 
 // Errors of Answer.
 var (
-	// ErrBad: "Знаю, це моє" was given for something with a bad finding. Bad is never answered
+	// ErrBad: "Підтвердити" was given for something with a bad finding. Bad is never answered
 	// away. The only answer it takes is store.AnswerKeep, and the verdict stays bad.
 	ErrBad = errors.New("verdict: a bad finding cannot be settled by an answer")
 	// ErrAnswer: an answer kind nobody knows.
@@ -166,6 +166,9 @@ func (s *Session) Judge(apps []clients.AppResult) {
 			if item.LegacyFiles && migrateBundleDigest(item, ext.Bundle, fp) {
 				s.dirty = true
 			}
+			if upgrade && s.seen.Epoch < notesEpoch && forgetNotes(item, ext, fp) {
+				s.dirty = true
+			}
 			if upgrade && s.seen.Epoch < filesEpoch && rebaseFiles(item, ext.Bundle, fp) {
 				s.dirty = true
 			}
@@ -260,8 +263,9 @@ func (s *Session) mergeAndSave() error {
 				ours.Checked = theirs.Checked
 			}
 			if theirs.Answer != nil && (ours.Answer == nil || theirs.Answer.At.After(ours.Answer.At)) {
+				// The accepted state goes with the answer about it, whole.
 				ours.Answer, ours.Accepted, ours.Known = theirs.Answer, theirs.Accepted, true
-				ours.AcceptedFiles = theirs.AcceptedFiles
+				ours.AcceptedFiles, ours.AcceptedLines = theirs.AcceptedFiles, theirs.AcceptedLines
 				ours.LegacyFiles = theirs.LegacyFiles
 			}
 		}
@@ -314,7 +318,6 @@ func judge(ext *model.Extension, item *store.SeenItem, fp map[string]string) mod
 	// What the memory says comes before the findings of the same level: it is why the thing is
 	// in the list (again), and a row shows its first reason.
 	if len(changed) > 0 {
-		openLook++
 		r := model.Reason{ID: model.ReasonChanged, Verdict: model.VerdictLook, ExtID: ext.ID, Changed: changed}
 		if slices.Contains(changed, FieldFiles) {
 			r.Files = fileChange(item, ext.Bundle)
@@ -322,7 +325,17 @@ func judge(ext *model.Extension, item *store.SeenItem, fp map[string]string) mod
 		if slices.Contains(changed, FieldCommand) && item.AcceptedLines != nil {
 			r.KnownLines = item.AcceptedLines
 		}
-		j.Reasons = append(j.Reasons, r)
+		r.Unread = onlyUpdate(changed) && unreadChange(r.Files, ext.Bundle)
+		if onlyUpdate(changed) && !r.Unread {
+			// New files or a new version, and the same command, address, keys and events: an
+			// update. It is told, not asked about; what the checks find in the new files decides.
+			// Files not read to the end decide nothing, so a change among them stays a question.
+			r.Verdict = model.VerdictOK
+			j.Update = &r
+		} else {
+			openLook++
+			j.Reasons = append(j.Reasons, r)
+		}
 	}
 	if !item.Known {
 		openLook++
@@ -365,6 +378,53 @@ func judge(ext *model.Extension, item *store.SeenItem, fp map[string]string) mod
 		j.Off, j.Verdict, j.Kept = true, model.VerdictOK, false
 	}
 	return j
+}
+
+// onlyUpdate reports a change that an update of an extension makes and nothing more: every
+// changed field is the files or the version. What an extension starts, where it connects, which
+// keys it gets and when it runs are never among them.
+func onlyUpdate(changed []string) bool {
+	for _, f := range changed {
+		if f != FieldFiles && f != FieldVersion {
+			return false
+		}
+	}
+	return len(changed) > 0
+}
+
+// mergeUpdate adds the update of a part to the one of its plugin: the fields and the file
+// names of both, each once.
+func mergeUpdate(into, part *model.Reason) *model.Reason {
+	if part == nil {
+		return into
+	}
+	if into == nil {
+		r := *part
+		return &r
+	}
+	r := *into
+	r.Changed = nil
+	for _, f := range Fields {
+		if slices.Contains(into.Changed, f) || slices.Contains(part.Changed, f) {
+			r.Changed = append(r.Changed, f)
+		}
+	}
+	if into.Files != nil || part.Files != nil {
+		fc := &model.FileChange{}
+		for _, src := range []*model.FileChange{into.Files, part.Files} {
+			if src == nil {
+				continue
+			}
+			fc.Changed = append(fc.Changed, src.Changed...)
+			fc.Added = append(fc.Added, src.Added...)
+			fc.Removed += src.Removed
+		}
+		slices.Sort(fc.Changed)
+		slices.Sort(fc.Added)
+		fc.Changed, fc.Added = slices.Compact(fc.Changed), slices.Compact(fc.Added)
+		r.Files = fc
+	}
+	return &r
 }
 
 // Check is the verdict of a thing looked at before it is installed (a link check): its findings
@@ -412,6 +472,7 @@ func RolledUp(ext *model.Extension, parts []*model.Extension) model.Judgement {
 		if pj.Answered.After(j.Answered) {
 			j.Answered = pj.Answered
 		}
+		j.Update = mergeUpdate(j.Update, pj.Update)
 		open = open || pj.Open()
 	}
 	sort.SliceStable(j.Reasons, func(a, b int) bool { return j.Reasons[a].Verdict > j.Reasons[b].Verdict })
@@ -505,6 +566,81 @@ func (s *Session) Answer(apps []clients.AppResult, refs []Ref, kind string) erro
 	}
 	s.dirty = true
 	err := s.save()
+	s.Judge(apps)
+	return err
+}
+
+// AcceptUpdates takes the things at refs as they are now for the accepted state: the answer to
+// an ordinary update (model.Judgement.Updated), for one thing or for all of them at once. Each
+// ref is a top-level record of a thing that is an ordinary update as a whole (UpdatedThings),
+// and stands for every record of that thing; a plugin goes with its parts that are on. Only the files and the version are accepted, and only
+// where nothing else changed. Anything else is left as it is: a record of a thing that is bad or
+// worth a look in some app, a part given by itself, a record that is off. So this never settles
+// a question, and never takes half of a thing.
+//
+// An answer given before stays as the fact that the user answered, and covers no finding any
+// more: it was about the files as they were, and a finding that shows up in the accepted files
+// later is a new one. Then the scan is judged again.
+func (s *Session) AcceptUpdates(apps []clients.AppResult, refs []Ref) error {
+	// A ref stands for its whole thing: every record of it, in every app, is accepted together.
+	whole := map[Ref][]Ref{}
+	for _, th := range UpdatedThings(apps) {
+		for _, r := range th.Refs {
+			whole[r] = th.Refs
+		}
+	}
+	var take []Ref
+	for _, r := range refs {
+		for _, w := range whole[r] {
+			if !slices.Contains(take, w) {
+				take = append(take, w)
+			}
+		}
+	}
+	for _, r := range take {
+		app := &apps[r.App]
+		top := &app.Extensions[r.Ext]
+		if !top.Judgement.Updated() {
+			continue
+		}
+		byID := indexByID(app)
+		for i := range app.Extensions {
+			ext := &app.Extensions[i]
+			if i != r.Ext && (ext.Parent != top.ID || top.Kind != model.KindPlugin || ext.Judgement.Off) {
+				continue
+			}
+			item := s.seen.Items[key(s.env, ext, root(ext, byID))]
+			if item == nil {
+				continue
+			}
+			fp := Fingerprint(s.env, ext)
+			changed := changedFields(item.Accepted, fp)
+			if !onlyUpdate(changed) || unreadChange(fileChange(item, ext.Bundle), ext.Bundle) {
+				continue
+			}
+			if item.Accepted == nil {
+				item.Accepted = map[string]string{}
+			}
+			for _, f := range changed {
+				if v, ok := fp[f]; ok {
+					item.Accepted[f] = v
+				} else {
+					delete(item.Accepted, f)
+				}
+			}
+			if slices.Contains(changed, FieldFiles) {
+				item.AcceptedFiles, item.LegacyFiles = FileDigests(ext.Bundle), false
+			}
+			if item.Answer != nil {
+				item.Answer = &store.SeenAnswer{At: item.Answer.At, Kind: item.Answer.Kind}
+			}
+			s.dirty = true
+		}
+	}
+	var err error
+	if s.dirty {
+		err = s.save()
+	}
 	s.Judge(apps)
 	return err
 }
@@ -657,6 +793,9 @@ type Summary struct {
 	// Fine is the number of extensions that are fine and on: for the computer things (Things),
 	// for an app its rows.
 	Fine int
+	// Updated is the number of extensions with an ordinary update nobody answered yet: for the
+	// computer things (UpdatedThings), for an app its rows. They are not among Fine.
+	Updated int
 	// Off is the number of extensions that are off: for the computer things (OffThings), for an
 	// app its rows.
 	Off int
@@ -722,7 +861,11 @@ func App(app *clients.AppResult) Summary {
 		if j.Off {
 			s.Off++
 		}
-		if j.Verdict <= model.VerdictOK && !j.Off && ext.Kind != model.KindSetting {
+		switch {
+		case j.Verdict > model.VerdictOK || j.Off || ext.Kind == model.KindSetting:
+		case j.Updated():
+			s.Updated++
+		default:
 			s.Fine++
 			if notAllRead(ext) {
 				s.NotAllRead++
@@ -749,6 +892,7 @@ func Machine(apps []clients.AppResult) Summary {
 		s.count(it.Verdict, it.Kept)
 	}
 	s.Off, s.OffBad = len(OffThings(apps)), OffBad(apps)
+	s.Updated = len(UpdatedThings(apps))
 	for _, th := range FineThings(apps) {
 		s.Fine++
 		for _, r := range th.Refs {

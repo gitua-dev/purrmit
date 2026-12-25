@@ -16,11 +16,20 @@ type Thing struct {
 	Off bool
 	// OffBad: it is off, in some app at least, and has a bad finding there.
 	OffBad bool
+	// Update: some app that loads it shows an ordinary update of it (model.Judgement.Updated).
+	Update bool
 }
 
-// Fine reports a thing with nothing to say about it: nothing bad, no open question, and on.
-// What is off is told as off, not as fine.
-func (th Thing) Fine() bool { return th.Verdict <= model.VerdictOK && !th.Off && !th.OffBad }
+// calm reports a thing that is on with nothing bad and no open question.
+func (th Thing) calm() bool { return th.Verdict <= model.VerdictOK && !th.Off && !th.OffBad }
+
+// Fine reports a thing with nothing to say about it: nothing bad, no open question, on, and
+// not updated since it was last accepted. What is off is told as off, not as fine.
+func (th Thing) Fine() bool { return th.calm() && !th.Update }
+
+// Updated reports a thing with an ordinary update nobody answered yet: its files or its
+// version changed, and nothing about it is bad or worth a look.
+func (th Thing) Updated() bool { return th.calm() && th.Update }
 
 // ThingList is every extension on the computer, one entry per thing, in the order of the apps
 // and of their lists. Records of the same thing share its group (or, without one, its ID); a
@@ -45,15 +54,17 @@ func ThingList(apps []clients.AppResult) []Thing {
 			}
 			ref := Ref{App: a, Ext: i}
 			isOff, isOffBad := ext.Judgement.Off, offBad(app, ext)
+			update := ext.Judgement.Update != nil && !isOff
 			if k, seen := at[key]; seen {
 				out[k].Refs = append(out[k].Refs, ref)
 				out[k].Verdict = max(out[k].Verdict, ext.Judgement.Verdict)
 				out[k].Off = out[k].Off && isOff
 				out[k].OffBad = out[k].OffBad || isOffBad
+				out[k].Update = out[k].Update || update
 				continue
 			}
 			at[key] = len(out)
-			out = append(out, Thing{Refs: []Ref{ref}, Verdict: ext.Judgement.Verdict, Off: isOff, OffBad: isOffBad})
+			out = append(out, Thing{Refs: []Ref{ref}, Verdict: ext.Judgement.Verdict, Off: isOff, OffBad: isOffBad, Update: update})
 		}
 	}
 	for k := range out {
@@ -61,6 +72,12 @@ func ThingList(apps []clients.AppResult) []Thing {
 		out[k].OffBad = out[k].OffBad && out[k].Verdict < model.VerdictBad
 	}
 	return out
+}
+
+// UpdatedThings are the things with an ordinary update (Thing.Updated), in the order of
+// ThingList.
+func UpdatedThings(apps []clients.AppResult) []Thing {
+	return slices.DeleteFunc(ThingList(apps), func(th Thing) bool { return !th.Updated() })
 }
 
 // FineThings are the things that are fine (Thing.Fine).

@@ -64,7 +64,7 @@ type SeenItem struct {
 
 // Answer kinds.
 const (
-	// AnswerMine: "Знаю, це моє". Settles the reasons of the level "worth a look".
+	// AnswerMine: "Підтвердити". Settles the reasons of the level "worth a look".
 	AnswerMine = "mine"
 	// AnswerKeep: "Лишити попри це" for something bad. The verdict stays bad.
 	AnswerKeep = "keep"

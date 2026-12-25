@@ -369,8 +369,8 @@ func TestHistoryAndAboutWords(t *testing.T) {
 		t.Run(lang, func(t *testing.T) {
 			m := startHistory(t, &historyWriter{rows: historyRows()}, lang, [2]int{120, 36})
 			wantSaid(t, m, byLang{
-				"Копії зберігаються 30 днів у твоїй домашній папці. У них можуть бути ключі.",
-				"Copies are kept for 30 days in your home folder. They may hold keys.",
+				"Копії зберігаються 30 днів у папці purrmit. У них можуть бути ключі.",
+				"Copies are kept for 30 days in purrmit's folder. They may hold keys.",
 			}.in(lang))
 			if err := m.Open(tui.ScreenAbout, ""); err != nil {
 				t.Fatal(err)

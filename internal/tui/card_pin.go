@@ -4,6 +4,9 @@ import (
 	"slices"
 	"strings"
 
+	"charm.land/lipgloss/v2"
+
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/present"
@@ -49,11 +52,11 @@ func (c *card) coveredRefs(m *Model) []verdict.Ref {
 	return out
 }
 
-// newToUser reports that the record has a reason of being new or changed: its command line is
-// not one the person has answered about.
+// newToUser reports that the record is new or its command changed: its command line is not one the
+// person has answered about.
 func newToUser(ext *model.Extension) bool {
 	return slices.ContainsFunc(ext.Judgement.Reasons, func(r model.Reason) bool {
-		return r.ID == model.ReasonNew || r.ID == model.ReasonChanged
+		return r.ID == model.ReasonNew || r.ID == model.ReasonChanged && slices.Contains(r.Changed, verdict.FieldCommand)
 	})
 }
 
@@ -91,20 +94,23 @@ func recordLines(m *Model, ext *model.Extension) []pinnedLine {
 	return out
 }
 
-// launchRows draws one command line under the label column kw wide, w cells for the text.
-func (m *Model) launchRows(l pinnedLine, first bool, kw, w int) []string {
-	text := l.text
-	if l.new {
-		text = m.th.paint(stBold, "["+m.loc.T(i18n.CardLaunchNew)+"]") + " " + text
+// newPartLines are the command lines new to the user in the parts of a plugin: the answer to the
+// plugin accepts them too. The lines a part had before are on its own card.
+func newPartLines(m *Model, app *clients.AppResult, ext *model.Extension) []pinnedLine {
+	if ext.Kind != model.KindPlugin {
+		return nil
 	}
-	label := strings.Repeat(" ", kw)
-	if first {
-		label = m.loc.T(i18n.CardLaunch)
-	}
-	value := wrap(text, max(w-kw-3, 10))
-	out := []string{m.th.paint(stDim, label) + "   " + value[0]}
-	for _, more := range value[1:] {
-		out = append(out, strings.Repeat(" ", kw+3)+more)
+	var out []pinnedLine
+	for i := range app.Extensions {
+		part := &app.Extensions[i]
+		if part == ext || part.Parent != ext.ID || part.Judgement.Off {
+			continue
+		}
+		for _, l := range recordLines(m, part) {
+			if l.new {
+				out = mergeLines(out, []pinnedLine{l})
+			}
+		}
 	}
 	return out
 }
@@ -123,13 +129,49 @@ func mergeLines(have, add []pinnedLine) []pinnedLine {
 	return out
 }
 
-// drawLaunches draws the lines under one label, w cells wide in all.
+// drawLaunches draws the lines, w cells wide in all: the new ones under words that say so, then
+// the ones accepted before; with none new, all of them beside one label. A line breaks at spaces
+// only, so a flag stays whole.
 func (m *Model) drawLaunches(lines []pinnedLine, w int) []string {
-	kw := present.Width(m.loc.T(i18n.CardLaunch))
-	var out []string
-	for i, l := range lines {
-		out = append(out, m.launchRows(l, i == 0, kw, w)...)
+	loc, th := m.loc, m.th
+	var fresh, same []string
+	for _, l := range lines {
+		if l.new {
+			fresh = append(fresh, l.text)
+		} else {
+			same = append(same, l.text)
+		}
 	}
+	var out []string
+	if len(fresh) == 0 {
+		label := loc.T(i18n.CardLaunch)
+		in := present.Width(label) + 3
+		for i, l := range same {
+			lead := spaces(in)
+			if i == 0 {
+				lead = th.paint(stDim, label) + spaces(3)
+			}
+			for _, part := range wrapWords(l, max(w-in, 10)) {
+				out = append(out, lead+part)
+				lead = spaces(in)
+			}
+		}
+		return out
+	}
+	block := func(style lipgloss.Style, one, many *i18n.Msg, lines []string) {
+		if len(lines) == 0 {
+			return
+		}
+		if len(lines) > 1 {
+			one = many
+		}
+		out = append(out, th.paint(style, loc.T(one)))
+		for _, l := range lines {
+			out = append(out, indent("  ", wrapWords(l, max(w-2, 10)))...)
+		}
+	}
+	block(stBold, i18n.CardLaunchNew, i18n.CardLaunchNewMany, fresh)
+	block(stDim, i18n.CardLaunchSame, i18n.CardLaunchSameMany, same)
 	return out
 }
 
@@ -148,6 +190,7 @@ func (c *card) pinned(m *Model) pinnedAnswer {
 	for _, r := range out.refs {
 		ext := &m.inv.Apps[r.App].Extensions[r.Ext]
 		lines = mergeLines(lines, recordLines(m, ext))
+		lines = mergeLines(lines, newPartLines(m, &m.inv.Apps[r.App], ext))
 	}
 	out.rows = m.drawLaunches(lines, tw)
 	fixed := len(c.tailHead(m, tw)) + len(c.choices(m)) + 1

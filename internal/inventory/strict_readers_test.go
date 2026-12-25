@@ -15,6 +15,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // skillMD is the instructions of a skill with the given body.
@@ -228,7 +229,7 @@ func bigPNG(t *testing.T, text string) string {
 		t.Fatal(err)
 	}
 	data := buf.String()
-	if buf.Len() <= bundleMaxFileSize {
+	if buf.Len() <= textfile.MaxOtherBytes {
 		t.Fatalf("the image is %d bytes, not over the limit", buf.Len())
 	}
 	if text == "" {

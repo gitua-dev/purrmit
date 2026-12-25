@@ -238,10 +238,23 @@ func TestAnswerHoldsUntilTheThingChanges(t *testing.T) {
 				got = r.Changed
 			}
 		}
+		// A change of the files alone is an update: told beside the reasons, not one of them.
+		update := c.changed == FieldFiles
+		open := 2
+		if update {
+			open = 1
+			if n != 0 || j.Update == nil {
+				t.Errorf("%s: want an update and no \"changed\" reason, got %d (%s)", c.name, n, reasonIDs(j))
+				continue
+			}
+			n, got = 1, j.Update.Changed
+		} else if j.Update != nil {
+			t.Errorf("%s: a change of more than the files is no update", c.name)
+		}
 		if j.Verdict != model.VerdictLook || n != 1 || strings.Join(got, " ") != c.changed {
 			t.Errorf("%s: want exactly one \"changed\" naming %q, got %q (%s)", c.name, c.changed, got, reasonIDs(j))
 		}
-		if len(c.before.Findings) > 0 && len(j.Reasons) != 2 {
+		if len(c.before.Findings) > 0 && len(j.Reasons) != open {
 			t.Errorf("%s: the answer was about the old thing, its reasons are open again: %q", c.name, reasonIDs(j))
 		}
 		if !j.Answered.IsZero() || len(j.Settled) != 0 {
@@ -388,17 +401,18 @@ func TestPluginRollUpAndUpdate(t *testing.T) {
 	apps = world(plugin("1.1.0", look("unpinned"))...)
 	Open(e).Judge(apps)
 	j := apps[0].Extensions[0].Judgement
-	var changed []string
 	for _, r := range j.Reasons {
 		if r.ID == model.ReasonNew {
 			t.Errorf("an updated plugin is not new: %q", reasonIDs(j))
 		}
-		if r.ID == model.ReasonChanged && r.ExtID == apps[0].Extensions[0].ID {
-			changed = r.Changed
-		}
 	}
-	if j.Verdict != model.VerdictLook || strings.Join(changed, " ") != FieldVersion {
-		t.Errorf("an updated plugin changed its version: %q, verdict %v (%s)", changed, j.Verdict, reasonIDs(j))
+	// The new version is an update. The part starts the same command as when the user answered
+	// about it, so its answer holds and nothing is open.
+	if j.Update == nil || strings.Join(j.Update.Changed, " ") != FieldVersion || j.Update.ExtID != apps[0].Extensions[0].ID {
+		t.Errorf("an updated plugin changed its version: %+v (%s)", j.Update, reasonIDs(j))
+	}
+	if !j.Updated() || reasonIDs(j) != "" {
+		t.Errorf("an updated plugin with nothing open is an ordinary update: verdict %v (%s)", j.Verdict, reasonIDs(j))
 	}
 }
 

@@ -1,30 +1,30 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                                   27 extensions · 5 apps · lookups off · checked at 14:05
- Hi. I found 27 extensions in 5 apps. Four are worth a look.
+ Hi. I found 27 extensions in 5 apps. One is bad, four more are worth a look.
 
  ✗ Found something bad: 1. And 4 more things worth a look.
- ✓ Also fine: 20. Off: 3.
- Bad ones a
- 6 packages ╭──────────────────────────────────────────────────────────────────────────╮  off. To
- turn it on │ Check packages online?                                                   │
-            │                                                                          │
-   [-] ✗ BA │ Some extensions are installed from npm or PyPI. A malicious package      │          1
- ────────── │ looks just like an ordinary one: only databases of known threats tell    │ ──────────
- · ✗ pdf-to │ them apart.                                                              │
-     Claude │                                                                          │ tions and…
-            │ I recommend turning it on. Only the package name and version go to npm,  │
-   [-] ▲ WO │ PyPI and OSV; your files and keys go nowhere.                            │          4
- ────────── │                                                                          │ ──────────
-   ▲ agent- │ › Yes, check online                                                      │
-     Claude │   No, only on this computer                                              │
-   ▲ flow-m │                                                                          │
-     Claude │ You can change this in settings.                                         │ out askin…
-   ▲ Claude ╰──────────────────────────────────────────────────────────────────────────╯
-     Claude                                                                              et to it …
+ ↑ Updated: 3. Nothing suspicious found in the updates.
+ ✓ Also fin
+ Bad ones a ╭──────────────────────────────────────────────────────────────────────────╮
+ 6 packages │ Check packages online?                                                   │  off. To
+ turn it on │                                                                          │
+            │ Some extensions are installed from npm or PyPI. A malicious package      │
+   [-] ✗ BA │ looks just like an ordinary one: only databases of known threats tell    │          1
+ ────────── │ them apart.                                                              │ ──────────
+ · ✗ pdf-to │                                                                          │
+     Claude │ I recommend turning it on. Only the package name and version go to npm,  │ tions and…
+            │ PyPI and OSV; your files and keys go nowhere.                            │
+   [-] ▲ WO │                                                                          │          4
+ ────────── │ › Yes, check online                                                      │ ──────────
+   ▲ agent- │   No, only on this computer                                              │
+     Claude │                                                                          │
+   ▲ flow-m │ You can change this in settings.                                         │
+     Claude ╰──────────────────────────────────────────────────────────────────────────╯ out askin…
+   ▲ Claude
+     Claude Desktop · Claude Desktop allows the "Bypass permissions" mode. In a session set to it …
    ▲ web-clipper: appeared yesterday, not installed by purrmit
      VS Code · There is no way to tell which program added it.
 
-   [+] ✓ FINE                                                                                    20
- ──────────────────────────────────────────────────────────────────────────────────────────────────
+   [+] ↑ UPDATED                                                                                  3
                                                                                                   ↓
   ↑↓ select   Enter confirm

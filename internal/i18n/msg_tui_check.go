@@ -43,7 +43,10 @@ var CheckAllFound = M("Усі знахідки", "All findings")
 // CheckDemoLinks heads the made-up links under the link field, in the demo only.
 var CheckDemoLinks = M("Посилання для демо:", "Demo links:")
 
-// HelpCheck names the check of a link in help.
+// HelpCheckTitle heads the paragraph on the check of a link in help.
+var HelpCheckTitle = M("Перевірка перед встановленням", "Check before you install")
+
+// HelpCheck is that paragraph.
 var HelpCheck = M(
 	"Встав посилання на скіл чи пакет і натисни Enter. purrmit прочитає файли без запуску й покаже результат.",
 	"Paste a skill or package link and press Enter. purrmit reads the files without running them and shows the result.")

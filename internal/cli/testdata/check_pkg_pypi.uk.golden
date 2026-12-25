@@ -4,12 +4,12 @@ purrmit check · pypi.org/project/mcp-server-fetch
 
   ✓ Хто виклав     dsp · пакету 2 роки
   ✓ Версія         2026.11.27 від 27 листопада
-  ✓ Списки         у списках шкідливих і вразливих пакетів не знайдено
+  ✓ Бази загроз    серед шкідливих і вразливих пакетів не знайдено
   ✓ Що всередині   прихованого тексту й дивних команд немає
 
 Що воно зможе, якщо поставиш
   mcp-server-fetch · MCP-сервер: програма, яку застосунок запускатиме на твоєму комп'ютері.
-  Автор каже: A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs
+  Автор каже: «A Model Context Protocol server providing tools to fetch and convert web content for usage by LLMs»
   Разом із ним поставляться інші пакети (8). Їх я не перевіряв.
   Ходить в інтернет: будь-яка адреса.
   Твоїх файлів не читає і команд не запускає.

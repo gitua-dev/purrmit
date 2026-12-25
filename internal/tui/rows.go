@@ -30,6 +30,8 @@ type row struct {
 	keepTail bool
 	// off: the thing is off, its mark is "○" whatever v says.
 	off bool
+	// update: an ordinary update, its mark is "↑" whatever v says.
+	update bool
 }
 
 // columns are the widths shared by the rows of one block. mark is false for a block without the
@@ -53,7 +55,7 @@ const minTail = 10
 func (m *Model) fitColumns(rows []row) columns {
 	var c columns
 	for _, r := range rows {
-		c.mark = c.mark || r.off || r.v != model.VerdictNone
+		c.mark = c.mark || r.off || r.update || r.v != model.VerdictNone
 		c.nameW = max(c.nameW, present.Width(r.name))
 		c.kindW = max(c.kindW, present.Width(r.kind))
 	}
@@ -137,11 +139,17 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		if r.off {
 			symbol = present.StatusMark(present.Status{Off: true}, th.ascii)
 		}
+		if r.update {
+			symbol = present.UpdateMark(th.ascii)
+		}
 		symbol += " "
 	}
 	if selected {
 		before, v := marker, model.VerdictNone
 		after := lead + kind + text
+		if c.mark && r.update {
+			return th.selectedMarked(before, th.updateMark(), " "+after) + gap + th.paint(stDim, tail)
+		}
 		if c.mark && !r.off && r.v != model.VerdictNone {
 			v, after = r.v, " "+after
 		} else {
@@ -150,6 +158,8 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		return th.selected(before, v, after) + gap + th.paint(stDim, tail)
 	}
 	switch {
+	case c.mark && r.update:
+		symbol = th.updateMark() + " "
 	case c.mark && r.off:
 		symbol = th.paint(stOff, strings.TrimSuffix(symbol, " ")) + " "
 	case c.mark && r.v != model.VerdictNone:
@@ -202,13 +212,64 @@ func (m *Model) drawRowTwo(r row, c columns, selected bool) []string {
 	case r.dim:
 		text = th.paint(stDim, text)
 	}
-	if selected {
-		// The bar runs down both lines of the selected row, as on a two-line item.
-		edge := " "
-		if th.rich {
-			edge = th.markerPainted()
-		}
-		return []string{m.drawRow(first, c, true), th.onLine(th.selBG(), edge+strings.Repeat(" ", under-1)+text)}
+	return append([]string{m.drawRow(first, c, selected)}, th.underRow([]string{text}, under, selected)...)
+}
+
+// drawRowWhole draws a row that is never cut in what it says: one line when everything fits, else
+// the name with the kind and the apps, and on the lines below, under them, what changed or the
+// state the thing is in. A row that says neither stays on its one line.
+func (m *Model) drawRowWhole(r row, c columns, selected bool) []string {
+	first, below := r, r.tail
+	first.tail = ""
+	if r.kind != "" {
+		first.kind, first.text, first.dim = "", r.kind, true
+		below = r.text
 	}
-	return []string{m.drawRow(first, c, false), strings.Repeat(" ", under) + text}
+	if below == "" || m.textFits(r, c) && present.Width(r.kind) <= c.kindW && (r.kind == "" || present.Width(r.name) <= c.nameW) {
+		return []string{m.drawRow(r, c, selected)}
+	}
+	c.kindW = 0
+	under := m.rowIndent(c) + c.nameW + len(rowGap)
+	room := max(m.contentWidth()-under, 1)
+	lines := m.th.titleLines(below, room)
+	for i, l := range lines {
+		if r.kind == "" {
+			l = m.th.paint(stDim, l)
+		}
+		lines[i] = l
+	}
+	if r.kind != "" {
+		// The kind and the apps are whole too, and so is the name: one wider than its column has
+		// the first line to itself.
+		about := m.th.titleLines(r.kind, room)
+		first.text = about[0]
+		if present.Width(r.name) > c.nameW {
+			first.text, c.nameW = "", m.contentWidth()-m.rowIndent(c)-len(rowGap)
+		} else {
+			about = about[1:]
+		}
+		for i, l := range about {
+			about[i] = m.th.paint(stDim, l)
+		}
+		lines = append(about, lines...)
+	}
+	return append([]string{m.drawRow(first, c, selected)}, m.th.underRow(lines, under, selected)...)
+}
+
+// underRow draws the further lines of an entry, painted already, in cells from its start; the bar
+// of a selected entry runs down them.
+func (t theme) underRow(lines []string, in int, selected bool) []string {
+	out := make([]string, len(lines))
+	edge := " "
+	if selected && t.rich {
+		edge = t.markerPainted()
+	}
+	for i, l := range lines {
+		l = edge + strings.Repeat(" ", in-1) + l
+		if selected {
+			l = t.onLine(t.selBG(), l)
+		}
+		out[i] = l
+	}
+	return out
 }

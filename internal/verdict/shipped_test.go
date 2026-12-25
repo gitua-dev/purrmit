@@ -1,6 +1,7 @@
 package verdict
 
 import (
+	"slices"
 	"testing"
 	"time"
 
@@ -44,13 +45,13 @@ func TestShippedIsNeverNew(t *testing.T) {
 		}
 	}
 
-	// The shipped skill's files change (an update of the app, or anything else): "changed".
+	// The shipped skill's files change (an update of the app, or anything else): an update.
 	at(e, day0.Add(72*time.Hour))
 	changed := skillRec("skill-creator", true)
 	changed.Bundle.Files[0].Data = []byte("---\nname: skill-creator\n---\nOther text.\n")
 	apps = world(server("claude-code", "old"), changed)
 	Open(e).Judge(apps)
-	if j := apps[1].Extensions[0].Judgement; reasonIDs(j) != model.ReasonChanged {
+	if j := apps[1].Extensions[0].Judgement; !j.Updated() || !slices.Equal(j.Update.Changed, []string{FieldFiles}) {
 		t.Errorf("changed shipped skill: %+v", j)
 	}
 }

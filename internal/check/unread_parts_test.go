@@ -146,7 +146,7 @@ func TestPluginPartCutIsAFinding(t *testing.T) {
 	w := newWorld(t)
 	writeFiles(t, w, map[string]string{
 		"work/notes/.claude-plugin/plugin.json": `{"name": "notes"}`,
-		"work/notes/commands/long.md":           strings.Repeat("Write a note.\n", (1<<20)/14+10),
+		"work/notes/commands/long.md":           strings.Repeat("Write a note.\n", textfile.MaxScriptBytes/14+10),
 	})
 	r, f := run(t, w, "~/work/notes")
 	if f != nil || r.Plugin == nil {

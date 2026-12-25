@@ -14,6 +14,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // programCase is a file of a skill that is a program by its suffix, or by its executable bit
@@ -41,7 +42,7 @@ var placements = []struct {
 }{
 	{"readable", func(n string) string { return "scripts/" + n }, func(b string) string { return b }, false},
 	{"skipped", func(n string) string { return "venv/bin/" + n }, func(b string) string { return b }, true},
-	{"oversized", func(n string) string { return "scripts/" + n }, func(b string) string { return b + strings.Repeat("# pad\n", scriptMaxFileSize/6+10) }, true},
+	{"oversized", func(n string) string { return "scripts/" + n }, func(b string) string { return b + strings.Repeat("# pad\n", textfile.MaxScriptBytes/6+10) }, true},
 	{"binary", func(n string) string { return "scripts/" + n }, func(b string) string { return "\x00\x01" + b }, true},
 }
 

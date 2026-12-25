@@ -458,7 +458,7 @@ func TestHistoryEnterActs(t *testing.T) {
 }
 
 // «Прибрати» and «Замінити» open on «Скасувати», so a double Enter does
-// not confirm them; «Вимкнути так» keeps its cursor on the yes.
+// not confirm them; «Так, вимкнути» keeps its cursor on the yes.
 func TestQuestionCursor(t *testing.T) {
 	in, e := writeInput(t, "claude-desktop-basic")
 	m := start(t, in, 120, 36)
@@ -474,7 +474,7 @@ func TestQuestionCursor(t *testing.T) {
 	}
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
-	wantIn(t, m, "› Вимкнути так")
+	wantIn(t, m, "› Так, вимкнути")
 
 	w := &historyWriter{rows: historyRows(), steps: []undoStep{{planErr: &tui.WriteError{Fail: tui.FailConflict}}}}
 	h := startHistory(t, w, "uk", [2]int{100, 30})

@@ -146,12 +146,12 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 // brings is known: nothing is said of it, and it changes no line of what the skill can do.
 func TestCheckPlainTextSkillStillTextOnly(t *testing.T) {
 	code, out, doc := checkFolder(t, "plain", map[string]string{"SKILL.md": unreadSkillText})
-	if code != ExitOK || !strings.Contains(out, "This is a skill: text instructions for the agent.") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
+	if code != ExitOK || !strings.Contains(out, "This is a skill: text instructions for the agent.") || !strings.Contains(out, "It has no scripts, commands or links: it is only text for the agent.") ||
 		strings.Contains(out, "Not read") || len(doc.Unread) != 0 || !strings.HasSuffix(out, "purrmit: outcome=nothing-bad exit=0\n") {
 		t.Errorf("exit %d\n%s", code, out)
 	}
 	code, out, doc = checkFolder(t, "with-image", map[string]string{"SKILL.md": unreadSkillText, "assets/logo.png": tinyPNG})
-	if code != ExitOK || strings.Contains(out, "logo.png") || strings.Contains(out, "Not read") || !strings.Contains(out, "I found no scripts, commands or links in it.") ||
+	if code != ExitOK || strings.Contains(out, "logo.png") || strings.Contains(out, "Not read") || !strings.Contains(out, "It has no scripts, commands or links: it is only text for the agent.") ||
 		doc.Extension.Access["commands"].Level != "none" || len(doc.Unread) != 0 {
 		t.Errorf("an image: exit %d, unread %+v\n%s", code, doc.Unread, out)
 	}
@@ -161,10 +161,10 @@ func TestCheckPlainTextSkillStillTextOnly(t *testing.T) {
 // verdict line and the checklist name the file read only in part, and the outcome line and the exit code follow.
 func TestCheckIncompleteFollowsTheCutShortState(t *testing.T) {
 	code, out, doc := checkFolder(t, "big-notes", map[string]string{
-		"SKILL.md": unreadSkillText, "notes.md": strings.Repeat("A long note.\n", 90_000),
+		"SKILL.md": unreadSkillText, "notes.md": strings.Repeat("A long note.\n", 330_000),
 	})
 	if code != ExitCheckLook || !doc.Truncated || !strings.Contains(out, "Read only in part: notes.md.") ||
-		!strings.Contains(out, "notes.md is too large, I read only the beginning.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
+		!strings.Contains(out, "notes.md is too large: I read only the beginning and did not see the rest.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
 		t.Errorf("exit %d\n%s", code, out)
 	}
 	// What a skill can do is not known past the part that was read.

@@ -393,8 +393,8 @@ func TestArchiveGzipBombByDeclaredSize(t *testing.T) {
 
 // Many ordinary-looking files that add up past the limit.
 func TestArchiveGzipBombBySum(t *testing.T) {
-	chunk := strings.Repeat("a", maxFileSize)
-	n := MaxUnpackedBytes/maxFileSize + 10
+	chunk := strings.Repeat("a", textfile.MaxOtherBytes)
+	n := MaxUnpackedBytes/textfile.MaxOtherBytes + 10
 	entries := make([]tarEntry, n)
 	for i := range entries {
 		entries[i] = tarEntry{name: "r/f" + itoa(i) + ".txt", body: chunk}
@@ -417,11 +417,11 @@ func TestArchiveCompressedLimit(t *testing.T) {
 	var buf bytes.Buffer
 	gz, _ := gzip.NewWriterLevel(&buf, gzip.NoCompression)
 	tw := tar.NewWriter(gz)
-	noise := make([]byte, maxFileSize)
+	noise := make([]byte, textfile.MaxOtherBytes)
 	for i := range noise {
 		noise[i] = byte(i*7 + i>>8)
 	}
-	for i := 0; buf.Len() < MaxCompressedBytes+maxFileSize; i++ {
+	for i := 0; buf.Len() < MaxCompressedBytes+textfile.MaxOtherBytes; i++ {
 		if err := tw.WriteHeader(&tar.Header{Name: "r/f" + itoa(i) + ".bin", Typeflag: tar.TypeReg, Mode: 0o644, Size: int64(len(noise))}); err != nil {
 			t.Fatal(err)
 		}
@@ -604,7 +604,7 @@ func TestZipDeclaredHugeIsRefusedWithoutUnpacking(t *testing.T) {
 func TestZipDeflateBombDeclaredHonestly(t *testing.T) {
 	// 60 deflated entries of 1 MiB each: together over the unpacked limit, each small on the wire.
 	entries := make([]zipEntry, 60)
-	body := strings.Repeat("a", maxFileSize)
+	body := strings.Repeat("a", textfile.MaxOtherBytes)
 	for i := range entries {
 		entries[i] = zipEntry{name: "f" + itoa(i) + ".txt", body: body, method: zip.Deflate}
 	}
@@ -664,7 +664,7 @@ func checkBundleIsClean(t *testing.T, b *model.Bundle) {
 		}
 		// Decoding may grow the text read (a stray byte reads as a three-byte U+FFFD), never
 		// the bytes read.
-		if b.File(p) != nil && (len(f.Data) > 3*maxFileSize || len(f.Raw) > maxFileSize) {
+		if b.File(p) != nil && (len(f.Data) > 3*textfile.MaxScriptBytes || len(f.Raw) > textfile.MaxScriptBytes) {
 			t.Fatalf("oversized file kept: %s", p)
 		}
 		if b.File(p) != nil && !utf8.Valid(f.Data) {

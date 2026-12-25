@@ -2,25 +2,25 @@
  CHECK                                    npmjs.com/package/@modelcontextprotocol/server-filesystem
  ▲ I found nothing bad, but there is something worth a look. Read 3 files from the package.
 
-   ▲ Inside          The file scripts/install.sh downloads something from
-                     https://get.notes.example/install.sh and runs it.
-                     This may be fine: ordinary programs are often installed this way.
-   ▲ Version         2.4.1 from November 27
-                     This version is 4 hours old. Recent releases sometimes turn out to be fake.
-                     Previous version: 2.4.0 from November 18.
-   ✓ Published by    @modelcontextprotocol · package 2 years old · 1.3M downloads a week ·
-                     published through GitHub Actions
-   ✓ Lists           no match in public malware or vulnerability lists
+   ▲ Inside              The file scripts/install.sh downloads something from
+                         https://get.notes.example/install.sh and runs it.
+                         This may be fine: ordinary programs are often installed this way.
+   ▲ Version             2.4.1 from November 27
+                         This version is 4 hours old. Recent releases sometimes turn out to be
+                         fake.
+                         Previous version: 2.4.0 from November 18.
+   ✓ Published by        @modelcontextprotocol · package 2 years old · 1.3M downloads a week ·
+                         published through GitHub Actions
+   ✓ Threat databases    not among the known malicious or vulnerable packages
 
  What it will be able to do if you install it
    @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your
    computer.
-   The author says: MCP server for filesystem access
+   The author says: "MCP server for filesystem access"
    It brings other packages with it (5). I did not check them.
    purrmit's reference describes a calmer server than these files: see the findings above.
    Without running the program, there is no way to tell what it does with files.
    This is a program: technically it can do anything you can. Here is only what is known.
-
                                                                                                   ↓
  This cannot be installed from here yet.
 

@@ -10,6 +10,7 @@ import (
 
 	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // told lists what the report says of the entries that were not read, as "how file" ("" for how
@@ -39,7 +40,7 @@ const loader = "const pack = JSON.parse(inflateRawSync(Buffer.from(BLOB, 'base64
 // What a skill, a plugin and a server hold unread is told the same way behind a link and in a
 // local folder, each entry once.
 func TestUnreadIsToldTheSameFromALinkAndAFolder(t *testing.T) {
-	big := strings.Repeat("Write a note.\n", (1<<20)/14+10)
+	big := strings.Repeat("Write a note.\n", textfile.MaxScriptBytes/14+10)
 	exe := "MZ\x00\x01"
 	unread := map[string]string{
 		"big.md": big, "tool.exe": exe, "x.dat": "\x00\x01", "app.zip": "PK\x03\x04\x00",
@@ -156,7 +157,7 @@ func TestNarrowKeepsOnlyItsOwnCut(t *testing.T) {
 
 // The same through a link: the skill is installable and clean though another holds a big file.
 func TestBigFileElsewhereDoesNotStopAnInstall(t *testing.T) {
-	big := strings.Repeat("{}\n", (2<<20)/3)
+	big := strings.Repeat("{}\n", textfile.MaxScriptBytes/3+1)
 	w := newWorld(t)
 	w.skillRepo("acme", "many", "HEAD", map[string]string{
 		"skills/pdf-skill/SKILL.md": skillDoc, "skills/other/SKILL.md": "---\nname: other\n---\nx\n", "skills/other/data.json": big,

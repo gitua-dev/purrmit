@@ -1,7 +1,8 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                                    26 extensions · 5 apps · lookups on · checked at 14:05
  ▲ Nothing bad among the turned on. There are 4 things worth a look.
- ✓ Also fine: 20. Off: 3.
+ ↑ Updated: 3. Nothing suspicious found in the updates.
+ ✓ Also fine: 17. Off: 3.
  Bad ones among the turned off: 1. See the card before turning one on.
 
    [-] ▲ WORTH A LOOK                                                                             4
@@ -15,7 +16,9 @@
    ▲ web-clipper: appeared yesterday, not installed by purrmit
      VS Code · There is no way to tell which program added it.
 
-   [+] ✓ FINE                                                                                    20
+   [+] ↑ UPDATED                                                                                  3
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+   [+] ✓ FINE                                                                                    17
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    [-] ○ OFF                                                                                      3
  ──────────────────────────────────────────────────────────────────────────────────────────────────
@@ -23,8 +26,5 @@
    ○ quick-notes  MCP server · Claude Desktop                                 turned off by purrmit
    ○ docs         MCP server · Codex                                                            off
 
-   [-] YOUR APPS                                                                                  5
- ──────────────────────────────────────────────────────────────────────────────────────────────────
-   Claude Code     15 extensions  ▲ worth a look: 2
                                                                                                   ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

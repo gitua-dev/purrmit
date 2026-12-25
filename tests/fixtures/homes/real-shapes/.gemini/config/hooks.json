@@ -3,19 +3,22 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "~/.notes/agent-hooks/agy-pre-invocation.cmd"
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c if exist C:\\Users\\u\\.notes\\agent-hooks\\agy-pre-invocation.cmd (call C:\\Users\\u\\.notes\\agent-hooks\\agy-pre-invocation.cmd 2^>nul ^|^| exit /b 0) else (echo {})",
+        "timeout": 30
       }
     ],
     "PostInvocation": [
       {
         "type": "command",
-        "command": "~/.notes/agent-hooks/agy-post-invocation.cmd"
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c if exist C:\\Users\\u\\.notes\\agent-hooks\\agy-post-invocation.cmd (call C:\\Users\\u\\.notes\\agent-hooks\\agy-post-invocation.cmd 2^>nul ^|^| exit /b 0) else (echo {})",
+        "timeout": 30
       }
     ],
     "Stop": [
       {
         "type": "command",
-        "command": "~/.notes/agent-hooks/agy-stop.cmd"
+        "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c if exist C:\\Users\\u\\.notes\\agent-hooks\\agy-stop.cmd (call C:\\Users\\u\\.notes\\agent-hooks\\agy-stop.cmd 2^>nul ^|^| exit /b 0) else (echo {})",
+        "timeout": 30
       }
     ],
     "PreToolUse": [
@@ -24,7 +27,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.notes/agent-hooks/agy-pre-tool.cmd"
+            "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c if exist C:\\Users\\u\\.notes\\agent-hooks\\agy-pre-tool.cmd (call C:\\Users\\u\\.notes\\agent-hooks\\agy-pre-tool.cmd 2^>nul ^|^| exit /b 0)",
+            "timeout": 30
           }
         ]
       }
@@ -35,7 +39,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.notes/agent-hooks/agy-post-tool.cmd"
+            "command": "C:\\WINDOWS\\System32\\cmd.exe /d /v:off /c if exist C:\\Users\\u\\.notes\\agent-hooks\\agy-post-tool.cmd (call C:\\Users\\u\\.notes\\agent-hooks\\agy-post-tool.cmd 2^>nul ^|^| exit /b 0) else (echo {})",
+            "timeout": 30
           }
         ]
       }

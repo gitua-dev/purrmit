@@ -9,6 +9,17 @@ var (
 	GreetLook = P(
 		Forms{One: "{count} варто глянути.", Few: "{count} варто глянути.", Many: "{count} варто глянути."},
 		Forms{One: "{count} is worth a look.", Other: "{count} are worth a look."})
+	// GreetBad is the sentence on bad things alone; GreetBadPart with GreetAndLook the one on bad
+	// things and on the rest worth a look ("Одне погане, ще чотири варто глянути.").
+	GreetBad = P(
+		Forms{One: "{count} погане.", Few: "{count} погані.", Many: "{count} поганих."},
+		Forms{One: "{count} is bad.", Other: "{count} are bad."})
+	GreetBadPart = P(
+		Forms{One: "{count} погане", Few: "{count} погані", Many: "{count} поганих"},
+		Forms{One: "{count} is bad", Other: "{count} are bad"})
+	GreetAndLook = P(
+		Forms{One: "{bad}, ще {count} варто глянути.", Few: "{bad}, ще {count} варто глянути.", Many: "{bad}, ще {count} варто глянути."},
+		Forms{One: "{bad}, {count} more is worth a look.", Other: "{bad}, {count} more are worth a look."})
 	GreetNoExtensions = P(
 		Forms{
 			One:  "Привіт. Знайшов {n} застосунок, розширень поки немає.",
@@ -78,7 +89,7 @@ var (
 	CardDesktopExtension = M(
 		"Розширення Claude Desktop, поставлене з файла .mcpb.",
 		"A Claude Desktop extension installed from a .mcpb file.")
-	CardAuthorSays   = M("Автор каже: {text}", "The author says: {text}")
+	CardAuthorSays   = M("Автор каже: «{text}»", "The author says: \"{text}\"")
 	CardFixedProgram = M(
 		"Це програма: технічно вона може все, що можеш ти. Мітка показує лише те, про що відомо.",
 		"This is a program: technically it can do anything you can. The label shows only what is known.")
@@ -95,7 +106,7 @@ var (
 	CardVerdictBad  = M("Погане", "Bad")
 	CardVerdictLook = M("Варто глянути", "Worth a look")
 	CardVerdictOK   = M("У порядку", "Fine")
-	CardNothingBad  = M("Поганого не знайдено.", "Nothing bad was found.")
+	CardNothingBad  = M("Поганого не знайшов.", "I found nothing bad.")
 	// CardKnownServer is the short form for a server whose version is not fixed.
 	CardKnownServer       = M("Є в довіднику purrmit як «{name}».", "Listed in purrmit's reference as \"{name}\".")
 	CardKnownServerPinned = M("Є в довіднику purrmit як «{name}», версія зафіксована.", "Listed in purrmit's reference as \"{name}\", its version is fixed.")
@@ -184,6 +195,11 @@ var (
 	CanNoFiles           = M("Твоїх файлів не читає.", "It does not read your files.")
 	CanNoCommands        = M("Команд не запускає.", "It runs no commands.")
 	CanNoInternet        = M("В інтернет не ходить.", "It does not go online.")
+	CanInternetSomewhere = M("Ходить в інтернет, куди саме, невідомо.", "It goes online; where to is unknown.")
+	// CanNoInternetFetched: the reference knows the server as offline, and its launch downloads it.
+	CanNoInternetFetched = M(
+		"Сам сервер в інтернет не ходить, але щоразу завантажується звідти.",
+		"The server itself does not go online, but it is downloaded from there each time.")
 
 	// CanSkillLinks words the addresses written in a skill's text, as opposed to in its scripts.
 	CanSkillLinks = M("У тексті є посилання на {hosts}.", "The text links to {hosts}.")

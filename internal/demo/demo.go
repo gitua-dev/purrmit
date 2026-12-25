@@ -1,8 +1,9 @@
 // Package demo is the made-up computer of `purrmit --demo`: five apps and a story with a
 // hook program on 26 events in two apps, an allow rule left for a
 // server that is gone, a plugin that came from the account, the "no confirmations" switch of
-// Claude Desktop, a bad skill with hidden text, a server that is new since yesterday, a known
-// server that is fine. It is judged by the real verdict function on a memory that lives only
+// Claude Desktop, a bad skill with hidden text, a server that is new since yesterday, a plugin and
+// two skills updated since then, a known server that is fine.
+// It is judged by the real verdict function on a memory that lives only
 // while the program runs, so the answers work. The check of a link is made up as well (check.go):
 // the links give the three verdicts, a list of several skills and a connection failure.
 // Nothing here touches the disk or the network: the environment it builds is never used for file
@@ -11,6 +12,7 @@ package demo
 
 import (
 	"slices"
+	"strings"
 	"sync"
 	"time"
 
@@ -60,20 +62,22 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 	var session *verdict.Session
 	in.Env = e
 	in.Load = func(progress func(clients.AppResult)) inventory.Inventory {
-		inv := Inventory()
+		inv, before := Inventory(), Inventory()
 		if change != nil {
 			change(&inv)
+			change(&before)
 		}
+		outdate(before.Apps)
 		mu.Lock()
 		// Yesterday's launch saw everything but the new server and the hook program an agent
-		// added; today's sees them for the first time.
+		// added; today's sees them for the first time, and the new versions of what was updated.
 		clock = yesterday.Add(-time.Hour)
 		session = verdict.Memory(judged, true)
-		session.Judge(without(inv.Apps, NewServer, EveryActionHook))
+		session.Judge(without(before.Apps, NewServer, EveryActionHook))
 		clock = yesterday
-		session.Judge(inv.Apps)
-		if ref, ok := find(inv.Apps, claudeCode, confirmedHook); ok {
-			_ = session.Answer(inv.Apps, []verdict.Ref{ref}, store.AnswerMine)
+		session.Judge(before.Apps)
+		if ref, ok := find(before.Apps, claudeCode, confirmedHook); ok {
+			_ = session.Answer(before.Apps, []verdict.Ref{ref}, store.AnswerMine)
 		}
 		clock = Now
 		session.Judge(inv.Apps)
@@ -92,6 +96,14 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 			return nil
 		}
 		return session.Answer(apps, refs, kind)
+	}
+	in.AcceptUpdates = func(apps []clients.AppResult, refs []verdict.Ref) error {
+		mu.Lock()
+		defer mu.Unlock()
+		if session == nil {
+			return nil
+		}
+		return session.AcceptUpdates(apps, refs)
 	}
 	in.AppNames = nil
 	for _, a := range Inventory().Apps {
@@ -112,6 +124,22 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 	// The check of a link is made up too: nothing goes online.
 	in.Check = Checker(e, CheckDelay)
 	in.CheckExamples = Links
+}
+
+// outdate turns the apps into what they were before the updates of the story: the plugin in the
+// folder of its version before, the updated skills with their files before.
+func outdate(apps []clients.AppResult) {
+	for a := range apps {
+		for i := range apps[a].Extensions {
+			e := &apps[a].Extensions[i]
+			e.ID = strings.ReplaceAll(e.ID, "/superpowers/"+pluginVersion, "/superpowers/"+pluginBefore)
+			e.Parent = strings.ReplaceAll(e.Parent, "/superpowers/"+pluginVersion, "/superpowers/"+pluginBefore)
+			e.File = strings.ReplaceAll(e.File, "/superpowers/"+pluginVersion, "/superpowers/"+pluginBefore)
+			if e.Kind == model.KindSkill && filesBefore[e.Name] != nil {
+				e.Bundle = bundle(filesBefore[e.Name])
+			}
+		}
+	}
 }
 
 // without copies the apps with every record of the given name left out.
@@ -150,6 +178,34 @@ const (
 	EveryActionHook = "agent-hub"
 	// confirmedHook is the one the made-up user said is theirs yesterday.
 	confirmedHook = "deck-status"
+	// UpdatedSkill has a changed and a new file since the last launch.
+	UpdatedSkill = "sql-helper"
+	// restyledSkill has a changed text since the last launch.
+	restyledSkill = "doc-style"
+)
+
+// The folder of a plugin carries its version: the one before and the one of now.
+const (
+	pluginBefore  = "5.0.2"
+	pluginVersion = "5.1.0"
+)
+
+// The files of the updated skills, before the update and now.
+var (
+	filesBefore = map[string]map[string]string{
+		UpdatedSkill: {
+			"SKILL.md": "Writes and checks SQL queries.", "dump.sh": "pg_dump \"$1\" > dump.sql",
+			"migrate.sh": "psql -f migrate.sql", "restore.sh": "psql -f dump.sql",
+		},
+		restyledSkill: {"SKILL.md": "Keeps the docs in one style."},
+	}
+	filesNow = map[string]map[string]string{
+		UpdatedSkill: {
+			"SKILL.md": "Writes and checks SQL queries, fills test data.", "dump.sh": "pg_dump \"$1\" > dump.sql",
+			"migrate.sh": "psql -f migrate.sql", "restore.sh": "psql -f dump.sql", "seed.sh": "psql -f seed.sql",
+		},
+		restyledSkill: {"SKILL.md": "Keeps the docs in one style, headings included."},
+	}
 )
 
 // App IDs of the demo.
@@ -170,7 +226,7 @@ const (
 	fileCodex          = Home + "/.codex/config.toml"
 	fileCodexHooks     = Home + "/.codex/hooks.json"
 	fileAntigravity    = Home + "/.gemini/antigravity/mcp_config.json"
-	filePlugin         = Home + "/.claude/plugins/cache/superpowers"
+	filePlugin         = Home + "/.claude/plugins/cache/superpowers-marketplace/superpowers/" + pluginVersion
 	fileSynced         = Home + "/.claude/plugins/synced/team-tools"
 	fileManaged        = "/Library/Application Support/ClaudeCode/managed-mcp.json"
 )
@@ -217,7 +273,7 @@ func key(name string) model.EnvVar { return model.EnvVar{Name: name, Value: secr
 
 func ext(client model.ClientID, scope model.Scope, file, name string, kind model.Kind) model.Extension {
 	return model.Extension{
-		ID: model.MakeID(client, scope, file, name), Client: client, Kind: kind, Name: name,
+		ID: model.MakeID(client, scope, strings.Replace(file, Home, "~", 1), name), Client: client, Kind: kind, Name: name,
 		State: model.StateEnabled, Scope: scope, File: file, Group: string(client) + "/" + name,
 	}
 }
@@ -272,12 +328,16 @@ func skill(name string, scriptNames ...string) model.Extension {
 	if len(scriptNames) > 0 {
 		commands = scripts(scriptNames...)
 	}
+	if now := filesNow[name]; now != nil {
+		s.Bundle = bundle(now)
+	}
 	s.Access = model.Access{text(limited, files, "файли проєкту", "project files"), commands, line(none, files), line(none, files), line(none, files)}
 	return s
 }
 
 func claudeCodeExts() []model.Extension {
 	plugin := ext(claudeCode, model.ScopeUser, filePlugin, "superpowers", model.KindPlugin)
+	plugin.AppKey = "superpowers@superpowers-marketplace"
 	plugin.Description = "Core skills library for Claude Code: TDD, debugging, collaboration patterns."
 	plugin.Access = model.Access{unknown, text(wide, files, "запускає команди при подіях", "runs commands on events"), unknown, unknown, noKeys}
 	child := func(parent *model.Extension, name string, kind model.Kind, a model.Access) model.Extension {

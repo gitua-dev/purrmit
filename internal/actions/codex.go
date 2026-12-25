@@ -32,7 +32,8 @@ func codexRule(ext *model.Extension) (writeRule, bool) {
 			return writeRule{off: store.HowSwitch, prepare: prepareCodexTable}, true
 		}
 	case model.KindHook:
-		if userOrProject {
+		// The notify program has no switch of its own: it is a key of the settings, not a hook.
+		if userOrProject && !clients.IsCodexNotifyHook(ext) {
 			return writeRule{off: store.HowSwitch, prepare: prepareCodexHook}, true
 		}
 	case model.KindSkill:

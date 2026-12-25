@@ -9,6 +9,8 @@
  ▌
  ▌ ▲ WHY IT IS WORTH A LOOK
  ▌ Takes the package from another source (npm.example.test).
+ ▌ If you know what this is and you need it, confirm it: I will not ask again until it changes.
+ ▌ If not, turn it off in the app itself.
  ▌
 
  WORTH KNOWING
@@ -18,13 +20,11 @@
  WHAT IT IS
  ────────────────────────────────────────────────────────────────────────────────────────────────
  A program that Claude Code runs on your computer.
-
                                                                                                   ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────────────────────────
  Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
 
-   I know, it is mine
-
+   Confirm
 
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

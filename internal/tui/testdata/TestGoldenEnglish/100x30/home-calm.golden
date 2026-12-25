@@ -1,12 +1,15 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                                    26 extensions · 5 apps · lookups on · checked at 14:05
  ✓ Nothing bad among the turned on, nothing new since last time.
-   Last answer: agent-hub, today.
+   Last confirmed: agent-hub, today.
+ ↑ Updated: 3. Nothing suspicious found in the updates.
  Bad ones among the turned off: 1. See the card before turning one on.
 
-   [+] ✓ FINE                                                                                    23
+   [+] ↑ UPDATED                                                                                  3
  ──────────────────────────────────────────────────────────────────────────────────────────────────
- › [-] ○ OFF                                                                                      3
+ › [+] ✓ FINE                                                                                    20
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+   [-] ○ OFF                                                                                      3
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    ○ runner       MCP server · Codex                     something bad in it, turned off by purrmit
    ○ quick-notes  MCP server · Claude Desktop                                 turned off by purrmit
@@ -23,8 +26,5 @@
    [-] TIP                                                                                        1
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    Skill for agents  check before install
-
- ▌
- ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
- Remembered.                                                                                      ↓
+ Confirmed.                                                                                       ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

@@ -3,14 +3,14 @@
   GitUA              │
                      │   ✓ I found no dangerous commands and no hidden text. Read 3 files.
                      │
-   1 Overview        │     ✓ Published by    acme
-   2 Apps            │     ✓ Version         commit 4f2a91c
- · 3 Check           │     · Instructions    I cannot judge whether they are honest. Read the texts of its skills
-   4 Settings        │                       before you install.
+   1 Overview        │     ✓ Published by          acme
+   2 Apps            │     ✓ Version               commit 4f2a91c
+ · 3 Check           │     · Text for the agent    I do not judge whether the text itself is honest: the agent does
+   4 Settings        │                             what it says. It is in the SKILL.md files of its skills.
    5 Help            │
                      │   What it will be able to do if you install it
                      │     notes · Claude Code plugin: 1 skill.
-                     │     The author says: Keeps notes of a session.
+                     │     The author says: "Keeps notes of a session."
                      │       summarize · text only
                      │     Claude Code installs its own plugins. The install command is unknown: there is no
                      │     marketplace.json listing this plugin here.

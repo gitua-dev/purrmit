@@ -1,37 +1,37 @@
                      │
-  ◢●●◣ PURRMIT       │   OVERVIEW › SKILL                                                                             ▲ WORTH A LOOK
+  ◢●●◣ PURRMIT       │   OVERVIEW › SKILL                                                                                  ↑ UPDATED
   GitUA              │
-                     │   release-notes
+                     │   pdf
                      │   skill · Claude Code
  · 1 Overview        │
    2 Apps            │   Summary    Source                                                                             Tab other tab
    3 Check           │   ━━━━━━━────────────────────────────────────────────────────────────────────────────────────────────────────
    4 Settings        │
    5 Help            │   ▌
-                     │   ▌ ▲ WHY IT IS WORTH A LOOK
-                     │   ▌ File changes: changed SKILL.md, added scripts/pack.py.
+                     │   ▌ ↑ UPDATED
+                     │   ▌ File changes: changed SKILL.md, added EXAMPLES.md.
+                     │   ▌ I found nothing suspicious after the update.
                      │   ▌
                      │
                      │   WHAT IT IS                                                       HOW THIS IS KNOWN
                      │   ─────────────────────────────────────────────────────────────    ──────────────────────────────────────────
                      │   Instructions for the agent: what to do and how.                  ■ WHERE FOUND
-                     │   The author says: Writes release notes.                           │ ~/.claude/skills/release-notes
+                     │   The author says: "Test skill."                                   │ ~/.claude/skills/synced/acct-main/pdf
                      │                                                                    │
                      │   ✦ PURRPRINT                                    what it can do    ■ WHAT TO DO
-                     │   ─────────────────────────────────────────────────────────────    │ If it is yours, say so and purrmit will
-                     │   This is a skill: text instructions for the agent and 1 script    │ remember.
-                     │   (scripts/pack.py) the agent can run.
-                     │   I found no internet links, but a script can go online without
-                     │   them.
-                     │   The agent does what the text says: it can read files, run
-                     │   commands and go online, with its own permissions.
-                     │
-                     │   Files      ◐ limited                               from files
-                     │   Commands   ● wide      1 script: scripts/pack.py   from files
+                     │   ─────────────────────────────────────────────────────────────    │ Nothing to do: extensions update from
+                     │   This is a skill: text instructions for the agent.                │ time to time, that is normal.
+                     │   It has no scripts, commands or links: it is only text for the    │ Choose "OK" and purrmit will compare
+                     │   agent.                                                           │ with this version from now on.
+                     │   I do not judge whether the text itself is honest: the agent
+                     │   does what it says.
                      │
                      │   ACTIONS
                      │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-                     │     I know, it is mine
+                     │     OK
+                     │     Turn off
+                     │     Remove
+                     │
   checked at 14:05   │
   lookups on         │
   your computer      │

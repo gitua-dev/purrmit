@@ -58,8 +58,8 @@ func TestAcknowledgeAddedOverAnOldItem(t *testing.T) {
 	now := skill("claude-code", "pdf", "---\nname: pdf\n---\nRead PDF files and run a script.\n")
 	apps = world(now)
 	s.Judge(apps)
-	if reasonIDs(apps[0].Extensions[0].Judgement) != model.ReasonChanged {
-		t.Fatalf("other files read %q, want changed", reasonIDs(apps[0].Extensions[0].Judgement))
+	if j := apps[0].Extensions[0].Judgement; !j.Updated() {
+		t.Fatalf("other files read %q (update %v), want an ordinary update", reasonIDs(j), j.Update != nil)
 	}
 	if err := s.Acknowledge(apps, map[string]map[string]string{now.ID: nil}); err != nil {
 		t.Fatal(err)

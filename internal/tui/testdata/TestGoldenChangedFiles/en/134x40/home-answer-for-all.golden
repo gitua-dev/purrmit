@@ -1,0 +1,40 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW                                                                             25 extensions · 4 apps
+  GitUA              │
+                     │   ▲ Nothing bad found. There are 3 things worth a look.
+                     │   ↑ Updated: 5. Nothing suspicious found in the updates.
+ · 1 Overview        │   ✓ Also fine: 18.
+   2 Apps            │
+   3 Check           │     [-] ▲ WORTH A LOOK                                         3
+   4 Settings        │   ──────────────────────────────────────────────────────────────     All good
+   5 Help            │     ▲ flow-mcp: the server is gone, the permission without
+                     │       asking stayed                                                  remember all 5; they move to "Fine"
+                     │       Claude Code · flow-mcp is configured nowhere, and its act…
+                     │                                                                      Enter confirm
+                     │     ▲ Claude Desktop: the mode without questions is allowed
+                     │       Claude Desktop · Claude Desktop allows the "Bypass permis…
+                     │
+                     │     ▲ changelog: asks to download and run something from the
+                     │       internet
+                     │       Codex · It asks to download and run something from https:…
+                     │
+                     │     [-] ↑ UPDATED                                              5
+                     │   ──────────────────────────────────────────────────────────────
+                     │   › All good         remember all 5; they move to "Fine"
+                     │     ↑ release-notes  skill · Claude Code    changed SKILL.md
+                     │     ↑ docx           skill · Claude Code    changed SKILL.md
+                     │     ↑ pdf            skill · Claude Code
+                     │                      changed SKILL.md, added EXAMPLES.md
+                     │     ↑ review-kit     plugin · Codex
+                     │                      new version, changed SKILL.md
+                     │     ↑ summarize      skill · config · Antigravity
+                     │                      changed SKILL.md
+                     │
+                     │     [+] ✓ FINE                                                18
+                     │   ──────────────────────────────────────────────────────────────
+  checked at 14:05   │     [-] YOUR APPS                                              4
+  lookups on         │   ──────────────────────────────────────────────────────────────
+  your computer      │     Claude Code     10 extensions  ▲ worth a look: 1
+  test               │     Claude Desktop  no extensions  ▲ worth a look: 1
+                     │                                                                                                             ↓
+  ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

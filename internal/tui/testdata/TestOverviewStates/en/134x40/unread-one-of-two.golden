@@ -14,16 +14,16 @@
                      │     ▲ Codex: settings could not be read
                      │       Codex · ~/.codex/config.toml                                   The key api-key is written in plain
                      │                                                                      text in the file .claude.json.
-                     │     [+] ✓ FINE                                                 7
-                     │   ──────────────────────────────────────────────────────────────     ■ WHERE FOUND
-                     │     [-] YOUR APPS                                              2     │ ~/.claude.json
-                     │   ──────────────────────────────────────────────────────────────     │
-                     │     Claude Code  8 extensions        ▲ worth a look: 1               ■ WHAT WAS FOUND
-                     │     Codex        extensions unknown  ▲ worth a look: 1               │ api-key
+                     │     [+] ✓ FINE                                                 7     If you know what this is and you need
+                     │   ──────────────────────────────────────────────────────────────     it, confirm it: I will not ask again
+                     │     [-] YOUR APPS                                              2     until it changes. If not, turn it off
+                     │   ──────────────────────────────────────────────────────────────     in the app itself.
+                     │     Claude Code  8 extensions        ▲ worth a look: 1
+                     │     Codex        extensions unknown  ▲ worth a look: 1               ■ WHERE FOUND
+                     │                                                                      │ ~/.claude.json
                      │                                                                      │
-                     │                                                                      ■ WHAT TO DO
-                     │                                                                      │ If it is yours, say so and purrmit
-                     │                                                                      │ will remember.
+                     │                                                                      ■ WHAT WAS FOUND
+                     │                                                                      │ api-key
                      │
                      │                                                                      Enter open the card with actions
                      │

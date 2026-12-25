@@ -51,8 +51,9 @@ var settingKeys = map[string]string{model.SettingBypassMode: "bypassPermissionsM
 
 // Trail words the trail of one open reason. rec is the record the reason is about (the
 // extension, or the part of a plugin the reason names); files are the files it was found in (a
-// hook program two apps start has two). Nothing for a verdict that is fine.
-func Trail(loc i18n.Loc, e *env.Env, rec *model.Extension, files []string, r model.Reason, v model.Verdict) []TrailStep {
+// hook program two apps start has two). step is where the thing is turned off. Nothing
+// for a verdict that is fine.
+func Trail(loc i18n.Loc, e *env.Env, rec *model.Extension, files []string, r model.Reason, v model.Verdict, step NextStep) []TrailStep {
 	if v <= model.VerdictOK || rec == nil {
 		return nil
 	}
@@ -63,7 +64,7 @@ func Trail(loc i18n.Loc, e *env.Env, rec *model.Extension, files []string, r mod
 	if seen := trailSeen(loc, rec, r); len(seen) > 0 {
 		steps = append(steps, TrailStep{Kind: TrailSeen, Lines: seen})
 	}
-	if next := Next(loc, v); next != "" {
+	if next := Next(loc, v, step); next != "" {
 		steps = append(steps, TrailStep{Kind: TrailDo, Lines: []string{next}})
 	}
 	if len(steps) < 2 {

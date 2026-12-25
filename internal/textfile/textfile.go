@@ -22,9 +22,14 @@ const (
 	// parse it (Inert), and MaxImageTotal all of them in one bundle: photos and screenshots are
 	// often bigger than a text. A bigger one is a file read only in part.
 	MaxImageBytes = 16 << 20
-	// MaxScriptBytes bounds one script read whole (a folder on this computer or an archive).
+	MaxImageTotal = 64 << 20
+	// MaxScriptBytes bounds one text read whole (a folder on this computer or an archive), a
+	// script and any other text alike: a table of data next to the code that reads it is often
+	// over a megabyte, as a bundled script is.
 	MaxScriptBytes = 4 << 20
-	MaxImageTotal  = 64 << 20
+	// MaxOtherBytes bounds what is looked at of a file that is neither a script by its name nor
+	// text (LongText).
+	MaxOtherBytes = 1 << 20
 )
 
 // skippedDirs are not read as files of the extension: dependencies and version-control data are

@@ -118,8 +118,8 @@ type VerdictLine struct {
 // VerdictLines are the sentences under the badge of a card and of its preview, from this one
 // function: every open reason with the next step; for something off what to weigh before it is
 // turned on; for something confirmed what is already known about it; else that nothing bad was
-// found. next adds the next step (left out where a trail says it).
-func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, now time.Time, next bool) []VerdictLine {
+// found. next is the next step, NextNone where a trail says it.
+func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, now time.Time, next NextStep) []VerdictLine {
 	j := ext.Judgement
 	v := max(j.Verdict, model.VerdictOK)
 	reasons, settled := verdict.Behind(app, ext)
@@ -150,8 +150,9 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 			add(KeptLine(loc, j.Answered, now), true)
 		case ext.Kind == model.KindSetting:
 			add(SettingScope(loc), true)
-		case next:
-			add(Next(loc, v), true)
+			add(Next(loc, v, next), false)
+		default:
+			add(Next(loc, v, next), false)
 		}
 	case j.Off && len(reasons) > 0:
 		add(loc.T(i18n.CardOff), false)
@@ -161,7 +162,7 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 		add(loc.T(i18n.CardConfirmedKnown, i18n.Args{"date": Day(loc, answeredAt(app, ext), now)}), false)
 		short(settled)
 	default:
-		add(FineWhy(loc, ext), false)
+		add(FineWhy(loc, app, ext), false)
 		if !j.Answered.IsZero() {
 			add(Confirmed(loc, j.Answered, now), true)
 		}

@@ -78,6 +78,12 @@ func tuiInput(inv *invocation) tui.Input {
 			}
 			return session.Answer(apps, refs, kind)
 		}
+		in.AcceptUpdates = func(apps []clients.AppResult, refs []verdict.Ref) error {
+			if session == nil {
+				return nil
+			}
+			return session.AcceptUpdates(apps, refs)
+		}
 		in.Save = func(s store.Settings) error { return store.SaveSettings(e, s) }
 		in.Write = writeui.New(e)
 		in.Check = checkForTUI(e)
@@ -95,8 +101,8 @@ func tuiInput(inv *invocation) tui.Input {
 		}
 		in.View = store.LoadView(e)
 		in.SaveView = func(v store.View) error { return store.SaveView(e, v) }
-		if note := systemNote(e); note != nil {
-			in.Notes = []tui.Words{tui.Text(note)}
+		if e.IsWSL() {
+			in.Notes = []tui.Words{tui.Text(i18n.ListNoteWSL)}
 		}
 	}
 	return in

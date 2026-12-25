@@ -197,6 +197,8 @@ const (
 	// choiceGo and choiceCancel answer the question before a change.
 	choiceGo
 	choiceCancel
+	// choiceUpdate accepts an ordinary update.
+	choiceUpdate
 )
 
 type choice struct {
@@ -206,7 +208,7 @@ type choice struct {
 	on extRef
 }
 
-// answer is the answer the card offers: "Знаю, це моє" while a reason
+// answer is the answer the card offers: "Підтвердити" while a reason
 // waits, "Лишити попри це" for something bad that is not kept yet, none otherwise. It looks at
 // every record of the thing, so a bad record in another app is never answered as "mine".
 func (c *card) answer(m *Model) choiceKind {
@@ -229,7 +231,7 @@ func (c *card) answer(m *Model) choiceKind {
 }
 
 // choices are the lines at the bottom: the question's two answers while it is open; else the
-// answer, then the actions (or "Назад" on the card of an app switch). "Знаю, це моє" comes
+// answer, then the actions (or "Назад" on the card of an app switch). "Підтвердити" comes
 // first; "Лишити попри це" comes last, so the first ↓ on something bad never lands on keeping it.
 func (c *card) choices(m *Model) []choice {
 	if c.confirm {
@@ -239,6 +241,9 @@ func (c *card) choices(m *Model) []choice {
 		return []choice{{kind: choiceGo}, {kind: choiceCancel}}
 	}
 	var out []choice
+	if update, refs := c.update(m); update != nil && len(refs) > 0 && m.in.AcceptUpdates != nil {
+		out = append(out, choice{kind: choiceUpdate})
+	}
 	a := c.answer(m)
 	if a == choiceMine {
 		out = append(out, choice{kind: a})
@@ -292,6 +297,10 @@ func (c *card) activate(m *Model, i int) tea.Cmd {
 		m.record(c.answerRefs(m), answerKeep)
 	case choiceBack:
 		m.pop()
+	case choiceUpdate:
+		_, refs := c.update(m)
+		m.acceptUpdates(refs, func(loc i18n.Loc) string { return loc.N(i18n.UpdatedRemembered, 1) })
+		m.pop()
 	case choiceAction:
 		return c.act(m, ch.action, ch.on)
 	case choiceGo:
@@ -319,14 +328,13 @@ func (c *card) label(m *Model, ext *model.Extension, ch choice) string {
 	loc := m.loc
 	switch ch.kind {
 	case choiceMine:
-		if ext.Kind == model.KindSetting {
-			return loc.T(i18n.AnswerNeedIt)
-		}
-		return loc.T(i18n.AnswerMine)
+		return loc.T(i18n.AnswerConfirm)
 	case choiceKeep:
 		return loc.T(i18n.AnswerKeep)
 	case choiceBack:
 		return loc.T(i18n.AnswerBack)
+	case choiceUpdate:
+		return loc.T(i18n.AnswerUpdateOK)
 	case choiceNo:
 		return loc.T(i18n.ConfirmNo)
 	case choiceYes:

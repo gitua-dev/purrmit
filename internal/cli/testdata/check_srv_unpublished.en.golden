@@ -2,15 +2,15 @@ purrmit check · github.com/designcomputer/mysql_mcp_server/tree/943ce83816372a0
 
 ▲ I found nothing bad, but I did not check everything. Read 22 files.
 
-  ▲ Not all checked   Scripts or programs I did not read: mysql-mcp-server.mcpb. What they do is unknown, and the agent can run them.
-  ✓ Published by      designcomputer · repository 2 years old
-  ✓ Version           commit 943ce83
-  · Lists             public lists cover packages only
+  ▲ Not all checked    Scripts or programs I did not read: mysql-mcp-server.mcpb. What they do is unknown, and the agent can run them.
+  ✓ Published by       designcomputer · repository 2 years old
+  ✓ Version            commit 943ce83
+  · Threat databases   they cover packages only
 
 What it will be able to do if you install it
   mysql_mcp_server · MCP server: a program the app will run on your computer.
   I could not work out how to start it: there is no package mysql_mcp_server on PyPI.
-  The author says: A Model Context Protocol (MCP) server that enables secure interaction with MySQL databases. This server allows AI assistants to list tables, read data, and execute SQL queries through a controlled interface, making database exploration and analysis safer and more structured.
+  The author says: "A Model Context Protocol (MCP) server that enables secure interaction with MySQL databases. This server allows AI assistants to list tables, read data, and execute SQL queries through a controlled interface, making database exploration and analysis safer and more structured."
   This is a program: technically it can do anything you can.
   Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.
 

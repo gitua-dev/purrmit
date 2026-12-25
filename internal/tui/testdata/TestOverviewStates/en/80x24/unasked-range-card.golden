@@ -2,13 +2,11 @@
  OVERVIEW › MCP SERVER                                                   ✓ FINE
  range
  MCP server · Claude Code
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ✓ FINE
- ▌ Nothing bad was found.
+ ▌ I found nothing bad.
  ▌
 
  WORTH KNOWING
@@ -18,7 +16,9 @@
  - The package was not checked against malware databases: the launch command
    names no exact version.
 
-
+ WHAT IT IS
+ ──────────────────────────────────────────────────────────────────────────────
+ A program that Claude Code runs on your computer.
 
                                                                               ↓
   ↑↓ select   Tab tab   Esc back   ? help

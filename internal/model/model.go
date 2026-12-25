@@ -354,6 +354,8 @@ const (
 	DetailInProcess
 	// DetailAgentData: what the agent reads and writes on the events of an HTTP hook.
 	DetailAgentData
+	// DetailSomewhere: a file or the launch goes online, where to is not known.
+	DetailSomewhere
 )
 
 // BundleFile is one file of an extension that purrmit read without running it.

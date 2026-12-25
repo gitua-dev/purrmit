@@ -25,7 +25,7 @@ import (
 //
 // Not covered, and then a rule reads as an orphan although its server exists: a server given
 // only on the command line (--mcp-config), a server of a program built on the Agent SDK, a
-// project the app does not list. The answer "I know, it is mine" settles such a rule.
+// project the app does not list. The answer "Confirm" settles such a rule.
 
 // builtinRuleServers are the servers that come with the app or its companions (the IDE
 // extensions, the browser extension, the desktop app), in the spelling of a rule. They are

@@ -42,6 +42,9 @@ func asksReading(r *check.Report) bool {
 	return false
 }
 
+// judgesNoText reports a check whose checklist says that the text for the agent is not judged.
+func judgesNoText(r *check.Report) bool { return holdsSkill(r) && r.Verdict() != model.VerdictBad }
+
 // instructionsRow says that whether the text of a skill is honest is not judged.
 func instructionsRow(loc i18n.Loc, r *check.Report) CheckRow {
 	text := i18n.CheckInstructionsSkill

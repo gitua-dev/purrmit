@@ -14,11 +14,11 @@ import (
 )
 
 // Home, the section "1 Огляд":
-// one verdict line for the whole computer and "Решта N у
-// порядку", then groups that open and close: what is bad, what is worth a look, what is fine, what is off,
-// the apps with their own verdict; and a call to the check of a link. In the wide layout a pane
-// next to the list previews the selected entry. Everything is worded from the judged scan at
-// every draw, so an answer shows at once.
+// one verdict line for the whole computer, the line of ordinary updates and "Решта N у
+// порядку", then groups that open and close: what is bad, what is worth a look, what was
+// updated, what is fine, what is off, the apps with their own verdict; and a call to the check of
+// a link. In the wide layout a pane next to the list previews the selected entry. Everything is
+// worded from the judged scan at every draw, so an answer shows at once.
 
 // fieldWidth is the widest a text field gets.
 const fieldWidth = 96
@@ -41,9 +41,13 @@ func newHome(m *Model) *home {
 			h.apps = append(h.apps, i)
 		}
 	}
-	// The cursor starts on the first thing of an open first group, else on its header.
+	// The cursor starts on the first thing of an open first group, else on its header. It never
+	// starts on the answer for all updates: an Enter pressed once too often must not accept.
 	if entries := h.entries(m); len(entries) > 1 && entries[0].kind == entHead && entries[1].kind != entHead {
 		h.n.cursor = 1
+		if entries[1].kind == entAccept && len(entries) > 2 {
+			h.n.cursor = 2
+		}
 	}
 	return h
 }
@@ -60,16 +64,20 @@ const (
 	entApp
 	// entSkill is the row of the group `ПОРАДА`: the agent skill.
 	entSkill
+	// entAccept is the answer for every updated thing, the first row of their group.
+	entAccept
+	// entUpdated is a thing with an ordinary update.
+	entUpdated
 )
 
-// homeEntry is one selectable entry of home: a group header, or a thing, a thing that is fine or off, or an app
-// of an open group.
+// homeEntry is one selectable entry of home: a group header, or a thing, a thing that is fine, off
+// or updated, the answer for all updates, or an app of an open group.
 type homeEntry struct {
-	kind int
-	grp  int
-	item verdict.Item
-	fine verdict.Thing
-	app  int
+	kind  int
+	grp   int
+	item  verdict.Item
+	thing verdict.Thing
+	app   int
 }
 
 // homeGroup is one group of home as it is now.
@@ -78,7 +86,11 @@ type homeGroup struct {
 	about *i18n.Msg
 	items []verdict.Item
 	fine  []verdict.Thing
-	apps  []int
+	// updated are the things with an ordinary update; accept is set when their group offers one
+	// answer for all.
+	updated []verdict.Thing
+	accept  bool
+	apps    []int
 	// skill: the group `ПОРАДА` with its one row.
 	skill bool
 }
@@ -127,7 +139,7 @@ func (h *home) groups(m *Model) []homeGroup {
 		if count == 0 && len(g.items)+len(g.fine)+len(g.apps) == 0 {
 			return
 		}
-		g.head = groupHead{key: key, v: v, off: key == groupOff, title: title, count: count}
+		g.head = groupHead{key: key, v: v, off: key == groupOff, updated: key == groupUpdated, title: title, count: count}
 		keys := func() []string { return m.itemKeys(flagged) }
 		g.head.open = m.groupOpen(key, def, keys)
 		// For a close; computed only then.
@@ -138,6 +150,9 @@ func (h *home) groups(m *Model) []homeGroup {
 		homeGroup{about: i18n.GroupAboutBad, items: bad}, bad)
 	add(groupLook, model.VerdictLook, present.CardVerdict(loc, model.VerdictLook), sum.Look, true,
 		homeGroup{about: i18n.GroupAboutLook, items: look}, look)
+	// Closed until the user opens it, and never opened by itself.
+	add(groupUpdated, model.VerdictNone, loc.T(i18n.GroupUpdated), sum.Updated, false,
+		homeGroup{about: i18n.UpdateNothingFound, updated: verdict.UpdatedThings(m.inv.Apps), accept: m.in.AcceptUpdates != nil}, nil)
 	add(groupChecked, model.VerdictOK, loc.T(i18n.GroupChecked), len(checked), true,
 		homeGroup{about: i18n.GroupAboutChecked, items: checked}, nil)
 	add(groupFine, model.VerdictOK, present.CardVerdict(loc, model.VerdictOK), fineCount, false,
@@ -170,7 +185,11 @@ func (h *home) keep(m *Model) {
 		case entItem:
 			id += "i:" + m.itemID(e.item)
 		case entFine:
-			id += "f:" + m.refID(e.fine.Refs[0])
+			id += "f:" + m.refID(e.thing.Refs[0])
+		case entUpdated:
+			id += "u:" + m.refID(e.thing.Refs[0])
+		case entAccept:
+			id += "all"
 		case entApp:
 			id += "a:" + string(m.inv.Apps[e.app].Spec.ID)
 		case entSkill:
@@ -192,8 +211,14 @@ func entriesOf(groups []homeGroup) []homeEntry {
 		for _, it := range g.items {
 			out = append(out, homeEntry{kind: entItem, grp: gi, item: it})
 		}
+		if g.accept {
+			out = append(out, homeEntry{kind: entAccept, grp: gi})
+		}
+		for _, u := range g.updated {
+			out = append(out, homeEntry{kind: entUpdated, grp: gi, thing: u})
+		}
 		for _, f := range g.fine {
-			out = append(out, homeEntry{kind: entFine, grp: gi, fine: f})
+			out = append(out, homeEntry{kind: entFine, grp: gi, thing: f})
 		}
 		for _, a := range g.apps {
 			out = append(out, homeEntry{kind: entApp, grp: gi, app: a})
@@ -222,7 +247,12 @@ func (h *home) right(m *Model) tea.Cmd {
 	if h.n.cursor < 0 || h.n.cursor >= len(entries) {
 		return nil
 	}
-	if e := entries[h.n.cursor]; e.kind == entHead && h.groups(m)[e.grp].head.open {
+	e := entries[h.n.cursor]
+	if e.kind == entAccept {
+		// → moves in and opens, it never answers.
+		return nil
+	}
+	if e.kind == entHead && h.groups(m)[e.grp].head.open {
 		if h.n.cursor+1 < len(entries) && entries[h.n.cursor+1].kind != entHead {
 			h.n.to(h.n.cursor + 1)
 		}
@@ -244,14 +274,28 @@ func (h *home) activate(m *Model, i int) tea.Cmd {
 		m.toggleGroup(h.groups(m)[e.grp].head)
 	case entItem:
 		m.openItem(e.item)
-	case entFine:
-		m.open(ScreenCard, extRef{app: e.fine.Refs[0].App, ext: e.fine.Refs[0].Ext})
+	case entFine, entUpdated:
+		m.open(ScreenCard, extRef{app: e.thing.Refs[0].App, ext: e.thing.Refs[0].Ext})
+	case entAccept:
+		h.acceptAll(m, i, h.groups(m)[e.grp].updated)
 	case entApp:
 		m.open(ScreenApp, appRef{app: e.app})
 	case entSkill:
 		return m.openSkill()
 	}
 	return nil
+}
+
+// acceptAll answers for every updated thing, from the row i of the answer.
+func (h *home) acceptAll(m *Model, i int, things []verdict.Thing) {
+	var refs []verdict.Ref
+	for _, th := range things {
+		refs = append(refs, th.Refs...)
+	}
+	n := len(things)
+	// The group goes with the answer: the header that follows it takes the row of its header.
+	h.n.to(i - 1)
+	m.acceptUpdates(refs, func(loc i18n.Loc) string { return loc.N(i18n.UpdatedRemembered, n) })
 }
 
 func (h *home) render(m *Model) page {
@@ -283,12 +327,25 @@ func (h *home) render(m *Model) page {
 		}
 		pg.add(lead + th.paint(stBold, l))
 	}
-	if sum.Verdict == model.VerdictOK && !sum.Pending && !sum.Incomplete {
+	calm := sum.Verdict == model.VerdictOK && !sum.Pending && !sum.Incomplete
+	if calm {
 		if last := present.HomeLast(loc, sum, m.in.Env.Now()); last != "" {
 			pg.add(strings.Repeat(" ", th.markWidth()+1) + th.paint(stDim, last))
 		}
-	} else if rest := present.HomeRest(loc, sum); rest != "" {
-		pg.add(th.mark(model.VerdictOK) + " " + th.paint(stDim, rest))
+	}
+	if updated := present.HomeUpdated(loc, sum); updated != "" {
+		for i, l := range wrap(updated, cw-th.markWidth()-1) {
+			lead := th.updateMark() + " "
+			if i > 0 {
+				lead = strings.Repeat(" ", th.markWidth()+1)
+			}
+			pg.add(lead + th.paint(stDim, l))
+		}
+	}
+	if !calm {
+		if rest := present.HomeRest(loc, sum); rest != "" {
+			pg.add(th.mark(model.VerdictOK) + " " + th.paint(stDim, rest))
+		}
 	}
 	if line := present.OffBadLine(loc, m.inv.Apps); line != "" {
 		pg.add(wrap(line, cw)...)
@@ -327,6 +384,9 @@ func (h *home) render(m *Model) page {
 			m.addItems(&pg, g.items, h.n.cursor-entry, m.wide())
 			entry += len(g.items)
 		}
+		if len(g.updated) > 0 {
+			m.addUpdates(&pg, g, sel)
+		}
 		if len(g.fine) > 0 {
 			rows := make([]row, len(g.fine))
 			for k, f := range g.fine {
@@ -334,7 +394,7 @@ func (h *home) render(m *Model) page {
 			}
 			c := m.fitColumns(rows)
 			for _, r := range rows {
-				pg.item(m.drawRow(r, c, sel()))
+				pg.item(m.drawRowWhole(r, c, sel())...)
 			}
 		}
 		if len(g.apps) > 0 {
@@ -414,13 +474,32 @@ func (h *home) preview(m *Model, groups []homeGroup, w int) []string {
 	case entItem:
 		return m.itemPreview(e.item, w)
 	case entFine:
-		return m.itemPreview(verdict.Item{Refs: e.fine.Refs, Verdict: model.VerdictOK}, w)
+		return m.itemPreview(verdict.Item{Refs: e.thing.Refs, Verdict: model.VerdictOK}, w)
+	case entUpdated:
+		return m.updatePreview(e.thing, w)
+	case entAccept:
+		return m.acceptPreview(len(groups[e.grp].updated), w)
 	case entApp:
 		return m.appPreview(e.app, w)
 	case entSkill:
 		return m.skillPreview(w)
 	}
 	return nil
+}
+
+// paneHead is the head of the pane of a thing: its name, then its kind and the apps that have it,
+// both whole.
+func (m *Model) paneHead(ref verdict.Ref, refs []verdict.Ref, w int) []string {
+	th := m.th
+	ext := &m.inv.Apps[ref.App].Extensions[ref.Ext]
+	var out []string
+	for _, l := range th.titleLines(present.Name(m.loc, ext), w) {
+		out = append(out, th.paint(stBold, l))
+	}
+	for _, l := range th.titleLines(m.kindLine(ext, m.withTwin(ref.App, ref.Ext, strings.Join(m.refNames(refs), ", "))), w) {
+		out = append(out, th.paint(stDim, l))
+	}
+	return out
 }
 
 // itemPreview is the pane of an item: name, kind and apps, the badge and the sentences under it
@@ -435,23 +514,21 @@ func (m *Model) itemPreview(it verdict.Item, w int) []string {
 		return append(out, wrap(th.paint(stDim, m.in.Env.ShowPath(it.Problem.File)), w)...)
 	}
 	ref := it.Refs[0]
-	ext := &m.inv.Apps[ref.App].Extensions[ref.Ext]
 	refs := m.thingRefs(ref)
 	app, judged := m.shown(ref)
 	status := present.StatusOf(judged.Judgement)
-	out := []string{
-		th.paint(stBold, th.truncate(present.Name(loc, ext), w)),
-		th.paint(stDim, th.truncate(m.kindLine(ext, m.withTwin(ref.App, ref.Ext, strings.Join(m.refNames(refs), ", "))), w)),
-		"", th.statusBadge(loc, status), "",
-	}
+	out := append(m.paneHead(ref, refs, w), "", th.statusBadge(loc, status), "")
 	steps := m.reasonTrail(app, judged, refs)
-	for _, l := range present.VerdictLines(loc, app, judged, m.in.Env.Now(), !saysNext(steps)) {
+	for _, l := range present.VerdictLines(loc, app, judged, m.in.Env.Now(), m.nextAfter(steps, refs)) {
 		for _, s := range wrap(l.Text, w) {
 			if l.Quiet {
 				s = th.paint(stDim, s)
 			}
 			out = append(out, s)
 		}
+	}
+	if also := m.alsoUpdated(judged, refs); also != "" {
+		out = append(out, wrap(also, w)...)
 	}
 	if steps != nil {
 		out = append(out, "")

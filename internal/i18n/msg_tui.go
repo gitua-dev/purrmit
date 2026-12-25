@@ -125,17 +125,16 @@ var (
 
 // Answers on a card.
 var (
-	AnswerMine     = M("Знаю, це моє", "I know, it is mine")
-	AnswerNeedIt   = M("Знаю, мені так треба", "I know, I need it this way")
+	AnswerConfirm  = M("Підтвердити", "Confirm")
 	AnswerKeep     = M("Лишити попри це", "Keep it anyway")
 	AnswerBack     = M("Назад", "Back")
 	ConfirmKeep    = M("Лишити попри це? Знайдено погане: {short}.", "Keep it anyway? Found something bad: {short}.")
 	ConfirmNo      = M("Ні", "No")
 	ConfirmYes     = M("Так, лишити", "Yes, keep it")
-	Remembered     = M("Запам'ятав.", "Remembered.")
+	Remembered     = M("Підтверджено.", "Confirmed.")
 	RememberFailed = M(
-		"Не зміг запам'ятати: відповідь діятиме лише до виходу.",
-		"I could not save it: the answer holds only until you quit.")
+		"Не зміг це записати: діятиме лише до виходу.",
+		"I could not save this: it holds only until you quit.")
 )
 
 // Search.
@@ -181,7 +180,7 @@ var (
 var (
 	HelpTitle        = M("Довідка", "Help")
 	HelpLevels       = M("Рівні доступу на картці", "Access levels on a card")
-	HelpLevelWide    = M("бере все в цій частині: уся домашня папка, будь-які команди", "takes everything on this line: the whole home folder, any command")
+	HelpLevelWide    = M("без обмежень: уся домашня папка, будь-які команди", "no limits: the whole home folder, any command")
 	HelpLevelLimited = M("лише назване: одна папка, один сервіс, кілька ключів", "only what is named: one folder, one service, a few keys")
 	HelpLevelNone    = M("доступу немає", "no access")
 	HelpLevelsNote   = M(
@@ -193,8 +192,10 @@ var (
 	// HelpVerdictLook, GroupAboutFine and GroupAboutLook: no past tense of a verb addressed to the
 	// user.
 	HelpVerdictLook = M("є причина придивитися, переглянь її в картці", "there is a reason to take a closer look; review it on the card")
-	HelpVerdictOK   = M("поганого не знайдено, відповідь не потрібна", "nothing bad found, no answer needed")
-	HelpNoVerdict   = M(
+	HelpVerdictOK   = M("поганого не знайдено, підтверджувати не треба", "nothing bad found, nothing to confirm")
+	// HelpUpdated follows the mark of an ordinary update (↑) and its word in the legend of marks.
+	HelpUpdated   = M("змінились файли чи версія, підозрілого не знайдено", "its files or version changed, nothing suspicious found")
+	HelpNoVerdict = M(
 		"Жодна позначка не доводить, що розширення нешкідливе.",
 		"No mark proves that an extension is harmless.")
 	HelpNotSeen      = M("Чого не видно:", "What purrmit cannot see:")
@@ -208,6 +209,7 @@ var (
 		"застосунки у WSL, коли purrmit запущено у Windows.",
 		"apps inside WSL when purrmit runs on Windows.")
 	HelpKeys   = M("Клавіші", "Keys")
+	HelpTick   = M("поставити чи зняти галочку", "tick or untick")
 	HelpOrJK   = M("або j k", "or j k")
 	HelpMouse  = M("мишка теж працює: клік і коліщатко", "the mouse works too: click and wheel")
 	HelpTyping = M("на головній можна одразу вставити посилання", "on the home screen you can paste a link right away")
@@ -318,15 +320,15 @@ var (
 			Other: "It connects {n} services on the internet.",
 		})
 	// NoteLookupsOff is the note of a package while the online check is off.
-	NoteLookupsOff = M("Пакет не перевірено за базами шкідливих: онлайн-перевірка вимкнена.",
+	NoteLookupsOff = M("Пакет не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена.",
 		"The package was not checked against databases of malicious packages: the online check is off.")
 	// LookupsOffPackages is the line of Overview and of the plain list while the online check is
 	// off and packages are installed.
 	LookupsOffPackages = P(
 		Forms{
-			One:  "{n} пакет не перевірено за базами шкідливих: онлайн-перевірка вимкнена. Увімкнути: {where}.",
-			Few:  "{n} пакети не перевірено за базами шкідливих: онлайн-перевірка вимкнена. Увімкнути: {where}.",
-			Many: "{n} пакетів не перевірено за базами шкідливих: онлайн-перевірка вимкнена. Увімкнути: {where}.",
+			One:  "{n} пакет не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена. Увімкнути: {where}.",
+			Few:  "{n} пакети не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена. Увімкнути: {where}.",
+			Many: "{n} пакетів не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена. Увімкнути: {where}.",
 		},
 		Forms{
 			One:   "{n} package was not checked against databases of malicious packages: the online check is off. To turn it on: {where}.",

@@ -9,19 +9,19 @@
    4 Settings        │
    5 Help            │   ▌
                      │   ▌ ✓ FINE
-                     │   ▌ Nothing bad was found. Listed in purrmit's reference as "GitHub", its version is fixed.
+                     │   ▌ I found nothing bad. Listed in purrmit's reference as "GitHub", its version is fixed.
                      │   ▌
                      │
                      │   WHAT IT IS                        ✦ PURRPRINT                                  what it can do
                      │   ──────────────────────────────    ───────────────────────────────────────────────────────────
                      │   A program that Codex runs on      Files      · none                        from the reference
                      │   your computer.                    Commands   · none                        from the reference
-                     │   Lets the agent work with          Internet   ◐ limited   the GitHub ser…   from the reference
-                     │   GitHub: repositories, issues,     Accounts   ● wide      your GitHub ac…   from the reference
-                     │   pull requests, workflows and      Secrets    ◐ limited   1 key: GITHUB_…   from settings
-                     │   code security.
-                     │
-                     │   It goes online: the GitHub
+                     │   Lets the agent work with          Internet   ◐ limited   the GitHub        from the reference
+                     │   GitHub: repositories, issues,                            service
+                     │   pull requests, workflows and      Accounts   ● wide      your GitHub       from the reference
+                     │   code security.                                           account
+                     │                                     Secrets    ◐ limited   1 key:            from settings
+                     │   It goes online: the GitHub                               GITHUB_TOKEN
                      │   service.
                      │   It acts as you: your GitHub
                      │                                                                                               ↓

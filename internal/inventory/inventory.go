@@ -48,6 +48,24 @@ func LoadProgress(e *env.Env, progress func(app clients.AppResult)) Inventory {
 	return Inventory{Apps: apps}
 }
 
+// Find is the one record of an app that match reports, found and checked the way a scan does it; nil
+// when the app has none. The parts of a plugin are not looked at.
+func Find(e *env.Env, app model.ClientID, match func(ext *model.Extension) bool) *model.Extension {
+	for _, cl := range clients.Registry {
+		if cl.Spec.ID != app {
+			continue
+		}
+		found := clients.DiscoverOne(e, cl).Extensions
+		for i := range found {
+			if match(&found[i]) {
+				newWork(e).one(&found[i])
+				return &found[i]
+			}
+		}
+	}
+	return nil
+}
+
 // gatherPlugins gives every plugin of an app the access of its parts (access.Plugin).
 func gatherPlugins(app *clients.AppResult) {
 	for i := range app.Extensions {
@@ -186,6 +204,7 @@ func examine(e *env.Env, ext *model.Extension, ctx checks.Context) {
 	// them is hidden by the same rule as one a finding quotes. Identities use Name.
 	ext.Title, ext.Description = checks.MaskText(ext.Title), checks.MaskText(ext.Description)
 	ext.Findings = checks.Run(ext, ctx)
+	checks.MarkSending(ext)
 	// What a finding quotes is shown and exported as it is: the home folder in it is
 	// shortened here, once, for the interface, the plain list and the JSON alike.
 	for k := range ext.Findings {

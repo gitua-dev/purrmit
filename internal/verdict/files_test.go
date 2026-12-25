@@ -26,14 +26,17 @@ func skillWith(files map[string]string) []clients.AppResult {
 	})
 }
 
+// filesReason is what changed in the first record: the open reason "changed", or the ordinary
+// update when only the files changed.
 func filesReason(t *testing.T, apps []clients.AppResult) *model.Reason {
 	t.Helper()
-	for _, r := range apps[0].Extensions[0].Judgement.Reasons {
+	j := apps[0].Extensions[0].Judgement
+	for _, r := range j.Reasons {
 		if r.ID == model.ReasonChanged {
 			return &r
 		}
 	}
-	return nil
+	return j.Update
 }
 
 // Report changed and added files by name and removed files by count.

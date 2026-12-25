@@ -114,7 +114,7 @@ func TestJudgedHookKeepsItsNote(t *testing.T) {
 // not checked and where to turn the check on. With the check on, or with no package, it says
 // nothing of it.
 func TestListSaysPackagesNotCheckedOnline(t *testing.T) {
-	const uk = "2 пакети не перевірено за базами шкідливих: онлайн-перевірка вимкнена. Увімкнути: Налаштування в інтерфейсі purrmit."
+	const uk = "2 пакети не звірено з базами шкідливих пакетів: онлайн-перевірка вимкнена. Увімкнути: Налаштування в інтерфейсі purrmit."
 	const en = "2 packages were not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface."
 
 	_, list := lookupsHome(t, false)
@@ -130,7 +130,7 @@ func TestListSaysPackagesNotCheckedOnline(t *testing.T) {
 	}
 
 	_, list = lookupsHome(t, true)
-	if _, out, _ := list("list", "--lang", "uk"); strings.Contains(out, "не перевірено за базами") {
+	if _, out, _ := list("list", "--lang", "uk"); strings.Contains(out, "не звірено з базами") {
 		t.Errorf("on: the line is shown:\n%s", out)
 	}
 
@@ -139,7 +139,7 @@ func TestListSaysPackagesNotCheckedOnline(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(e.Home, ".claude.json"), []byte(`{"mcpServers": {"slack": {"type": "http", "url": "https://mcp.slack.com/mcp"}}}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, out, _ := run(t, e, "list", "--lang", "uk"); strings.Contains(out, "не перевірено за базами") {
+	if _, out, _ := run(t, e, "list", "--lang", "uk"); strings.Contains(out, "не звірено з базами") {
 		t.Errorf("no packages: the line is shown:\n%s", out)
 	}
 }

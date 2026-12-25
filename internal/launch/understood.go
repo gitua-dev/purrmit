@@ -12,7 +12,7 @@ import (
 // modeled line may become a hook's name: in syntax the reader does not model, the word it would
 // pick may be a part of a value.
 func Modeled(line string) bool {
-	return understood(line, 0, false)
+	return understood(cmdLine(line), 0, false)
 }
 
 // Understood reports whether a command line for a shell is made only of shapes this reader follows
@@ -25,7 +25,7 @@ func Modeled(line string) bool {
 // shell or an interpreter that reads its standard input, a program word that depends on a
 // variable) is a launch not read, whatever it holds.
 func Understood(line string) bool {
-	return understood(line, 0, true)
+	return understood(cmdLine(line), 0, true)
 }
 
 // understoodDepth bounds how many code strings inside code strings are followed.
@@ -245,13 +245,25 @@ var cmdVariable = regexp.MustCompile(`%([^%\s]*)%`)
 // cmdVariables reports a cmd line whose every `%…%` is a folder of the user, never set in the line,
 // at the start of a word.
 func cmdVariables(code string) bool {
-	if strings.Count(code, "%")%2 != 0 {
+	if strings.Count(code, "%")%2 != 0 || strings.Contains(cmdVariable.ReplaceAllString(code, ""), "%") {
+		// A percent sign that is no part of a name without spaces: a name with a space in it, or
+		// a sign left over.
 		return false
 	}
 	low := strings.ToUpper(code)
+	// Whether the line sets a folder is looked up once for each name, however often it is used.
+	set := map[string]bool{}
 	for _, m := range cmdVariable.FindAllStringSubmatchIndex(code, -1) {
 		name := strings.ToUpper(code[m[2]:m[3]])
-		if !cmdFolders[name] || strings.Contains(low, "SET "+name+"=") || strings.Contains(low, "SET \""+name+"=") {
+		if !cmdFolders[name] {
+			return false
+		}
+		isSet, known := set[name]
+		if !known {
+			isSet = strings.Contains(low, "SET "+name+"=") || strings.Contains(low, "SET \""+name+"=")
+			set[name] = isSet
+		}
+		if isSet {
 			return false
 		}
 		if m[0] > 0 && !strings.ContainsRune(" \t\"&|(", rune(code[m[0]-1])) {

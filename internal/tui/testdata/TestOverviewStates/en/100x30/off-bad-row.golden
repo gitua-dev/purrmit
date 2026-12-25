@@ -1,7 +1,6 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                                    27 extensions · 5 apps · lookups on · checked at 14:05
- ✗ Found something bad: 1. And 4 more things worth a look.
- ✓ Also fine: 20. Off: 3.
+ ✓ Also fine: 17. Off: 3.
  Bad ones among the turned off: 1. See the card before turning one on.
 
    [-] ✗ BAD                                                                                      1
@@ -20,11 +19,12 @@
    ▲ web-clipper: appeared yesterday, not installed by purrmit
      VS Code · There is no way to tell which program added it.
 
-   [+] ✓ FINE                                                                                    20
+   [+] ↑ UPDATED                                                                                  3
+ ──────────────────────────────────────────────────────────────────────────────────────────────────
+   [+] ✓ FINE                                                                                    17
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    [-] ○ OFF                                                                                      3
  ──────────────────────────────────────────────────────────────────────────────────────────────────
  › ○ runner       MCP server · Codex                     something bad in it, turned off by purrmit
-   ○ quick-notes  MCP server · Claude Desktop                                 turned off by purrmit
                                                                                                   ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

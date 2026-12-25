@@ -75,7 +75,7 @@ var (
 			Other: "And {n} more things worth a look.",
 		})
 	HomeRest       = M("Решта {n} у порядку.", "Also fine: {n}.")
-	HomeLastLooked = M("Остання відповідь: {name}, {date}.", "Last answer: {name}, {date}.")
+	HomeLastLooked = M("Останнє підтвердження: {name}, {date}.", "Last confirmed: {name}, {date}.")
 )
 
 // More kinds.
@@ -158,7 +158,7 @@ var (
 	ShortHiddenPath          = M("запускається з прихованої папки", "starts from a hidden folder")
 	ShortEncodedFile         = M("у файлі схований код", "a file holds hidden code")
 	ShortEncodedCommand      = M("команда запуску закодована", "the launch command is encoded")
-	ShortRemoteShell         = M("віддає shell у мережу", "hands a shell to the network")
+	ShortRemoteShell         = M("дає комусь ззовні запускати команди на твоєму комп'ютері", "lets someone outside run commands on your computer")
 	ShortHiddenChars         = M("є невидимі символи, якими можна ховати текст", "has invisible characters that can hide text")
 	ShortInstructionLike     = M("опис схожий на вказівки для агента", "the description reads like instructions for the agent")
 	ShortInstructionLikeText = M("у тексті є місце, схоже на приховані вказівки агенту", "a passage reads like covert instructions for the agent")
@@ -190,10 +190,9 @@ var (
 	ShortHooksNotRead    = M("має хуки, яких не прочитано", "has hooks that could not be read")
 	ShortHookSendsOnline = M("надсилає дії агента в інтернет", "sends agent actions online")
 	ShortHookNotRead     = M("хук не прочитано", "hook could not be read")
-	ShortLaunchNotRead   = M("команду запуску не розібрано", "launch command could not be read")
+	ShortLaunchNotRead   = M("не можу розібрати команду запуску", "I cannot read the launch command")
 	ShortSyncedRemoteAny = M("прийшов із твого акаунта, під'єднує сервіси в інтернеті", "came from your account, connects services on the internet")
 	ShortNew             = M("з'явився {date}, ставив не purrmit", "appeared {date}, not installed by purrmit")
-	ShortChanged         = M("змінилось: {what}", "changed: {what}")
 	// ShortCheckedNew follows a thing checked before it was installed: it is new, and
 	// there is nothing to answer.
 	ShortCheckedNew   = M("нове", "new")
@@ -229,8 +228,8 @@ var (
 		"Could not read the hook: the type is unsupported or a required field is missing. What it does is unknown, and it can fire on every agent action.")
 	// FindLaunchNotRead: a launch outside the shapes purrmit reads to the end.
 	FindLaunchNotRead = M(
-		"Команду запуску не розібрано до кінця: у ній змінна, обгортка, код для оболонки чи програма, що бере команди з вводу. Що саме запускається, невідомо.",
-		"Could not read the launch command to the end: it holds a variable, a wrapper, code for a shell or a program that takes its commands from input. What it starts is unknown.")
+		"Не можу розібрати цю команду запуску до кінця, тож не знаю, що саме вона запускає.",
+		"I cannot read this launch command to the end, so I do not know what exactly it starts.")
 	// FindHookSendsOnline: an HTTP hook to an address that is not the user's own.
 	FindHookSendsOnline = M(
 		"На кожну подію цього хука застосунок надсилає на {host}, що робить агент: інструмент і що йому дали, тобто команди, шляхи й вміст файлів.",
@@ -239,21 +238,32 @@ var (
 		"Яка програма його додала, дізнатися неможливо.",
 		"There is no way to tell which program added it.")
 	ReasonChanged = M(
-		"Зміни в розширенні: {what}.",
-		"Changes to this extension: {what}.")
+		"Змінилось: {what}.",
+		"Changed: {what}.")
+	// ReasonUpdateNotRead says why an update is a question and not told calmly: files of it could
+	// not be read to the end.
+	ReasonUpdateNotRead = M(
+		"Частину нових файлів я не зміг прочитати, тому питаю тебе.",
+		"I could not read some of the new files, so I am asking you.")
 	// CheckedBefore is the line of a thing checked with purrmit before it was installed,
 	// in the launch that found it.
 	CheckedBefore = M("Перевірено перед встановленням {date}.", "Checked before install {date}.")
-	NextLook      = M("Якщо це твоє, скажи, і purrmit запам'ятає.", "If it is yours, say so and purrmit will remember.")
-	NextBad       = M("Краще вимкнути.", "Consider turning it off.")
+	NextLook      = M(
+		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни.",
+		"If you know what this is and you need it, confirm it: I will not ask again until it changes. If not, turn it off.")
+	// NextLookInApp is NextLook for a thing purrmit has no way to turn off.
+	NextLookInApp = M(
+		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни це в самому застосунку.",
+		"If you know what this is and you need it, confirm it: I will not ask again until it changes. If not, turn it off in the app itself.")
+	NextBad = M("Краще вимкнути.", "Consider turning it off.")
 )
 
 // What changed among the files: the short text names up to three, the reason
 // line up to five per kind of change.
 var (
 	ShortFilesChanged = P(
-		Forms{One: "змінився файл: {names}", Few: "змінились файли: {names}", Many: "змінились файли: {names}"},
-		Forms{One: "file changed: {names}", Other: "files changed: {names}"})
+		Forms{One: "змінився файл {names}", Few: "змінились файли {names}", Many: "змінились файли {names}"},
+		Forms{One: "changed file {names}", Other: "changed files {names}"})
 	ShortFilesRemoved = P(
 		Forms{One: "прибрано {n} файл", Few: "прибрано {n} файли", Many: "прибрано {n} файлів"},
 		Forms{One: "{n} file removed", Other: "{n} files removed"})
@@ -267,14 +277,57 @@ var (
 	NamesAndMore = M("{names} і ще {n}", "{names} and {n} more")
 )
 
+// An ordinary update: the files or the version of an extension changed, nothing else did, and
+// the checks found nothing. It is told calmly and never counted as worth a look.
+var (
+	// HomeUpdated stands under the verdict line of the computer (home, top of the plain list).
+	HomeUpdated  = M("Оновилось: {n}. Підозрілого в оновленнях не знайдено.", "Updated: {n}. Nothing suspicious found in the updates.")
+	GroupUpdated = M("Оновилось", "Updated")
+	// UpdatedAllGood is the answer for every updated thing at once, UpdatedAllGoodHint what it does.
+	UpdatedAllGood     = M("Усе гаразд", "All good")
+	UpdatedAllGoodHint = M("запам'ятати всі {n}, вони перейдуть в «У порядку»", "remember all {n}; they move to \"Fine\"")
+	UpdatedRemembered  = P(
+		Forms{One: "Запам'ятав {n} оновлення.", Few: "Запам'ятав {n} оновлення.", Many: "Запам'ятав {n} оновлень."},
+		Forms{One: "Remembered {n} update.", Other: "Remembered {n} updates."})
+	// AnswerUpdateOK is the answer on the card of one updated thing.
+	AnswerUpdateOK = M("Гаразд", "OK")
+	// The parts of what an update changed, joined by commas in a row ("нова версія, змінено a.md").
+	UpdateNewVersion   = M("нова версія", "new version")
+	UpdateFilesUnnamed = M("змінились файли", "files changed")
+	// ShortUpdated follows the name in a row of the plain list.
+	ShortUpdated = M("оновилось: {what}", "updated: {what}")
+	// The sentences of the card.
+	UpdateVersionLine      = M("Нова версія.", "New version.")
+	UpdateFilesUnnamedLine = M("Змінились файли.", "Its files changed.")
+	UpdateNothingFound     = M("Підозрілого після оновлення не знайшов.", "I found nothing suspicious after the update.")
+	// UpdateAlso is the line of a thing that is worth a look or bad and was updated too.
+	UpdateAlso  = M("Також оновилось: {what}.", "It also updated: {what}.")
+	NextUpdated = M(
+		"Нічого не треба: розширення час від часу оновлюються, це звично.",
+		"Nothing to do: extensions update from time to time, that is normal.")
+	NextUpdatedAnswer = M(
+		"Натиснеш «Гаразд», і purrmit порівнюватиме вже з цією версією.",
+		"Choose \"OK\" and purrmit will compare with this version from now on.")
+)
+
 // What changed, by fingerprint field.
 var ChangedFields = map[string]*Msg{
 	"command": M("команда запуску", "the launch command"),
 	"events":  M("події", "the events"),
 	"address": M("адреса", "the address"),
-	"keys":    M("ключі, які йому передають", "the keys passed to it"),
+	"keys":    M("набір ключів, які дає йому застосунок", "the set of keys the app gives it"),
 	"files":   M("файли", "the files"),
 	"version": M("версія", "the version"),
+}
+
+// ShortChangedFields says the same after the name of the thing, joined by commas.
+var ShortChangedFields = map[string]*Msg{
+	"command": M("інша команда запуску", "different launch command"),
+	"events":  M("інші події", "different events"),
+	"address": M("інша адреса", "different address"),
+	"keys":    M("інші ключі", "different keys"),
+	"files":   M("інші файли", "different files"),
+	"version": M("нова версія", "new version"),
 }
 
 // Plain list in the new shape.

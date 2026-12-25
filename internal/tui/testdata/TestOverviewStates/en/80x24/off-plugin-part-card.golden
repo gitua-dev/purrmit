@@ -2,23 +2,23 @@
  OVERVIEW › SKILL                                                         ○ OFF
  night
  skill · Claude Code
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ○ OFF
- ▌ Nothing bad was found.
+ ▌ I found no dangerous commands and no hidden text.
  ▌
 
  WHAT IT IS
  ──────────────────────────────────────────────────────────────────────────────
  Instructions for the agent: what to do and how.
- The author says: Reads notes.
+ The author says: "Reads notes."
 
  ✦ PURRPRINT                                                     what it can do
  ──────────────────────────────────────────────────────────────────────────────
  This is a skill: text instructions for the agent.
- I found no scripts, commands or links in it.
+ It has no scripts, commands or links: it is only text for the agent.
+ I do not judge whether the text itself is honest: the agent does what it says.
+
                                                                               ↓
   ↑↓ select   Tab tab   Esc back   ? help

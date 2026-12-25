@@ -270,6 +270,12 @@ func Offered(e *env.Env, ext *model.Extension) []Action {
 	return out
 }
 
+// TurnsOff reports whether a record has a way to be turned off at all, before looking at the files.
+func TurnsOff(ext *model.Extension) bool {
+	r, ok := rule(ext)
+	return ok && r.off != ""
+}
+
 // candidates are the actions a record's row has for its state, before looking at the files.
 func candidates(ext *model.Extension) []Action {
 	if ext.State == model.StateDisabledByPurrmit {

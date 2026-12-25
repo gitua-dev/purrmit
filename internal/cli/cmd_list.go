@@ -149,7 +149,7 @@ func listVerdict(inv *invocation, apps []clients.AppResult, incomplete bool) {
 		switch {
 		case len(it.Reasons) > 0:
 			reason := present.Reason(loc, it.Reasons[0], app.Spec.Name, inv.env.Now())
-			short, lines = reason.Short, reason.Lines
+			short, lines = reason.Short, reason.Under()
 		case !it.Checked.IsZero():
 			short = loc.T(i18n.ShortCheckedNew)
 		}
@@ -171,8 +171,18 @@ func listVerdict(inv *invocation, apps []clients.AppResult, incomplete bool) {
 			inv.println("    ", loc.T(i18n.VerdictKept))
 		}
 	}
+	// The ordinary updates stand between what to look at and the rest: told, not asked about.
+	updated := present.HomeUpdated(loc, sum)
+	if updated != "" {
+		if len(items) > 0 {
+			inv.println()
+		}
+		inv.println(present.UpdateMark(false), " ", updated)
+	}
 	if rest := present.HomeRest(loc, sum); rest != "" {
-		inv.println()
+		if updated == "" {
+			inv.println()
+		}
 		inv.println(present.Mark(model.VerdictOK, false), " ", rest)
 	}
 	if line := present.OffBadLine(loc, apps); line != "" {
@@ -182,7 +192,7 @@ func listVerdict(inv *invocation, apps []clients.AppResult, incomplete bool) {
 
 // systemNote is the line for the two systems where an app may live out of sight: WSL
 // (the Windows side is read through /mnt/c) and Windows (WSL distros are not read). nil
-// elsewhere. The list and the interface both show it.
+// elsewhere. The interface shows only the first: its help names the second.
 func systemNote(e *env.Env) *i18n.Msg {
 	switch {
 	case e.IsWSL():
@@ -218,8 +228,11 @@ func listRows(inv *invocation, app *clients.AppResult) {
 			text: present.Truncate(present.RowText(loc, inv.env, app, ext), listTextMax),
 			tail: present.RowTail(loc, inv.env, ext),
 		}
-		if ext.Judgement.Verdict > model.VerdictOK {
+		switch {
+		case ext.Judgement.Verdict > model.VerdictOK:
 			r.mark = present.Mark(ext.Judgement.Verdict, false)
+		case ext.Judgement.Updated():
+			r.mark = present.UpdateMark(false)
 		}
 		if nested[k] {
 			r.name = listNest + r.name
@@ -251,6 +264,10 @@ type listDoc struct {
 	Bad        int    `json:"bad"`
 	WorthALook int    `json:"worth_a_look"`
 	BadKept    int    `json:"bad_kept"`
+	// Updated counts the things with an ordinary update nobody answered yet: their files or
+	// version changed, nothing else did, and nothing bad or worth a look is open in them. They
+	// are "ok" and not among worth_a_look (schema 2; schema 1 counted them there).
+	Updated int `json:"updated"`
 	// Lookups is "off" (not asked: no yes, or a build without them), "done", or "incomplete"
 	// (some package lacks a fact: no connection, a service that did not answer).
 	Lookups string    `json:"lookups"`
@@ -279,6 +296,14 @@ type listReason struct {
 	// Files names the changed files when the memory can tell.
 	Files *listFiles `json:"files,omitempty"`
 	Since string     `json:"since,omitempty"`
+}
+
+// listUpdate is an update of an extension since it was last accepted: only "files" and
+// "version" can be in Changed. Told beside the verdict, never a reason of it.
+type listUpdate struct {
+	Changed []string `json:"changed"`
+	// Files names the changed files when the memory can tell.
+	Files *listFiles `json:"files,omitempty"`
 }
 
 // listFiles is what changed among the files of an extension: paths inside its folder; a removed
@@ -332,10 +357,14 @@ type listExt struct {
 	// Verdict is "ok", "worth-a-look" or "bad"; Reasons are what is behind it and not answered
 	// by the user. Answered is when the user last said "this is mine"; Kept marks something bad
 	// the user chose to keep (the verdict stays "bad").
-	Verdict  string       `json:"verdict"`
-	Reasons  []listReason `json:"reasons"`
-	Answered string       `json:"answered,omitempty"`
-	Kept     bool         `json:"kept,omitempty"`
+	Verdict string       `json:"verdict"`
+	Reasons []listReason `json:"reasons"`
+	// Updated is set when only the files or the version changed since the extension was last
+	// accepted. With the verdict "ok" it is an ordinary update; with another verdict the
+	// findings in reasons decide, and the update is told beside them.
+	Updated  *listUpdate `json:"updated,omitempty"`
+	Answered string      `json:"answered,omitempty"`
+	Kept     bool        `json:"kept,omitempty"`
 	// CheckedBeforeInstall is when the thing was checked with purrmit before it was installed,
 	// in the launch that first found it only.
 	CheckedBeforeInstall string `json:"checked_before_install,omitempty"`
@@ -376,7 +405,7 @@ type listLine struct {
 func listJSON(inv *invocation, found inventory.Inventory, lookups *check.Lookups) int {
 	apps := found.Present()
 	sum := verdict.Machine(apps)
-	doc := listDoc{Schema: 1, Verdict: sum.Verdict.Code(), Bad: sum.Bad, WorthALook: sum.Look, BadKept: sum.Kept,
+	doc := listDoc{Schema: 2, Verdict: sum.Verdict.Code(), Bad: sum.Bad, WorthALook: sum.Look, BadKept: sum.Kept, Updated: sum.Updated,
 		Lookups: lookupsCode(lookups), Apps: []listApp{}}
 	for n := range apps {
 		app := apps[n]
@@ -453,6 +482,12 @@ func extJSON(ev *env.Env, ext *model.Extension) listExt {
 	}
 	if !j.Checked.IsZero() {
 		e.CheckedBeforeInstall = j.Checked.UTC().Format(time.RFC3339)
+	}
+	if u := j.Update; u != nil && !j.Off {
+		e.Updated = &listUpdate{Changed: u.Changed}
+		if fc := u.Files; fc != nil {
+			e.Updated.Files = &listFiles{Changed: nonNil(fc.Changed), Added: nonNil(fc.Added), Removed: fc.Removed}
+		}
 	}
 	for _, r := range j.Reasons {
 		lr := listReason{ID: r.ID, Verdict: r.Verdict.Code(), Changed: r.Changed}

@@ -31,7 +31,7 @@ func Words(line string) []Word {
 // Doubtful reports whether shells would read the line differently, or the reader could not read
 // it to its end (see Scan).
 func Doubtful(line string) bool {
-	_, doubt := Scan(line)
+	_, doubt := Scan(cmdLine(line))
 	return doubt
 }
 

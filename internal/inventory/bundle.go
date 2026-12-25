@@ -20,14 +20,9 @@ import (
 // Limits of reading an extension's own files. They bound the work on a hostile folder; a
 // bundle cut short says so (Truncated) and the checks report on what was read.
 const (
-	bundleMaxFiles    = 400
-	bundleMaxFileSize = 1 << 20
-	// scriptMaxFileSize is the size limit of one file that is a script by its name or its first
-	// bytes: a bundled script (a minified build of a tool) is often a few megabytes, and it is
-	// what runs.
-	scriptMaxFileSize = textfile.MaxScriptBytes
-	bundleMaxTotal    = 8 << 20
-	bundleMaxDepth    = 12
+	bundleMaxFiles = 400
+	bundleMaxTotal = 8 << 20
+	bundleMaxDepth = 12
 	// countMaxFiles and countMaxDepth bound the counting of the files of a folder that is not
 	// read: only names are listed there, nothing is opened.
 	countMaxFiles = 1000
@@ -69,8 +64,11 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 	entriesSeen := 0
 	b := &model.Bundle{}
 	var total int64
-	// imageBytes counts the bytes of the images over bundleMaxFileSize read whole to parse them.
+	// imageBytes counts the bytes of the images over textfile.MaxOtherBytes read whole to parse them.
 	var imageBytes int64
+	// longBytes counts what the texts that are no scripts take past textfile.MaxOtherBytes. It is
+	// bounded apart from total, so a long table leaves no other file of the bundle unread.
+	var longBytes int64
 	unread := func(u model.UnreadEntry) {
 		u.Files = max(u.Files, 1)
 		b.Unread = append(b.Unread, u)
@@ -98,14 +96,14 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 			return
 		}
 		b.Skipped = true
-		data, err := e.ReadFileHead(abs, bundleMaxFileSize)
+		data, err := e.ReadFileHead(abs, textfile.MaxOtherBytes)
 		if err != nil {
 			unread(model.UnreadEntry{Path: rel, Reason: model.UnreadFailed})
 			return
 		}
 		sum := sha256.Sum256(data)
 		digest := entryDigest(sizeFact(info), hex.EncodeToString(sum[:]))
-		if info.Size() > bundleMaxFileSize {
+		if info.Size() > textfile.MaxOtherBytes {
 			b.Truncated = true
 			digest = changeFact(info)
 		}
@@ -191,7 +189,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 			}
 			mode := info.Mode()
 			exec := mode&0o111 != 0
-			if !opts.KeepBinary && info.Size() > bundleMaxFileSize && !exec && textfile.ImageName(name) &&
+			if !opts.KeepBinary && info.Size() > textfile.MaxOtherBytes && !exec && textfile.ImageName(name) &&
 				info.Size() <= textfile.MaxImageBytes && imageBytes+info.Size() <= textfile.MaxImageTotal {
 				// An image over the size limit is read whole, within its own bounds, to parse it:
 				// photos and screenshots are often bigger than a text. Inert, it is done with;
@@ -216,9 +214,20 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 					continue
 				}
 			}
-			fileLimit := int64(bundleMaxFileSize)
-			if info.Size() > bundleMaxFileSize && textfile.Program(name, mode, nil) && total+info.Size() <= bundleMaxTotal {
-				fileLimit = scriptMaxFileSize
+			// countLimit is how much of the text counts against the whole bundle.
+			fileLimit, countLimit := int64(textfile.MaxOtherBytes), int64(textfile.MaxScriptBytes)
+			if info.Size() > fileLimit {
+				past := min(info.Size(), textfile.MaxScriptBytes) - fileLimit
+				switch {
+				case textfile.Program(name, mode, nil):
+					if total+info.Size() <= bundleMaxTotal {
+						fileLimit = textfile.MaxScriptBytes
+					}
+				case (opts.KeepBinary || longBytes+past <= bundleMaxTotal) && longText(e, childAbs):
+					fileLimit = textfile.MaxScriptBytes
+					longBytes += past
+					countLimit = textfile.MaxOtherBytes
+				}
 			}
 			if !opts.KeepBinary && info.Size() > fileLimit {
 				// Over the size limit: the first part is read and checked.
@@ -239,7 +248,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 					continue
 				}
 				entriesSeen++
-				total += int64(len(head))
+				total += min(int64(len(head)), countLimit)
 				b.Files = append(b.Files, model.BundleFile{Path: childRel, Data: r.Text, Exec: exec})
 				unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadTooBig, Program: program, Digest: changeFact(info)})
 				continue
@@ -275,7 +284,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 				sum := sha256.Sum256(data)
 				program := textfile.Program(name, mode, data)
 				// An image over the size limit of a text is parsed whole within its own bounds.
-				image := len(data) <= bundleMaxFileSize
+				image := len(data) <= textfile.MaxOtherBytes
 				if !image && len(data) <= textfile.MaxImageBytes && imageBytes+int64(len(data)) <= textfile.MaxImageTotal {
 					image = true
 					imageBytes += int64(len(data))
@@ -293,7 +302,7 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 			default:
 				if !opts.KeepBinary {
 					entriesSeen++
-					total += int64(len(data))
+					total += min(int64(len(data)), countLimit)
 				}
 				file := model.BundleFile{Path: childRel, Data: r.Text, Exec: exec}
 				if !bytes.Equal(r.Text, data) {
@@ -311,6 +320,18 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 	sort.Slice(b.Binary, func(i, j int) bool { return b.Binary[i].Path < b.Binary[j].Path })
 	sort.SliceStable(b.Unread, func(i, j int) bool { return b.Unread[i].Path < b.Unread[j].Path })
 	return b
+}
+
+// longText reports a file over textfile.MaxOtherBytes that is read as one text
+// (textfile.LongText). Its first part is looked at first: most big files are not text.
+func longText(e *env.Env, abs string) bool {
+	for _, n := range []int64{textfile.MaxOtherBytes, textfile.MaxScriptBytes} {
+		head, err := e.ReadFileHead(abs, n+1)
+		if err != nil || !textfile.LongText(head[:min(int64(len(head)), n)], int64(len(head)) > n) {
+			return false
+		}
+	}
+	return true
 }
 
 // searchedAs is how far the bytes of a file that is not text were searched: kept says its byte
@@ -572,14 +593,14 @@ func (g *gitReader) walk(abs, rel, inGit string, depth int) {
 				}
 			}
 		}
-		data, err := g.env.ReadFileHead(childAbs, bundleMaxFileSize)
+		data, err := g.env.ReadFileHead(childAbs, textfile.MaxOtherBytes)
 		if err != nil {
 			b.Skipped = true
 			g.unread(model.UnreadEntry{Path: childRel, Reason: model.UnreadFailed, Program: textfile.Program(name, mode, nil) || textfile.GitHook(childGit)})
 			continue
 		}
 		exec := mode&0o111 != 0
-		if kind == textfile.GitText && info.Size() <= bundleMaxFileSize {
+		if kind == textfile.GitText && info.Size() <= textfile.MaxOtherBytes {
 			// Only text without decoding, of the shape git writes there: git writes nothing
 			// else, and any other file is read by its bytes as one not read.
 			if r := textfile.Read(data, false); r.Read && r.View == nil && textfile.GitTextValid(childGit, r.Text) {
@@ -598,7 +619,7 @@ func (g *gitReader) walk(abs, rel, inGit string, depth int) {
 		// Not git's: not read. Its bytes are checked line by line all the same.
 		b.Skipped = true
 		reason := model.UnreadSkippedFolder
-		if info.Size() > bundleMaxFileSize {
+		if info.Size() > textfile.MaxOtherBytes {
 			reason = model.UnreadTooBig
 			b.Truncated = true
 		}

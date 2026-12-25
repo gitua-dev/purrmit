@@ -4,11 +4,11 @@
  ──────────────────────────────────────────────────────────────────────────────────────────────────
    ✗ pdf-tools      has hidden text with instructions for the agent
    ✓ api-docs       text only
-   ✓ sql-helper     text and 4 scripts
+   ↑ sql-helper     updated: changed SKILL.md, added seed.sh
    ✓ commit-writer  text and 2 scripts
    ✓ log-triage     text only
    ✓ refactor       text only
-   ✓ doc-style      text only
+   ↑ doc-style      updated: changed SKILL.md
    ✓ test-runner    text and 1 script
    ✓ pdf-skill      text and 1 script
 

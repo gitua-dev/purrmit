@@ -24,8 +24,8 @@ type FindingText struct {
 	Short string
 }
 
-// Finding words a finding. app is the display name of the app the extension belongs to (used
-// by one text). An unknown ID gives an empty text: a finding that cannot be worded is a
+// Finding words a finding. app is the display name of the app the extension belongs to, "" for a
+// thing that is checked and not installed. An unknown ID gives an empty text: a finding that cannot be worded is a
 // programming error, caught by the test that walks every ID.
 func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 	args := i18n.Args{"evidence": f.Evidence, "app": app}
@@ -41,6 +41,15 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 			return plain
 		}
 		return withEvidence
+	}
+	// Something not installed yet cannot be turned off.
+	fineSent := i18n.FineMaybeSent
+	if app == "" {
+		fineSent = i18n.FineMaybeSentCheck
+	}
+	hiddenPlain := i18n.FindHiddenCharsPlain
+	if f.Params[checks.ParamFile] != "" {
+		hiddenPlain = i18n.FindHiddenCharsFile
 	}
 	switch f.ID {
 	case checks.HiddenTags:
@@ -70,19 +79,19 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 			}
 		}
 	case checks.LaunchRemoteShell:
-		t.Text, t.Why, t.Short = loc.T(i18n.FindRemoteShell, args), loc.T(i18n.WhyRemoteShell), loc.T(i18n.ShortRemoteShell)
+		t.Text, t.Short = loc.T(i18n.FindRemoteShell, args), loc.T(i18n.ShortRemoteShell)
 	case checks.SecretToNetwork:
 		t.Text, t.Why, t.Short = loc.T(i18n.FindSecretToNetwork, args), loc.T(i18n.WhySecretToNetwork), loc.T(i18n.ShortSecretToNetwork)
 		if f.Outcome == model.OutcomeWorthALook {
-			t = FindingText{Text: loc.T(i18n.FindSecretMaybeSent, args), MayBeFine: loc.T(i18n.FineMaybeSent), Short: loc.T(i18n.ShortSecretMaybeSent)}
+			t = FindingText{Text: loc.T(i18n.FindSecretMaybeSent, args), MayBeFine: loc.T(fineSent), Short: loc.T(i18n.ShortSecretMaybeSent)}
 		}
 	case checks.EnvToNetwork:
 		t.Text, t.Why, t.Short = loc.T(i18n.FindEnvToNetwork, args), loc.T(i18n.WhyEnvToNetwork), loc.T(i18n.ShortEnvToNetwork)
 		if f.Outcome == model.OutcomeWorthALook {
-			t = FindingText{Text: loc.T(i18n.FindEnvMaybeSent, args), MayBeFine: loc.T(i18n.FineMaybeSent), Short: loc.T(i18n.ShortEnvMaybeSent)}
+			t = FindingText{Text: loc.T(i18n.FindEnvMaybeSent, args), Why: loc.T(i18n.WhyEnvToNetwork), MayBeFine: loc.T(fineSent), Short: loc.T(i18n.ShortEnvMaybeSent)}
 		}
 	case checks.FileRemoteShell:
-		t.Text, t.Why, t.Short = loc.T(i18n.FindFileRemoteShell, args), loc.T(i18n.WhyRemoteShell), loc.T(i18n.ShortFileRemoteShell)
+		t.Text, t.Short = loc.T(i18n.FindFileRemoteShell, args), loc.T(i18n.ShortFileRemoteShell)
 		if f.Outcome == model.OutcomeWorthALook {
 			t = FindingText{Text: loc.T(i18n.FindFileMaybeRemoteShell, args), MayBeFine: loc.T(i18n.FineMaybeRemoteShell), Short: loc.T(i18n.ShortFileMaybeRemoteShell)}
 		}
@@ -93,7 +102,7 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 	case checks.PushedText:
 		t.Text, t.Why, t.Short = loc.T(i18n.FindPushedText, args), loc.T(i18n.WhyPushedText), loc.T(i18n.ShortPushedText)
 	case checks.HiddenChars:
-		t.Text, t.Short = loc.T(pick(i18n.FindHiddenChars, i18n.FindHiddenCharsPlain), args), loc.T(i18n.ShortHiddenChars)
+		t.Text, t.Short = loc.T(pick(i18n.FindHiddenChars, hiddenPlain), args), loc.T(i18n.ShortHiddenChars)
 	case checks.InstructionLike:
 		t.Text, t.MayBeFine, t.Short = loc.T(i18n.FindInstructionLike, args), loc.T(i18n.FineInstructionLike), loc.T(i18n.ShortInstructionLike)
 		if file := f.Params[checks.ParamFile]; file != "" && !strings.EqualFold(path.Base(file), "description.txt") {

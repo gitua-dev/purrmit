@@ -217,7 +217,7 @@ func rebaseFiles(item *store.SeenItem, bundle *model.Bundle, fp map[string]strin
 		for _, u := range bundle.Unread {
 			cut[u.Path] = true
 		}
-		for _, f := range bundle.Files {
+		for _, f := range ownFiles(bundle) {
 			k := digest(f.Path)
 			was, ok := item.AcceptedFiles[k]
 			_, cutThen := item.AcceptedFiles[unreadKey(f.Path)]

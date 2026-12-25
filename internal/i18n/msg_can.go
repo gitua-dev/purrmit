@@ -15,14 +15,13 @@ var (
 			One:   "This is a skill: text instructions for the agent and {n} script ({names}) the agent can run.",
 			Other: "This is a skill: text instructions for the agent and {n} scripts ({names}) the agent can run.",
 		})
-	CanSkillNothing = M("Скриптів, команд і посилань у ньому не знайшов.", "I found no scripts, commands or links in it.")
-	CanSkillStill   = M(
-		"Але агент зробить те, що написано в тексті: може читати файли, запускати команди й ходити в інтернет. Дозволи в нього свої.",
-		"But the agent does what the text says: it can read files, run commands and go online, with its own permissions.")
-	// CanSkillDoes is CanSkillStill where no "found nothing" stands before it.
-	CanSkillDoes = M(
-		"Агент зробить те, що написано в тексті: може читати файли, запускати команди й ходити в інтернет. Дозволи в нього свої.",
-		"The agent does what the text says: it can read files, run commands and go online, with its own permissions.")
+	CanSkillNothing = M(
+		"Скриптів, команд і посилань у ньому немає: це лише текст для агента.",
+		"It has no scripts, commands or links: it is only text for the agent.")
+	// CanSkillText closes the lines of every skill: the text itself is not judged.
+	CanSkillText = M(
+		"Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано.",
+		"I do not judge whether the text itself is honest: the agent does what it says.")
 	// CanSkillCommands: the text holds command lines (a shell block), not scripts of its own.
 	CanSkillCommands = M("У тексті є команди, які агент може виконати.", "The text holds commands the agent can run.")
 	CanSkillNoLinks  = M(

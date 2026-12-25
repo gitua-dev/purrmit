@@ -140,12 +140,7 @@ func fromMoved(e *env.Env, cl *Client, c Copied) (model.Extension, bool) {
 	if err != nil {
 		return model.Extension{}, false
 	}
-	folder := c.Dir
-	if info.Mode()&fs.ModeSymlink != 0 {
-		if target, err := e.Readlink(c.Dir); err == nil && relativeLink(target) {
-			folder = filepath.Join(filepath.Dir(c.File), target)
-		}
-	}
+	folder := MovedFolder(e, info, c.Dir, c.File)
 	data, err := e.ReadFile(filepath.Join(folder, SkillFile))
 	if err != nil {
 		data = nil
@@ -158,6 +153,17 @@ func fromMoved(e *env.Env, cl *Client, c Copied) (model.Extension, bool) {
 	ext.ID = model.MakeID(ext.Client, ext.Scope, e.TildePath(c.File), model.IDName(&ext))
 	ext.Group = ext.ID
 	return ext, true
+}
+
+// MovedFolder is where the files of a skill lie that was at was and that purrmit moved to dir (info
+// is dir's own, links not followed): dir, or for a relative link where it pointed from was.
+func MovedFolder(e *env.Env, info fs.FileInfo, dir, was string) string {
+	if info.Mode()&fs.ModeSymlink != 0 {
+		if target, err := e.Readlink(dir); err == nil && relativeLink(target) {
+			return filepath.Join(filepath.Dir(was), target)
+		}
+	}
+	return dir
 }
 
 // relativeLink reports a link target that resolves against the folder the link lies in: not

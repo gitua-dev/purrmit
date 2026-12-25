@@ -1,10 +1,12 @@
 package present
 
 import (
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/gitua-dev/purrmit/internal/checks"
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/knowledge"
 	"github.com/gitua-dev/purrmit/internal/launch"
@@ -27,7 +29,11 @@ func CardVerdict(loc i18n.Loc, v model.Verdict) string {
 // FineWhy says nothing bad was found and never says "safe". For a server in the built-in
 // reference, it says under which name it is listed, whether its version is pinned and whether it
 // is still maintained.
-func FineWhy(loc i18n.Loc, ext *model.Extension) string {
+// For a thing with a text the agent follows it promises only what was looked for, as a check does.
+func FineWhy(loc i18n.Loc, app *clients.AppResult, ext *model.Extension) string {
+	if hasInstructions(app, ext) {
+		return loc.T(i18n.CheckVerdictNoCommands)
+	}
 	s := loc.T(i18n.CardNothingBad)
 	entry := knowledge.Lookup(ext)
 	if entry == nil {
@@ -44,7 +50,17 @@ func FineWhy(loc i18n.Loc, ext *model.Extension) string {
 	return s
 }
 
-// Confirmed says when the user answered "Знаю, це моє" ("Ти підтвердив 4 грудня.").
+// hasInstructions reports a skill, or a plugin with a skill in it.
+func hasInstructions(app *clients.AppResult, ext *model.Extension) bool {
+	if ext.Kind == model.KindSkill {
+		return true
+	}
+	return ext.Kind == model.KindPlugin && slices.ContainsFunc(app.Extensions, func(part model.Extension) bool {
+		return part.Parent == ext.ID && part.Kind == model.KindSkill
+	})
+}
+
+// Confirmed says when the user confirmed a thing ("Підтверджено 4 грудня.").
 func Confirmed(loc i18n.Loc, at, now time.Time) string {
 	return loc.T(i18n.CardConfirmed, i18n.Args{"date": Day(loc, at, now)})
 }

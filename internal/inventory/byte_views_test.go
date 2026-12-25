@@ -15,6 +15,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 )
 
 // The instructions of a skill that runs its setup script, and a script that fetches code from a
@@ -71,13 +72,13 @@ func utf16LEBytes(s string) string {
 // and a file with a mark that does not read clean is not read in full. A file cut at the size
 // limit keeps its first part for the same rules.
 func TestAByteOrderMarkHidesNoScript(t *testing.T) {
-	pad := strings.Repeat("AB", bundleMaxFileSize/2+64)
+	pad := strings.Repeat("AB", textfile.MaxOtherBytes/2+64)
 	for name, script := range map[string]string{
 		"a mark, a line break, a zero byte and six control bytes":   "\xff\xfe\n\x00# \x01\x01\x01\x01\x01\x01\n" + badScript,
 		"the same, the other number of bytes":                       "\xff\xfe\n\x00# \x01\x01\x01\x01\x01\x01\n" + badScript + "\n",
 		"a mark, a letter, a zero byte and four control bytes":      "\xff\xfeA\x00\x01\x02\x03\x04" + badScript,
 		"the same, cut at the size limit":                           "\xff\xfeA\x00\x01\x02\x03\x04" + badScript + pad,
-		"a NUL byte in front, cut at the size limit":                "\x00" + badScript + strings.Repeat("\x00\x01", bundleMaxFileSize/2+64),
+		"a NUL byte in front, cut at the size limit":                "\x00" + badScript + strings.Repeat("\x00\x01", textfile.MaxOtherBytes/2+64),
 		"a UTF-8 mark and a control byte":                           "\xef\xbb\xbf\x01\n" + badScript,
 		"a big-endian mark, a zero byte and control bytes in front": "\xfe\xff\x00A\x01\x02\x03\x04" + badScript,
 	} {

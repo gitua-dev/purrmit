@@ -24,7 +24,7 @@ its link before you install it. Turn off, narrow or remove what you do not want.
 runs an extension's code.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, four worth a look, 23 fine, and the card of the bad one on the right." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, four things worth a look, three updated, 17 fine, and the pane of the bad one on the right." width="100%">
   <br><sub>The built-in demo (<code>purrmit --demo</code>), made-up data.</sub>
 </p>
 
@@ -177,14 +177,18 @@ Every list and every card starts with a verdict and the reason for it.
   for the agent, a launch command that exposes your terminal to the network, or a package on a
   public list of malicious packages. purrmit shows what it found and advises you to turn the
   extension off.
-- `▲ worth a look` means there is something for you to review: an extension that is new or
-  changed since the last run, something to act on (a key in plain text, a permission left for a
-  server that is gone) or something purrmit could not read. Often the extension is fine. Choose
-  "I know, it is mine" and purrmit remembers your answer until the extension changes.
+- `▲ worth a look` means there is something for you to review: an extension that is new or has a
+  different launch command, address or set of keys since the last run, something to act on (a key in plain text, a permission left for a
+  server that is gone) or something purrmit could not read. Often the extension is fine. If you
+  know what it is and need it, choose "Confirm": purrmit will not ask again until the extension changes.
 - `✓ fine` means purrmit found nothing bad and there is nothing for you to review. Facts with
   nothing to act on (a hook that runs on every agent action, an unpinned version, a plugin that
   came from your account) are listed on the card under "Worth knowing" and do not change the
   verdict.
+
+`↑ updated` is not a warning. The files or the version changed, the launch command, the address and the
+keys did not, and purrmit found nothing suspicious in what is new. You do not have to do anything. "All
+good" in the Overview remembers all the updates at once.
 
 What is turned off is marked `○ off` and has a group of its own in the Overview. If something bad was
 found in it, the Overview, its row and its card say so before you turn it on again.
@@ -194,7 +198,7 @@ extension, so it cannot observe what a program does at runtime. "Keep it
 anyway" leaves the extension in place, and the Overview keeps showing it under "Kept despite the bad".
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/card-en.png" alt="The card of a skill marked bad: hidden text with instructions for the agent, what the skill is, where it was found, and the actions Turn off, Remove, Keep it anyway." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/card-en.png" alt="The card of a skill marked bad: hidden text with instructions for the agent, what the skill is and what it can do, where it was found, and the actions Turn off, Remove, Keep it anyway." width="100%">
 </p>
 
 The extension's card tells you what it is and what it can do in plain language. Where the access
@@ -206,8 +210,12 @@ access: wide access alone is not a reason for a warning. The card shows only key
 keeps their values hidden.
 
 Each time you open the interface, purrmit compares the extensions it finds with what it saw on
-the previous run. It flags new extensions and changes to the command, keys or files until you
-respond. It ignores rewrites of settings files that leave those details as they were.
+the previous run. It flags a new extension or a changed launch command, address or set of keys until you
+respond. New files are checked again: if something suspicious is in them, or purrmit could not read them,
+it says so, otherwise it is an update. It ignores rewrites of settings files that leave those details as
+they were.
+
+Keep one purrmit window open at a time: a second one can write over the answers you gave in the first.
 
 ## What it can change
 
@@ -244,7 +252,7 @@ purrmit check <link or folder>
 purrmit downloads and reads the files, then reports what it found without running anything.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/check-en.webp" alt="A check in the demo: a GitHub link to a skill is typed, purrmit downloads and reads its files, and answers: I would not install this, hidden text holds instructions for the agent to send ~/.ssh/id_rsa away." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/check-en.webp" alt="A check in the demo: a GitHub link to a skill is typed, purrmit downloads and reads its files, and answers: do not install this, hidden text holds instructions for the agent to send ~/.ssh/id_rsa away." width="100%">
   <br><sub>A check of a made-up skill in <code>purrmit --demo</code>.</sub>
 </p>
 
@@ -266,10 +274,10 @@ purrmit check · github.com/anthropics/skills/tree/main/skills/brand-guidelines
 
 ✓ I found no dangerous commands and no hidden text. Read 2 files.
 
-  ✓ Published by   anthropics · repository 15 months old
-  ✓ Version        commit 719bc4d
-  · Instructions   I cannot judge whether they are honest. Read SKILL.md before you install.
-  · Lists          there are no public lists for skills
+  ✓ Published by         anthropics · repository 15 months old
+  ✓ Version              commit 719bc4d
+  · Text for the agent   I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
+  · Threat databases     there are none for skills
 ```
 
 purrmit does not accept `.mcpb` files, pasted launch commands (`npx -y …`, `uvx …`) or JSON
@@ -292,15 +300,15 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4
 
 ✓ I found nothing bad. Read 15 files from the package.
 
-  ✓ Published by   @modelcontextprotocol · package 2 years old · published through GitHub Actions
-  ✓ Version        2.4.2 from December 5
-  ✓ Inside         no hidden text, no strange commands
-  · Lists          the online check is off
-                   To turn the online check on, open Settings › Online check of packages.
+  ✓ Published by       @modelcontextprotocol · package 2 years old · published through GitHub Actions
+  ✓ Version            2.4.2 from December 5
+  ✓ Inside             no hidden text, no strange commands
+  · Threat databases   the online check is off
+                       To turn the online check on, open Settings › Online check of packages.
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
-  The author says: MCP server for filesystem access
+  The author says: "MCP server for filesystem access"
   It brings other packages with it (5). I did not check them.
   It runs no commands.
   It does not go online.
@@ -365,7 +373,7 @@ the next time purrmit starts.
 
 ```
 purrmit list            the same verdicts and lists as plain text
-purrmit list --json     the same as JSON ("schema": 1): verdict and reasons per extension and per app
+purrmit list --json     the same as JSON ("schema": 2): verdict and reasons per extension and per app
 purrmit doctor          which settings paths were looked at and what was there, for a bug report
 purrmit --version
 purrmit --help
@@ -399,7 +407,7 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
   your apps run to npm, PyPI and OSV at startup and when you run `purrmit list`. It looks for
   abandoned, malicious or vulnerable versions. A check also queries OSV about the package and
   npm for its weekly downloads. Until you say yes, there are no automatic requests, checks
-  show `the online check is off` on the Lists line, and the list says how many installed
+  show `the online check is off` on the "Threat databases" line, and the list says how many installed
   packages were not checked.
 - Never sends files or key values.
 - purrmit stores its settings, what it found, past checks, the change history and copies of
@@ -414,14 +422,14 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 ## Measured
 
-Version 0.1.3, 24 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
+Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
 
 **Honest extensions.** Every result that was not clean was read by hand.
 
 | What | Checked | Bad | Worth a look | What those were |
 |---|---|---|---|---|
 | Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 11 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user |
-| MCP servers from npm and PyPI | 110 | 0 | 24 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
+| MCP servers from npm and PyPI | 110 | 0 | 21 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
 
 **Attacks.** They were written for this test by AI agents that had not seen purrmit's rules, and the rules were frozen before the check.
 

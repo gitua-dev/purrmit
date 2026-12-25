@@ -11,6 +11,8 @@
                      │   ▌ ▲ WHY IT IS WORTH A LOOK
                      │   ▌ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
                      │   ▌ This may be fine: sometimes it is an ordinary setting, not a key.
+                     │   ▌ If you know what this is and you need it, confirm it: I will not ask again until it
+                     │   ▌ changes. If not, turn it off.
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -22,15 +24,13 @@
                      │   ────────────────────────────────────────────────────    ─────────────────────────────────────
                      │   A program that Claude Desktop runs on your computer.    ■ WHERE FOUND
                      │   Lets the agent work with GitHub repositories: read      │ ~/.config/Claude/
-                     │   and change files, issues and pull requests.             │ claude_desktop_config.json
-                     │                                                           │
                      │                                                                                               ↓
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────
                      │   Claude Desktop has no switch for it.
-  checked at 14:05   │   github will be removed from Claude Desktop settings. A copy stays available for one-key
-  lookups on         │   restore.
-  your computer      │   › Turn it off
+  checked at 14:05   │   I will take github out of the settings of Claude Desktop and keep a copy. If you change your
+  lookups on         │   mind, put it back from "History of changes".
+  your computer      │   › Yes, turn it off
   test               │     Cancel
                      │
   ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

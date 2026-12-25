@@ -2,12 +2,13 @@
   ◢●●◣ PURRMIT       │   OVERVIEW                                                                             27 extensions · 5 apps
   GitUA              │
                      │   ✗ Found something bad: 1. And 4 more things worth a look.
-                     │   ✓ Also fine: 20. Off: 3.
- · 1 Overview        │   Bad ones among the turned off: 1. See the card before turning one on.
-   2 Apps            │
-   3 Check           │     [-] ✗ BAD                                                  1
-   4 Settings        │   ──────────────────────────────────────────────────────────────     runner
-   5 Help            │     ✗ pdf-tools: has hidden text with instructions for the agent     MCP server · Codex
+                     │   ↑ Updated: 3. Nothing suspicious found in the updates.
+ · 1 Overview        │   ✓ Also fine: 17. Off: 3.
+   2 Apps            │   Bad ones among the turned off: 1. See the card before turning one on.
+   3 Check           │
+   4 Settings        │     [-] ✗ BAD                                                  1
+   5 Help            │   ──────────────────────────────────────────────────────────────     runner
+                     │     ✗ pdf-tools: has hidden text with instructions for the agent     MCP server · Codex
                      │       Claude Code · Hidden text holds instructions for the agen…
                      │                                                                      ○ OFF
                      │     [-] ▲ WORTH A LOOK                                         4
@@ -15,8 +16,9 @@
                      │     ▲ agent-hub: appeared yesterday, not installed by purrmit        note this:
                      │       Claude Code, Codex · There is no way to tell which progra…     It starts from a temporary or a
                      │                                                                      download folder: ~/.cache/tmp/run.sh.
-                     │     ▲ flow-mcp: the server is gone, the permission without aski…
-                     │       Claude Code · flow-mcp is configured nowhere, and its act…     Enter open the card with actions
+                     │     ▲ flow-mcp: the server is gone, the permission without
+                     │       asking stayed                                                  Enter open the card with actions
+                     │       Claude Code · flow-mcp is configured nowhere, and its act…
                      │
                      │     ▲ Claude Desktop: the mode without questions is allowed
                      │       Claude Desktop · Claude Desktop allows the "Bypass permis…
@@ -24,17 +26,15 @@
                      │     ▲ web-clipper: appeared yesterday, not installed by purrmit
                      │       VS Code · There is no way to tell which program added it.
                      │
-                     │     [+] ✓ FINE                                                20
+                     │     [+] ↑ UPDATED                                              3
+                     │   ──────────────────────────────────────────────────────────────
+                     │     [+] ✓ FINE                                                17
                      │   ──────────────────────────────────────────────────────────────
                      │     [-] ○ OFF                                                  3
                      │   ──────────────────────────────────────────────────────────────
-                     │   › ○ runner       MCP server · Codex  something bad in it, tur…
-                     │     ○ quick-notes  MCP server · Claude Desktop  turned off by p…
-                     │     ○ docs         MCP server · Codex                        off
-                     │
-  checked at 14:05   │     [-] YOUR APPS                                              5
-  lookups on         │   ──────────────────────────────────────────────────────────────
-  made-up computer   │     Claude Code     16 extensions  ✗ bad: 1
-  test               │     Claude Desktop  3 extensions   ▲ worth a look: 1
+  checked at 14:05   │   › ○ runner       MCP server · Codex
+  lookups on         │                    something bad in it, turned off by purrmit
+  made-up computer   │     ○ quick-notes  MCP server · Claude Desktop
+  test               │                    turned off by purrmit
                      │                                                                                                             ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

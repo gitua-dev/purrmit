@@ -2,11 +2,9 @@
  OVERVIEW › PLUGIN                                                        ○ OFF
  night-kit
  plugin · Claude Code
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ○ OFF
  ▌ It is off now. Before you turn it on, note this:
  ▌ It starts from a temporary or a download folder: /tmp/run.sh.
@@ -19,6 +17,8 @@
  ✦ PURRPRINT                                                     what it can do
  ──────────────────────────────────────────────────────────────────────────────
  A plugin can do whatever its parts can.
+
+
 
 
   Tab tab   Esc back   ? help

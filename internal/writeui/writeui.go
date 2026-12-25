@@ -11,6 +11,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/i18n"
+	"github.com/gitua-dev/purrmit/internal/inventory"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/store"
@@ -22,7 +23,8 @@ import (
 // New is the writer of the interface on the computer of e.
 func New(e *env.Env) *tui.Writer {
 	return &tui.Writer{
-		Offer: func(_ *clients.AppResult, ext *model.Extension) tui.CardActions { return offer(e, ext) },
+		Offer:    func(_ *clients.AppResult, ext *model.Extension) tui.CardActions { return offer(e, ext) },
+		TurnsOff: actions.TurnsOff,
 		Prepare: func(_ *clients.AppResult, ext *model.Extension, a tui.Action) (*tui.Plan, error) {
 			c, err := actions.Prepare(e, ext, actionOf(a))
 			if err != nil {
@@ -56,6 +58,7 @@ func New(e *env.Env) *tui.Writer {
 			return h.Rows, nil
 		},
 		Undo:    func(id string, replace bool) (*tui.Plan, error) { return undo(e, id, replace) },
+		Back:    func(row store.HistoryRow) *model.Extension { return back(e, row) },
 		Install: newInstaller(e),
 		Skill:   newSkillWriter(e),
 	}
@@ -138,6 +141,28 @@ func undo(e *env.Env, id string, replace bool) (*tui.Plan, error) {
 		return nil, writeError(e, err, file)
 	}
 	return planOf(e, c, model.ClientID(row.App)), nil
+}
+
+// back is the record an undo of row leaves in its app, as a scan would find and check it then; nil
+// when the undo cannot be planned or brings nothing back. An entry the undo would replace is not
+// it: the saved copy is.
+func back(e *env.Env, row store.HistoryRow) *model.Extension {
+	c, err := actions.PrepareUndo(e, row.ID, false)
+	if errors.Is(err, actions.ErrConflict) {
+		c, err = actions.PrepareUndo(e, row.ID, true)
+	}
+	if err != nil {
+		return nil
+	}
+	after := c.After(e)
+	if after == nil {
+		return nil
+	}
+	if row.Project != "" {
+		// The app reads a project's settings when it runs there.
+		after.Cwd = row.Project
+	}
+	return inventory.Find(after, model.ClientID(row.App), func(ext *model.Extension) bool { return ext.ID == row.Ext })
 }
 
 func planOf(e *env.Env, c *actions.Change, app model.ClientID) *tui.Plan {

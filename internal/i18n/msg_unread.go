@@ -14,8 +14,8 @@ var (
 // Folders of dependencies: {dir} names up to three, without the slash.
 var (
 	FindSearched = M(
-		"У {dir} (сторонні бібліотеки) шукав лише схований код і не знайшов. Іншого не перевіряв.",
-		"In {dir} (third-party libraries) I looked only for hidden code and found none. I checked nothing else.")
+		"У {dir} (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
+		"In {dir} (third-party libraries) I only checked for code disguised on purpose. I found none.")
 	// FindNoCode: nothing in the folder is code, so nothing in it was searched.
 	FindNoCode = M(
 		"{dir} (сторонні бібліотеки) пропустив: коду там не побачив.",
@@ -26,8 +26,8 @@ var (
 		"In the rest of {dir} (third-party libraries) I looked only for hidden code and checked nothing else.")
 	// FindSearchedCompiled and FindSearchedCompiledRest: a folder of compiled Python files.
 	FindSearchedCompiled = M(
-		"У {dir} (скомпільовані файли Python) шукав лише схований код і не знайшов. Іншого не перевіряв.",
-		"In {dir} (compiled Python files) I looked only for hidden code and found none. I checked nothing else.")
+		"У {dir} (скомпільовані файли Python) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
+		"In {dir} (compiled Python files) I only checked for code disguised on purpose. I found none.")
 	FindSearchedCompiledRest = M(
 		"У решті {dir} (скомпільовані файли Python) шукав лише схований код, іншого не перевіряв.",
 		"In the rest of {dir} (compiled Python files) I looked only for hidden code and checked nothing else.")
@@ -48,11 +48,11 @@ var (
 // three where the text says so.
 var (
 	FindTooBig = M(
-		"{file} завеликий, прочитав лише початок. Що далі, невідомо.",
-		"{file} is too large, I read only the beginning. The rest is unknown.")
+		"{file} завеликий: прочитав лише початок, а решту не бачив. Якщо там є щось погане, я цього не помічу.",
+		"{file} is too large: I read only the beginning and did not see the rest. If there is something bad in it, I will not notice.")
 	FindTooBigMany = M(
-		"Завеликі файли, прочитав лише початок: {file}. Що далі, невідомо.",
-		"Files that are too large, I read only the beginning: {file}. The rest is unknown.")
+		"Завеликі файли, прочитав лише початок, а решту не бачив: {file}. Якщо там є щось погане, я цього не помічу.",
+		"Files that are too large, I read only the beginning and did not see the rest: {file}. If there is something bad in them, I will not notice.")
 	FindProgram = M(
 		"{file}: це програма, а не текст. Шукав у ній лише команди, що вона робить, невідомо.",
 		"{file} is a program, not text. I searched it only for commands; what it does is unknown.")

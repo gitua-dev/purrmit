@@ -18,6 +18,10 @@ var (
 		"{name} has changed since the update. Put the previous version back anyway?")
 	UndoLeaveAsIs = M("Ні, лишити як є", "No, leave it")
 	UndoPutBack   = M("Так, повернути", "Yes, put it back")
+	// UndoBad is asked before an undo brings back something bad; {short} is its first bad reason.
+	UndoBad = M(
+		"Повернути попри це? У ньому знайдено погане: {short}.",
+		"Put it back anyway? Something bad was found in it: {short}.")
 	// UndoneAdd: the result of an undo that took away what an install added.
 	UndoneAdd = M("Прибрано.", "Removed.")
 )

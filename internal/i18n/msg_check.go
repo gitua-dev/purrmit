@@ -15,7 +15,7 @@ var (
 	CheckVerdictLook = M(
 		"Поганого не знайшов, але є на що глянути.",
 		"I found nothing bad, but there is something worth a look.")
-	CheckVerdictBad = M("Не раджу це ставити.", "I would not install this.")
+	CheckVerdictBad = M("Не став це: знайшов погане.", "Do not install this: I found something bad.")
 	// CheckVerdictNoCommands and CheckVerdictNoCommandsRead: the headline of a skill, or of a
 	// plugin with a skill, promises only what was looked for; its text is for the user to judge.
 	CheckVerdictNoCommands = M(
@@ -34,25 +34,25 @@ var (
 var (
 	CheckLabelPublisher = M("Хто виклав", "Published by")
 	CheckLabelVersion   = M("Версія", "Version")
-	CheckLabelLists     = M("Списки", "Lists")
+	CheckLabelLists     = M("Бази загроз", "Threat databases")
 	CheckLabelInside    = M("Що всередині", "Inside")
 	// CheckLabelInstructions is the text the agent follows; CheckLabelNotRead the files of a
 	// server, a package or a plugin that were not read.
-	CheckLabelInstructions = M("Вказівки", "Instructions")
+	CheckLabelInstructions = M("Текст для агента", "Text for the agent")
 	CheckLabelNotRead      = M("Не прочитав", "Not read")
 
 	CheckInstructionsSkill = M(
-		"Чи вони чесні, я не оцінюю. Перечитай SKILL.md, перш ніж ставити.",
-		"I cannot judge whether they are honest. Read SKILL.md before you install.")
+		"Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файл SKILL.md.",
+		"I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.")
 	CheckInstructionsPlugin = M(
-		"Чи вони чесні, я не оцінюю. Перечитай тексти його скілів, перш ніж ставити.",
-		"I cannot judge whether they are honest. Read the texts of its skills before you install.")
+		"Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файли SKILL.md його скілів.",
+		"I do not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills.")
 
 	CheckRepoAge      = M("{owner} · репозиторію {age}", "{owner} · repository {age} old")
 	CheckRepoNoAge    = M("{owner}", "{owner}")
 	CheckRepoArchived = M("{text} · автор заархівував", "{text} · archived by the author")
 	CheckCommit       = M("коміт {commit}", "commit {commit}")
-	CheckListsNone    = M("для скілів відкритих списків немає", "there are no public lists for skills")
+	CheckListsNone    = M("для скілів таких баз немає", "there are none for skills")
 	CheckInsideClean  = M("прихованого тексту й дивних команд немає", "no hidden text, no strange commands")
 )
 
@@ -72,7 +72,7 @@ var (
 	CheckVersionOn       = M("{version} від {date}", "{version} from {date}")
 	CheckPreviousOn      = M("Попередня версія: {version} від {date}.", "Previous version: {version} from {date}.")
 	CheckPrevious        = M("Попередня версія: {version}.", "Previous version: {version}.")
-	CheckListsClean      = M("у списках шкідливих і вразливих пакетів не знайдено", "no match in public malware or vulnerability lists")
+	CheckListsClean      = M("серед шкідливих і вразливих пакетів не знайдено", "not among the known malicious or vulnerable packages")
 	CheckListsOff        = M("онлайн-перевірка вимкнена", "the online check is off")
 	CheckEnableLookups   = M("Щоб увімкнути онлайн-перевірку, відкрий {settings} › {lookups}.", "To turn the online check on, open {settings} › {lookups}.")
 	CheckRemovedListsOff = M(
@@ -111,8 +111,8 @@ var (
 		"Перевірено лише файли репозиторію. Пакет {name} на {registry} не перевірено.",
 		"Only the repository files were checked. The package {name} on {registry} was not checked.")
 	CheckListsNoPackage = M(
-		"відкриті списки охоплюють лише пакети",
-		"public lists cover packages only")
+		"такі бази охоплюють лише пакети",
+		"they cover packages only")
 	// A plugin (the row "a plugin").
 	CheckWhatPlugin = M(
 		"{name} · плагін {app}: {contents}.",

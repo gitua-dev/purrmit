@@ -3,14 +3,14 @@ Checked the package @modelcontextprotocol/server-filesystem from npm that the ap
 
 ✓ I found nothing bad. Read 14 files from the package.
 
-  ✓ Published by   @modelcontextprotocol · package 2 years old · 1.3M downloads a week · published through GitHub Actions
-  ✓ Version        2.4.1 from November 27
-  ✓ Lists          no match in public malware or vulnerability lists
-  ✓ Inside         no hidden text, no strange commands
+  ✓ Published by       @modelcontextprotocol · package 2 years old · 1.3M downloads a week · published through GitHub Actions
+  ✓ Version            2.4.1 from November 27
+  ✓ Threat databases   not among the known malicious or vulnerable packages
+  ✓ Inside             no hidden text, no strange commands
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
-  The author says: MCP server for filesystem access
+  The author says: "MCP server for filesystem access"
   It brings other packages with it (5). I did not check them.
   It runs no commands.
   It does not go online.

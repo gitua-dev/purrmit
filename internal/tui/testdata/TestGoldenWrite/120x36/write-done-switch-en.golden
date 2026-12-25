@@ -9,7 +9,7 @@
    4 Settings        │
    5 Help            │   ▌
                      │   ▌ ○ OFF
-                     │   ▌ Nothing bad was found. Listed in purrmit's reference as "Context7".
+                     │   ▌ I found nothing bad. Listed in purrmit's reference as "Context7".
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -21,10 +21,10 @@
                      │   ──────────────────────────────    ───────────────────────────────────────────────────────────
                      │   A program that Codex runs on      Files      · none                        from the reference
                      │   your computer.                    Commands   · none                        from the reference
-                     │   Lets the agent look up current    Internet   ◐ limited   the Context7 s…   from the reference
-                     │   documentation for libraries       Accounts   · none                        from the reference
-                     │   and APIs.                         Secrets    ◐ limited   2 keys: LOCAL_…   from settings
-                     │
+                     │   Lets the agent look up current    Internet   ◐ limited   the Context7      from the reference
+                     │   documentation for libraries                              service
+                     │   and APIs.                         Accounts   · none                        from the reference
+                     │                                     Secrets    ◐ limited   2 keys:           from settings
                      │                                                                                               ↓
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────

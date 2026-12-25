@@ -2,15 +2,16 @@
  OVERVIEW › MCP SERVER                                                    ○ OFF
  context7
  MCP server · Codex
-
  Summary    Source                                                Tab other tab
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
- ▌
  ▌ ○ OFF
- ▌ Nothing bad was found. Listed in purrmit's reference as "Context7".
+ ▌ I found nothing bad. Listed in purrmit's reference as "Context7".
  ▌
 
+ WORTH KNOWING
+ ──────────────────────────────────────────────────────────────────────────────
+ - The version is not pinned: the latest runs each time. Installed through
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
@@ -19,6 +20,5 @@
  running.
    Turn on
    Remove
-
 
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help
