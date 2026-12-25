@@ -42,6 +42,8 @@ type Session struct {
 	// Err is the error of reading the memory or, after a failed write, of that write. Judging
 	// goes on without it: the verdicts of this launch are right, they are just not remembered.
 	Err error
+	// notSaved is why the memory on disk does not hold what this session knows; nil when it does.
+	notSaved error
 	// checked is the memory of link checks (store.Checked), to recognise a thing checked before
 	// it was installed; noticed holds the keys this session itself recognised so, the only ones
 	// that show the notice, once in the launch that found them.
@@ -55,11 +57,19 @@ func Open(e *env.Env) *Session {
 	seen, err := store.LoadSeen(e)
 	// A memory of checks that cannot be read only makes a checked thing look unchecked (new).
 	checked, _ := store.LoadChecked(e)
-	return &Session{
+	s := &Session{
 		env: e, seen: seen, persist: !errors.Is(err, store.ErrNewerState), loadErr: err, Err: err,
 		checked: checked.Items, noticed: map[string]bool{},
 	}
+	if !s.persist {
+		s.notSaved = err
+	}
+	return s
 }
+
+// NotSaved is why what this session remembers ends with it: the last write of the memory failed,
+// or the memory is of a newer purrmit (store.ErrNewerState). nil when the memory is written.
+func (s *Session) NotSaved() error { return s.notSaved }
 
 // Peek reads the memory and never writes it: for the plain list and JSON, which change nothing
 // on the computer. What such a launch sees for the first time is judged, not remembered.
@@ -228,7 +238,8 @@ func (s *Session) save() error {
 	if !s.persist {
 		return nil
 	}
-	return store.Locked(s.env, "seen.json", s.mergeAndSave)
+	s.notSaved = store.Locked(s.env, "seen.json", s.mergeAndSave)
+	return s.notSaved
 }
 
 func (s *Session) mergeAndSave() error {

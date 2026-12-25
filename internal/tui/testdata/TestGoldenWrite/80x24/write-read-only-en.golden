@@ -10,13 +10,13 @@
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌ This may be fine: sometimes it is an ordinary setting, not a key.
  ▌ If you know what this is and you need it, confirm it: I will not ask again
+ ▌ until it changes. If not, turn it off.
+ ▌
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  The file is write-protected. Nothing was written.
  ~/.config/Claude/claude_desktop_config.json
- Launch   npx -y @modelcontextprotocol/server-github
-
  › Confirm
    Turn off
    Remove

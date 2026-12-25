@@ -135,6 +135,13 @@ var (
 	RememberFailed = M(
 		"Не зміг це записати: діятиме лише до виходу.",
 		"I could not save this: it holds only until you quit.")
+	// HomeNotSaved and HomeNotSavedCheck: nothing answered or set in this launch will be kept.
+	HomeNotSaved = M(
+		"Не можу зберегти свою пам'ять у {dir}. Коли закриєш purrmit, твої відповіді й налаштування забудуться.",
+		"I cannot save my memory in {dir}. When you close purrmit, your answers and settings will be forgotten.")
+	HomeNotSavedCheck = M(
+		"Перевір, чи можна писати в цю папку.",
+		"Check that this folder can be written to.")
 )
 
 // Search.

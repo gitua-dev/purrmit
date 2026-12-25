@@ -350,6 +350,7 @@ func (h *home) render(m *Model) page {
 	if line := present.OffBadLine(loc, m.inv.Apps); line != "" {
 		pg.add(wrap(line, cw)...)
 	}
+	pg.add(m.notSavedLines(cw)...)
 	for _, note := range m.in.Notes {
 		pg.add(th.paint(stDim, note(loc)))
 	}

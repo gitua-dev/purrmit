@@ -84,6 +84,12 @@ func tuiInput(inv *invocation) tui.Input {
 			}
 			return session.AcceptUpdates(apps, refs)
 		}
+		in.NotSaved = func() error {
+			if session == nil {
+				return nil
+			}
+			return session.NotSaved()
+		}
 		in.Save = func(s store.Settings) error { return store.SaveSettings(e, s) }
 		in.Write = writeui.New(e)
 		in.Check = checkForTUI(e)

@@ -26,8 +26,8 @@ var (
 		"In the rest of {dir} (third-party libraries) I looked only for hidden code and checked nothing else.")
 	// FindSearchedCompiled and FindSearchedCompiledRest: a folder of compiled Python files.
 	FindSearchedCompiled = M(
-		"У {dir} (скомпільовані файли Python) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
-		"In {dir} (compiled Python files) I only checked for code disguised on purpose. I found none.")
+		"У {dir} лежать скомпільовані файли Python, повністю прочитати їх я не вмію. Шукав лише навмисно схований код і не знайшов.",
+		"{dir} holds compiled Python files, and I cannot read them in full. I only looked for code hidden on purpose and found none.")
 	FindSearchedCompiledRest = M(
 		"У решті {dir} (скомпільовані файли Python) шукав лише схований код, іншого не перевіряв.",
 		"In the rest of {dir} (compiled Python files) I looked only for hidden code and checked nothing else.")
@@ -41,7 +41,7 @@ var (
 	FindSearchedPart = M(
 		"У {dir} схований код шукав лише в частині файлів. Що в решті, невідомо.",
 		"In {dir} I looked for hidden code in only some of the files. The rest is unknown.")
-	ShortSearched = M("має файли, у яких шукав лише схований код", "has files searched only for hidden code")
+	ShortSearched = M("частину файлів перевірив лише поверхово", "some of its files got only a quick check")
 )
 
 // Files read or searched in part, and what could not be opened. {file} is one, or names up to

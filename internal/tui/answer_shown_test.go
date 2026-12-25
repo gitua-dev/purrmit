@@ -48,7 +48,7 @@ func TestAnswerOfferedWithEveryCommandLineOnScreen(t *testing.T) {
 		want        []string
 	}{
 		{"two records at 80x24", 0, 80, 24, []string{"agent-hub-hook claude", "agent-hub-hook codex"}},
-		{"nine records at 120x46", 8, 120, 46, []string{
+		{"nine records at 120x60", 8, 120, 60, []string{
 			"agent-hub-hook claude", "claude extra0", "claude extra3", "claude extra7", "agent-hub-hook codex",
 		}},
 	} {

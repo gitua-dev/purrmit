@@ -2,6 +2,7 @@ package present
 
 import (
 	"path"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -24,6 +25,13 @@ type FindingText struct {
 	Short string
 }
 
+// shellHome is the home folder as a shell line writes it at the start of a path.
+var shellHome = regexp.MustCompile(`^(?:\$HOME|\$\{HOME(?::?-)?\})/`)
+
+// homeShort writes a path of a launch line as a person reads it: `${HOME-}/x` is `~/x`. The launch
+// line itself is always shown as it is written.
+func homeShort(path string) string { return shellHome.ReplaceAllString(path, "~/") }
+
 // Finding words a finding. app is the display name of the app the extension belongs to, "" for a
 // thing that is checked and not installed. An unknown ID gives an empty text: a finding that cannot be worded is a
 // programming error, caught by the test that walks every ID.
@@ -34,6 +42,9 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 	}
 	if t, ok := unreadFinding(loc, f, args); ok {
 		return t
+	}
+	if p := f.Params[checks.ParamPath]; p != "" {
+		args[checks.ParamPath] = homeShort(p)
 	}
 	var t FindingText
 	pick := func(withEvidence, plain *i18n.Msg) *i18n.Msg {

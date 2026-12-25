@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.4-snapshot+{{ .ShortCommit }}"
+  version_template: "0.1.5-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,27 +87,13 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    Every screen now says what happened, how bad it is and what to press. An ordinary update is no longer a warning.
+    Small fixes after a test on a real Mac.
 
-    **Updates**
+    - The advice on a card stays on screen when the launch command is long. The command then stands lower on the card, and purrmit shows it before it takes your answer.
+    - If purrmit cannot save your answers and settings, the Overview says so and names the folder. Before, they were lost without a word.
+    - Clearer words for files that were checked only in part. A path in your home folder is shown as `~/…` in the reasons.
 
-    - An extension whose files or version changed, with the same launch command, address and keys and nothing suspicious in the new files, is now `↑ updated`: a quiet group in the Overview and one "All good" for all of them. Before, each one was "worth a look".
-    - A new launch command is still a question. The card shows it right above the buttons, also when it belongs to a part of a plugin.
-    - The notes Claude Code leaves in plugin folders while it runs are no longer taken for a change.
-
-    **Texts**
-
-    - The reason comes with advice: what to do if you know the extension and what to do if you do not. The answer is now simply "Confirm".
-    - Long names and titles go on to a second line instead of being cut.
-    - The card of a skill or server that sends something out now has a line about the internet.
-
-    **Smaller things**
-
-    - "Restore" in the history asks first if something bad was found in what you put back.
-    - Texts up to 4 MB are read whole, so fewer extensions are marked only because a file was too long.
-    - The demo (`purrmit --demo`) shows updated extensions too.
-
-    Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first. On macOS the notes of Claude Code were not tested, so a plugin there may still show as updated after a session.
+    Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 
     **Update**
 

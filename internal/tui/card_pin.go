@@ -177,7 +177,7 @@ func (m *Model) drawLaunches(lines []pinnedLine, w int) []string {
 
 // pinned is what an answer given on the card covers: every record of the thing, and the command
 // lines of those records. They stand in the pinned block above the choices when they fit there
-// with the verdict's lines scrolling above them; otherwise they stand in the page and the answer
+// with the verdict and its advice on screen above them; otherwise they stand in the page and the answer
 // waits until all of them have been on screen (gate).
 func (c *card) pinned(m *Model) pinnedAnswer {
 	own := verdict.Ref{App: c.ref.app, Ext: c.ref.ext}
@@ -194,8 +194,24 @@ func (c *card) pinned(m *Model) pinnedAnswer {
 	}
 	out.rows = m.drawLaunches(lines, tw)
 	fixed := len(c.tailHead(m, tw)) + len(c.choices(m)) + 1
-	out.fits = len(out.rows) <= m.bodyHeightOf(page{})-minFlow-1-fixed
+	room := m.bodyHeightOf(page{}) - 1 - fixed
+	out.fits = len(out.rows) <= room-c.leastFlow(m, room)
 	return out
+}
+
+// leastFlow is the number of rows the page above the pinned block keeps: down to the end of the
+// advice, so that a long command line never pushes what to do about it off the screen. Where the
+// advice does not fit even without the command lines, they cannot help it: minFlow.
+func (c *card) leastFlow(m *Model, room int) int {
+	_, ext := c.target(m)
+	refs := c.refs(m)
+	block, _, _ := c.call(m, refs, c.textWidth(m))
+	// The last row of the block is empty.
+	need := len(c.top(m, ext, refs, m.contentWidth())) + len(block) - 1
+	if need > room {
+		return minFlow
+	}
+	return max(need, minFlow)
 }
 
 // launchBlock adds the command lines to the page itself when they do not fit in the pinned block,

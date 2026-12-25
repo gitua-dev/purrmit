@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"errors"
 	"maps"
 	"slices"
 	"time"
@@ -627,6 +628,28 @@ func (m *Model) saveSettings() {
 			m.saveFailed = true
 		}
 	}
+}
+
+// notSavedLines say on home that answers and settings end with this launch, w cells wide; none
+// when they are saved. Without them every launch would ask the same things again and not say why.
+func (m *Model) notSavedLines(w int) []string {
+	var err error
+	if m.in.NotSaved != nil {
+		err = m.in.NotSaved()
+	}
+	if err == nil && !m.saveFailed {
+		return nil
+	}
+	text := m.loc.T(i18n.HomeNotSaved, i18n.Args{"dir": m.in.Env.ShowPath(m.in.Env.StateDir())})
+	if !errors.Is(err, store.ErrNewerState) {
+		// A memory of a newer version is left alone on purpose: the folder is not the cause.
+		text += " " + m.loc.T(i18n.HomeNotSavedCheck)
+	}
+	out := wrap(text, w)
+	for i, l := range out {
+		out[i] = m.th.paint(stLook, l)
+	}
+	return out
 }
 
 // Settings returns the settings as they are now (tests).

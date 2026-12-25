@@ -46,14 +46,7 @@ func (c *card) render(m *Model) page {
 			pg.keys[0] = hint{"↓", i18n.KeyActions}
 		}
 	}
-	// The name in full, however long, then what it is and where.
-	pg.add(wrap(th.paint(stBold, present.Name(loc, ext)), tw)...)
-	pg.add(wrap(th.paint(stDim, m.kindLine(ext, strings.Join(c.appNames(m, refs), ", "))), tw)...)
-	if !m.low() {
-		pg.add("")
-	}
-	pg.add(c.tabs(m, cw)...)
-	pg.add("")
+	pg.add(c.top(m, ext, refs, cw)...)
 	if c.tab == tabSource {
 		c.source(m, &pg, ext, refs, tw)
 	} else {
@@ -62,6 +55,19 @@ func (c *card) render(m *Model) page {
 	c.launchBlock(m, &pg, tw)
 	c.choicesBlock(m, &pg, ext, tw)
 	return pg
+}
+
+// top is what stands over the text of both tabs: the name in full, however long, what it is and
+// where, and the tabs.
+func (c *card) top(m *Model, ext *model.Extension, refs []verdict.Ref, cw int) []string {
+	tw := min(cw, textWidthMax)
+	out := wrap(m.th.paint(stBold, present.Name(m.loc, ext)), tw)
+	out = append(out, wrap(m.th.paint(stDim, m.kindLine(ext, strings.Join(c.appNames(m, refs), ", "))), tw)...)
+	if !m.low() {
+		out = append(out, "")
+	}
+	out = append(out, c.tabs(m, cw)...)
+	return append(out, "")
 }
 
 // appNames are the apps that have the thing, in the order of the scan, then any other app that
@@ -109,33 +115,34 @@ func (c *card) tabs(m *Model, cw int) []string {
 
 // essence is the tab "Суть": the callout of the verdict, what it is and what it can do, the
 // trail, then what purrmit cannot change here.
-func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Extension, refs []verdict.Ref, cw int) {
+// call is the coloured block a card begins with: the verdict or the update, why, and what to do.
+// With it come the steps of how purrmit saw it and the style of their last one.
+func (c *card) call(m *Model, refs []verdict.Ref, tw int) (block []string, trail []cardStep, lastStep lipgloss.Style) {
 	loc, th := m.loc, m.th
 	japp, judged := c.judged(m)
 	status := present.StatusOf(judged.Judgement)
-	v := status.Verdict
-	tw := min(cw, textWidthMax)
-	update, _ := c.update(m)
-	var trail []cardStep
-	lastStep := verdictStyle(v)
-	if update != nil {
+	if update, _ := c.update(m); update != nil {
 		_, files := m.reasonRecord(japp, judged, refs, *update)
-		trail, lastStep = m.updateSteps(files), stUpdate
-		pg.add(m.callout(lineSurf, stUpdate, th.updateHead(loc), m.updateLines(update, tw-2))...)
-	} else {
-		steps := m.reasonTrail(japp, judged, refs)
-		trail = m.trailSteps(steps)
-		lines := c.verdictLines(m, tw-2, m.nextAfter(steps, refs))
-		if also := m.alsoUpdated(judged, refs); also != "" {
-			lines = append(lines, wrap(also, tw-2)...)
-		}
-		block := m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), lines)
-		if m.low() {
-			// The empty row over the head: what to do stands under it and has to be on screen.
-			block = block[1:]
-		}
-		pg.add(block...)
+		return m.callout(lineSurf, stUpdate, th.updateHead(loc), m.updateLines(update, tw-2)), m.updateSteps(files), stUpdate
 	}
+	steps := m.reasonTrail(japp, judged, refs)
+	lines := c.verdictLines(m, tw-2, m.nextAfter(steps, refs))
+	if also := m.alsoUpdated(judged, refs); also != "" {
+		lines = append(lines, wrap(also, tw-2)...)
+	}
+	block = m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), lines)
+	if m.low() {
+		// The empty row over the head: what to do stands under it and has to be on screen.
+		block = block[1:]
+	}
+	return block, m.trailSteps(steps), verdictStyle(status.Verdict)
+}
+
+func (c *card) essence(m *Model, pg *page, app *clients.AppResult, ext *model.Extension, refs []verdict.Ref, cw int) {
+	loc, th := m.loc, m.th
+	tw := min(cw, textWidthMax)
+	block, trail, lastStep := c.call(m, refs, tw)
+	pg.add(block...)
 	pg.add("")
 	if notes := present.Notes(loc, ext, app.Spec.Name, m.online()); len(notes) > 0 {
 		// Facts worth knowing, with nothing to do about them: under the verdict, never in it.

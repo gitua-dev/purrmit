@@ -83,6 +83,9 @@ type Input struct {
 	// consoles without Unicode.
 	ASCII bool
 
+	// NotSaved is why answers will not outlive this launch (verdict.Session.NotSaved). nil, or a nil
+	// error: they are saved.
+	NotSaved func() error
 	// Notes are lines shown under the header of home (the WSL lines).
 	Notes []Words
 	// Hints are the "Не працює" reasons of an extension. nil: none are shown.

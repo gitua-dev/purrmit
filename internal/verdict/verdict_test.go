@@ -613,7 +613,7 @@ func TestFailedWriteIsTriedAgain(t *testing.T) {
 	s := Open(e)
 	apps := world(server("claude-code", "a"))
 	s.Judge(apps)
-	if s.Err == nil {
+	if s.Err == nil || s.NotSaved() == nil {
 		t.Fatal("the failed write is reported")
 	}
 	if err := os.Chmod(e.StateDir(), 0o700); err != nil {
@@ -622,6 +622,9 @@ func TestFailedWriteIsTriedAgain(t *testing.T) {
 	s.Judge(apps)
 	if s.Err != nil {
 		t.Errorf("after the folder is writable again: %v", s.Err)
+	}
+	if err := s.NotSaved(); err != nil {
+		t.Errorf("saved, and still said not to be: %v", err)
 	}
 	if !e.Exists(filepath.Join(e.StateDir(), "seen.json")) {
 		t.Error("the memory was not written by the second scan")
@@ -654,6 +657,9 @@ func TestNewerMemoryIsLeftAlone(t *testing.T) {
 	}
 	if !errors.Is(s.Err, store.ErrNewerState) {
 		t.Errorf("the error stays for the launch: %v", s.Err)
+	}
+	if s := Open(e); !errors.Is(s.NotSaved(), store.ErrNewerState) || Peek(testEnv(t)).NotSaved() != nil {
+		t.Errorf("not saved: %v; a session that only reads has nothing to save", s.NotSaved())
 	}
 }
 
