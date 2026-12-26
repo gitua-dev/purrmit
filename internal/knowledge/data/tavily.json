@@ -3,6 +3,7 @@
   "name": "Tavily",
   "match": {
     "npm": ["tavily-mcp"],
+    "programs": ["tavily-mcp"],
     "hosts": ["mcp.tavily.com"]
   },
   "does": {

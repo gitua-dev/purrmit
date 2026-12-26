@@ -11,6 +11,7 @@ import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 
@@ -30,9 +31,12 @@ type Text struct {
 
 // Match says which packages and addresses an entry describes.
 type Match struct {
-	Npm    []string `json:"npm,omitempty"`
-	PyPI   []string `json:"pypi,omitempty"`
-	Docker []string `json:"docker,omitempty"`
+	Npm  []string `json:"npm,omitempty"`
+	PyPI []string `json:"pypi,omitempty"`
+	// Programs are the server programs of the npm or PyPI package, as its registry page lists them:
+	// a launch may name one apart from the package (`npx -p <package> <program>`).
+	Programs []string `json:"programs,omitempty"`
+	Docker   []string `json:"docker,omitempty"`
 	// Hosts are host names of remote servers.
 	Hosts []string `json:"hosts,omitempty"`
 }
@@ -133,7 +137,7 @@ func Lookup(ext *model.Extension) *Entry {
 
 // LookupPackage finds the entry for a parsed launch command.
 func LookupPackage(info launch.Info) *Entry {
-	if !info.Eligible() {
+	if !info.Eligible() && !info.EligibleNamed() {
 		return nil
 	}
 	for i := range entries {
@@ -147,9 +151,13 @@ func LookupPackage(info launch.Info) *Entry {
 			names = entries[i].Match.Docker
 		}
 		for _, n := range names {
-			if strings.EqualFold(n, info.Package) {
-				return &entries[i]
+			if !strings.EqualFold(n, info.Package) {
+				continue
 			}
+			if info.NamedProgram != "" && !slices.Contains(entries[i].Match.Programs, info.NamedProgram) {
+				return nil
+			}
+			return &entries[i]
 		}
 	}
 	return nil
@@ -216,6 +224,9 @@ func (e *Entry) Validate() error {
 	}
 	if len(e.Match.Npm)+len(e.Match.PyPI)+len(e.Match.Docker)+len(e.Match.Hosts) == 0 {
 		return fmt.Errorf("match is empty")
+	}
+	if programs := len(e.Match.Programs) > 0; programs != (len(e.Match.Npm)+len(e.Match.PyPI) > 0) {
+		return fmt.Errorf("programs are named for an npm or PyPI package, and only for one")
 	}
 	if strings.TrimSpace(e.Does.UK) == "" || strings.TrimSpace(e.Does.EN) == "" {
 		return fmt.Errorf("does needs both languages")

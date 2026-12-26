@@ -29,7 +29,14 @@ func TestHomeSaysWhatIsNotSaved(t *testing.T) {
 			in.Save = func(store.Settings) error { return c.settings }
 			in.FirstRun = true
 			m := start(t, in, size[0], size[1])
-			press(m, "esc") // answers the question of the first launch, which writes the settings
+			// The question of the first launch waits for an answer only when the answer can be kept:
+			// over a memory that cannot be written it would cover the line that says so, every time.
+			if asked := strings.Contains(plain(m), "Перевіряти пакети онлайн?"); asked == errors.Is(c.memory, failed) {
+				t.Errorf("%s %v: asked %v", c.name, size, asked)
+			}
+			if !errors.Is(c.memory, failed) {
+				press(m, "esc") // answers the question, which writes the settings
+			}
 			if m.Screen() != "home" {
 				t.Fatalf("not on home: %s", m.Screen())
 			}

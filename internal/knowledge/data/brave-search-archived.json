@@ -3,7 +3,8 @@
   "name": "Brave Search",
   "archived": true,
   "match": {
-    "npm": ["@modelcontextprotocol/server-brave-search"]
+    "npm": ["@modelcontextprotocol/server-brave-search"],
+    "programs": ["mcp-server-brave-search"]
   },
   "does": {
     "uk": "Дає агенту шукати в інтернеті та знаходити місцеві заклади через Brave Search.",

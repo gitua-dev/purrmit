@@ -97,6 +97,12 @@ func (info Info) Eligible() bool {
 	return info.Package != "" && info.PlainStart() && !info.OtherSource && !info.Steered
 }
 
+// EligibleNamed is Eligible for a launch that names a program apart from the package: the package
+// describes it only when the program is one of the package's, which the caller has to know.
+func (info Info) EligibleNamed() bool {
+	return info.Package != "" && info.NamedProgram != "" && info.namedShape() && !info.Steered
+}
+
 // PackageIdentity keeps registry lookups independent of runtime overrides.
 func (info Info) PackageIdentity() (id Identity, ok bool) {
 	if info.Registry != RegistryNpm && info.Registry != RegistryPyPI {

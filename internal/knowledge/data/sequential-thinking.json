@@ -3,6 +3,7 @@
   "name": "Sequential Thinking",
   "match": {
     "npm": ["@modelcontextprotocol/server-sequential-thinking"],
+    "programs": ["mcp-server-sequential-thinking"],
     "docker": ["mcp/sequentialthinking"]
   },
   "does": {

@@ -2,7 +2,8 @@
   "id": "chrome-devtools",
   "name": "Chrome DevTools",
   "match": {
-    "npm": ["chrome-devtools-mcp"]
+    "npm": ["chrome-devtools-mcp"],
+    "programs": ["chrome-devtools-mcp"]
   },
   "does": {
     "uk": "Дає агенту керувати браузером Chrome і дивитися, що в ньому відбувається: сторінки, мережу, швидкодію.",

@@ -3,6 +3,7 @@
   "name": "AWS Documentation",
   "match": {
     "pypi": ["awslabs.aws-documentation-mcp-server"],
+    "programs": ["awslabs.aws-documentation-mcp-server"],
     "docker": ["mcp/aws-documentation"]
   },
   "does": {

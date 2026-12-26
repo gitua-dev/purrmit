@@ -215,8 +215,17 @@ func TestColourAndASCIIChoice(t *testing.T) {
 	if !asciiOnly(mk("linux", map[string]string{"PURRMIT_ASCII": "1"})) {
 		t.Error("asked for")
 	}
+	real := terminalConsole
+	t.Cleanup(func() { terminalConsole = real })
+	terminalConsole = func() bool { return false }
 	if !asciiOnly(mk("windows", nil)) {
 		t.Error("legacy console guess")
+	}
+	terminalConsole = func() bool { return true }
+	clicked := asciiOnly(mk("windows", nil))
+	terminalConsole = func() bool { return false }
+	if clicked {
+		t.Error("started by a double click into Windows Terminal: no variable, but its window")
 	}
 	if asciiOnly(mk("windows", map[string]string{"WT_SESSION": "x"})) || asciiOnly(mk("linux", nil)) {
 		t.Error("Windows Terminal and Linux draw Unicode")

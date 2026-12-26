@@ -18,6 +18,7 @@ import (
 	"sync/atomic"
 
 	"github.com/gitua-dev/purrmit/internal/access"
+	"github.com/gitua-dev/purrmit/internal/knowledge"
 	"github.com/gitua-dev/purrmit/internal/launch"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
@@ -339,7 +340,7 @@ func explained(add adder) (adder, func()) {
 func checkLaunchDepth(ext *model.Extension, ctx Context, add adder, depth int) {
 	info := launch.ParseIn(ext.Launch, ctx.Home, ext.Project)
 	checkLaunchSource(info, add)
-	if !info.ReadStartKnown(ctx.KnownProgram) || (info.ShellFile || info.RunnerScript) && ext.Kind == model.KindLocalServer && !scriptRead(ext, info.Script) {
+	if !info.ReadStartKnown(ctx.KnownProgram) && (info.NamedProgram == "" || knowledge.LookupPackage(info) == nil) || (info.ShellFile || info.RunnerScript) && ext.Kind == model.KindLocalServer && !scriptRead(ext, info.Script) {
 		// What is not read is never reported as nothing.
 		add(LaunchNotRead, model.OutcomeWorthALook, "", nil)
 	}

@@ -220,6 +220,11 @@ func (m *Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		}
 		m.roots = [numSections]screen{newHome(m), newAppsSection(m), newLink(), newSettings(m), newHelp(m)}
 		m.switchTo(secOverview)
+		if err := m.memoryError(); err != nil && !errors.Is(err, store.ErrNewerState) {
+			// The answer could not be kept: the question would come back at every start and cover
+			// the line that says why. Settings has the same switch.
+			m.ask = false
+		}
 		if m.in.FirstRun && !m.ask && !m.firstSaved {
 			// No question to answer (a build without the lookups): the settings are saved as they
 			// are, so the next launch is not a first run again. The lookups stay unanswered and
@@ -630,13 +635,18 @@ func (m *Model) saveSettings() {
 	}
 }
 
+// memoryError is why the answers of this launch will be forgotten; nil when they are kept.
+func (m *Model) memoryError() error {
+	if m.in.NotSaved == nil {
+		return nil
+	}
+	return m.in.NotSaved()
+}
+
 // notSavedLines say on home that answers and settings end with this launch, w cells wide; none
 // when they are saved. Without them every launch would ask the same things again and not say why.
 func (m *Model) notSavedLines(w int) []string {
-	var err error
-	if m.in.NotSaved != nil {
-		err = m.in.NotSaved()
-	}
+	err := m.memoryError()
 	if err == nil && !m.saveFailed {
 		return nil
 	}

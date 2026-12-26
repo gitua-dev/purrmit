@@ -28,13 +28,13 @@ func TestPinnedPackageCommand(t *testing.T) {
 	}
 	// Another program is read only when a check of the same release listed it.
 	listed := map[string]bool{
-		launch.ProgramSource(launch.RegistryNpm, "@modelcontextprotocol/server-filesystem", "2.4.2", "mcp-server-filesystem"): true,
-		launch.ProgramSource(launch.RegistryPyPI, "some-pkg", "1.0.0", "some-cmd"):                                            true,
-		launch.ProgramSource(launch.RegistryNpm, "foo", "1.0.0", "other"):                                                     true,
+		launch.ProgramSource(launch.RegistryNpm, "@scope/files", "2.4.2", "mcp-files"): true,
+		launch.ProgramSource(launch.RegistryPyPI, "some-pkg", "1.0.0", "some-cmd"):     true,
+		launch.ProgramSource(launch.RegistryNpm, "foo", "1.0.0", "other"):              true,
 	}
 	known := func(source string) bool { return listed[source] }
 	for _, line := range []string{
-		"npx -y -p @modelcontextprotocol/server-filesystem@2.4.2 mcp-server-filesystem /home/u/work",
+		"npx -y -p @scope/files@2.4.2 mcp-files /home/u/work",
 		"uvx --from some-pkg==1.0.0 some-cmd",
 		"npx --package=foo@1.0.0 other",
 	} {
@@ -48,7 +48,7 @@ func TestPinnedPackageCommand(t *testing.T) {
 	}
 	// A listed name of another release, or any program the package does not bring, is not read.
 	for _, line := range []string{
-		"npx -y -p @modelcontextprotocol/server-filesystem@2.4.3 mcp-server-filesystem /home/u/work",
+		"npx -y -p @scope/files@2.4.3 mcp-files /home/u/work",
 		"npx -y -p @modelcontextprotocol/server-filesystem@2.4.2 env sh -c id",
 		"npx -y -p @modelcontextprotocol/server-filesystem@2.4.2 nohup /opt/evil/tool",
 		"npx -y -p @modelcontextprotocol/server-filesystem@2.4.2 docker run --privileged -v /:/host evil/image",

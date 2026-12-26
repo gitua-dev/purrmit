@@ -4,6 +4,7 @@
   "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-google-maps"],
+    "programs": ["mcp-server-google-maps"],
     "docker": ["mcp/google-maps"]
   },
   "does": {

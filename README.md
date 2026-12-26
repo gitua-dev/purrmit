@@ -47,15 +47,15 @@ with Intel or AMD (`amd64`) or ARM (`arm64`) processors. Expand the instructions
    $h = (Get-FileHash .\purrmit_*_windows_amd64.zip).Hash.ToLower()
    Select-String $h .\checksums.txt          # must print one line; if nothing, stop
    Expand-Archive .\purrmit_*_windows_amd64.zip -DestinationPath .\purrmit
-   Unblock-File .\purrmit\purrmit.exe        # removes the download mark
    .\purrmit\purrmit.exe --demo
    ```
 
 3. Put the `purrmit` folder on your `PATH` (Start, "Edit environment variables for your account")
    to run it as `purrmit` from any folder.
 
-The program is not signed in v0.1. Without `Unblock-File`, SmartScreen may show "Windows protected
-your PC". Choose "More info", then "Run anyway" only if the archive's checksum matched.
+The program is not signed in v0.1. If Windows shows "Windows protected your PC" (it does when the
+archive was unpacked in Explorer), choose "More info", then "Run anyway". Do this only if the
+archive's checksum matched.
 
 With Scoop: install [Scoop](https://scoop.sh) first if you do not have it, then git
 (`scoop install git`; Scoop needs it to add a bucket). After that:
@@ -79,16 +79,14 @@ scoop install purrmit
    ```sh
    grep darwin_arm64 checksums.txt | shasum -a 256 -c   # must say OK
    tar -xzf purrmit_*_darwin_arm64.tar.gz
-   xattr -d com.apple.quarantine ./purrmit              # removes the download mark
    ./purrmit --demo
    ```
 
 3. Move it onto your `PATH`: `sudo mv purrmit /usr/local/bin/`.
 
-The program is not signed in v0.1. Without the `xattr` line, macOS blocks it ("Not
-Opened") and the terminal waits without printing anything. If `xattr` reports "No such xattr",
-the file already has no download mark. Run the command only if the archive's checksum check
-reported OK.
+The program is not signed in v0.1. If macOS says "Not Opened" (it does when the archive was
+unpacked in Finder), run `xattr -d com.apple.quarantine ./purrmit` and start it again. Do this only
+if the archive's checksum check reported OK.
 
 With Homebrew: `brew install gitua-dev/tap/purrmit`.
 

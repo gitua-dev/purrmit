@@ -3,6 +3,7 @@
   "name": "Git",
   "match": {
     "pypi": ["mcp-server-git"],
+    "programs": ["mcp-server-git"],
     "docker": ["mcp/git"]
   },
   "does": {

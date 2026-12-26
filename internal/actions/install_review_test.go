@@ -383,16 +383,17 @@ func TestInstallSkillNamesThatClash(t *testing.T) {
 	}
 }
 
-// The check describes a package whose only program has another name as
-// `npx -y -p <pkg>@<v> <program>` (check.npmCommand). The usual entry `npx -y <pkg>@<old>` runs
-// that same program (npx runs a package's only program), so it is replaced in its own spelling;
-// an entry naming that program explicitly too. Another program of the package is not replaced.
+// The check describes a package as `npx -y <pkg>@<v>` and names its only program when it is not
+// called like the package (check.Report.Program). An entry of another release is replaced in its
+// own spelling, the usual one and the one that names that program too (`npx -y -p <pkg>@<old>
+// <program>`, as older versions of purrmit wrote it). Another program of the package is not replaced.
 func TestInstallReplacesTheOnlyProgramSpelledEitherWay(t *testing.T) {
 	const pkg = "@modelcontextprotocol/server-filesystem"
 	real := func(e *env.Env) *install.Request {
 		r := fsRequest(e)
 		folder := filepath.Join(e.Home, "Notes")
-		r.Server.Launch = model.Launch{Command: "npx", Args: []string{"-y", "-p", pkg + "@2025.8.21", "mcp-server-filesystem", folder}}
+		r.Server.Launch = model.Launch{Command: "npx", Args: []string{"-y", pkg + "@2025.8.21", folder}}
+		r.Server.Package.NamedProgram = "mcp-server-filesystem"
 		return r
 	}
 	for _, tc := range []struct{ args, want string }{

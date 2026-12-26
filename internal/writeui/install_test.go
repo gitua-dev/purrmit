@@ -35,7 +35,8 @@ func serverReport(version string) *check.Report {
 		}}},
 		Package: &check.Package{Registry: "npm", Name: fsPackage, Version: version, LooksLikeServer: true},
 		// The shape check.npmCommand gives this package (its one program is mcp-server-filesystem).
-		Command: &model.Launch{Command: "npx", Args: []string{"-y", "-p", fsPackage + "@" + version, "mcp-server-filesystem"}},
+		Command: &model.Launch{Command: "npx", Args: []string{"-y", fsPackage + "@" + version}},
+		Program: "mcp-server-filesystem",
 		Keys: []check.Key{
 			{Name: "NOTES_TOKEN", Secret: true, Required: true},
 			{Name: "NOTES_MODE", Required: true},

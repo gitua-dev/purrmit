@@ -3,6 +3,7 @@
   "name": "Context7",
   "match": {
     "npm": ["@upstash/context7-mcp"],
+    "programs": ["context7-mcp"],
     "hosts": ["mcp.context7.com"]
   },
   "does": {

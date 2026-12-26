@@ -3,6 +3,7 @@
   "name": "Fetch",
   "match": {
     "pypi": ["mcp-server-fetch"],
+    "programs": ["mcp-server-fetch"],
     "docker": ["mcp/fetch"]
   },
   "does": {

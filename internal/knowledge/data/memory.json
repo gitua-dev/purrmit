@@ -3,6 +3,7 @@
   "name": "Memory",
   "match": {
     "npm": ["@modelcontextprotocol/server-memory"],
+    "programs": ["mcp-server-memory"],
     "docker": ["mcp/memory"]
   },
   "does": {

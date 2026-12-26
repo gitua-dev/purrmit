@@ -61,25 +61,27 @@ func unscoped(name string) string {
 	return name
 }
 
-func npmCommand(doc *pkgDoc) (*model.Launch, NoCommand) {
+func npmCommand(doc *pkgDoc) (cmd *model.Launch, program string, no NoCommand) {
 	preferred := unscoped(doc.name)
 	name, why := chooseCommand(doc.bin, preferred)
 	if why != 0 {
-		return nil, why
+		return nil, "", why
 	}
 	if !commandName.MatchString(name) || doc.bin[name] == "" {
-		return nil, NoCommandNone
+		return nil, "", NoCommandNone
 	}
 	spec := doc.name + "@" + doc.version
-	args := []string{"-y", spec}
-	if name != preferred {
-		args = []string{"-y", "-p", spec, name}
-	}
-	cmd := &model.Launch{Command: "npx", Args: args}
+	// npx runs a package's only program, or the one named like the package, by itself. Naming it
+	// apart from the package (-p) would write a line that says less to a reader: only the registry
+	// knows whose program that is.
+	cmd = &model.Launch{Command: "npx", Args: []string{"-y", spec}}
 	if id, ok := launch.PackageIdentity(cmd); !ok || id.Release != launch.ReleaseExact {
-		return nil, NoCommandNone
+		return nil, "", NoCommandNone
 	}
-	return cmd, 0
+	if name != preferred {
+		program = name
+	}
+	return cmd, program, 0
 }
 
 func pypiCommand(doc *pkgDoc, bundle *model.Bundle) (*model.Launch, NoCommand) {

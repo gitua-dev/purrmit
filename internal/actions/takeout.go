@@ -3,6 +3,7 @@ package actions
 import (
 	"encoding/json"
 	"errors"
+	"slices"
 	"strconv"
 
 	"github.com/gitua-dev/purrmit/internal/clients"
@@ -98,7 +99,7 @@ func readDoc(e *env.Env, loc located) ([]byte, *formats.Doc, error) {
 
 // takeOut plans taking a located entry out of its file, keeping its exact text as the copy.
 func takeOut(e *env.Env, ext *model.Extension, act Action, loc located) (*Change, error) {
-	before, _, err := readDoc(e, loc)
+	before, doc, err := readDoc(e, loc)
 	if err != nil {
 		return nil, err
 	}
@@ -111,12 +112,57 @@ func takeOut(e *env.Env, ext *model.Extension, act Action, loc located) (*Change
 	}
 	u := undoOf(ext, loc)
 	u.Text = plan.Removed[0]
+	if made := madeFor(e, loc.file, loc.entry); len(made) > 0 && onlyHolds(at(doc.Root, made), loc.entry[len(made):]) {
+		if plan, err = writer.Make(loc.file, loc.format, before, writer.Delete(made)); err != nil {
+			return nil, err
+		}
+	}
 	data, err := json.Marshal(u)
 	if err != nil {
 		return nil, err
 	}
 	row := rowOf(e, ext, actionOf(act), store.HowTakeOut, digest(u.Text))
 	return &Change{plan: plan, add: &row, copy: data, deps: loc.deps}, nil
+}
+
+// madeFor is the map purrmit made in file to put entry into, as the last install of the entry
+// remembers it (undoFile.Created); empty when the map was there before, when purrmit did not
+// install the entry or no longer remembers that it did. The entry that leaves such a map empty
+// takes it along, whichever way it leaves: the file is then as it was before the install.
+func madeFor(e *env.Env, file string, entry writer.Path) writer.Path {
+	h, err := store.LoadHistory(e)
+	if err != nil {
+		return nil
+	}
+	for _, row := range slices.Backward(h.Rows) {
+		if row.How != store.HowAdd || row.State != store.StateDone || !row.Copy {
+			continue
+		}
+		u, err := readUndo(e, row.ID)
+		if err != nil || u.File != file || !slices.Equal(u.entry(), entry) {
+			continue
+		}
+		made, _ := u.Created.writer()
+		if len(made) >= len(entry) || !slices.Equal(made, entry[:len(made)]) {
+			return nil
+		}
+		return made
+	}
+	return nil
+}
+
+// allMadeFor reports a map of file that purrmit made and that holds only what it installed there:
+// one more server put into it shares it.
+func allMadeFor(e *env.Env, file string, servers *formats.Node, key writer.Path) bool {
+	if servers == nil || len(servers.Members) == 0 {
+		return false
+	}
+	for _, m := range servers.Members {
+		if len(madeFor(e, file, append(slices.Clone(key), writer.K(m.Key)))) == 0 {
+			return false
+		}
+	}
+	return true
 }
 
 // prepareRemoveCopy is «Прибрати» on a record purrmit turned off: the app's file does not change,

@@ -242,6 +242,9 @@ type Report struct {
 	// pinned; nil when purrmit cannot say which command of the package to run (NoCommand).
 	Command   *model.Launch
 	NoCommand NoCommand
+	// Program is the program Command starts when it is not named like the package and Command does
+	// not name it: an entry written by hand or by an older purrmit may (`npx -p <package> <program>`).
+	Program string
 	// Keys are the variables the author says the server needs, from its server.json and the
 	// MCP registry entry of the package; nil when neither says. Never a value.
 	Keys []Key

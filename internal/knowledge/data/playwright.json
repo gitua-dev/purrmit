@@ -3,6 +3,7 @@
   "name": "Playwright",
   "match": {
     "npm": ["@playwright/mcp"],
+    "programs": ["playwright-mcp", "mcp-server-playwright", "mcp"],
     "docker": ["mcr.microsoft.com/playwright/mcp"]
   },
   "does": {

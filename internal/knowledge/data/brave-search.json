@@ -3,6 +3,7 @@
   "name": "Brave Search",
   "match": {
     "npm": ["@brave/brave-search-mcp-server"],
+    "programs": ["brave-search-mcp-server"],
     "docker": ["mcp/brave-search", "docker.io/mcp/brave-search"]
   },
   "does": {

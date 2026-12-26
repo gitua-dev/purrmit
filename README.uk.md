@@ -47,7 +47,6 @@ purrmit це один виконуваний файл без залежност�
    $h = (Get-FileHash .\purrmit_*_windows_amd64.zip).Hash.ToLower()
    Select-String $h .\checksums.txt          # має вивести один рядок; якщо нічого, стоп
    Expand-Archive .\purrmit_*_windows_amd64.zip -DestinationPath .\purrmit
-   Unblock-File .\purrmit\purrmit.exe        # знімає позначку завантаження
    .\purrmit\purrmit.exe --demo
    ```
 
@@ -55,9 +54,9 @@ purrmit це один виконуваний файл без залежност�
    в англійській Windows "environment variables"), щоб запускати програму командою `purrmit` з
    будь-якої папки.
 
-У v0.1 програма не підписана. Без `Unblock-File` SmartScreen може показати вікно "Windows protected
-your PC": натисни "More info", потім "Run anyway" (в українській Windows ці слова перекладено).
-Роби це лише для архіву, контрольна сума якого збіглася.
+У v0.1 програма не підписана. Якщо Windows покаже вікно "Windows protected your PC" (так буває, коли
+архів розпаковано в Провіднику), натисни "More info", потім "Run anyway" (в українській Windows ці
+слова перекладено). Роби це лише для архіву, контрольна сума якого збіглася.
 
 Через Scoop: якщо його ще немає, спершу постав [Scoop](https://scoop.sh), потім git
 (`scoop install git`: без нього Scoop не додасть bucket). Далі:
@@ -81,15 +80,14 @@ scoop install purrmit
    ```sh
    grep darwin_arm64 checksums.txt | shasum -a 256 -c   # має сказати OK
    tar -xzf purrmit_*_darwin_arm64.tar.gz
-   xattr -d com.apple.quarantine ./purrmit              # знімає позначку завантаження
    ./purrmit --demo
    ```
 
 3. Щоб запускати програму звідусіль, перенеси в папку з `PATH`: `sudo mv purrmit /usr/local/bin/`.
 
-У v0.1 програма не підписана. Без команди `xattr` macOS заблокує запуск ("Not Opened"), а термінал
-чекатиме, нічого не виводячи. Якщо `xattr` виведе "No such xattr", файл уже без позначки
-завантаження. Виконуй цю команду лише тоді, коли перевірка контрольної суми архіву вивела OK.
+У v0.1 програма не підписана. Якщо macOS покаже "Not Opened" (так буває, коли архів розпаковано у
+Finder), виконай `xattr -d com.apple.quarantine ./purrmit` і запусти програму ще раз. Роби це лише
+тоді, коли перевірка контрольної суми архіву вивела OK.
 
 Через Homebrew: `brew install gitua-dev/tap/purrmit`.
 

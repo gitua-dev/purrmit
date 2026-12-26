@@ -4,6 +4,7 @@
   "archived": true,
   "match": {
     "pypi": ["mcp-server-sqlite"],
+    "programs": ["mcp-server-sqlite"],
     "docker": ["mcp/sqlite"]
   },
   "does": {

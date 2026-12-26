@@ -154,6 +154,9 @@ func request(e *env.Env, r *check.Report, c tui.InstallChoice) (*install.Request
 	if !ok {
 		return nil, errNotInstallable
 	}
+	if pkg.NamedProgram == "" {
+		pkg.NamedProgram = r.Program
+	}
 	ref := knowledge.LookupPackage(launch.Info{Registry: pkg.Registry, Package: pkg.Name})
 	folder := c.Folder
 	if c.Home {

@@ -4,6 +4,7 @@
   "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-github"],
+    "programs": ["mcp-server-github"],
     "docker": ["mcp/github"]
   },
   "does": {

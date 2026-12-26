@@ -4,6 +4,7 @@
   "archived": true,
   "match": {
     "npm": ["@modelcontextprotocol/server-slack"],
+    "programs": ["mcp-server-slack"],
     "docker": ["mcp/slack"]
   },
   "does": {

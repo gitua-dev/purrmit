@@ -3,6 +3,7 @@
   "name": "Exa",
   "match": {
     "npm": ["exa-mcp-server"],
+    "programs": ["exa-mcp-server"],
     "hosts": ["mcp.exa.ai"]
   },
   "does": {

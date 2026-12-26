@@ -3,6 +3,7 @@
   "name": "Slack MCP Server",
   "match": {
     "npm": ["slack-mcp-server"],
+    "programs": ["slack-mcp-server"],
     "docker": ["ghcr.io/korotovsky/slack-mcp-server"]
   },
   "does": {

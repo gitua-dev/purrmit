@@ -2,7 +2,8 @@
   "id": "obsidian",
   "name": "Obsidian",
   "match": {
-    "pypi": ["mcp-obsidian"]
+    "pypi": ["mcp-obsidian"],
+    "programs": ["mcp-obsidian"]
   },
   "does": {
     "uk": "Дає агенту читати, шукати, змінювати й видаляти нотатки у твоєму сховищі Obsidian.",

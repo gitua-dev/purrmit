@@ -3,6 +3,7 @@
   "name": "Time",
   "match": {
     "pypi": ["mcp-server-time"],
+    "programs": ["mcp-server-time"],
     "docker": ["mcp/time"]
   },
   "does": {

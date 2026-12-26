@@ -130,13 +130,16 @@ func colourAllowed(e *env.Env) bool {
 	return e.Getenv("NO_COLOR") == "" && e.Getenv("TERM") != "dumb"
 }
 
+// terminalConsole asks whether a terminal program draws the console; tests replace it.
+var terminalConsole = env.TerminalConsole
+
 // asciiOnly picks the ASCII drawing: asked for with PURRMIT_ASCII=1, or guessed for the old
-// Windows console (no Windows Terminal, no ConEmu, no TERM). The guess is best effort and not
+// Windows console (no Windows Terminal by its variable or by its window, no ConEmu, no TERM). The guess is best effort and not
 // verified on a real legacy console.
 func asciiOnly(e *env.Env) bool {
 	if e.Getenv("PURRMIT_ASCII") == "1" {
 		return true
 	}
-	return e.OS == "windows" && e.Getenv("WT_SESSION") == "" && e.Getenv("TERM_PROGRAM") == "" &&
+	return e.OS == "windows" && !terminalConsole() && e.Getenv("WT_SESSION") == "" && e.Getenv("TERM_PROGRAM") == "" &&
 		e.Getenv("ConEmuANSI") == "" && e.Getenv("TERM") == ""
 }

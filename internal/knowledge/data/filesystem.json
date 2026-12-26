@@ -3,6 +3,7 @@
   "name": "Filesystem",
   "match": {
     "npm": ["@modelcontextprotocol/server-filesystem"],
+    "programs": ["mcp-server-filesystem"],
     "docker": ["mcp/filesystem"]
   },
   "does": {

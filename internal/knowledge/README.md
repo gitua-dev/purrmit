@@ -25,6 +25,12 @@ tests, and `entries_test.go` for coverage, uniqueness, texts and derived labels.
 - The label of a config that names a key or a host is derived from the config first, so for
   those the reference line is the fallback (see `internal/access`).
 
+- `programs`: the server programs of the npm or PyPI package, read from every release in the npm
+  registry and from the newest wheel on PyPI (2026-12-26). Other programs of the package (a setup, a
+  command line of its own) are left out. A launch that names one of them apart from the package
+  (`npx -p <package>@<version> <program>`) is the server; any other name is not.
+  `go test -tags live ./internal/knowledge/` compares them with npm.
+
 ## Entries
 
 Downloads are weekly for npm (API `last-week`, 2026-11-26 to 2026-12-02) and PyPI (pypistats

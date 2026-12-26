@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.5-snapshot+{{ .ShortCommit }}"
+  version_template: "0.1.6-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,11 +87,13 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    Small fixes after a test on a real Mac.
+    Fixes after a test of the whole way on a real Mac and a real Windows computer: download, install a server, turn it off and on, remove it.
 
-    - The advice on a card stays on screen when the launch command is long. The command then stands lower on the card, and purrmit shows it before it takes your answer.
-    - If purrmit cannot save your answers and settings, the Overview says so and names the folder. Before, they were lost without a word.
-    - Clearer words for files that were checked only in part. A path in your home folder is shown as `~/…` in the reasons.
+    - A server from npm that purrmit installed is described on its card again: what it can reach, and "Narrow to a folder" for a file server. purrmit wrote a longer launch command than needed and then could not tell what it starts. Entries written by older versions are recognised too.
+    - "Turn off" and "Remove" leave nothing behind in the settings: a server list that purrmit had to create goes with the last server in it.
+    - Started by a double click on Windows, purrmit draws the same symbols as when started from a terminal.
+    - Where purrmit cannot save your answers, the first question no longer covers the line that says so.
+    - README: what to do about the Windows and macOS warnings, and when they appear.
 
     Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 

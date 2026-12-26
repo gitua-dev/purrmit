@@ -16,6 +16,8 @@ import (
 	"github.com/gitua-dev/purrmit/internal/env/envtest"
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/inventory"
+	"github.com/gitua-dev/purrmit/internal/knowledge"
+	"github.com/gitua-dev/purrmit/internal/launch"
 	"github.com/gitua-dev/purrmit/internal/model"
 )
 
@@ -33,7 +35,7 @@ func TestNPMInstallCommand(t *testing.T) {
 		why       NoCommand
 	}{
 		{"named", `"bin":{"server-filesystem":"dist/index.js"}`, []string{"-y", fsID + "@2.4.1"}, 0},
-		{"other", `"bin":{"mcp-server-filesystem":"dist/index.js"}`, []string{"-y", "-p", fsID + "@2.4.1", "mcp-server-filesystem"}, 0},
+		{"other", `"bin":{"mcp-server-filesystem":"dist/index.js"}`, []string{"-y", fsID + "@2.4.1"}, 0},
 		{"matching", `"bin":{"other":"dist/index.js","server-filesystem":"dist/index.js"}`, []string{"-y", fsID + "@2.4.1"}, 0},
 		{"several", `"bin":{"one":"dist/index.js","two":"dist/index.js"}`, nil, NoCommandSeveral},
 		{"none", `"bin":{}`, nil, NoCommandNone},
@@ -52,6 +54,13 @@ func TestNPMInstallCommand(t *testing.T) {
 				t.Fatal(f)
 			}
 			assertCommand(t, r, "npx", tc.args, tc.why)
+			if want := map[string]string{"other": "mcp-server-filesystem"}[tc.name]; r.Program != want {
+				t.Fatalf("program %q, want %q", r.Program, want)
+			}
+			// purrmit reads what it writes: the package alone tells what the line starts.
+			if r.Command != nil && (!launch.Parse(r.Command).Eligible() || knowledge.Lookup(&model.Extension{Launch: r.Command}) == nil) {
+				t.Fatalf("%v is not read as the known server", r.Command.Args)
+			}
 			if r.Package.Previous != "2.4.0" || r.Package.PreviousPublished == nil || r.Package.PreviousPublished.Format("2006-01-02T15:04:05.000Z07:00") != fsPrevious {
 				t.Fatalf("previous release %+v", r.Package)
 			}

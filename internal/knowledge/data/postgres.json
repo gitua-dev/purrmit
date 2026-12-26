@@ -3,7 +3,8 @@
   "name": "PostgreSQL",
   "archived": true,
   "match": {
-    "npm": ["@modelcontextprotocol/server-postgres"]
+    "npm": ["@modelcontextprotocol/server-postgres"],
+    "programs": ["mcp-server-postgres"]
   },
   "does": {
     "uk": "Дає агенту дивитися будову бази PostgreSQL і робити в ній запити лише на читання.",

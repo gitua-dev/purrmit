@@ -3,6 +3,7 @@
   "name": "Desktop Commander",
   "match": {
     "npm": ["@wonderwhy-er/desktop-commander"],
+    "programs": ["desktop-commander", "mcp-desktop-commander"],
     "docker": ["mcp/desktop-commander"]
   },
   "does": {

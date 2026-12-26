@@ -176,8 +176,9 @@ func installServer(e *env.Env, r *install.Request, app model.ClientID) (*Change,
 		}
 		u.InputsNew = at(root, writer.Keys("inputs")) == nil
 	}
-	if servers == nil && format != formats.TOML {
-		// Undo removes the server map created for this entry and keeps the config file.
+	if format != formats.TOML && (servers == nil || allMadeFor(e, file, servers, writer.Keys(spec.ServersKey))) {
+		// The server map purrmit makes goes with the last entry purrmit put into it; the config file
+		// stays.
 		u.Created = pathOf(writer.Keys(spec.ServersKey))
 	}
 	data, err := json.Marshal(u)
@@ -520,7 +521,9 @@ func sameRunner(l *model.Launch, i int, spec string, s *install.Server) bool {
 		return false
 	}
 	checked := s.Package
-	checked.NamedProgram = launch.Parse(&s.Launch).NamedProgram
+	if named := launch.Parse(&s.Launch).NamedProgram; named != "" {
+		checked.NamedProgram = named
+	}
 	return install.SameProgram(got, checked)
 }
 

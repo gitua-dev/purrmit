@@ -115,7 +115,7 @@ func packageReport(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.
 	sort.Strings(r.programs)
 	switch {
 	case link.Kind == fetch.KindNPM:
-		r.Command, r.NoCommand = npmCommand(doc)
+		r.Command, r.Program, r.NoCommand = npmCommand(doc)
 	case doc.wheel:
 		r.Command, r.NoCommand = pypiCommand(doc, bundle)
 	default:

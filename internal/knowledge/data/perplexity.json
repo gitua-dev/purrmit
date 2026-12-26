@@ -3,6 +3,7 @@
   "name": "Perplexity",
   "match": {
     "npm": ["@perplexity-ai/mcp-server"],
+    "programs": ["perplexity-mcp", "mcp-server"],
     "hosts": ["api.perplexity.ai"]
   },
   "does": {
