@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ▲ Do not open this in an agent until you have read what I found. Read 1 file.
+                     │
+   1 Overview        │     ▲ Runs by itself     Starts bin/tool, and I could not read it.
+   2 Apps            │                            ./bin/tool                                     .claude/settings.json
+ · 3 Check           │     ▲ Where it sends     Claude Code will send everything you write to x.example instead of
+   4 Settings        │                          Anthropic.                                       .claude/settings.json
+   5 Help            │     ▲ Runs by itself     The variable NODE_OPTIONS changes how Claude Code starts programs on
+                     │                          your computer.                                   .claude/settings.json
+                     │     ▲ Allows by itself   Lets the agent run any command without asking: Bash(*). The author of
+                     │                          the project decided that, not you.               .claude/settings.json
+                     │
+                     │   What else happens when you open it in an agent
+                     │     Allows by itself   Claude Code changes the files of the project without asking
+                     │
+                     │   Claude Code first asks whether you trust the folder. Once you say yes, all of this works.
+                     │   Cursor and VS Code may run these commands too: they read the settings of Claude Code.
+                     │   I did not check the code of the project itself.
+                     │
+                     │   › Home
+                     │     Check another link
+                     │
+  checked at 12:00   │
+  lookups on         │
+  made-up computer   │
+  test               │
+                     │
+  ↑↓ select   Enter confirm   Esc home   q quit

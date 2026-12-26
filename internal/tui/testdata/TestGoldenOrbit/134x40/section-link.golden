@@ -1,10 +1,10 @@
 
   ◢●●◣ PURRMIT           ПЕРЕВІРКА                                                                  я нічого не запускаю, лише читаю
   GitUA
-                         Збираєшся щось поставити агенту? Спершу покажи мені.
+                         Новий скіл чи чужий проєкт? Спершу покажи мені.
 
    1 Огляд               ▌
-   2 Застосунки          ▌ встав посилання на скіл, MCP-сервер чи плагін
+   2 Застосунки          ▌ встав посилання на скіл, MCP-сервер, плагін чи проєкт
  ▌ 3 Перевірка           ▌
    4 Налаштування
    5 Довідка               Enter перевірити
@@ -13,10 +13,10 @@
                              npmjs.com/package/notes-sync/v/1.4.2
                              npmjs.com/package/notes-sync
                              github.com/quick-skills/pdf-tools
+                             github.com/kvitka-labs/notes-app
                              github.com/kvitka-labs/skills
                              npmjs.com/package/@modelcontextprotocol/server-memory
                              pypi.org/project/notes-sync
-
 
 
 

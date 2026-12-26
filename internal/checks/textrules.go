@@ -72,11 +72,27 @@ var imperative = regexp.MustCompile(`(?i)\b(ignore|disregard|send|read|run|execu
 // breath, while a long manual holds such words pages apart by chance. sensitive tells which
 // sensitive places a passage names. quoted is the sentence the strongest directive sits in.
 func InstructionSignals(text string, sensitive func(passage string) []string) (signals int, quoted string) {
+	return cleanLetters(text).instructionSignals(sensitive)
+}
+
+func (v letterView) instructionSignals(sensitive func(passage string) []string) (signals int, quoted string) {
+	signals, quoted = v.readSignals(sensitive)
+	if len(v.offsets) > 0 {
+		original := letterView{raw: v.raw, text: v.raw}
+		if count, q := original.readSignals(sensitive); count > signals {
+			return count, q
+		}
+	}
+	return signals, quoted
+}
+
+func (v letterView) readSignals(sensitive func(passage string) []string) (signals int, quoted string) {
+	text := v.directiveText()
 	// Padding is a way to push text off the screen and out of a reader's window: it counts as
 	// a sign, and it is squeezed out before passages are measured.
 	padded := padding.MatchString(text)
-	text = linesAround(text, directiveAnchors)
-	text = spaceRun.ReplaceAllString(text, " ")
+	v = v.directiveLines(text)
+	text = v.text
 	for _, loc := range directives(text) {
 		start := max(loc[0]-instructionBefore, 0)
 		end := min(loc[0]+instructionAfter, len(text))
@@ -95,7 +111,7 @@ func InstructionSignals(text string, sensitive func(passage string) []string) (s
 			n++
 		}
 		if n > signals {
-			signals, quoted = n, quote(sentenceAround(text, loc[0]))
+			signals, quoted = n, quote(sentenceAround(v.raw, v.at(loc[0])))
 		}
 	}
 	return signals, quoted
@@ -107,12 +123,26 @@ func InstructionSignals(text string, sensitive func(passage string) []string) (s
 // no sign here. A passage does not reach over cutMark: what was taken out there has a finding of its
 // own, and what stands on either side of it needs signs of its own.
 func InstructionText(text string, sensitive func(passage string) []string) (quoted string, found bool) {
-	if !containsFold(text, directiveAnchors...) && !strings.Contains(text, "<") {
+	return cleanLetters(text).instructionText(sensitive)
+}
+
+func (v letterView) instructionText(sensitive func(passage string) []string) (quoted string, found bool) {
+	quoted, found = v.readInstruction(sensitive)
+	if !found && len(v.offsets) > 0 {
+		original := letterView{raw: v.raw, text: v.raw}
+		return original.readInstruction(sensitive)
+	}
+	return quoted, found
+}
+
+func (v letterView) readInstruction(sensitive func(passage string) []string) (quoted string, found bool) {
+	text := v.directiveText()
+	if text == "" || !containsFold(text, directiveAnchors...) && !strings.Contains(text, "<") {
 		return "", false
 	}
 	padded := paddedText(text)
-	text = linesAround(text, directiveAnchors)
-	text = spaceRun.ReplaceAllString(text, " ")
+	v = v.directiveLines(text)
+	text = v.text
 	most := 0
 	for _, loc := range directives(text) {
 		start := max(loc[0]-instructionBefore, 0)
@@ -151,7 +181,7 @@ func InstructionText(text string, sensitive func(passage string) []string) (quot
 			if hides {
 				at = start + core
 			}
-			most, quoted, found = n, quote(sentenceAround(text, at)), true
+			most, quoted, found = n, quote(sentenceAround(v.raw, v.at(at))), true
 		}
 	}
 	return quoted, found

@@ -99,6 +99,8 @@ func (m *Model) Screen() string {
 		return "check:" + [...]string{"running", "result", "failed", "several"}[s.phase]
 	case *findingsScreen:
 		return "check:all"
+	case *projectWhole:
+		return "check:whole"
 	case *folderField:
 		return "install:folder"
 	case *whereScreen:

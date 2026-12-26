@@ -424,7 +424,6 @@ func claudeCodeExts() []model.Extension {
 func claudeDesktopExts() []model.Extension {
 	sw := ext(claudeDesktop, model.ScopeUser, fileClaudeDesktop, model.SettingBypassMode, model.KindSetting)
 	sw.Access = model.Access{unknown, unknown, unknown, unknown, unknown}
-	sw.Findings = []model.Finding{{ID: checks.AppNoConfirmations, Outcome: model.OutcomeWorthALook}}
 
 	fs := ext(claudeDesktop, model.ScopeUser, fileClaudeDesktop, "filesystem", model.KindLocalServer)
 	fs.Launch = &model.Launch{Command: "npx", Args: []string{"@modelcontextprotocol/server-filesystem@2025.8.21", Home + "/Documents"}}

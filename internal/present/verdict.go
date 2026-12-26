@@ -124,7 +124,8 @@ func HomeLast(loc i18n.Loc, s verdict.Summary, now time.Time) string {
 }
 
 // AppVerdict is the verdict of an app next to its name ("варто глянути: 3", "у порядку"). ok is
-// false for an app with nothing to judge: no extensions and nothing to look at.
+// false for an app with nothing to judge: no extensions and nothing to look at. A switch of the
+// app is told and not judged, so it is nothing to judge either.
 func AppVerdict(loc i18n.Loc, app *clients.AppResult) (text string, v model.Verdict, ok bool) {
 	s := verdict.App(app)
 	switch {
@@ -134,7 +135,7 @@ func AppVerdict(loc i18n.Loc, app *clients.AppResult) (text string, v model.Verd
 		return loc.T(i18n.VerdictKeptCount, i18n.Args{"n": s.Kept}), model.VerdictBad, true
 	case s.Look > 0:
 		return loc.T(i18n.VerdictLookCount, i18n.Args{"n": s.Look}), model.VerdictLook, true
-	case len(app.Extensions) == 0:
+	case TopLevelCount(app) == 0:
 		return "", model.VerdictOK, false
 	case s.OffBad > 0:
 		return loc.T(i18n.VerdictOKButOff), model.VerdictOK, true
@@ -352,6 +353,11 @@ func What(loc i18n.Loc, e *env.Env, app *clients.AppResult, ext *model.Extension
 	case model.KindAllowRule:
 		return loc.T(i18n.RowAllowRule, i18n.Args{"server": ext.Name})
 	case model.KindSetting:
+		if app != nil {
+			if fact := SettingFact(loc, ext, app.Spec.Name); fact != "" {
+				return fact
+			}
+		}
 		return loc.T(i18n.RowSetting)
 	}
 	return ""

@@ -29,13 +29,18 @@ func Load(e *env.Env) Inventory { return LoadProgress(e, nil) }
 // LoadProgress is Load that reports each app as soon as it is done, in display order, so a
 // scan screen can update line by line. progress may be nil.
 func LoadProgress(e *env.Env, progress func(app clients.AppResult)) Inventory {
+	return newWork(e).load(progress)
+}
+
+// load is one scan.
+func (w *work) load(progress func(app clients.AppResult)) Inventory {
+	e := w.env
 	// Finding the files is quick and has to see all apps at once (what several of them load);
 	// reading the bundles and running the checks is the slow part, reported app by app.
 	apps := clients.Discover(e)
 	// What purrmit took out of an app's file is still the user's: it stays in the list, turned
 	// off, with the access it had.
 	actions.AddTakenOut(e, apps)
-	w := newWork(e)
 	for i := range apps {
 		app := &apps[i]
 		w.pluginBundles(app.Extensions)
@@ -126,6 +131,8 @@ type work struct {
 	checks  checks.Context
 	mu      sync.Mutex
 	bundles map[string]*bundleOnce
+	// last is what the scan before used (Memory; empty without one), now what this one uses.
+	last, now kept
 }
 
 type bundleOnce struct {
@@ -136,8 +143,9 @@ type bundleOnce struct {
 func newWork(e *env.Env) *work {
 	return &work{
 		env:     e,
-		checks:  checks.Context{Home: e.Home, FileMode: fileMode(e), Cache: checks.NewCache(), KnownProgram: knownPrograms(e)},
+		checks:  checks.Context{Home: e.Home, FileMode: fileMode(e), KnownProgram: knownPrograms(e)},
 		bundles: map[string]*bundleOnce{},
+		now:     newKept(),
 	}
 }
 
@@ -150,7 +158,7 @@ func (w *work) bundle(dir string) *model.Bundle {
 		w.bundles[dir] = b
 	}
 	w.mu.Unlock()
-	b.once.Do(func() { b.bundle = ReadBundle(w.env, dir) })
+	b.once.Do(func() { b.bundle = w.settle(bundleKey{dir: dir}, ReadBundle(w.env, dir)) })
 	return b.bundle
 }
 
@@ -187,7 +195,9 @@ func (w *work) one(ext *model.Extension) {
 	if ext.Kind == model.KindSkill && ext.Bundle == nil {
 		ext.Bundle = w.bundle(ext.File)
 	}
-	examine(w.env, ext, w.checks)
+	ctx := w.checks
+	ctx.Cache = w.foundIn(ext)
+	examine(w.env, ext, ctx)
 }
 
 // Examine fills the access label and the findings of one record that already carries what

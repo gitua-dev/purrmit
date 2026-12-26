@@ -17,4 +17,7 @@ What it will be able to do if you install it
     save · 1 event: the agent finished
     notes-db · runs npx -y @modelcontextprotocol/server-filesystem@2.4.1
 
+If you open the repository itself in an agent
+  Nothing suspicious. Connects: server notes-db: npx -y @modelcontextprotocol/server-filesystem@2.4.1.
+
 purrmit: outcome=bad exit=2

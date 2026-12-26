@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.6-snapshot+{{ .ShortCommit }}"
+  version_template: "0.2.0-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true

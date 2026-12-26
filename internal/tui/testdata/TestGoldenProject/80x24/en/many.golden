@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK                                                     github.com/acme/shop
+ ✓ This is a project. I found nothing suspicious for an agent. Read 8 files.
+
+ What happens when you open it in an agent
+   Runs by itself   Claude Code, 7 commands from this same project
+                      at start
+                        node .claude/run.mjs --include packages/server
+                        --include packages/server --include packages/server
+                        --include packages/s…
+                      at the end
+                        node .claude/hook-2.mjs
+                      on each message of yours
+                        node .claude/hook-3.mjs
+                      after an answer of the agent
+                        node .claude/hook-4.mjs
+                      when a subagent finishes
+                        node .claude/hook-5.mjs
+                                                                              ↓
+ › Home
+   Show everything
+   Check another link
+
+  ↑↓ select   PgDn scroll   Enter confirm   Esc home   q quit

@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK                                                     github.com/acme/shop
+ ✓ This is a project. I found nothing suspicious for an agent. Read 20 files.
+
+ What happens when you open it in an agent
+   Runs by itself     Claude Code, 3 commands from this same project
+                        before every action
+                          node .claude/scripts/enforce-tools.mjs
+                        after every action
+                          node .claude/scripts/format-ts.mjs
+                        when it makes a copy of the project
+                          node .claude/scripts/worktree-create.mjs
+   Allows by itself   Claude Code, 26 actions without asking: Bash(find:*),
+                      Bash(grep:*) and 24 more
+   Instructions       CLAUDE.md, AGENTS.md, 14 skills. There is no hidden text.
+                      I do not judge whether the text itself is honest.
+
+ Claude Code first asks whether you trust the folder. Once you say yes, all of
+                                                                              ↓
+ › Home
+   Show everything
+   Check another link
+
+  ↑↓ select   PgDn scroll   Enter confirm   Esc home   q quit

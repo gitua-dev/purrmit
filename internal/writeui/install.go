@@ -20,7 +20,6 @@ import (
 	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/store"
 	"github.com/gitua-dev/purrmit/internal/tui"
-	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
 // Installing from a checked link: the report of the check becomes an
@@ -282,10 +281,8 @@ func prepareInstall(e *env.Env, r *check.Report, c tui.InstallChoice, ticked []t
 			continue
 		}
 		in := ch.Installed()
-		p := planOf(e, ch, t.App)
-		if rec := replaced(t); rec != nil {
-			p.Seen = map[string]map[string]string{rec.ID: verdict.Fingerprint(e, rec)}
-		} else {
+		p := planOf(e, ch, t.App, "")
+		if replaced(t) == nil {
 			p.Added = addedBy(in, req.Skill != nil)
 		}
 		out.Apps = append(out.Apps, tui.InstallApp{App: t.App, Name: in.Name, Plan: p})

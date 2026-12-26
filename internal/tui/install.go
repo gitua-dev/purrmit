@@ -214,13 +214,16 @@ func (s *checkScreen) installActivate(m *Model, c checkChoice) (handled bool, cm
 }
 
 // installTail are the lines above the choices of step 1: why nothing is installed, the files of
-// a skill that were not read, the second question of a bad thing; for an input without an installer, the
-// line that installing comes later.
+// a skill that were not read, the second question of a bad thing; that the settings are read again
+// while step 2 is on its way; for an input without an installer, the line that installing comes later.
 func (s *checkScreen) installTail(m *Model, tw int) []string {
 	loc, th := m.loc, m.th
 	f := s.flow
 	r := s.report
 	switch {
+	case f.offers() && m.writing():
+		// The computer is scanned again before step 2 opens.
+		return dimLines(th, wrap(m.waitLine(nil), tw))
 	case f == nil:
 		return dimLines(th, wrap(loc.T(i18n.CheckInstallLater), tw))
 	case f.offer.Not != 0:

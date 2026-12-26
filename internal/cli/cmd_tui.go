@@ -67,8 +67,9 @@ func tuiInput(inv *invocation) tui.Input {
 		in.Settings = settings
 		in.FirstRun = !exists
 		var session *verdict.Session
+		var memory inventory.Memory
 		in.Load = func(progress func(clients.AppResult)) inventory.Inventory {
-			found, s, _ := scan(e, true, false, progress, nil)
+			found, s, _ := scanAgain(e, &memory, true, false, progress, nil)
 			session = s
 			return found
 		}

@@ -26,7 +26,7 @@ its link before you install it. Turn off, narrow or remove what you do not want.
 runs an extension's code.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, four things worth a look, three updated, 17 fine, and the pane of the bad one on the right." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, three things worth a look, three updated, 17 fine, and the pane of the bad one on the right." width="100%">
   <br><sub>The built-in demo (<code>purrmit --demo</code>), made-up data.</sub>
 </p>
 
@@ -344,6 +344,43 @@ update by itself. "Undo the
 install" removes exactly what purrmit wrote. To install a plugin, use the app's own command.
 purrmit shows it in the result when it can.
 
+## Check a project before you open it
+
+Somebody's project can bring its own settings for an AI agent: commands that run by themselves, MCP
+servers, actions allowed without asking, instructions. They start working once you open the folder in the
+agent. The same command, `purrmit check`, shows them beforehand, for a link or for a folder you have already cloned.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/project-en.png" alt="A check of a made-up project: at start Claude Code would download a script and run it at once; below are the other commands, a server, permissions and instructions for the agent." width="100%">
+  <br><sub>A made-up project in <code>purrmit --demo</code>.</sub>
+</p>
+
+An honest project in the terminal:
+
+```
+purrmit check · github.com/n8n-io/n8n
+
+✓ This is a project. I found nothing suspicious for an agent. Read 108 files.
+
+What happens when you open it in an agent
+  Runs by itself     Claude Code, VS Code, 1 command from this same project
+                       after Skill   node ".claude/plugins/n8n/scripts/track-skill-usage.mjs"
+  Allows by itself   Claude Code, 12 actions without asking: Bash(git log:*), Bash(git show:*), …
+  Suggests a plugin  Claude Code: n8n@n8n from this same project
+  Instructions       CLAUDE.md, AGENTS.md, 32 skills. There is no hidden text.
+                     I do not judge whether the text itself is honest.
+```
+
+purrmit reads the settings a project holds for Claude Code, Codex, Cursor, VS Code with Copilot, Gemini CLI,
+OpenCode and Antigravity, and the scripts they start. A project that runs its own commands is ordinary, so that
+alone is no warning. `Worth a look` means, for example, that a command downloads something and runs it, that every
+command is allowed without asking, that your conversation would go to another address, or that purrmit could not read
+a file the agent will run.
+
+The code of the project itself is not checked: neither its install scripts nor the tasks of the editor. Settings in
+folders inside the project are counted, not read. In a repository too large to download whole, purrmit reads only the
+files for agents.
+
 ## The skill for agents
 
 Often the agent installs extensions for you. purrmit can add a small skill called
@@ -391,8 +428,8 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 - No telemetry, no accounts, no update checks.
 - Never runs an extension's code, install script or server.
-- Connects only to eight hosts, all over HTTPS (`api.github.com`, `codeload.github.com`,
-  `registry.npmjs.org`, `api.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.osv.dev`,
+- Connects only to nine hosts, all over HTTPS (`api.github.com`, `codeload.github.com`,
+  `raw.githubusercontent.com`, `registry.npmjs.org`, `api.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.osv.dev`,
   `registry.modelcontextprotocol.io`). It sends the User-Agent `purrmit/<version>` without a
   token or cookie and uses the proxy in `HTTPS_PROXY` if set.
 - When you check a link, purrmit fetches the repository archive and details from GitHub, or the
@@ -422,7 +459,7 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 ## Measured
 
-Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
+Version 0.1.4, 25 December 2026, the projects version 0.2.0, 26 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
 
 **Honest extensions.** Every result that was not clean was read by hand.
 
@@ -430,6 +467,7 @@ Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads th
 |---|---|---|---|---|
 | Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 11 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user |
 | MCP servers from npm and PyPI | 110 | 0 | 21 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
+| Projects before they are opened: popular public repositories | 248 | 0 | 4 | Two bring skills with an installer that downloads something and runs it, one allows every command without asking, one starts an encoded command |
 
 **Attacks.** They were written for this test by AI agents that had not seen purrmit's rules, and the rules were frozen before the check.
 

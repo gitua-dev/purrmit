@@ -217,6 +217,8 @@ func TestRequestsCarryOnlyTheUserAgent(t *testing.T) {
 			return reply(r, 200, `{"info":{"name":"x","version":"1"},"releases":{}}`), nil
 		case "api.github.com":
 			return reply(r, 200, `{"full_name":"o/r","default_branch":"main","archived":false}`), nil
+		case "raw.githubusercontent.com":
+			return reply(r, 200, "x"), nil
 		}
 		return reply(r, 200, npmDocJSON), nil
 	})
@@ -225,7 +227,9 @@ func TestRequestsCarryOnlyTheUserAgent(t *testing.T) {
 	_, _ = c.PyPIPackage(ctxBG, UserCheck, "x", "")
 	_, _ = c.OSVQuery(ctxBG, UserCheck, EcosystemNPM, "x", "1.0.0")
 	_, _ = c.GitHubRepository(ctxBG, UserCheck, "o", "r")
-	if len(seen) != 4 {
+	_, _ = c.Tree(ctxBG, UserCheck, "o", "r", "main")
+	_, _, _ = c.Files(ctxBG, UserCheck, "o", "r", mysqlCommit, []TreeEntry{{Path: "a", Size: 1}}, DefaultFileLimits())
+	if len(seen) != 6 {
 		t.Fatalf("requests: %d", len(seen))
 	}
 	allowed := map[string]bool{"User-Agent": true, "Accept": true, "Content-Type": true}
@@ -283,6 +287,11 @@ func TestLookupsOffSendsNothingUnlessTheUserAsked(t *testing.T) {
 		"PyPIPackage": func(p Purpose) error { _, err := c.PyPIPackage(ctxBG, p, "x", ""); return err },
 		"GitHubRepository": func(p Purpose) error {
 			_, err := c.GitHubRepository(ctxBG, p, "o", "r")
+			return err
+		},
+		"Tree": func(p Purpose) error { _, err := c.Tree(ctxBG, p, "o", "r", ""); return err },
+		"Files": func(p Purpose) error {
+			_, _, err := c.Files(ctxBG, p, "o", "r", mysqlCommit, []TreeEntry{{Path: "a", Size: 1}}, DefaultFileLimits())
 			return err
 		},
 		"PackageArchive": func(p Purpose) error {

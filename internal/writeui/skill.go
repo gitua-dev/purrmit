@@ -56,7 +56,7 @@ func prepareSkill(e *env.Env, ticked []tui.SkillTarget) (*tui.Install, error) {
 			continue
 		}
 		in := ch.Installed()
-		p := planOf(e, ch, t.App)
+		p := planOf(e, ch, t.App, "")
 		// The skill purrmit wrote is not "new" on the next scan.
 		p.Added = addedBy(in, true)
 		out.Apps = append(out.Apps, tui.InstallApp{App: t.App, Name: in.Name, Plan: p})
@@ -73,5 +73,5 @@ func removeSkill(e *env.Env, t tui.SkillTarget) (*tui.Plan, error) {
 	if err != nil {
 		return nil, writeError(e, err, t.Record.File)
 	}
-	return seenBy(planOf(e, c, t.App), e, t.Record), nil
+	return planOf(e, c, t.App, t.Record.Project), nil
 }

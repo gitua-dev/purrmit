@@ -117,6 +117,7 @@ func (w *work) pluginBundles(exts []model.Extension) {
 			dirs = append(dirs, rel)
 		}
 		b := w.bundle(plugin.File)
-		plugin.Bundle = PluginFiles(b, dirs, clients.PluginDeclaredParts(pluginManifest(b)))
+		own := PluginFiles(b, dirs, clients.PluginDeclaredParts(pluginManifest(b)))
+		plugin.Bundle = w.settle(bundleKey{dir: plugin.File, plugin: plugin.ID}, own)
 	}
 }

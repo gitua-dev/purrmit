@@ -126,8 +126,6 @@ var (
 
 // The writes and Done.
 var (
-	// InstallWriting: the plans are being written.
-	InstallWriting = M("Ставлю…", "Installing…")
 	// InstallCrumb: the crumb of Done.
 	InstallCrumb = M("Встановлення", "Install")
 	InstallDone  = M("Готово.", "Done.")

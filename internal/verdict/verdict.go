@@ -312,6 +312,11 @@ func root(ext *model.Extension, byID map[string]*model.Extension) *model.Extensi
 // judge is the verdict of one record on its own: bad when a finding of that level
 // exists, worth a look when a reason is not answered, fine otherwise.
 func judge(ext *model.Extension, item *store.SeenItem, fp map[string]string) model.Judgement {
+	if ext.Kind == model.KindSetting {
+		// A switch of the app itself is the user's own choice: it is told as a fact, never
+		// judged and never asked about, whatever the memory holds of an earlier answer.
+		return model.Judgement{Verdict: model.VerdictNone}
+	}
 	var j model.Judgement
 	changed := changedFields(item.Accepted, fp)
 	// An answer is about the extension as it was then. Once a meaningful field differs, the

@@ -110,9 +110,14 @@ var (
 	RowAllowRule      = M("усі дії сервера {server} дозволені без запитань", "every action of the server {server} is allowed without asking")
 	// The mode is called by the name the app shows for it.
 	SettingBypassTitle = M("Режим «Bypass permissions»", "\"Bypass permissions\" mode")
-	RowSetting         = M("налаштування застосунку", "app setting")
-	RowRuns            = M("запускає {command}", "runs {command}")
-	RowPartOf          = M("частина плагіна {plugin}", "part of the plugin {plugin}")
+	// The switch allows the mode, it does not put every session into it (code.claude.com/docs/en/
+	// desktop, "Allow bypass permissions mode", read 2026-12-04): the sentence says exactly that.
+	SettingBypassFact = M(
+		"У {app} дозволено режим «Bypass permissions». У сесії з цим режимом агент виконує дії, не питаючи тебе.",
+		"{app} allows the \"Bypass permissions\" mode. In a session set to it the agent acts without asking you.")
+	RowSetting = M("налаштування застосунку", "app setting")
+	RowRuns    = M("запускає {command}", "runs {command}")
+	RowPartOf  = M("частина плагіна {plugin}", "part of the plugin {plugin}")
 )
 
 // Hook events in words. An event without a word here is shown by its own name.
@@ -175,7 +180,6 @@ var (
 	ShortConfigReadable      = M("файл із ключами можуть читати інші користувачі", "other users can read the file with the keys")
 	ShortAutoApprove         = M("його дії виконуються без запитань", "its actions run without asking")
 	ShortRunsOnEveryAction   = M("запускається на кожну дію агента", "runs on every action of the agent")
-	ShortAppNoConfirmations  = M("дозволено режим без запитань", "the mode without questions is allowed")
 	ShortAllowWithoutServer  = M("сервера вже немає, а дозвіл без запитань лишився", "the server is gone, the permission without asking stayed")
 	ShortSyncedRemote        = P(
 		Forms{
@@ -207,11 +211,6 @@ var (
 	FindRunsOnEveryAction = M(
 		"Запускається на кожну дію агента, тож бачить усе, що він робить.",
 		"It runs on every action of the agent, so it sees everything the agent does.")
-	// The switch allows the mode, it does not put every session into it (code.claude.com/docs/en/
-	// desktop, "Allow bypass permissions mode", read 2026-12-04): the sentence says exactly that.
-	FindAppNoConfirmations = M(
-		"У {app} дозволено режим «Bypass permissions». У сесії з цим режимом агент виконує дії, не питаючи тебе.",
-		"{app} allows the \"Bypass permissions\" mode. In a session set to it the agent acts without asking you.")
 	FindAllowWithoutServer = M(
 		"{server} ніде не налаштований, а його дії досі дозволені без запитань.",
 		"{server} is configured nowhere, and its actions are still allowed without asking.")

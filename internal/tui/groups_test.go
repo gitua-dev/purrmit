@@ -292,7 +292,7 @@ func TestSelectionKeepsItsThing(t *testing.T) {
 		t.Fatal(err)
 	}
 	press(h, "down", "enter")
-	if l := selectedLine(h); !strings.Contains(l, "Claude Desktop") {
+	if l := selectedLine(h); !strings.Contains(l, "web-clipper") {
 		t.Errorf("the answered thing gone: %q\n%s", l, plain(h))
 	}
 	// A group above the cursor closed elsewhere: the cursor stays on its thing.
@@ -326,7 +326,7 @@ func TestFrameMakesNoKeys(t *testing.T) {
 	if n := tui.ItemKeyRuns() - before; n == 0 {
 		t.Error("a close made no keys")
 	}
-	if g := store.LoadView(e).Groups["home/look"]; len(g.Held) != 2 {
+	if g := store.LoadView(e).Groups["home/look"]; len(g.Held) != 1 {
 		t.Errorf("held: %v", g.Held)
 	}
 }

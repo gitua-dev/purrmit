@@ -1,5 +1,6 @@
 // Package fetch looks at a link without running anything: it classifies what the user pasted,
-// downloads a GitHub repository or a package archive into memory under hard limits, and asks
+// downloads a GitHub repository or a package archive into memory under hard limits, lists the
+// files of a repository of any size and fetches the wanted ones (Tree, Files), and asks
 // the public registries for the facts a check shows (who published, how old, which version,
 // whether it is on a list of malicious or vulnerable packages).
 //
@@ -63,6 +64,7 @@ var allowedHosts = map[string]string{
 	"api.osv.dev":                      "OSV",
 	"api.github.com":                   "GitHub",
 	"codeload.github.com":              "GitHub",
+	"raw.githubusercontent.com":        "GitHub",
 	"registry.modelcontextprotocol.io": "MCP registry",
 }
 
@@ -163,6 +165,8 @@ type request struct {
 	body   []byte
 	// accept is the Accept header.
 	accept string
+	// missing is one more status with which this service says that the thing is not there; 0 for none.
+	missing int
 }
 
 // do sends the request and returns the response for a 2xx answer. Everything else becomes a
@@ -205,6 +209,9 @@ func (c *Client) do(ctx context.Context, rq request) (*http.Response, error) {
 		return resp, nil
 	}
 	defer func() { _ = resp.Body.Close() }()
+	if rq.missing != 0 && resp.StatusCode == rq.missing {
+		return nil, &NotFoundError{Host: host}
+	}
 	return nil, c.statusError(host, resp)
 }
 

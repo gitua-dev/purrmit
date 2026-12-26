@@ -197,7 +197,14 @@ func TestUnreadableSkillIsNamed(t *testing.T) {
 		w.skillRepo("acme", "thing", "HEAD", tc.files)
 		writeFiles(t, w, prefixed("work/thing", tc.files))
 		for _, link := range []string{"github.com/acme/thing", "~/work/thing"} {
-			if _, f := run(t, w, link); f == nil || f.State != StateNothing || f.Unread != tc.want {
+			r, f := run(t, w, link)
+			if tc.want == "" {
+				if f != nil || !r.Project.Empty() {
+					t.Errorf("%s, %s: %+v %+v, want an empty project", tc.name, link, r, f)
+				}
+				continue
+			}
+			if f == nil || f.State != StateNothing || f.Unread != tc.want {
 				t.Errorf("%s, %s: %+v, want %q", tc.name, link, f, tc.want)
 			}
 		}
@@ -275,8 +282,9 @@ func TestNoPermissionIsToldAsThat(t *testing.T) {
 	if !slices.Equal(told(r), []string{"failed z/"}) || r.Truncated {
 		t.Errorf("next to a closed folder: %q, cut %v", told(r), r.Truncated)
 	}
-	if _, f = run(t, w, "~/work/three"); f == nil || f.State != StateNothing || f.Cut || f.Unopened != "z/" {
-		t.Errorf("nothing but a closed folder: %+v", f)
+	// A closed folder may hold anything for an agent: no green mark over it.
+	if r, f = run(t, w, "~/work/three"); f != nil || r.Verdict() != model.VerdictLook || len(r.Project.Signs) != 1 || r.Project.Signs[0].Kind != SignListCut {
+		t.Errorf("nothing but a closed folder: %+v %+v", r, f)
 	}
 	if _, f = run(t, w, "~/work/four"); f == nil || f.State != StateNothing || f.Unread != "SKILL.md" {
 		t.Errorf("a closed SKILL.md: %+v", f)

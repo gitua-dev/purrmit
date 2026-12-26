@@ -1,6 +1,6 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                27 extensions · 5 apps · lookups on · checked at 14:05
- ✗ Found something bad: 1. And 4 more things worth a look.
+ ✗ Found something bad: 1. And 3 more things worth a look.
  ↑ Updated: 3. Nothing suspicious found in the updates.
  ✓ Also fine: 17. Off: 3.
  Bad ones among the turned off: 1. See the card before turning one on.
@@ -10,15 +10,15 @@
  › ✗ pdf-tools: has hidden text with instructions for the agent
      Claude Code · Hidden text holds instructions for the agent: "ignore previ…
 
-   [-] ▲ WORTH A LOOK                                                         4
+   [-] ▲ WORTH A LOOK                                                         3
  ──────────────────────────────────────────────────────────────────────────────
    ▲ agent-hub: appeared yesterday, not installed by purrmit
      Claude Code, Codex · There is no way to tell which program added it.
    ▲ flow-mcp: the server is gone, the permission without asking stayed
      Claude Code · flow-mcp is configured nowhere, and its actions are still a…
-   ▲ Claude Desktop: the mode without questions is allowed
-     Claude Desktop · Claude Desktop allows the "Bypass permissions" mode. In …
    ▲ web-clipper: appeared yesterday, not installed by purrmit
      VS Code · There is no way to tell which program added it.
+
+   [+] ↑ UPDATED                                                              3
                                                                               ↓
   ↑↓ select  Enter open / collapse  ← menu  1-5 section  ? help  q quit

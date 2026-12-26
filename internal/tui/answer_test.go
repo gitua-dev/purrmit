@@ -51,7 +51,7 @@ func TestAnswerFlowConverges(t *testing.T) {
 		items, h int
 		count    string
 		newHook  bool
-	}{{"readonly-apps", 6, 30, "Є 6 речей", false}, {"real-shapes", 3, 50, "Є 3 речі", true}} {
+	}{{"readonly-apps", 6, 30, "Є 6 речей", false}, {"real-shapes", 2, 50, "Є 2 речі", true}} {
 		t.Run(c.set, func(t *testing.T) {
 			in, e := realInput(t, c.set)
 			if c.newHook {
@@ -126,7 +126,6 @@ func TestRealShapesItems(t *testing.T) {
 	}
 	want := []string{
 		"flow-mcp | allow-without-server | claude-code",
-		"Claude Desktop | app-no-confirmations | claude-desktop",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("items of the mirror:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -164,7 +163,7 @@ func TestAnswerShowsAtOnce(t *testing.T) {
 	}
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	if f := plain(m); !strings.Contains(f, "Підтверджено.") || !strings.Contains(f, "І ще 3 речі") || strings.Contains(f, "agent-hub:") {
+	if f := plain(m); !strings.Contains(f, "Підтверджено.") || !strings.Contains(f, "І ще 2 речі") || strings.Contains(f, "agent-hub:") {
 		t.Fatalf("home after the answer:\n%s", f)
 	}
 	for _, app := range []string{"Claude Code", "Codex"} {
@@ -203,9 +202,9 @@ func TestAnswerCoversOnlyWhatTheCardShowed(t *testing.T) {
 	}
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	// Four things were worth a look and four still are: the thing stays, for the app that was
+	// Three things were worth a look and three still are: the thing stays, for the app that was
 	// not answered about.
-	if f := plain(m); !strings.Contains(f, "І ще 4 речі") {
+	if f := plain(m); !strings.Contains(f, "І ще 3 речі") {
 		t.Fatalf("the thing is still counted on home:\n%s", f)
 	}
 	for app, confirmed := range map[string]bool{"Claude Code": true, "Codex": false} {
@@ -367,18 +366,19 @@ func TestAnswersOffered(t *testing.T) {
 		t.Errorf("a read-only app still offers the answer:\n%s", f)
 	}
 
-	// The switch of an app offers the same answer and "Назад".
+	// The switch of an app is a fact: it asks for no answer and offers only "Назад".
 	m = start(t, secondLaunch(demoInput()), 100, 40)
 	if err := m.Open(tui.ScreenCard, "Claude Desktop/bypass-permissions-mode"); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); !strings.Contains(f, "  Підтвердити") || !strings.Contains(f, "   Назад") {
+	f := plain(m)
+	if strings.Contains(f, "Підтвердити") || !strings.Contains(f, "  Назад") || strings.ContainsAny(f, "▲✓✗") {
 		t.Errorf("the switch:\n%s", f)
 	}
-	press(m, "down", "down", "enter")
+	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	if j, _ := m.Judgement("Claude Desktop/bypass-permissions-mode"); j.Verdict != model.VerdictLook {
-		t.Error("Назад answers nothing")
+	if j, _ := m.Judgement("Claude Desktop/bypass-permissions-mode"); j.Verdict != model.VerdictNone {
+		t.Errorf("the switch is judged: %+v", j)
 	}
 }
 

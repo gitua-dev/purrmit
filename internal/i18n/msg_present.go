@@ -221,8 +221,6 @@ var (
 	// and the two named here do not read as a contradiction.
 	TrailEventsAmong = M("серед подій {events}", "among its events, {events}")
 	TrailNoFilter    = M("без фільтра: кожна дія агента", "no filter: every action of the agent")
-	// TrailOn is the value of a switch that is on.
-	TrailOn = M("увімкнено", "on")
 )
 
 var (

@@ -25,6 +25,11 @@ import (
 
 var updateEpoch = flag.Bool("update", false, "write a signature for a new verdict epoch")
 
+// TestEpochSignature notices a change of what discovery finds or a fingerprint covers. A new epoch
+// has a price: what appeared since the last scan of the older build is accepted as known. So the
+// epoch is raised only for a change of identities or fields. Where the sources differ and the
+// fixtures do not, read the difference first; when it cannot reach either, delete the signature of
+// the sources and record it again under the same epoch.
 func TestEpochSignature(t *testing.T) {
 	repo := envtest.RepoRoot(t)
 	// Include discovery code and path definitions so a place with no fixture is covered.

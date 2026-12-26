@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                       github.com/acme/shop  step 1 of 2
+  GitUA              │
+                     │                           It calls itself @modelcontextprotocol/server-filesystem, but that
+                     │                           package on npm comes from another repository:
+   1 Overview        │                           github.com/modelcontextprotocol/servers. Install it by name and
+   2 Apps            │                           different code will run.
+ · 3 Check           │     ✓ Version             commit 4f2a91c
+   4 Settings        │     ✓ Inside              no hidden text, no strange commands
+   5 Help            │     · Threat databases    they cover packages only
+                     │
+                     │   What it will be able to do if you install it
+                     │     @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your
+                     │     computer.
+                     │     The author says: "MCP server for filesystem access"
+                     │     This is a program: technically it can do anything you can.
+                     │     Without running the program, there is no way to tell what it does with files, commands, the
+                     │     internet, accounts and keys.
+                     │
+                     │   I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+                     │
+                     │   If you open the repository itself in an agent
+                     │     · Nothing suspicious. Runs by itself: Claude Code, 1 command from this same project;
+                     │       Instructions: CLAUDE.md. There is no hidden text.
+  checked at 12:00   │
+  lookups on         │   › Allow only one folder
+  made-up computer   │     Allow the whole home folder
+  test               │     Do not install
+                     │
+  ↑↓ select   PgDn scroll   Enter confirm   Esc cancel   q quit

@@ -26,6 +26,8 @@ const (
 	// countMaxFiles and countMaxDepth bound the counting of the files of a folder that is not
 	// read: only names are listed there, nothing is opened.
 	countMaxFiles = 1000
+	// maxLinkTarget bounds the target of a link that is kept (model.Bundle.Links).
+	maxLinkTarget = 4096
 	countMaxDepth = 32
 	// gitMaxFiles bounds the files of the folders of version control of one bundle that are
 	// looked at; past it the reading is cut.
@@ -150,6 +152,12 @@ func ReadBundle(e *env.Env, dir string, options ...BundleOptions) *model.Bundle 
 				u := model.UnreadEntry{Path: childRel, Reason: model.UnreadLink, Program: textfile.Program(name, 0, nil), Digest: sizeFact(info)}
 				if target, err := e.Readlink(childAbs); err == nil {
 					u.Digest = entryDigest(u.Digest, target)
+					if len(target) <= maxLinkTarget {
+						if b.Links == nil {
+							b.Links = map[string]string{}
+						}
+						b.Links[childRel] = filepath.ToSlash(target)
+					}
 				}
 				unread(u)
 				continue

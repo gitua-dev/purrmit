@@ -78,7 +78,7 @@ func TestDemoCheck(t *testing.T) {
 	}
 	var in tui.Input
 	Fill(&in)
-	if in.Check == nil || len(in.CheckExamples) != 6 {
+	if in.Check == nil || len(in.CheckExamples) != 7 {
 		t.Error("the demo checks links and shows them")
 	}
 	// No made-up report carries a secret.

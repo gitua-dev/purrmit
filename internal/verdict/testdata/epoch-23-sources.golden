@@ -27,6 +27,7 @@ internal/clients/opencode.go d5168e579b7b253d
 internal/clients/opencode_plugins.go 96599b85426fbd73
 internal/clients/plugin_decls.go 844c38aab57efa87
 internal/clients/presence.go 863d369c93ee51cf
+internal/clients/project_files.go 6dc1bc44a1b3736e
 internal/clients/readonly.go bea54f86d4f7f4da
 internal/clients/registry.go 5acd8ffd278612fa
 internal/clients/skills.go c092470102be1560
@@ -43,8 +44,8 @@ internal/clients/data/opencode.json c4ce665dbc858599
 internal/clients/data/vscode.json e24980cb550bd537
 internal/verdict/fingerprint.go f6da55282e70412f
 internal/env/env.go 7e5aa8d81cfd6093
-internal/model/codes.go 30c61681f99f6d42
-internal/inventory/bundle.go ba10291d4b6e5186
+internal/model/codes.go b532993aca45fb5f
+internal/inventory/bundle.go 1748d017d08e2ccb
 internal/textfile/data.go e9725ef107e35b81
 internal/textfile/dependencies.go 38339dc7d76b1416
 internal/textfile/git.go 78ae7cbb58b7cb54

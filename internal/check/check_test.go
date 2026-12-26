@@ -269,13 +269,13 @@ func TestStates(t *testing.T) {
 		{name: "not an archive", link: "github.com/acme/skills",
 			setup: func(w *world) { w.rt.Add(codeloadURL("acme", "skills", "HEAD"), 200, []byte("<html>")) },
 			state: StateBroken},
-		{name: "too many files", link: "github.com/acme/big",
+		{name: "too many files", link: "github.com/acme/big/tree/main/skills",
 			setup: func(w *world) {
 				files := map[string]string{}
 				for i := range fetch.MaxEntries + 1 {
 					files["f"+strconv.Itoa(i)+".md"] = "x"
 				}
-				w.rt.Add(codeloadURL("acme", "big", "HEAD"), 200, envtest.Codeload(t, "big", "HEAD", testSHA, files))
+				w.rt.Add(codeloadURL("acme", "big", "main"), 200, envtest.Codeload(t, "big", "main", testSHA, files))
 			},
 			state: StateTooLarge,
 			check: func(t *testing.T, f *Failure) {

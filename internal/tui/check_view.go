@@ -8,6 +8,7 @@ import (
 	"charm.land/lipgloss/v2"
 
 	"github.com/gitua-dev/purrmit/internal/check"
+	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/present"
@@ -27,6 +28,9 @@ const stepGap = 5
 func (s *checkScreen) render(m *Model) page {
 	switch s.phase {
 	case phaseResult:
+		if isProject(s.report) {
+			return s.renderProject(m)
+		}
 		return s.renderResult(m)
 	case phaseFailed:
 		return s.renderFailed(m)
@@ -47,6 +51,10 @@ func (s *checkScreen) renderProgress(m *Model) page {
 		step  check.Step
 		label *i18n.Msg
 	}{{check.StepDownload, i18n.CheckStepDownload}, {check.StepRead, i18n.CheckStepRead}, {check.StepFacts, i18n.CheckStepFacts}}
+	if s.big {
+		// Its files are fetched one by one in place of the reading.
+		steps[1].step, steps[1].label = check.StepBig, i18n.CheckStepBig
+	}
 	labelW := 0
 	for _, st := range steps {
 		labelW = max(labelW, present.Width(loc.T(st.label)))
@@ -152,6 +160,10 @@ func (s *checkScreen) renderResult(m *Model) page {
 	pg.add("")
 
 	start := len(pg.body)
+	if s.addBeside(m, &pg, tw) {
+		// Nothing to look at in it: it scrolls with the text above.
+		start = len(pg.body)
+	}
 	if tail := s.installTail(m, tw); len(tail) > 0 {
 		pg.add(tail...)
 		pg.add("")
@@ -220,7 +232,7 @@ func (s *checkScreen) renderSeveral(m *Model) page {
 	for k, i := range s.hits {
 		c := f.Choices[i]
 		// Both come from a downloaded repository: nothing in them may drive the terminal.
-		rows[k] = row{name: sanitize.Line(c.Name), text: sanitize.Line(c.Link), dim: true}
+		rows[k] = row{name: checks.MaskValue(c.Name), text: sanitize.Line(present.ChoiceLink(c.Link)), dim: true}
 	}
 	cols := m.fitColumns(rows)
 	// The end of a link names the folder of the thing: a long one is cut in the middle.

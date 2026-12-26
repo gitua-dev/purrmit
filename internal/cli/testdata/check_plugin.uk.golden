@@ -19,4 +19,7 @@ purrmit check · github.com/acme/notes
 
 Нічого не запускав, лише читав.
 
+Якщо відкриєш в агенті сам репозиторій
+  Нічого підозрілого. Підключить: сервер notes-db: npx -y @modelcontextprotocol/server-filesystem@2.4.1.
+
 purrmit: outcome=nothing-bad exit=0

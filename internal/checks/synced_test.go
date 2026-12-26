@@ -102,17 +102,15 @@ func TestR2SyncedRemoteRecord(t *testing.T) {
 	}
 }
 
-// The two records that exist only to be told about carry their reason: the switch of an app that
-// allows the mode without questions, and an allow rule whose server is gone.
+// An allow rule whose server is gone carries its reason. The switch of an app that allows the mode
+// without questions is the user's own choice and carries none.
 func TestSwitchAndAllowRuleReasons(t *testing.T) {
-	got := checks.Run(&model.Extension{Kind: model.KindSetting, Name: model.SettingBypassMode}, checks.Context{})
-	if len(got) != 1 || got[0].ID != checks.AppNoConfirmations || got[0].Outcome != model.OutcomeWorthALook {
-		t.Errorf("switch: %+v", got)
+	for _, name := range []string{model.SettingBypassMode, "some-other-switch"} {
+		if got := checks.Run(&model.Extension{Kind: model.KindSetting, Name: name}, checks.Context{}); len(got) != 0 {
+			t.Errorf("switch %s: %+v", name, got)
+		}
 	}
-	if got := checks.Run(&model.Extension{Kind: model.KindSetting, Name: "some-other-switch"}, checks.Context{}); len(got) != 0 {
-		t.Errorf("a switch nobody knows has no reason: %+v", got)
-	}
-	got = checks.Run(&model.Extension{Kind: model.KindAllowRule, Name: "gone"}, checks.Context{})
+	got := checks.Run(&model.Extension{Kind: model.KindAllowRule, Name: "gone"}, checks.Context{})
 	if len(got) != 1 || got[0].ID != checks.AllowWithoutServer || got[0].Outcome != model.OutcomeWorthALook || got[0].Params[checks.ParamServer] != "gone" {
 		t.Errorf("allow rule: %+v", got)
 	}

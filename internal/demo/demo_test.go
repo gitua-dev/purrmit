@@ -85,16 +85,16 @@ func TestDemoCoversEveryCase(t *testing.T) {
 }
 
 // The demo tells the story of the frames, judged by the real verdict function: one bad skill,
-// four things worth a look (a hook program on 26 events in two apps that appeared yesterday, an
-// allow rule left for a server that is gone, the switch of Claude Desktop, a server new since
-// yesterday), a plugin and two skills that were updated, a plugin from the account that is fine
-// with a note, and a known server that is fine. Answers work in memory.
+// three things worth a look (a hook program on 26 events in two apps that appeared yesterday, an
+// allow rule left for a server that is gone, a server new since yesterday), a plugin and two
+// skills that were updated, a plugin from the account that is fine with a note, a known server
+// that is fine, and a switch of Claude Desktop told as a fact. Answers work in memory.
 func TestDemoStory(t *testing.T) {
 	var in tui.Input
 	Fill(&in)
 	inv := in.Load(nil)
 	sum := verdict.Machine(inv.Apps)
-	if sum.Bad != 1 || sum.Look != 4 || sum.Kept != 0 || sum.Updated != 3 {
+	if sum.Bad != 1 || sum.Look != 3 || sum.Kept != 0 || sum.Updated != 3 {
 		t.Fatalf("verdict %+v", sum)
 	}
 	items := verdict.Items(inv.Apps)
@@ -102,7 +102,7 @@ func TestDemoStory(t *testing.T) {
 	for _, it := range items {
 		reasons[it.Reasons[0].ID] = true
 	}
-	for _, id := range []string{checks.HiddenInstruction, checks.AllowWithoutServer, checks.AppNoConfirmations, model.ReasonNew} {
+	for _, id := range []string{checks.HiddenInstruction, checks.AllowWithoutServer, model.ReasonNew} {
 		if !reasons[id] {
 			t.Errorf("no item for %s", id)
 		}
@@ -123,7 +123,7 @@ func TestDemoStory(t *testing.T) {
 	if err := in.Answer(inv.Apps, hub.Refs, store.AnswerMine); err != nil {
 		t.Fatal(err)
 	}
-	if after := verdict.Machine(inv.Apps); after.Look != 3 {
+	if after := verdict.Machine(inv.Apps); after.Look != 2 {
 		t.Errorf("after an answer: %+v", after)
 	}
 	var names, changed []string
@@ -139,7 +139,7 @@ func TestDemoStory(t *testing.T) {
 	if err := in.AcceptUpdates(inv.Apps, refs); err != nil {
 		t.Fatal(err)
 	}
-	if after := verdict.Machine(inv.Apps); after.Updated != 0 || after.Look != 3 {
+	if after := verdict.Machine(inv.Apps); after.Updated != 0 || after.Look != 2 {
 		t.Errorf("after the answer for the updates: %+v", after)
 	}
 	if err := in.Answer(inv.Apps, items[0].Refs, store.AnswerMine); !errors.Is(err, verdict.ErrBad) {

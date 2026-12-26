@@ -1,7 +1,7 @@
 
   ◢●●◣ PURRMIT           ОГЛЯД                                                                          27 розширень · 5 застосунків
   GitUA
-                         ✗ Є погане: 1. І ще 4 речі, на які варто глянути.
+                         ✗ Є погане: 1. І ще 3 речі, на які варто глянути.
                          ↑ Оновилось: 3. Підозрілого в оновленнях не знайдено.
  ▌ 1 Огляд               ✓ Решта 17 у порядку, вимкнено 3.
    2 Застосунки          Серед вимкнених є погане: 1. Перш ніж вмикати, глянь у картку.
@@ -11,16 +11,13 @@
                            ✗ pdf-tools: є прихований текст із вказівками для агента         плагін · Claude Code
                              Claude Code · Прихований текст містить вказівки для агент…
                                                                                              ✓ У ПОРЯДКУ
-                           ▾ ▲ ВАРТО ГЛЯНУТИ                                          4
+                           ▾ ▲ ВАРТО ГЛЯНУТИ                                          3
                          ──────────────────────────────────────────────────────────────     Поганого не знайшов.
                            ▲ agent-hub: з'явився вчора, ставив не purrmit
                              Claude Code, Codex · Яка програма його додала, дізнатися …     Enter відкрити картку з діями
 
                            ▲ flow-mcp: сервера вже немає, а дозвіл без запитань лишився
                              Claude Code · flow-mcp ніде не налаштований, а його дії д…
-
-                           ▲ Claude Desktop: дозволено режим без запитань
-                             Claude Desktop · У Claude Desktop дозволено режим «Bypass…
 
                            ▲ web-clipper: з'явився вчора, ставив не purrmit
                              VS Code · Яка програма його додала, дізнатися неможливо.
@@ -32,9 +29,12 @@
                          ▌ ✓ team-tools     плагін · Claude Code
                            ✓ api-docs       скіл · Claude Code
                            ✓ commit-writer  скіл · Claude Code
-  перевірено о 14:05       ✓ log-triage     скіл · Claude Code
-  онлайн: увімкнено        ✓ refactor       скіл · Claude Code
-  вигаданий комп'ютер      ✓ test-runner    скіл · Claude Code
-  test                     ✓ pdf-skill      скіл · Claude Code
+                           ✓ log-triage     скіл · Claude Code
+                           ✓ refactor       скіл · Claude Code
+                           ✓ test-runner    скіл · Claude Code
+  перевірено о 14:05       ✓ pdf-skill      скіл · Claude Code
+  онлайн: увімкнено        ✓ deck-status    хук · Claude Code
+  вигаданий комп'ютер      ✓ context7       MCP-сервер · Claude Code
+  test                     ✓ company-wiki   MCP-сервер · Claude Code
                                                                                                                                    ↓
   ↑↓ вибір   Enter відкрити / згорнути   ← меню   1-5 розділ   / пошук   ? довідка   q вийти

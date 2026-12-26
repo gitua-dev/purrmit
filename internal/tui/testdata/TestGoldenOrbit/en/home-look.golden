@@ -1,12 +1,12 @@
 
   ◢●●◣ PURRMIT           OVERVIEW                                                                             26 extensions · 5 apps
   GitUA
-                         ▲ Nothing bad among the turned on. There are 4 things worth a look.
+                         ▲ Nothing bad among the turned on. There are 3 things worth a look.
                          ↑ Updated: 3. Nothing suspicious found in the updates.
  ▌ 1 Overview            ✓ Also fine: 17. Off: 3.
    2 Apps                Bad ones among the turned off: 1. See the card before turning one on.
    3 Check
-   4 Settings              ▾ ▲ WORTH A LOOK                                           4
+   4 Settings              ▾ ▲ WORTH A LOOK                                           3
    5 Help                ──────────────────────────────────────────────────────────────     agent-hub
                          ▌ ▲ agent-hub: appeared yesterday, not installed by purrmit        hook · Claude Code, Codex
                          ▌   Claude Code, Codex · There is no way to tell which progra…
@@ -15,26 +15,26 @@
                              asking stayed                                                  There is no way to tell which program
                              Claude Code · flow-mcp is configured nowhere, and its act…     added it.
                                                                                             If you know what this is and you need
-                           ▲ Claude Desktop: the mode without questions is allowed          it, confirm it: I will not ask again
-                             Claude Desktop · Claude Desktop allows the "Bypass permis…     until it changes. If not, turn it off.
+                           ▲ web-clipper: appeared yesterday, not installed by purrmit      it, confirm it: I will not ask again
+                             VS Code · There is no way to tell which program added it.      until it changes. If not, turn it off.
 
-                           ▲ web-clipper: appeared yesterday, not installed by purrmit      ■ WHERE FOUND
-                             VS Code · There is no way to tell which program added it.      │ ~/.claude/settings.json
-                                                                                            │ ~/.codex/hooks.json
-                           ▸ ↑ UPDATED                                                3
-                         ──────────────────────────────────────────────────────────────     Enter open the card with actions
-                           ▸ ✓ FINE                                                  17
+                           ▸ ↑ UPDATED                                                3     ■ WHERE FOUND
+                         ──────────────────────────────────────────────────────────────     │ ~/.claude/settings.json
+                           ▸ ✓ FINE                                                  17     │ ~/.codex/hooks.json
                          ──────────────────────────────────────────────────────────────
-                           ▾ ○ OFF                                                    3
+                           ▾ ○ OFF                                                    3     Enter open the card with actions
                          ──────────────────────────────────────────────────────────────
                            ○ runner       MCP server · Codex
                                           something bad in it, turned off by purrmit
                            ○ quick-notes  MCP server · Claude Desktop
                                           turned off by purrmit
                            ○ docs         MCP server · Codex                        off
-  checked at 14:05
-  lookups on               ▾ YOUR APPS                                                5
-  made-up computer       ──────────────────────────────────────────────────────────────
-  test                     Claude Code     15 extensions  ▲ worth a look: 2
+
+                           ▾ YOUR APPS                                                5
+                         ──────────────────────────────────────────────────────────────
+  checked at 14:05         Claude Code     15 extensions  ▲ worth a look: 2
+  lookups on               Claude Desktop  3 extensions   ✓ fine
+  made-up computer         VS Code         3 extensions   ▲ worth a look: 1
+  test                     Codex           4 extensions   ▲ worth a look: 1
                                                                                                                                    ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

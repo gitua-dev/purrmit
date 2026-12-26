@@ -63,8 +63,8 @@ var (
 
 // Home, with the verdict first.
 var (
-	HomeLinkTitle = M("Збираєшся щось поставити агенту? Спершу покажи мені.", "About to install something for your agent? Show me first.")
-	HomeLinkHint  = M("встав посилання на скіл, MCP-сервер чи плагін", "paste a link to a skill, MCP server or plugin")
+	HomeLinkTitle = M("Новий скіл чи чужий проєкт? Спершу покажи мені.", "New skill or somebody's project? Show me first.")
+	HomeLinkHint  = M("встав посилання на скіл, MCP-сервер, плагін чи проєкт", "paste a link to a skill, MCP server, plugin or project")
 	HomeApps      = M("Твої застосунки", "Your apps")
 	// HomeNoExtensions stands in an app row for a count of zero.
 	HomeNoExtensions = M("розширень немає", "no extensions")

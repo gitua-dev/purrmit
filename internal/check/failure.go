@@ -197,7 +197,7 @@ func failure(err error) *Failure {
 // github.com.
 func siteOf(host string) string {
 	switch host {
-	case "codeload.github.com", "api.github.com":
+	case "codeload.github.com", "api.github.com", "raw.githubusercontent.com":
 		return "github.com"
 	case "registry.npmjs.org", "api.npmjs.org":
 		return "npmjs.com"

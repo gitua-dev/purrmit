@@ -29,8 +29,12 @@ const (
 	// for a server that is configured nowhere.
 	KindAllowRule
 	// KindSetting: a switch of the app itself (not an extension, and not counted as one) that is
-	// worth telling the user about, such as a mode without confirmations.
+	// worth telling the user about, such as a mode without confirmations. It is the user's own
+	// choice: shown as a fact, with no verdict (VerdictNone).
 	KindSetting
+	// KindProject: a project somebody may open in an app, with everything in it that an app loads
+	// by itself. It is looked at before it is opened and never installed.
+	KindProject
 )
 
 // SettingBypassMode is the Name of the KindSetting record for a switch that allows the mode in
@@ -408,6 +412,13 @@ type Bundle struct {
 	// (textfile.MaxViewBytes): the command rules did not look at their bytes, so the reading is
 	// cut (Truncated) there.
 	CutViews []string
+	// Links are the targets of the symbolic links among Unfollowed: the path of the link to its
+	// target exactly as written, of a folder on this computer or of a downloaded archive or
+	// repository. The targets are text from there, not sanitized and never followed by the reader;
+	// one may be absolute or leave the folder. A link with no entry here has a target that is not
+	// known: it was empty, longer than the reader takes, or could not be read. Links are no part of
+	// what the extension is (its identity). nil when there are none.
+	Links map[string]string
 }
 
 // BehindUnfollowed reports a path that is an unfollowed entry or lies under one: a file the

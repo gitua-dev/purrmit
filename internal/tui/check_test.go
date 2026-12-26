@@ -210,8 +210,8 @@ var checkCases = []checkCase{
 		w.file("work/srv/index.ts", srvIndex)
 		w.file("work/srv/data/sample.json.gz", "\x1f\x8b\x08\x00\x00\x00")
 	}},
-	// A folder with nothing purrmit knows in it.
-	{name: "local-nothing", link: "~/work/empty", lookups: true, screen: "check:failed", setup: func(w *world) {
+	// A folder with nothing purrmit knows in it: a project that does nothing to an agent.
+	{name: "local-nothing", link: "~/work/empty", lookups: true, screen: "check:result", setup: func(w *world) {
 		w.file("work/empty/readme.md", "x")
 	}},
 	{name: "no-connection", link: "github.com/acme/skills", lookups: true, screen: "check:failed", setup: func(w *world) {

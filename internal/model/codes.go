@@ -28,6 +28,8 @@ func (k Kind) Code() string {
 		return "allow-rule"
 	case KindSetting:
 		return "app-setting"
+	case KindProject:
+		return "project"
 	}
 	return "unknown"
 }

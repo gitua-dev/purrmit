@@ -5,7 +5,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/knowledge"
@@ -104,16 +103,28 @@ type SettingText struct {
 
 // Setting words a switch of an app that purrmit knows; ok is false for one it does not.
 func Setting(loc i18n.Loc, ext *model.Extension, app string) (t SettingText, ok bool) {
-	for _, f := range ext.Findings {
-		if f.ID == checks.AppNoConfirmations {
-			return SettingText{
-				Means:      []string{loc.T(i18n.NoConfirmMeans), loc.T(i18n.NoConfirmRisk)},
-				HowOff:     loc.T(i18n.HowOffInApp, i18n.Args{"app": app}),
-				HowOffNote: loc.T(i18n.HowOffReadOnly),
-			}, true
-		}
+	if !knownSetting(ext) {
+		return SettingText{}, false
 	}
-	return SettingText{}, false
+	return SettingText{
+		Means:      []string{loc.T(i18n.NoConfirmMeans), loc.T(i18n.NoConfirmRisk)},
+		HowOff:     loc.T(i18n.HowOffInApp, i18n.Args{"app": app}),
+		HowOffNote: loc.T(i18n.HowOffReadOnly),
+	}, true
+}
+
+// knownSetting reports a switch of an app that purrmit has words for.
+func knownSetting(ext *model.Extension) bool {
+	return ext.Kind == model.KindSetting && ext.Name == model.SettingBypassMode
+}
+
+// SettingFact tells what a switch of an app allows, as a fact with no verdict: the text of its row
+// and of its card. "" for a record that is no switch purrmit knows.
+func SettingFact(loc i18n.Loc, ext *model.Extension, app string) string {
+	if !knownSetting(ext) {
+		return ""
+	}
+	return loc.T(i18n.SettingBypassFact, i18n.Args{"app": app})
 }
 
 // SettingScope is the line under the reason of an app switch: it applies to the whole app.

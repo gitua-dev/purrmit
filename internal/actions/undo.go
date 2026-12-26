@@ -135,6 +135,16 @@ func (c *Change) AlreadyBack() bool {
 	return c.undo != "" && c.plan == nil && c.move == nil && c.skill == nil && c.add == nil
 }
 
+// Before is e with the settings file of the change as it was read for the plan, for reading only: with
+// After it tells what the change itself does to a record, whatever else happens to the file. nil when
+// the change writes no settings file that was there.
+func (c *Change) Before(e *env.Env) *env.Env {
+	if c.plan == nil || c.plan.Before == nil {
+		return nil
+	}
+	return e.WithFile(c.plan.Path, c.plan.Before)
+}
+
 // After is e as the undo of a removal, a turn-off or a rewriting would leave it, for reading only:
 // the app's own reader finds in it what comes back. nil when the undo changes nothing the app reads.
 func (c *Change) After(e *env.Env) *env.Env {

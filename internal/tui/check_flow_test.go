@@ -422,8 +422,8 @@ func TestCheckEscCancelsAndDropsTheLateResult(t *testing.T) {
 	}
 }
 
-// In the demo the made-up links give a clean package, a fresh release and a skill with hidden text, the list of several skills and "no
-// connection"; the field shows them.
+// In the demo the made-up links give a clean package, a fresh release, a skill with hidden text, a
+// project, the list of several skills and "no connection"; the field shows them.
 func TestCheckDemo(t *testing.T) {
 	in := secondLaunch(demoInput())
 	in.Check = demo.Checker(demo.Env(), 0)
@@ -440,6 +440,7 @@ func TestCheckDemo(t *testing.T) {
 		{demo.LinkOK, "check:result", "✓ Поганого не знайшов."},
 		{demo.LinkLook, "check:result", "▲ Поганого не знайшов, але є на що глянути."},
 		{demo.LinkBad, "check:result", "✗ Не став це: знайшов погане."},
+		{demo.LinkProject, "check:result", "▲ Не відкривай в агенті, поки не прочитаєш, що я знайшов."},
 		{demo.LinkSeveral, "check:several", "У цьому репозиторії 4 скіли."},
 		{demo.LinkOffline, "check:failed", "Немає з'єднання з pypi.org."},
 		{"github.com/nobody/nothing", "check:failed", "Не можу відкрити це посилання."},

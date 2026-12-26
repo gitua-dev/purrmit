@@ -13,10 +13,11 @@ import (
 // What a check can promise about the text an agent follows, and where it puts what it did not
 // read.
 
-// holdsSkill reports a check of a skill, or of a plugin with a skill of its own.
-func holdsSkill(r *check.Report) bool {
+// holdsAgentText reports a check of a thing with a text the agent follows: a skill, or a plugin
+// with a skill, an agent or a command of its own.
+func holdsAgentText(r *check.Report) bool {
 	if r.Plugin != nil {
-		return slices.ContainsFunc(r.Parts, func(p model.Extension) bool { return p.Kind == model.KindSkill })
+		return len(r.Plugin.AgentFiles) > 0 || slices.ContainsFunc(r.Parts, func(p model.Extension) bool { return p.Kind == model.KindSkill })
 	}
 	return r.Ext.Kind == model.KindSkill
 }
@@ -43,15 +44,29 @@ func asksReading(r *check.Report) bool {
 }
 
 // judgesNoText reports a check whose checklist says that the text for the agent is not judged.
-func judgesNoText(r *check.Report) bool { return holdsSkill(r) && r.Verdict() != model.VerdictBad }
+func judgesNoText(r *check.Report) bool {
+	return holdsAgentText(r) && r.Verdict() != model.VerdictBad
+}
 
-// instructionsRow says that whether the text of a skill is honest is not judged.
+// instructionsRow says that whether the text of a skill or a plugin is honest is not judged. A
+// plugin with agents or commands of its own has the files named, its skills' among them.
 func instructionsRow(loc i18n.Loc, r *check.Report) CheckRow {
-	text := i18n.CheckInstructionsSkill
-	if r.Plugin != nil {
-		text = i18n.CheckInstructionsPlugin
+	text := loc.T(i18n.CheckInstructionsSkill)
+	if p := r.Plugin; p != nil {
+		text = loc.T(i18n.CheckInstructionsPlugin)
+		if len(p.AgentFiles) > 0 {
+			var shown []string
+			for _, file := range append(slices.Clone(p.SkillFiles), p.AgentFiles...) {
+				shown = append(shown, Truncate(checks.SpelledName(file), maxNotReadName))
+			}
+			msg := i18n.CheckInstructionsFiles
+			if len(shown) == 1 {
+				msg = i18n.CheckInstructionsFile
+			}
+			text = loc.T(msg, i18n.Args{"files": names(loc, shown, notReadNames)})
+		}
 	}
-	return CheckRow{Verdict: model.VerdictNone, Label: loc.T(i18n.CheckLabelInstructions), Lines: []string{loc.T(text)}}
+	return CheckRow{Verdict: model.VerdictNone, Label: loc.T(i18n.CheckLabelInstructions), Lines: []string{text}}
 }
 
 // unreadHasRow reports a check whose unread files are a row of the checklist and not a part of

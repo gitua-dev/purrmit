@@ -10,6 +10,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/gitua-dev/purrmit/internal/check"
+	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -25,11 +26,18 @@ const (
 	ExitCheckBad  = 2
 )
 
+// exitSeveral stands for a project that offers things to install which were not checked: it leaves
+// with ExitError, so that no script takes the result for a check of them, and says so in words.
+const exitSeveral = -1
+
 // outcomeLine closes the plain output of `purrmit check`: the outcome and
 // the exit code in words an agent reads, because the agent's shell tool may not show the code
 // itself. Fixed in every language, like the keys of the JSON; on the stream of
 // the message it closes, so it stays last when the two streams are shown together.
 func outcomeLine(code int) string {
+	if code == exitSeveral {
+		return fmt.Sprintf("purrmit: outcome=several exit=%d", ExitError)
+	}
 	word := map[int]string{ExitOK: "nothing-bad", ExitCheckLook: "worth-a-look", ExitCheckBad: "bad"}[code]
 	if word == "" {
 		word, code = "failed", ExitError
@@ -68,6 +76,10 @@ type checkDoc struct {
 	// Unread are the entries of what was checked that were not read, or not read in full (all
 	// of a plugin's); any of them makes the result incomplete, as truncated does.
 	Unread []listUnread `json:"unread,omitempty"`
+	// Project is what the repository or the folder does to an app it is opened in. The kind of the
+	// document is "project" when that is the whole result.
+	Kind    string        `json:"kind,omitempty"`
+	Project *checkProject `json:"project,omitempty"`
 }
 
 type checkKey struct {
@@ -195,21 +207,35 @@ func runCheck(inv *invocation) int {
 	_ = check.Remember(inv.env, report)
 
 	code := ExitOK
-	switch report.Verdict() {
+	switch report.Outcome() {
 	case model.VerdictBad:
 		code = ExitCheckBad
 	case model.VerdictLook:
 		code = ExitCheckLook
 	}
-	if inv.json {
+	if report.Several() {
+		code = exitSeveral
+	}
+	switch {
+	case inv.json:
 		if !checkJSON(inv, report) {
 			return ExitError
 		}
-		return code
+	case report.Ext.Kind == model.KindProject:
+		projectText(inv, report)
+	default:
+		checkText(inv, report)
+		if report.Project != nil {
+			besideText(inv, report)
+		}
 	}
-	checkText(inv, report)
-	inv.println()
-	inv.println(outcomeLine(code))
+	if !inv.json {
+		inv.println()
+		inv.println(outcomeLine(code))
+	}
+	if code == exitSeveral {
+		return ExitError
+	}
 	return code
 }
 
@@ -373,18 +399,7 @@ func checkJSON(inv *invocation, r *check.Report) bool {
 			doc.Parts = append(doc.Parts, extJSON(inv.env, &r.Parts[i]))
 		}
 	}
-	for i := range r.Packages {
-		p := &r.Packages[i]
-		cp := checkPartPackage{Registry: p.Registry, Name: p.Name, Part: p.Part, State: p.State.Code(), Verdict: p.Verdict().Code()}
-		if rep := p.Report; rep != nil {
-			ext := extJSON(inv.env, &rep.Ext)
-			cp.Lists, cp.FilesRead, cp.Extension = rep.Lists.Code(), rep.FilesRead, &ext
-			if rep.Package != nil {
-				cp.Version = rep.Package.Version
-			}
-		}
-		doc.Packages = append(doc.Packages, cp)
-	}
+	doc.Packages = packagesJSON(inv.env, r.Packages)
 	if sv := r.Server; sv != nil {
 		doc.Server = &checkServer{Manifest: sv.Manifest, Registry: sv.Registry, Package: sv.Package, Launch: sv.Launch.Code(), OtherRepo: sv.OtherRepo}
 	}
@@ -421,6 +436,12 @@ func checkJSON(inv *invocation, r *check.Report) bool {
 	for _, k := range r.Keys {
 		doc.Keys = append(doc.Keys, checkKey{Name: k.Name, Secret: k.Secret, Required: k.Required})
 	}
+	if r.Project != nil {
+		doc.Project = projectJSON(inv.env, inv.loc, r.Project)
+		if r.Ext.Kind == model.KindProject {
+			doc.Kind = "project"
+		}
+	}
 	for _, m := range r.Missing {
 		cm := checkMissing{Fact: m.Fact.Code(), Why: m.Why.Code(), Service: m.Service}
 		if !m.Reset.IsZero() {
@@ -435,4 +456,22 @@ func checkJSON(inv *invocation, r *check.Report) bool {
 	}
 	inv.println(string(out))
 	return true
+}
+
+// packagesJSON are the packages the parts of a plugin or the servers of a project start.
+func packagesJSON(e *env.Env, packages []check.PartPackage) []checkPartPackage {
+	var out []checkPartPackage
+	for i := range packages {
+		p := &packages[i]
+		cp := checkPartPackage{Registry: p.Registry, Name: p.Name, Part: p.Part, State: p.State.Code(), Verdict: p.Verdict().Code()}
+		if rep := p.Report; rep != nil {
+			ext := extJSON(e, &rep.Ext)
+			cp.Lists, cp.FilesRead, cp.Extension = rep.Lists.Code(), rep.FilesRead, &ext
+			if rep.Package != nil {
+				cp.Version = rep.Package.Version
+			}
+		}
+		out = append(out, cp)
+	}
+	return out
 }

@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT    1 Огляд  2 Застосунки ·3 Перевірка  4 Налаштування  5 Довідка
+ ПЕРЕВІРКА › УСЕ ПОВНІСТЮ                                  github.com/acme/shop
+ ✓ Це проєкт. Нічого підозрілого для агента не знайшов. Прочитав 8 файлів.
+
+ Що буде, коли відкриєш його в агенті
+   Запустить сам   Claude Code, 7 команд з цього ж проєкту
+                     при старті
+                       node .claude/run.mjs --include packages/server --include
+                       packages/server --include packages/server --include
+                       packages/server --include packages/server --include
+                       packages/server --include packages/server --include
+                       packages/server --last
+                     наприкінці
+                       node .claude/hook-2.mjs
+                     на кожне твоє повідомлення
+                       node .claude/hook-3.mjs
+                     після відповіді агента
+                       node .claude/hook-4.mjs
+                     коли підагент закінчив
+                       node .claude/hook-5.mjs
+                     перед стисненням розмови
+                       node .claude/hook-6.mjs
+                                                                              ↓
+  ↑↓ гортати   Esc назад   q вийти

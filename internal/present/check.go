@@ -78,14 +78,14 @@ func CheckVerdict(loc i18n.Loc, r *check.Report) string {
 			head = loc.T(i18n.CheckVerdictReadFirst)
 		case !onlyUnchecked(r):
 			head = loc.T(i18n.CheckVerdictLook)
-		case holdsSkill(r):
+		case holdsAgentText(r):
 			head = loc.T(i18n.CheckVerdictNoCommandsRead)
 		default:
 			head = loc.T(i18n.CheckVerdictUnchecked)
 		}
 	default:
 		switch {
-		case !holdsSkill(r):
+		case !holdsAgentText(r):
 			head = loc.T(i18n.CheckVerdictOK)
 		case CheckIncomplete(r):
 			head = loc.T(i18n.CheckVerdictNoCommandsRead)
@@ -249,7 +249,7 @@ func CheckRows(loc i18n.Loc, r *check.Report, now time.Time) []CheckRow {
 	}
 	// A skill has no clean row: the headline says it, and the row about its text says what was
 	// not judged.
-	if !inside && len(names) == 0 && !holdsSkill(r) && (pkg == nil || pkg.Removed == nil) {
+	if !inside && len(names) == 0 && !holdsAgentText(r) && (pkg == nil || pkg.Removed == nil) {
 		clean := i18n.CheckInsideClean
 		if CheckIncomplete(r) {
 			clean = i18n.CheckInsideCleanRead
@@ -549,7 +549,7 @@ func CheckClosing(loc i18n.Loc, r *check.Report) string {
 	switch {
 	case r.Verdict() == model.VerdictBad:
 		return ""
-	case holdsSkill(r) || ReadFirst(r):
+	case holdsAgentText(r) || ReadFirst(r):
 		// The other line quotes a headline that these do not have.
 		return loc.T(i18n.CheckClosingRead)
 	}

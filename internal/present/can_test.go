@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -203,7 +202,7 @@ func TestHookEventsLine(t *testing.T) {
 }
 
 func TestSetting(t *testing.T) {
-	sw := model.Extension{Kind: model.KindSetting, Findings: []model.Finding{{ID: checks.AppNoConfirmations, Outcome: model.OutcomeWorthALook}}}
+	sw := model.Extension{Kind: model.KindSetting, Name: model.SettingBypassMode}
 	got, ok := Setting(uk, &sw, "Claude Desktop")
 	if !ok || len(got.Means) != 2 || !strings.HasPrefix(got.HowOff, "У самому Claude Desktop: Settings") || !strings.HasPrefix(got.HowOffNote, "Застосунок не документує") {
 		t.Errorf("Claude Desktop setting card: %+v", got)

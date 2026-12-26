@@ -16,11 +16,7 @@ func codeloadURL(owner, repo, ref string) string {
 	if ref == "" {
 		ref = "HEAD"
 	}
-	parts := strings.Split(ref, "/")
-	for i, p := range parts {
-		parts[i] = url.PathEscape(p)
-	}
-	return "https://codeload.github.com/" + url.PathEscape(owner) + "/" + url.PathEscape(repo) + "/tar.gz/" + strings.Join(parts, "/")
+	return "https://codeload.github.com/" + url.PathEscape(owner) + "/" + url.PathEscape(repo) + "/tar.gz/" + escapePath(ref)
 }
 
 // Archive downloads the repository a GitHub link names, at its ref (the default branch when the

@@ -188,7 +188,7 @@ func TestInstallOrderAndRetry(t *testing.T) {
 	// Enter on «Поставити», then a key while the first write is not through yet.
 	cmd := m.Send(key("enter"))
 	wantScreen(t, m, "install:done")
-	wantIn(t, m, "Ставлю…")
+	wantIn(t, m, "Перечитую налаштування застосунків…")
 	run(m, m.Send(key("esc")))
 	wantScreen(t, m, "install:done")
 	run(m, cmd)

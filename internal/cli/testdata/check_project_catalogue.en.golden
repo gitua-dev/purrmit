@@ -1,0 +1,15 @@
+purrmit check · github.com/acme/shop
+
+✓ This is a project. I found nothing suspicious for an agent. Read 1 file.
+
+What happens when you open it in an agent
+  Instructions   AGENTS.md. There is no hidden text.
+                 I do not judge whether the text itself is honest.
+
+I did not check the code of the project itself.
+
+There are also 2 skills here you can install. I have not checked them yet.
+  purrmit check github.com/acme/shop/tree/4f2a91c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6/skills/a
+  purrmit check github.com/acme/shop/tree/4f2a91c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6/skills/b
+
+purrmit: outcome=several exit=3

@@ -214,9 +214,9 @@ func TestNotAServer(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			w := newWorld(t)
 			w.skillRepo("acme", "x", "HEAD", files)
-			_, f := run(t, w, "github.com/acme/x")
-			if f == nil || f.State != StateNothing {
-				t.Fatalf("got %+v", f)
+			r, f := run(t, w, "github.com/acme/x")
+			if f != nil || r.Server != nil || r.Ext.Kind != model.KindProject || !r.Project.Empty() {
+				t.Fatalf("got %+v %+v", r, f)
 			}
 		})
 	}
@@ -299,8 +299,8 @@ func TestLocalFolder(t *testing.T) {
 	if r, f := run(t, w, "./work/notes"); f != nil || r.Server == nil || r.Server.Launch != LaunchLocal || r.Package != nil {
 		t.Errorf("server: %+v %+v", r, f)
 	}
-	if _, f := run(t, w, "~/work/empty"); f == nil || f.State != StateNothing || f.Local != "~/work/empty" {
-		t.Errorf("nothing: %+v", f)
+	if r, f := run(t, w, "~/work/empty"); f != nil || r.Ext.Kind != model.KindProject || !r.Project.Empty() || r.Address != "~/work/empty" {
+		t.Errorf("nothing: %+v %+v", r, f)
 	}
 	_, f = run(t, w, "~/work")
 	if f == nil || f.State != StateSeveral || f.Repo != "" || f.Local != "~/work" || len(f.Choices) != 2 {

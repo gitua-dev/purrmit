@@ -32,6 +32,10 @@ func (c *card) render(m *Model) page {
 	refs := c.refs(m)
 	_, judged := c.judged(m)
 	badge := th.statusBadge(loc, present.StatusOf(judged.Judgement))
+	if judged.Kind == model.KindSetting {
+		// A fact has no verdict to badge.
+		badge = ""
+	}
 	if update, _ := c.update(m); update != nil {
 		badge = th.updateBadge(loc)
 	}
@@ -130,7 +134,12 @@ func (c *card) call(m *Model, refs []verdict.Ref, tw int) (block []string, trail
 	if also := m.alsoUpdated(judged, refs); also != "" {
 		lines = append(lines, wrap(also, tw-2)...)
 	}
-	block = m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), lines)
+	tint, style, head := statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii)
+	if judged.Kind == model.KindSetting {
+		// A fact stands on a neutral ground with no verdict at its head.
+		tint, style, head = lineSurf, stOff, present.CheckMark(model.VerdictNone, th.ascii)+" "+strings.ToUpper(present.Kind(loc, judged.Kind))
+	}
+	block = m.callout(tint, style, head, lines)
 	if m.low() {
 		// The empty row over the head: what to do stands under it and has to be on screen.
 		block = block[1:]

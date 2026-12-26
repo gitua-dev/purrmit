@@ -3,7 +3,8 @@ package model
 import "time"
 
 // Verdict is the answer to "is this fine?" for an extension, an app or the whole computer.
-// The zero value means nobody judged yet.
+// The zero value means nobody judged yet, and is also what stands for a fact that is not judged
+// (KindSetting).
 type Verdict uint8
 
 // The three verdicts, ordered so that a greater value is worse.

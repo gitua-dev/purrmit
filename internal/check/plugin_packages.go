@@ -67,6 +67,8 @@ type PartPackage struct {
 	// server or hook that starts it.
 	Registry, Name, Part string
 	State                PackageState
+	// Plugins are the plugins of a project that are this package, as the settings write them.
+	Plugins []string
 	// Report is the check of the package, set for PackageChecked.
 	Report *Report
 }
@@ -85,10 +87,19 @@ func (p *PartPackage) Verdict() model.Verdict {
 }
 
 // checkPackages checks every package the parts of a plugin start, each release once.
-func (r *Report) checkPackages(ctx context.Context, e *env.Env, c *fetch.Client, progress func(Step)) error {
-	seen := map[string]bool{}
+func (r *Report) checkPackages(ctx context.Context, e *env.Env, c *fetch.Client, progress func(Step)) (err error) {
+	r.Packages, err = checkStarts(ctx, e, c, packageStarts(r.Parts), r.Local, progress)
+	return err
+}
+
+// checkStarts checks the packages of the given launches; local is a folder on this computer, whose
+// packages are looked up only when the user agreed to lookups.
+func checkStarts(ctx context.Context, e *env.Env, c *fetch.Client, starts []packageStart, local bool, progress func(Step)) ([]PartPackage, error) {
+	var out []PartPackage
+	// seen is where the row of a package stands in out.
+	seen := map[string]int{}
 	checked := 0
-	for _, start := range r.packageStarts() {
+	for _, start := range starts {
 		info := launch.Parse(&start.launch)
 		id, _ := info.PackageIdentity()
 		p := PartPackage{Registry: registryLabel(id.Registry), Name: sanitize.Line(id.PublicName()), Part: start.part}
@@ -103,16 +114,20 @@ func (r *Report) checkPackages(ctx context.Context, e *env.Env, c *fetch.Client,
 			// Launches nobody can look up are one row only when the row would say the same.
 			key = "?" + p.State.Code() + " " + launch.PackageSource(id.Registry, p.Name, "")
 			if p.Name == "" {
-				key += p.Part
+				key += p.Part + start.plugin
 			}
 		}
-		if seen[key] {
+		if start.plugin != "" {
+			p.Plugins = []string{start.plugin}
+		}
+		if i, have := seen[key]; have {
+			out[i].Plugins = append(out[i].Plugins, p.Plugins...)
 			continue
 		}
-		seen[key] = true
+		seen[key] = len(out)
 		switch {
 		case p.State != PackageChecked:
-		case r.Local && !c.LookupsOn():
+		case local && !c.LookupsOn():
 			p.State = PackageLookupsOff
 		case checked >= maxPartPackages:
 			p.State = PackagePastLimit
@@ -120,26 +135,28 @@ func (r *Report) checkPackages(ctx context.Context, e *env.Env, c *fetch.Client,
 			checked++
 			var err error
 			if p.State, p.Report, err = partPackage(ctx, e, c, id, progress); err != nil {
-				return err
+				return nil, err
 			}
 		}
-		r.Packages = append(r.Packages, p)
+		out = append(out, p)
 	}
-	return nil
+	return out, nil
 }
 
 // packageStart is a launch of a package and the part it belongs to.
 type packageStart struct {
 	launch model.Launch
 	part   string
+	// plugin is the plugin of a project that is the package, "" for a launch of a part.
+	plugin string
 }
 
 // packageStarts lists the packages the parts of a plugin start, in the order of the parts.
-func (r *Report) packageStarts() []packageStart {
+func packageStarts(parts []model.Extension) []packageStart {
 	var out []packageStart
-	for i := range r.Parts {
-		for _, l := range launch.Packages(&r.Parts[i]) {
-			out = append(out, packageStart{launch: l, part: r.Parts[i].Name})
+	for i := range parts {
+		for _, l := range launch.Packages(&parts[i]) {
+			out = append(out, packageStart{launch: l, part: parts[i].Name})
 		}
 	}
 	return out

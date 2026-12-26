@@ -41,7 +41,7 @@ func changedSkillModel(t *testing.T, w, h int) *tui.Model {
 // repeats the sidebar, the pane says what the thing is. (112×39 here: the sandbox has no line about
 // WSL.)
 func TestPaneTakesTheTipsRows(t *testing.T) {
-	const tip = "Збираєшся щось поставити агенту? Спершу покажи мені."
+	const tip = "Новий скіл чи чужий проєкт? Спершу покажи мені."
 	m := changedSkillModel(t, 112, 39)
 	f := ansi.Strip(m.Frame())
 	if !strings.Contains(f, "застосунку.") || !strings.Contains(f, "Enter відкрити картку з діями") {

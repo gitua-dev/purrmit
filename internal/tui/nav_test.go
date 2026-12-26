@@ -494,9 +494,9 @@ func TestItemOpensCard(t *testing.T) {
 	press(m, "enter")
 	wantScreen(t, m, "card:claude-code:agent-hub")
 	press(m, "esc")
-	toLine("Claude Desktop:")(t, m)
+	toLine("flow-mcp")(t, m)
 	press(m, "enter")
-	wantScreen(t, m, "card:claude-desktop:bypass-permissions-mode")
+	wantScreen(t, m, "card:claude-code:flow-mcp")
 }
 
 // Groups of home: none flagged on a calm home; the demo lists every thing in its
@@ -509,8 +509,8 @@ func TestItemsBlock(t *testing.T) {
 	}
 	m := start(t, secondLaunch(demoInput()), 120, 40)
 	f := plain(m)
-	if !strings.Contains(f, "Є погане: 1. І ще 4 речі, на які варто глянути.") || strings.Contains(f, "ще 1") {
-		t.Fatalf("five things:\n%s", f)
+	if !strings.Contains(f, "Є погане: 1. І ще 3 речі, на які варто глянути.") || strings.Contains(f, "ще 1") {
+		t.Fatalf("four things:\n%s", f)
 	}
 	if !strings.Contains(f, demo.NewServer+": з'явився вчора, ставив не purrmit") || strings.Index(f, "✗ pdf-tools") > strings.Index(f, "▲ agent-hub") {
 		t.Errorf("every thing listed, bad first:\n%s", f)
@@ -547,7 +547,7 @@ func TestFineGroupCountsItsRows(t *testing.T) {
 // bad ones are named by the verdict line below it.
 func TestGreeting(t *testing.T) {
 	look := start(t, demoInput(), 99, 36)
-	if !strings.Contains(plain(look), "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще чотири варто") {
+	if !strings.Contains(plain(look), "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще три варто") {
 		t.Errorf("findings:\n%s", plain(look))
 	}
 	clean := demoWith(func(inv *inventory.Inventory) {
@@ -597,7 +597,7 @@ func TestGreeting(t *testing.T) {
 	}
 	en := demoInput()
 	en.Locale = localeEN
-	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Hi. I found 27 extensions in 5 apps. One is bad, four more are worth a look.") {
+	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Hi. I found 27 extensions in 5 apps. One is bad, three more are worth a look.") {
 		t.Errorf("english:\n%s", f)
 	}
 }
@@ -695,7 +695,7 @@ func TestTallCardKeepsVerdictAndChoice(t *testing.T) {
 		// A click on the choice held at the bottom answers, as Enter does.
 		m.Send(tea.MouseClickMsg{X: 6, Y: lineOf(t, m, "› Підтвердити"), Button: tea.MouseLeft})
 		wantScreen(t, m, "home")
-		if line := homeVerdict(t, m); !strings.Contains(line, "Є 2 речі") {
+		if line := homeVerdict(t, m); !strings.Contains(line, "Є 1 річ") {
 			t.Errorf("%v: after the answer: %q", size, line)
 		}
 	}

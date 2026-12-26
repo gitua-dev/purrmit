@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ✓ This is a project. I found nothing suspicious for an agent. Read 8 files.
+                     │
+   1 Overview        │   What happens when you open it in an agent
+   2 Apps            │     Runs by itself   Claude Code, 7 commands from this same project
+ · 3 Check           │                        at start
+   4 Settings        │                          node .claude/run.mjs --include packages/server --include
+   5 Help            │                          packages/server --include packages/server --include packages/s…
+                     │                        at the end
+                     │                          node .claude/hook-2.mjs
+                     │                        on each message of yours
+                     │                          node .claude/hook-3.mjs
+                     │                        after an answer of the agent
+                     │                          node .claude/hook-4.mjs
+                     │                        when a subagent finishes
+                     │                          node .claude/hook-5.mjs
+                     │                        and 2 more
+                     │
+                     │   Claude Code first asks whether you trust the folder. Once you say yes, all of this works.
+                     │   Cursor and VS Code may run these commands too: they read the settings of Claude Code.
+                     │   1 folder inside has its own settings for an agent. They apply when the agent works in that
+                     │   folder.
+  checked at 12:00   │                                                                                               ↓
+  lookups on         │   › Home
+  made-up computer   │     Show everything
+  test               │     Check another link
+                     │
+  ↑↓ select   PgDn scroll   Enter confirm   Esc home   q quit

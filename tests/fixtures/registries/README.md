@@ -43,6 +43,34 @@ The four `mcp-registry_package_*.json` files are public MCP Registry search resp
 releases and the unscoped search includes an unrelated package. Neither the github nor the
 fetch search matched an entry.
 
+## Listings and single files of GitHub repositories (recorded 2026-12-26)
+
+Recorded with `scripts/capture_registries.sh trees`. Facts the code was written against:
+
+- `GET /repos/<owner>/<repo>/git/trees/<ref>?recursive=1` answers with the full hash of the
+  **commit** as `sha` when it is asked for the default branch (`HEAD`), a branch, a branch with a
+  slash, an annotated tag or a short hash, so one request gives the listing and its commit. The
+  `github_commit_*.txt` files are what the commits API says of the same refs
+  (`Accept: application/vnd.github.sha`), next to `github_tree_mysql_mcp_server_HEAD.json`,
+  `github_tree_mysql_mcp_server_branch.json` and `github_tree_cobra_v1.9.1.json`. Asked for a full
+  hash it repeats that hash, also one of a folder or of a tag; `raw.githubusercontent.com` answers
+  404 for those two.
+- A missing repository and a missing ref are 404, a full hash that is not there is 422.
+- `raw.githubusercontent.com/<owner>/<repo>/<commit>/<path>` serves a link as the text of its
+  target (`raw_orm_link.txt`, whose target is `raw_orm_target.txt`) and a missing path or a folder
+  as 404. It redirects nothing for a renamed repository; the API does, to an address on its own host.
+
+`github_tree_orm_cut.json` is **cut**: the answer for `prisma/orm` had 21,560 entries and 6 MB, and
+the file keeps those of the root and of `.claude/`. Its `sha`, `truncated` and entries are as sent.
+
+No listing that GitHub cut itself was recorded. Its shape is from the documentation
+(<https://docs.github.com/en/rest/git/trees>): "If truncated is true in the response then the
+number of items in the tree array exceeded our maximum limit", with a limit of 100,000 entries. The
+test sets that field in the recorded document.
+
+`raw_mysql_mcp_server_943ce83/` holds every file of the commit whose archive is in `../archives/`,
+each as its own answer. A `/` in a path is `__` in the name, and every name ends in `.txt`.
+
 ## Licences
 
 Most files hold facts (metadata, versions, error bodies). The npm and PyPI documents embed the

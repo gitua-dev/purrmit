@@ -56,7 +56,7 @@ func TestAllGoodAcceptsTheGroup(t *testing.T) {
 	}
 	wait("Оновилось: 5.")
 	// From the first thing worth a look down to the header of the updates, then into them.
-	for range 3 {
+	for range 2 {
 		tm.Send(key("down"))
 	}
 	tm.Send(key("enter"))

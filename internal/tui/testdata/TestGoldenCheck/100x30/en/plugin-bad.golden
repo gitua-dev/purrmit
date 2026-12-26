@@ -19,6 +19,7 @@
      save · 1 event: the agent finished
      notes-db · runs npx -y @modelcontextprotocol/server-filesystem@2.4.1
 
+                                                                                                  ↓
  This cannot be installed from here yet.
 
  › Home
@@ -26,5 +27,4 @@
    Check another link
 
 
-
-  ↑↓ select   Enter confirm   Esc home   q quit
+  ↑↓ select   PgDn scroll   Enter confirm   Esc home   q quit

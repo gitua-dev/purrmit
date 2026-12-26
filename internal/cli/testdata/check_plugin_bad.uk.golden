@@ -17,4 +17,7 @@ purrmit check · github.com/acme/notes
     save · 1 подія: агент закінчив
     notes-db · запускає npx -y @modelcontextprotocol/server-filesystem@2.4.1
 
+Якщо відкриєш в агенті сам репозиторій
+  Нічого підозрілого. Підключить: сервер notes-db: npx -y @modelcontextprotocol/server-filesystem@2.4.1.
+
 purrmit: outcome=bad exit=2
