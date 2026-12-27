@@ -108,9 +108,9 @@ func TestDate(t *testing.T) {
 		t      time.Time
 		uk, en string
 	}{
-		{time.Date(2026, 12, 4, 14, 5, 0, 0, kyiv), "сьогодні 14:05", "today 14:05"},
+		{time.Date(2026, 12, 4, 14, 5, 0, 0, kyiv), "сьогодні о 14:05", "today at 14:05"},
 		{time.Date(2026, 12, 3, 14, 2, 0, 0, kyiv), "вчора о 14:02", "yesterday at 14:02"},
-		{time.Date(2026, 12, 3, 22, 30, 0, 0, time.UTC), "сьогодні 00:30", "today 00:30"},
+		{time.Date(2026, 12, 3, 22, 30, 0, 0, time.UTC), "сьогодні о 00:30", "today at 00:30"},
 		{time.Date(2026, 10, 12, 9, 0, 0, 0, kyiv), "12 жовтня", "October 12"},
 		{time.Date(2026, 8, 3, 9, 0, 0, 0, kyiv), "3 серпня", "August 3"},
 		{time.Date(2025, 10, 12, 9, 0, 0, 0, kyiv), "12 жовтня 2025", "October 12, 2025"},

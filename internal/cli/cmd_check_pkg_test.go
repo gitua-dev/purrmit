@@ -180,7 +180,7 @@ func TestCheckPackageKeysOutput(t *testing.T) {
 	}
 	rt.Add(search, 503, nil)
 	code, out, _ = run(t, e, "check", "--lang", "uk", link)
-	if code != ExitOK || !strings.Contains(out, "Не зміг дізнатися, які ключі йому потрібні.") {
+	if code != ExitOK || !strings.Contains(out, "Не вдалося дізнатися, які ключі йому потрібні.") {
 		t.Error("plain check omitted the missing keys message")
 	}
 }

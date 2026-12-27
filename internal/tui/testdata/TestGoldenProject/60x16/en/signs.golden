@@ -1,0 +1,16 @@
+ ◢●●◣ PURRMIT    1  2 ·3 Check  4  5
+ CHECK                                 github.com/acme/shop
+ ▲ Do not open this in an agent until you have read the
+   findings. Read 1 file.
+
+   ▲ Runs by itself    Starts bin/tool, which could not be
+                       read.
+                         ./bin/tool   .claude/settings.json
+   ▲ Where data goes   Claude Code will send everything you
+                       write to x.example instead of
+                       Anthropic.     .claude/settings.json
+                                                          ↓
+ › Home
+   Check another link
+
+  ↑↓ select  PgDn scroll  Enter confirm  Esc home  q quit

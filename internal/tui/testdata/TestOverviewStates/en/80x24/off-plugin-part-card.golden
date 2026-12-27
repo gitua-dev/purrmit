@@ -6,7 +6,7 @@
  ━━━━━━━───────────────────────────────────────────────────────────────────────
 
  ▌ ○ OFF
- ▌ I found no dangerous commands and no hidden text.
+ ▌ No dangerous commands and no hidden text found.
  ▌
 
  WHAT IT IS
@@ -18,7 +18,7 @@
  ──────────────────────────────────────────────────────────────────────────────
  This is a skill: text instructions for the agent.
  It has no scripts, commands or links: it is only text for the agent.
- I do not judge whether the text itself is honest: the agent does what it says.
-
+ purrmit does not judge whether the text itself is honest: the agent does what
+ it says.
                                                                               ↓
   ↑↓ select   Tab tab   Esc back   ? help

@@ -60,6 +60,9 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 	clock := Now
 	judged := envAt(func() time.Time { return clock })
 	var session *verdict.Session
+	// given are the answers of this run. Load tells the story from its beginning with a new session,
+	// also after every action, so it gives them again. The records keep their places in the story.
+	var given []func([]clients.AppResult)
 	in.Env = e
 	in.Load = func(progress func(clients.AppResult)) inventory.Inventory {
 		inv, before := Inventory(), Inventory()
@@ -81,6 +84,9 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 		}
 		clock = Now
 		session.Judge(inv.Apps)
+		for _, again := range given {
+			again(inv.Apps)
+		}
 		mu.Unlock()
 		for _, a := range inv.Apps {
 			if progress != nil {
@@ -95,7 +101,11 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 		if session == nil {
 			return nil
 		}
-		return session.Answer(apps, refs, kind)
+		if err := session.Answer(apps, refs, kind); err != nil {
+			return err
+		}
+		given = append(given, func(apps []clients.AppResult) { _ = session.Answer(apps, refs, kind) })
+		return nil
 	}
 	in.AcceptUpdates = func(apps []clients.AppResult, refs []verdict.Ref) error {
 		mu.Lock()
@@ -103,7 +113,11 @@ func FillWith(in *tui.Input, change func(*inventory.Inventory)) {
 		if session == nil {
 			return nil
 		}
-		return session.AcceptUpdates(apps, refs)
+		if err := session.AcceptUpdates(apps, refs); err != nil {
+			return err
+		}
+		given = append(given, func(apps []clients.AppResult) { _ = session.AcceptUpdates(apps, refs) })
+		return nil
 	}
 	in.AppNames = nil
 	for _, a := range Inventory().Apps {
@@ -339,7 +353,7 @@ func claudeCodeExts() []model.Extension {
 	plugin := ext(claudeCode, model.ScopeUser, filePlugin, "superpowers", model.KindPlugin)
 	plugin.AppKey = "superpowers@superpowers-marketplace"
 	plugin.Description = "Core skills library for Claude Code: TDD, debugging, collaboration patterns."
-	plugin.Access = model.Access{unknown, text(wide, files, "запускає команди при подіях", "runs commands on events"), unknown, unknown, noKeys}
+	plugin.Access = model.Access{unknown, text(wide, files, "свої хуки при подіях", "its hooks on events"), unknown, unknown, noKeys}
 	child := func(parent *model.Extension, name string, kind model.Kind, a model.Access) model.Extension {
 		e := ext(claudeCode, model.ScopePlugin, parent.File, name, kind)
 		e.Parent = parent.ID
@@ -363,7 +377,7 @@ func claudeCodeExts() []model.Extension {
 	synced := ext(claudeCode, model.ScopeUser, fileSynced, "team-tools", model.KindPlugin)
 	synced.Synced = &model.SyncedInfo{RemoteServers: 3}
 	synced.Description = "Tools of the team: tasks, docs and chat."
-	synced.Access = model.Access{unknown, unknown, text(limited, cfg, "3 сервіси команди", "3 services of the team"), unknown, noKeys}
+	synced.Access = model.Access{unknown, unknown, text(limited, cfg, "3 сервіси твоєї команди", "3 services of your team"), unknown, noKeys}
 	synced.Findings = []model.Finding{{ID: checks.SyncedRemote, Outcome: model.OutcomeNote, Params: map[string]string{checks.ParamCount: "3"}}}
 	remote := func(name, url, h string) model.Extension {
 		r := child(&synced, name, model.KindRemoteServer, model.Access{line(none, ref), line(none, ref), host(h), unknown, noKeys})
@@ -424,7 +438,6 @@ func claudeCodeExts() []model.Extension {
 func claudeDesktopExts() []model.Extension {
 	sw := ext(claudeDesktop, model.ScopeUser, fileClaudeDesktop, model.SettingBypassMode, model.KindSetting)
 	sw.Access = model.Access{unknown, unknown, unknown, unknown, unknown}
-	sw.Findings = []model.Finding{{ID: checks.AppNoConfirmations, Outcome: model.OutcomeWorthALook}}
 
 	fs := ext(claudeDesktop, model.ScopeUser, fileClaudeDesktop, "filesystem", model.KindLocalServer)
 	fs.Launch = &model.Launch{Command: "npx", Args: []string{"@modelcontextprotocol/server-filesystem@2025.8.21", Home + "/Documents"}}

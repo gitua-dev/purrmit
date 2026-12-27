@@ -7,9 +7,9 @@ purrmit · 8 extensions · 1 app
     This looks like a key: a long random value named X-Api-Key.
     This may be fine: sometimes it is an ordinary setting, not a key.
 
-  ▲ dotted: I cannot read the launch command
+  ▲ dotted: the launch command could not be read
     MCP server · Codex
-    I cannot read this launch command to the end, so I do not know what exactly it starts.
+    This launch command could not be read to the end, so it is not clear what exactly it starts.
 
 ✓ Also fine: 5. Off: 1.
 1 package was not checked against databases of malicious packages: the online check is off. To turn it on: Settings in the purrmit interface.
@@ -21,5 +21,5 @@ Codex · 8 extensions · ▲ worth a look: 2
     example           MCP server   mcp.example.com
   ▲ weather           MCP server   the settings hold something that looks like a key
     legacy-tool       MCP server   runs /usr/local/bin/legacy-tool --quiet                               off
-  ▲ dotted            MCP server   I cannot read the launch command
+  ▲ dotted            MCP server   the launch command could not be read
     my.server         MCP server   runs python3 -m my_server

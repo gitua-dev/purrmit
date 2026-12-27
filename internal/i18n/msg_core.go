@@ -71,11 +71,6 @@ var (
 	CountExtensions = P(
 		Forms{One: "{n} розширення", Few: "{n} розширення", Many: "{n} розширень"},
 		Forms{One: "{n} extension", Other: "{n} extensions"})
-	// CountRows says how many rows the search lists when one extension has a row in each app
-	// that loads it ("5 розширень" over seven rows would be wrong).
-	CountRows = P(
-		Forms{One: "{n} рядок", Few: "{n} рядки", Many: "{n} рядків"},
-		Forms{One: "{n} row", Other: "{n} rows"})
 	CountPluginParts = P(
 		Forms{One: "{n} частина плагіна", Few: "{n} частини плагінів", Many: "{n} частин плагінів"},
 		Forms{One: "{n} part of a plugin", Other: "{n} parts of plugins"})
@@ -118,7 +113,7 @@ var (
 
 // Dates and times (one formatter).
 var (
-	DateToday     = M("сьогодні {time}", "today {time}")
+	DateToday     = M("сьогодні о {time}", "today at {time}")
 	DateYesterday = M("вчора о {time}", "yesterday at {time}")
 	// The day alone, where the time of day says nothing ("ти підтвердив вчора").
 	DateTodayOnly     = M("сьогодні", "today")

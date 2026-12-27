@@ -1,20 +1,20 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                npmjs.com/package/@modelcontextprotocol/server-filesystem
-   ✓ Threat databases    not among the known malicious or vulnerable packages
 
  What it will be able to do if you install it
    @modelcontextprotocol/server-filesystem · MCP server: a program the app will
    run on your computer.
    The author says: "MCP server for filesystem access"
-   It brings other packages with it (5). I did not check them.
-   purrmit's reference describes a calmer server than these files: see the
-   findings above.
+   It brings other packages with it (5). They were not checked.
+   The server's files do more than purrmit's reference says: see the findings
+   above.
    Without running the program, there is no way to tell what it does with
    files.
    This is a program: technically it can do anything you can. Here is only what
    is known.
 
- I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+ purrmit ran nothing, it only read. "Nothing bad found" does not mean
+ "harmless".
 
  This cannot be installed from here yet.
 

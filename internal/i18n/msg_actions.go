@@ -39,6 +39,6 @@ var (
 		"If {app} is open now, restart it: until then the extension may still be running.")
 	// RestartStopsClaudeCode: Claude Code may also write its old settings over the change.
 	RestartStopsClaudeCode = M(
-		"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може записати старі налаштування поверх.",
+		"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може перезаписати цю зміну старими налаштуваннями.",
 		"If Claude Code is open now, restart it: until then the extension may still be running, and Claude Code may write its old settings over the change.")
 )

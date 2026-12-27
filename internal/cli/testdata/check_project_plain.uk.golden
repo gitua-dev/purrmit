@@ -1,0 +1,8 @@
+purrmit check · github.com/acme/shop
+
+✓ Це проєкт. Для агента в ньому нічого не знайдено.
+
+purrmit шукав команди, сервери й вказівки, які агент бере з проєкту сам.
+Код самого проєкту purrmit не перевіряє.
+
+purrmit: outcome=nothing-bad exit=0

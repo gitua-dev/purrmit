@@ -15,9 +15,9 @@
                      │       Codex · ~/.codex/config.toml                                   The key api-key is written in plain
                      │                                                                      text in the file .claude.json.
                      │     [+] ✓ FINE                                                 7     If you know what this is and you need
-                     │   ──────────────────────────────────────────────────────────────     it, confirm it: I will not ask again
-                     │     [-] YOUR APPS                                              2     until it changes. If not, turn it off
-                     │   ──────────────────────────────────────────────────────────────     in the app itself.
+                     │   ──────────────────────────────────────────────────────────────     it, confirm it: purrmit will not ask
+                     │     [-] YOUR APPS                                              2     again until it changes. If not, turn
+                     │   ──────────────────────────────────────────────────────────────     it off in the app itself.
                      │     Claude Code  8 extensions        ▲ worth a look: 1
                      │     Codex        extensions unknown  ▲ worth a look: 1               ■ WHERE FOUND
                      │                                                                      │ ~/.claude.json
@@ -28,7 +28,7 @@
                      │                                                                      Enter open the card with actions
                      │
                      │   ▌
-                     │   ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
+                     │   ▌ Check before you install or open   Press 3 and paste a link.
                      │   ▌
                      │
                      │

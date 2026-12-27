@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.1.6-snapshot+{{ .ShortCommit }}"
+  version_template: "0.2.0-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,13 +87,19 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    Fixes after a test of the whole way on a real Mac and a real Windows computer: download, install a server, turn it off and on, remove it.
+    **Check a project before you open it in an agent.** `purrmit check <link or folder>` now tells what somebody's project does to an AI agent: commands that run by themselves, MCP servers, actions allowed without asking, where your conversation goes, instructions and skills. It reads the files of Claude Code, Codex, Cursor, VS Code with Copilot, Gemini CLI, OpenCode and Antigravity, and the scripts they start. In repositories too large to download, only the files for agents are read.
 
-    - A server from npm that purrmit installed is described on its card again: what it can reach, and "Narrow to a folder" for a file server. purrmit wrote a longer launch command than needed and then could not tell what it starts. Entries written by older versions are recognised too.
-    - "Turn off" and "Remove" leave nothing behind in the settings: a server list that purrmit had to create goes with the last server in it.
-    - Started by a double click on Windows, purrmit draws the same symbols as when started from a terminal.
-    - Where purrmit cannot save your answers, the first question no longer covers the line that says so.
-    - README: what to do about the Windows and macOS warnings, and when they appear.
+    Also in this version:
+
+    - Installing into several apps on a computer with many skills takes seconds: one scan after all the changes instead of one after each.
+    - "Bypass permissions" in Claude Desktop is a plain fact in the list now, not something to look at.
+    - A plugin that brings only agents or commands says which text files the agent will read.
+    - Undo no longer marks purrmit's own change as new.
+    - Instructions written with look-alike letters or invisible characters are recognised.
+    - Turning on something that is off and has a bad finding asks first.
+
+    For scripts: `list --json` no longer has the finding `app-no-confirmations`. `check --json` has a new part, `project`.
+    purrmit connects to one more host, `raw.githubusercontent.com`, to read single files of large repositories.
 
     Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 

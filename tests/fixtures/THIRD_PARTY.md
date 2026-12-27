@@ -132,6 +132,20 @@ Most homes are made up. These carry text or entries from public documentation:
 | `skills-basic`: `mcp-builder`, `webapp-testing` | see "Agent skills" above | Apache-2.0, `LICENSE.txt` kept next to each |
 | `hooks-orca`: the `hooks` block of `.claude/settings.json` | the hook commands the Orca app writes into Claude Code settings (generator `src/main/agent-hooks/installation/commands/runtime-home-hook-command.ts` of <https://github.com/stablyai/orca>), taken from a public `settings.json` that Orca wrote (read 2026-12-20); only Orca's entries kept | MIT; Copyright (c) 2026 Lovecast Inc. |
 
+## Settings of projects (`tests/fixtures/projects/`)
+
+Files that public projects keep for their agents, copied unchanged, each folder named after the
+project and holding the paths as they are there. Read on 2026-12-26 at the commit named.
+
+| Folder | Source (commit) | Licence | Copyright line |
+|---|---|---|---|
+| `caveman` | <https://github.com/JuliusBrussee/caveman> (`95227c7c981a`) | Apache-2.0 | its `NOTICE`: Copyright 2026 Julius Brussee |
+| `payload` | <https://github.com/payloadcms/payload> (`c3bb921197a7`) | MIT | Copyright (c) 2018-2026 Payload CMS, LLC |
+| `rtk` | <https://github.com/rtk-ai/rtk> (`71ee8894753c`) | Apache-2.0 | none in `LICENSE` |
+| `planning-with-files` | <https://github.com/OthmanAdi/planning-with-files> (`82adfce16fc1`) | MIT | Copyright (c) 2026 Ahmad Adi |
+| `storybook` | <https://github.com/storybookjs/storybook> (`6d462d75cebc`) | MIT | Copyright (c) 2024 Storybook |
+| `opencode` | <https://github.com/anomalyco/opencode> (`749499592f03`) | MIT | Copyright (c) 2025 opencode |
+
 ## Recorded answers (`tests/fixtures/registries/`)
 
 Answers of public services, recorded with `scripts/capture_registries.sh`. Most hold facts only
@@ -153,6 +167,12 @@ Answers of public services, recorded with `scripts/capture_registries.sh`. Most 
   authors named in each record.
 - `mcp-registry_*`: answers of <https://registry.modelcontextprotocol.io/>: names, versions,
   package ids and one-line descriptions. The service states no data licence.
+- `raw_mysql_mcp_server_943ce83/`: the files of <https://github.com/designcomputer/mysql_mcp_server>
+  at one commit, the one of the archive in the next section (MIT, Copyright (c) 2024 Dana K.
+  Williams; its `LICENSE` is `LICENSE.txt` there).
+- `raw_orm_target.txt`: the instructions for agents of <https://github.com/prisma/orm> at commit
+  `2708915d16ce977bc629ab6d2f923948c70c20dc`, Apache-2.0, Copyright [2026] [Prisma Data, Inc] (as
+  its `LICENSE` writes it). The `github_tree_*` files are lists of file names, sizes and hashes.
 
 ## Archives (`tests/fixtures/archives/`)
 

@@ -8,14 +8,14 @@ package i18n
 
 // The progress.
 var (
-	CheckChecking     = M("Перевіряю {link}", "Checking {link}")
-	CheckStepDownload = M("Завантажую файли", "Downloading the files")
-	CheckStepRead     = M("Читаю, нічого не запускаю", "Reading, running nothing")
-	CheckStepFacts    = M("Перевіряю онлайн у реєстрах і базах загроз", "Checking online in registries and threat databases")
+	CheckChecking     = M("Перевірка {link}", "Checking {link}")
+	CheckStepDownload = M("Завантаження файлів", "Downloading the files")
+	CheckStepRead     = M("Читання без запуску", "Reading, running nothing")
+	CheckStepFacts    = M("Онлайн-перевірка в реєстрах і базах загроз", "Checking online in registries and threat databases")
 	CheckStepDone     = M("готово", "done")
 	CheckStepRunning  = M("…", "…")
 	// CheckStepListsOff: the third step while lookups are off.
-	CheckStepListsOff = M("онлайн-перевірка вимкнена", "online check off")
+	CheckStepListsOff = M("вимкнено", "off")
 	KeyCancel         = M("скасувати", "cancel")
 )
 
@@ -44,9 +44,9 @@ var CheckAllFound = M("Усі знахідки", "All findings")
 var CheckDemoLinks = M("Посилання для демо:", "Demo links:")
 
 // HelpCheckTitle heads the paragraph on the check of a link in help.
-var HelpCheckTitle = M("Перевірка перед встановленням", "Check before you install")
+var HelpCheckTitle = M("Перевірка перед встановленням чи відкриттям", "Check before you install or open")
 
 // HelpCheck is that paragraph.
 var HelpCheck = M(
-	"Встав посилання на скіл чи пакет і натисни Enter. purrmit прочитає файли без запуску й покаже результат.",
-	"Paste a skill or package link and press Enter. purrmit reads the files without running them and shows the result.")
+	"Встав посилання на скіл, пакет чи проєкт і натисни Enter. purrmit прочитає файли без запуску й покаже результат.",
+	"Paste a link to a skill, package or project and press Enter. purrmit reads the files without running them and shows the result.")

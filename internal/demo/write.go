@@ -38,21 +38,30 @@ func Writer() *tui.Writer {
 	}
 }
 
+// The rows of a made-up install begin with installRow, and those of a skill with skillRow: the undo
+// of a skill, as any change of one, touches folders only.
+const (
+	installRow = "demo-inst-"
+	skillRow   = installRow + "skill-"
+)
+
 // undo puts a made-up row back: an install's row takes the thing out of its own app, any other row
 // puts Claude Desktop's entry back.
 func undo(id string, _ bool) (*tui.Plan, error) {
-	if rest, ok := strings.CutPrefix(id, "demo-inst-"); ok {
+	rest, skill := strings.CutPrefix(id, skillRow)
+	rest, install := strings.CutPrefix(rest, installRow)
+	if skill || install {
 		if _, app, ok := strings.Cut(rest, "-"); ok {
-			return &tui.Plan{How: store.HowAdd, Restart: model.ClientID(app)}, nil
+			return &tui.Plan{How: store.HowAdd, Restart: model.ClientID(app), RestartToSee: skill}, nil
 		}
 	}
 	return &tui.Plan{How: store.HowTakeOut, Restart: claudeDesktop}, nil
 }
 
-// offer: narrow where a folder argument is known, turn off, remove; turn on and remove for what
-// purrmit turned off.
+// offer: narrow where a folder argument is known, turn off, remove; turn on and remove for what is
+// off, by the app's own switch or by purrmit.
 func offer(_ *clients.AppResult, e *model.Extension) tui.CardActions {
-	if e.State == model.StateDisabledByPurrmit {
+	if e.State == model.StateDisabled || e.State == model.StateDisabledByPurrmit {
 		return tui.CardActions{List: []tui.Action{tui.ActionTurnOn, tui.ActionRemove}}
 	}
 	ca := tui.CardActions{}
@@ -80,7 +89,7 @@ func offer(_ *clients.AppResult, e *model.Extension) tui.CardActions {
 }
 
 func prepare(_ *clients.AppResult, e *model.Extension, a tui.Action) (*tui.Plan, error) {
-	p := &tui.Plan{How: store.HowTakeOut, Restart: e.Client}
+	p := &tui.Plan{How: store.HowTakeOut, Restart: e.Client, RestartToSee: e.Kind == model.KindSkill}
 	switch {
 	case a == tui.ActionTurnOn:
 		p.How = store.HowSwitch

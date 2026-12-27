@@ -103,7 +103,8 @@ func (s *appScreen) groups(m *Model) []appGroup {
 		head := groupHead{key: appGroupKey(app, g), title: present.GroupName(m.loc, g), count: len(rows)}
 		keys := func() []string { return m.itemKeys(flagged[g]) }
 		// An empty kind is always shut: there is nothing to open.
-		head.open = len(rows) > 0 && m.groupOpen(head.key, len(flagged[g]) > 0, keys)
+		// The switches of the app are facts to read, so their group starts open too.
+		head.open = len(rows) > 0 && m.groupOpen(head.key, len(flagged[g]) > 0 || g == present.GroupSettings, keys)
 		head.flagged = keys
 		out = append(out, appGroup{head: head, kind: g, rows: rows})
 	}
@@ -262,6 +263,10 @@ func (s *appScreen) render(m *Model) page {
 		}
 		for _, i := range g.rows {
 			r := m.extRow(app, &app.Extensions[i], false)
+			if r.fact {
+				pg.item(m.drawFact(r, c, sel())...)
+				continue
+			}
 			// Every row of a group carries its mark: ✓ for what is fine.
 			r.v = max(r.v, model.VerdictOK)
 			pg.item(m.drawRow(r, c, sel()))
@@ -302,6 +307,8 @@ func (m *Model) extRow(app *clients.AppResult, ext *model.Extension, withKind bo
 		r.kind = present.Kind(loc, ext.Kind)
 	}
 	switch v := ext.Judgement.Verdict; {
+	case ext.Kind == model.KindSetting:
+		r.fact = true
 	case v > model.VerdictOK:
 		r.v = v
 	case ext.Judgement.Updated():

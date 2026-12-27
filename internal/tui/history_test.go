@@ -141,7 +141,7 @@ func TestHistoryRestore(t *testing.T) {
 	}
 	lineOf(t, m, "Повернуто.")
 	lineOf(t, m, "Перезапусти Claude Desktop")
-	lineOf(t, m, "повернуто сьогодні 14:05")
+	lineOf(t, m, "повернуто сьогодні о 14:05")
 	// Enter on a row that has nothing to do does nothing (Enter no longer only
 	// clears the result; TestHistoryEnterActs).
 	press(m, "enter")
@@ -347,5 +347,5 @@ func TestHistoryDemoFromSettings(t *testing.T) {
 		t.Fatal("escape sequence in the no-colour demo frame")
 	}
 	drive(m, m.Send(key("enter")), 3)
-	lineOf(t, m, "Це демо: насправді я нічого не змінив.")
+	lineOf(t, m, "Це демо: насправді нічого не змінено.")
 }

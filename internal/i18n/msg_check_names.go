@@ -4,6 +4,6 @@ package i18n
 var (
 	// CheckNameHidden: {name} shows each hidden character as <U+XXXX>.
 	CheckNameHidden = M(
-		"У назві є невидимі або керівні символи: «{name}». Показую її очищеною.",
-		"The name holds hidden or control characters: \"{name}\". I show it cleaned.")
+		"У назві є невидимі або керівні символи: «{name}». Тут її показано очищеною.",
+		"The name holds hidden or control characters: \"{name}\". It is shown here cleaned.")
 )

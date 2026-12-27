@@ -283,7 +283,7 @@ func TestHookProgramWithManyEventsIsOneRow(t *testing.T) {
 	_, out, _ := run(t, e, "list", "--lang", "uk")
 	for _, piece := range []string{
 		"purrmit · 2 розширення · 1 застосунок\n",
-		"\n✓ Усе спокійно. Поганого не знайдено, нового з минулого разу немає.\n",
+		"\n✓ Поганого не знайдено.\n",
 		"\nClaude Code · 2 розширення · ✓ у порядку\n",
 		"\n    agent-hub   хук   26 подій: перед кожною дією агента, початок сесії та ще 24\n",
 		"\n    git pull    хук   1 подія: початок сесії\n",

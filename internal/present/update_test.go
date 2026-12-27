@@ -61,7 +61,7 @@ func TestHomeUpdatedLine(t *testing.T) {
 	if got, want := HomeUpdated(en, verdict.Summary{Updated: 1}), "Updated: 1. Nothing suspicious found in the updates."; got != want {
 		t.Errorf("got %q, want %q", got, want)
 	}
-	for n, want := range map[int]string{1: "Запам'ятав 1 оновлення.", 2: "Запам'ятав 2 оновлення.", 5: "Запам'ятав 5 оновлень.", 21: "Запам'ятав 21 оновлення.", 31: "Запам'ятав 31 оновлення.", 11: "Запам'ятав 11 оновлень."} {
+	for n, want := range map[int]string{1: "Запам'ятано 1 оновлення.", 2: "Запам'ятано 2 оновлення.", 5: "Запам'ятано 5 оновлень.", 21: "Запам'ятано 21 оновлення.", 31: "Запам'ятано 31 оновлення.", 11: "Запам'ятано 11 оновлень."} {
 		if got := uk.N(i18n.UpdatedRemembered, n); got != want {
 			t.Errorf("%d: got %q, want %q", n, got, want)
 		}

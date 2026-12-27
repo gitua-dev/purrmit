@@ -1,14 +1,14 @@
                      │
   ◢●●◣ PURRMIT       │   SETTINGS › HISTORY OF CHANGES
   GitUA              │
-                     │   Copies are kept for 30 days in purrmit's folder. They may hold keys.
-                     │
-   1 Overview        │   Restored.
-   2 Apps            │   Restart Claude Desktop for it to see the change.
-   3 Check           │
- · 4 Settings        │   › today 14:05          removed filesystem from Claude Desktop            restored today 14:05
-   5 Help            │     yesterday at 09:12   turned off github in Codex                 restored yesterday at 10:12
-                     │
+                     │   A copy of what is turned off is kept while it is off. purrmit keeps other copies for 30 days.
+                     │   Copies may hold keys.
+   1 Overview        │
+   2 Apps            │   Restored.
+   3 Check           │   Restart Claude Desktop for it to see the change.
+ · 4 Settings        │
+   5 Help            │   › today at 14:05       removed filesystem from Claude Desktop         restored today at 14:05
+                     │     yesterday at 09:12   turned off github in Codex                 restored yesterday at 10:12
                      │
                      │
                      │

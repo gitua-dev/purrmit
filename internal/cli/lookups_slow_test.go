@@ -37,7 +37,7 @@ func TestSlowLookupsAreBoundedAndSaid(t *testing.T) {
 	if took := time.Since(start); took > 5*time.Second {
 		t.Fatalf("list took %v past its bound", took)
 	}
-	if code != ExitOK || !strings.Contains(errOut, "Перевіряю пакети онлайн") {
+	if code != ExitOK || !strings.Contains(errOut, "Онлайн-перевірка пакетів") {
 		t.Errorf("code %d, stderr %q: want the waiting line", code, errOut)
 	}
 	if !strings.Contains(out, "Не вдалося перевірити онлайн") {

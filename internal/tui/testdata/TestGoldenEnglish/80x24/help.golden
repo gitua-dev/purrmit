@@ -9,9 +9,9 @@
   ↑ updated        its files or version changed, nothing suspicious found
   No mark proves that an extension is harmless.
 
- Check before you install
-  Paste a skill or package link and press Enter. purrmit reads the files
-  without running them and shows the result.
+ Check before you install or open
+  Paste a link to a skill, package or project and press Enter. purrmit reads
+  the files without running them and shows the result.
 
  Access levels on a card
   ● wide      no limits: the whole home folder, any command

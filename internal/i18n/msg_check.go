@@ -6,28 +6,28 @@ package i18n
 var (
 	CheckHeader    = M("purrmit check · {address}", "purrmit check · {address}")
 	CheckFilesRead = P(
-		Forms{One: "Прочитав {n} файл.", Few: "Прочитав {n} файли.", Many: "Прочитав {n} файлів."},
+		Forms{One: "Прочитано {n} файл.", Few: "Прочитано {n} файли.", Many: "Прочитано {n} файлів."},
 		Forms{One: "Read {n} file.", Other: "Read {n} files."})
 	CheckPackageFilesRead = P(
-		Forms{One: "Прочитав {n} файл пакета.", Few: "Прочитав {n} файли пакета.", Many: "Прочитав {n} файлів пакета."},
+		Forms{One: "Прочитано {n} файл пакета.", Few: "Прочитано {n} файли пакета.", Many: "Прочитано {n} файлів пакета."},
 		Forms{One: "Read {n} file from the package.", Other: "Read {n} files from the package."})
-	CheckVerdictOK   = M("Поганого не знайшов.", "I found nothing bad.")
+	CheckVerdictOK   = M("Поганого не знайдено.", "Nothing bad found.")
 	CheckVerdictLook = M(
-		"Поганого не знайшов, але є на що глянути.",
-		"I found nothing bad, but there is something worth a look.")
-	CheckVerdictBad = M("Не став це: знайшов погане.", "Do not install this: I found something bad.")
+		"Поганого не знайдено, але є на що глянути.",
+		"Nothing bad found, but there is something worth a look.")
+	CheckVerdictBad = M("Не став це: знайдено погане.", "Do not install this: something bad was found.")
 	// CheckVerdictNoCommands and CheckVerdictNoCommandsRead: the headline of a skill, or of a
 	// plugin with a skill, promises only what was looked for; its text is for the user to judge.
 	CheckVerdictNoCommands = M(
-		"Небезпечних команд і прихованого тексту не знайшов.",
-		"I found no dangerous commands and no hidden text.")
+		"Небезпечних команд і прихованого тексту не знайдено.",
+		"No dangerous commands and no hidden text found.")
 	CheckVerdictNoCommandsRead = M(
-		"У прочитаному небезпечних команд і прихованого тексту не знайшов.",
-		"In what I read I found no dangerous commands and no hidden text.")
+		"У прочитаному небезпечних команд і прихованого тексту не знайдено.",
+		"No dangerous commands and no hidden text found in what was read.")
 	// CheckVerdictReadFirst: something was found in the text the agent will follow.
 	CheckVerdictReadFirst = M(
-		"Не став, поки не прочитаєш, що я знайшов.",
-		"Do not install this until you have read what I found.")
+		"Не став, поки не прочитаєш знахідки.",
+		"Do not install this until you have read the findings.")
 )
 
 // The checklist: labels and what a fact that was obtained says.
@@ -39,21 +39,21 @@ var (
 	// CheckLabelInstructions is the text the agent follows; CheckLabelNotRead the files of a
 	// server, a package or a plugin that were not read.
 	CheckLabelInstructions = M("Текст для агента", "Text for the agent")
-	CheckLabelNotRead      = M("Не прочитав", "Not read")
+	CheckLabelNotRead      = M("Не прочитано", "Not read")
 
 	CheckInstructionsSkill = M(
-		"Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файл SKILL.md.",
-		"I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.")
+		"Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано. Це файл SKILL.md.",
+		"purrmit does not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.")
 	CheckInstructionsPlugin = M(
-		"Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файли SKILL.md його скілів.",
-		"I do not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills.")
+		"Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано. Це файли SKILL.md його скілів.",
+		"purrmit does not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills.")
 
 	CheckRepoAge      = M("{owner} · репозиторію {age}", "{owner} · repository {age} old")
 	CheckRepoNoAge    = M("{owner}", "{owner}")
 	CheckRepoArchived = M("{text} · автор заархівував", "{text} · archived by the author")
 	CheckCommit       = M("коміт {commit}", "commit {commit}")
 	CheckListsNone    = M("для скілів таких баз немає", "there are none for skills")
-	CheckInsideClean  = M("прихованого тексту й дивних команд немає", "no hidden text, no strange commands")
+	CheckInsideClean  = M("прихованого тексту й дивних команд не знайдено", "no hidden text or strange commands found")
 )
 
 // A package of npm or PyPI: who published it, its version, the lists.
@@ -69,8 +69,8 @@ var (
 	CheckDownloadsK      = M("{n} тис. завантажень за тиждень", "{n}k downloads a week")
 	CheckDownloadsM      = M("{n} млн завантажень за тиждень", "{n}M downloads a week")
 	CheckViaCI           = M("викладено через {ci}", "published through {ci}")
-	CheckVersionOn       = M("{version} від {date}", "{version} from {date}")
-	CheckPreviousOn      = M("Попередня версія: {version} від {date}.", "Previous version: {version} from {date}.")
+	CheckVersionOn       = M("{version} від {date}", "{version} of {date}")
+	CheckPreviousOn      = M("Попередня версія: {version} від {date}.", "Previous version: {version} of {date}.")
 	CheckPrevious        = M("Попередня версія: {version}.", "Previous version: {version}.")
 	CheckListsClean      = M("серед шкідливих і вразливих пакетів не знайдено", "not among the known malicious or vulnerable packages")
 	CheckListsOff        = M("онлайн-перевірка вимкнена", "the online check is off")
@@ -90,8 +90,8 @@ var (
 		"Перевірено пакет {name} з {registry}, який запускатиме застосунок.",
 		"Checked the package {name} from {registry} that the app would run.")
 	CheckLaunchUnknown = M(
-		"Як його запускати, я не з'ясував: {why}",
-		"I could not work out how to start it: {why}")
+		"Не вдалося з'ясувати, як його запускати: {why}",
+		"Could not work out how to start it: {why}")
 	CheckLaunchNoPackage = M(
 		"{manifest} не називає пакета, який можна поставити.",
 		"{manifest} names no package that can be installed.")
@@ -99,8 +99,8 @@ var (
 		"пакета {name} на {registry} немає.",
 		"there is no package {name} on {registry}.")
 	CheckLaunchOtherRepo = M(
-		"Називає себе {name}, але такий пакет на {registry} роблять в іншому репозиторії: {repo}. Поставиш за назвою, запуститься не цей код.",
-		"It calls itself {name}, but that package on {registry} comes from another repository: {repo}. Install it by name and different code will run.")
+		"Тут указано назву {name}, але пакет із цією назвою на {registry} походить з іншого репозиторію: {repo}. Якщо поставити за назвою, запуститься інший код.",
+		"The name given here is {name}, but the package with that name on {registry} comes from another repository: {repo}. Install it by name and different code will run.")
 	CheckLaunchNoRepo = M(
 		"{registry} не вказує, з якого репозиторію зібрано пакет {name}. Зв'язок із цими файлами не підтверджено.",
 		"{registry} does not identify the repository for {name}. The link to these files could not be confirmed.")
@@ -128,10 +128,10 @@ var (
 		"Щоб поставити плагін у Claude Code: /plugin marketplace add {source}, потім /plugin install {entry}@{marketplace}",
 		"To install the plugin in Claude Code: /plugin marketplace add {source}, then /plugin install {entry}@{marketplace}")
 	CheckPluginCodexInstall = M(
-		"Плагіни Codex ставить сам. Додай каталог: codex plugin marketplace add {source}",
+		"Codex сам ставить свої плагіни. Додай каталог: codex plugin marketplace add {source}",
 		"Codex installs its own plugins. Add the catalog: codex plugin marketplace add {source}")
 	CheckPluginNoCatalog = M(
-		"Плагіни {app} ставить сам. Команда встановлення невідома: тут немає marketplace.json із цим плагіном.",
+		"{app} сам ставить свої плагіни. Команда встановлення невідома: тут немає marketplace.json із цим плагіном.",
 		"{app} installs its own plugins. The install command is unknown: there is no marketplace.json listing this plugin here.")
 	// CheckPartRow is a line of the checklist about one part of a plugin.
 	CheckPartRow        = M("{part}: {text}", "{part}: {text}")
@@ -146,11 +146,11 @@ var (
 		"{name} · пакет {registry}: програма, яку застосунок запускатиме на твоєму комп'ютері. Ознак MCP-сервера не знайдено.",
 		"{name} · {registry} package: a program the app will run on your computer. No sign of an MCP server was found.")
 	CheckNotFoundPackage = M(
-		"Не можу відкрити це посилання. Такого пакета на {registry} немає.",
-		"I cannot open this link. {registry} has no such package.")
+		"Не вдалося відкрити це посилання. Такого пакета на {registry} немає.",
+		"Could not open this link. {registry} has no such package.")
 	CheckNotFoundVersion = M(
-		"Не можу відкрити це посилання. На {registry} немає такого пакета або його версії {version}.",
-		"I cannot open this link. {registry} has no such package, or no version {version} of it.")
+		"Не вдалося відкрити це посилання. На {registry} немає такого пакета або його версії {version}.",
+		"Could not open this link. {registry} has no such package, or no version {version} of it.")
 	CheckRemoved = M(
 		"Пакет прибрали з {registry}. Файлів для перевірки немає.",
 		"The package was taken down from {registry}. No files to check.")
@@ -180,7 +180,7 @@ var (
 
 // A fact that was asked for and not obtained (rule: never a "✓" for something not checked).
 var (
-	CheckMissing          = M("Не зміг дізнатися: {facts}.", "I could not find out: {facts}.")
+	CheckMissing          = M("Не вдалося дізнатися: {facts}.", "Could not find out: {facts}.")
 	CheckMissingPublisher = M("хто виклав", "who published it")
 	CheckMissingVersion   = M("яка це версія", "which version this is")
 	CheckMissingLists     = M("чи є воно у відкритих списках", "whether it is on the public lists")
@@ -196,10 +196,10 @@ var (
 	CheckWhatTitle        = M("Що воно зможе, якщо поставиш", "What it will be able to do if you install it")
 	CheckSkillTitleFolder = M("{name} (папка {folder})", "{name} (folder {folder})")
 	CheckClosing          = M(
-		"Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе».",
-		"I ran nothing, I only read. \"Found nothing bad\" does not mean \"harmless\".")
+		"purrmit нічого не запускав, лише читав. «Поганого не знайдено» не означає «нешкідливе».",
+		"purrmit ran nothing, it only read. \"Nothing bad found\" does not mean \"harmless\".")
 	// CheckClosingRead closes a check of a skill, whose headline already says what was looked for.
-	CheckClosingRead = M("Нічого не запускав, лише читав.", "I ran nothing, I only read.")
+	CheckClosingRead = M("purrmit нічого не запускав, лише читав.", "purrmit ran nothing, it only read.")
 )
 
 // The states in which a check cannot finish.
@@ -228,8 +228,15 @@ var (
 		"purrmit ще не перевіряє такі посилання. Зараз можна перевірити скіли з GitHub і пакети npm та PyPI.",
 		"purrmit does not check this kind of link yet. You can check GitHub skills and npm or PyPI packages.")
 	CheckNotFound = M(
-		"Не можу відкрити це посилання. Такого репозиторію немає або він закритий.",
-		"I cannot open this link. The repository does not exist or is private.")
+		"Не вдалося відкрити це посилання. Такого репозиторію немає або він закритий.",
+		"Could not open this link. The repository does not exist or is private.")
+	// CheckDemoOnly and CheckDemoOwn: a link or a folder of the user in the demo.
+	CheckDemoOnly = M(
+		"Це демо: тут працюють лише посилання зі списку.",
+		"This is the demo: only the links on the list work here.")
+	CheckDemoOwn = M(
+		"Щоб перевірити своє, запусти purrmit без --demo.",
+		"To check your own, start purrmit without --demo.")
 	CheckNoConnection = M(
 		"Немає з'єднання з {host}. Перевір інтернет і спробуй ще раз.",
 		"No connection to {host}. Check the internet and try again.")
@@ -242,11 +249,11 @@ var (
 	CheckTooLargeBytes = M("Це завелике для перевірки: понад {n} МБ.", "This is too large to check: over {n} MB.")
 	CheckTooLargeFiles = M("Це завелике для перевірки: понад {n} файлів.", "This is too large to check: over {n} files.")
 	CheckNothing       = M(
-		"За цим посиланням я не знайшов ні скіла, ні MCP-сервера, ні плагіна.",
-		"I found no skill, MCP server or plugin behind this link.")
+		"За цим посиланням не знайдено ні скіла, ні MCP-сервера, ні плагіна.",
+		"No skill, MCP server or plugin found behind this link.")
 	CheckNothingFolder = M(
-		"У папці {path} я не знайшов ні скіла, ні MCP-сервера, ні плагіна.",
-		"I found no skill, MCP server or plugin in the folder {path}.")
+		"У папці {path} не знайдено ні скіла, ні MCP-сервера, ні плагіна.",
+		"No skill, MCP server or plugin found in the folder {path}.")
 	CheckNotFoundFolder = M("Такої папки немає: {path}.", "There is no such folder: {path}.")
 	// CheckPlaceRepo and CheckPlaceFolder open the lines of several things: where they are.
 	CheckPlaceRepo   = M("У цьому репозиторії", "This repository holds")
@@ -274,8 +281,8 @@ var (
 		Forms{One: "{place} {n} extension. Check one of them:", Other: "{place} {n} extensions. Check one of them:"})
 	CheckSeveralChoice = M("purrmit check {link}", "purrmit check {link}")
 	CheckBroken        = M(
-		"Не зміг прочитати те, що віддав {host}. Спробуй ще раз трохи згодом.",
-		"I could not read what {host} sent back. Try again a bit later.")
+		"Не вдалося прочитати те, що віддав {host}. Спробуй ще раз трохи згодом.",
+		"Could not read what {host} sent back. Try again a bit later.")
 	CheckCancelled = M("Перевірку скасовано.", "Check cancelled.")
 	CheckNeedsLink = M(
 		"Вкажи посилання: purrmit check <посилання>",

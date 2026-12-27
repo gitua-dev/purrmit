@@ -201,14 +201,14 @@ func TestCheckProgressLines(t *testing.T) {
 	m := start(t, in, 100, 30)
 	enterLink(m, "  github.com/acme/x  ", 0)
 	f := plain(m)
-	if !strings.Contains(f, "Перевіряю github.com/acme/x\n") || strings.Contains(f, "готово") {
+	if !strings.Contains(f, "Перевірка github.com/acme/x\n") || strings.Contains(f, "готово") {
 		t.Errorf("before any stage:\n%s", f)
 	}
 	press(m, "esc")
 	m = start(t, in, 100, 30)
 	enterLink(m, "github.com/acme/x", 2)
 	f = plain(m)
-	for _, want := range []string{"Завантажую файли                               готово", "Читаю, нічого не запускаю                      готово", "Перевіряю онлайн у реєстрах і базах загроз     …", "Esc скасувати"} {
+	for _, want := range []string{"Завантаження файлів ", "Читання без запуску ", "Онлайн-перевірка в реєстрах і базах загроз     …", "Esc скасувати"} {
 		if !strings.Contains(f, want) {
 			t.Errorf("no %q:\n%s", want, f)
 		}
@@ -381,7 +381,7 @@ func TestCheckEscCancelsAndDropsTheLateResult(t *testing.T) {
 	tm.Send(key("3"))
 	tm.Send(tea.PasteMsg{Content: "github.com/acme/first"})
 	tm.Send(key("enter"))
-	out.wait(t, "Завантажую файли", 0)
+	out.wait(t, "Завантаження файлів", 0)
 
 	mark := out.len()
 	tm.Send(key("esc"))
@@ -394,7 +394,7 @@ func TestCheckEscCancelsAndDropsTheLateResult(t *testing.T) {
 
 	mark = out.len()
 	tm.Send(key("enter"))
-	out.wait(t, "Завантажую файли", mark)
+	out.wait(t, "Завантаження файлів", mark)
 	// The first check answers now, late: nothing of it is drawn over the second one.
 	close(lateFirst)
 	time.Sleep(300 * time.Millisecond)
@@ -422,8 +422,8 @@ func TestCheckEscCancelsAndDropsTheLateResult(t *testing.T) {
 	}
 }
 
-// In the demo the made-up links give a clean package, a fresh release and a skill with hidden text, the list of several skills and "no
-// connection"; the field shows them.
+// In the demo the made-up links give a clean package, a fresh release, a skill with hidden text, a
+// project, the list of several skills and "no connection"; the field shows them.
 func TestCheckDemo(t *testing.T) {
 	in := secondLaunch(demoInput())
 	in.Check = demo.Checker(demo.Env(), 0)
@@ -437,12 +437,14 @@ func TestCheckDemo(t *testing.T) {
 	for _, tc := range []struct {
 		link, screen, first string
 	}{
-		{demo.LinkOK, "check:result", "✓ Поганого не знайшов."},
-		{demo.LinkLook, "check:result", "▲ Поганого не знайшов, але є на що глянути."},
-		{demo.LinkBad, "check:result", "✗ Не став це: знайшов погане."},
+		{demo.LinkOK, "check:result", "✓ Поганого не знайдено."},
+		{demo.LinkLook, "check:result", "▲ Поганого не знайдено, але є на що глянути."},
+		{demo.LinkBad, "check:result", "✗ Не став це: знайдено погане."},
+		{demo.LinkProject, "check:result", "▲ Не відкривай в агенті, поки не прочитаєш знахідки."},
 		{demo.LinkSeveral, "check:several", "У цьому репозиторії 4 скіли."},
 		{demo.LinkOffline, "check:failed", "Немає з'єднання з pypi.org."},
-		{"github.com/nobody/nothing", "check:failed", "Не можу відкрити це посилання."},
+		{"github.com/nobody/nothing", "check:failed", "Це демо: тут працюють лише посилання зі списку."},
+		{"/home/me/shop", "check:failed", "Це демо: тут працюють лише посилання зі списку."},
 	} {
 		m := start(t, in, 100, 30)
 		enterLink(m, tc.link, 100)

@@ -320,6 +320,7 @@ func (h *home) render(m *Model) page {
 	sum := verdict.Machine(m.inv.Apps)
 	sum.Pending = m.lookupPhase == lookupsRunning
 	sum.Incomplete = m.lookupPhase == lookupsIncomplete
+	sum.First = m.in.FirstScan != nil && m.in.FirstScan()
 	for i, l := range wrap(present.HomeLine(loc, sum), cw-th.markWidth()-1) {
 		lead := th.mark(sum.Verdict) + " "
 		if i > 0 {

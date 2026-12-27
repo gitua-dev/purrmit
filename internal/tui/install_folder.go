@@ -112,7 +112,11 @@ func (f *folderField) render(m *Model) page {
 		}
 		pg.add(prefix + l)
 	}
-	if f.note != nil {
+	switch {
+	case m.writing():
+		// The computer is scanned again before step 2 opens.
+		pg.add(dimLines(th, wrap(m.waitLine(nil), tw))...)
+	case f.note != nil:
 		pg.add(wrap(th.paint(stLook, f.note(loc)), tw)...)
 	}
 	return pg

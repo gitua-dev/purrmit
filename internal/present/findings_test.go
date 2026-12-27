@@ -17,7 +17,7 @@ var allFindingIDs = []string{
 	checks.SecretPlaintext, checks.SecretLooksLike, checks.Unpinned, checks.FreshRelease,
 	checks.Deprecated, checks.KnownVulnerable, checks.WideFolder, checks.PlainHTTP,
 	checks.ConfigReadable, checks.AutoApprove, checks.LaunchOtherSource, checks.LaunchSteering,
-	checks.RunsOnEveryAction, checks.AppNoConfirmations, checks.AllowWithoutServer, checks.SyncedRemote, checks.HooksNotRead,
+	checks.RunsOnEveryAction, checks.AllowWithoutServer, checks.SyncedRemote, checks.HooksNotRead,
 	checks.ProgramNotRead, checks.HiddenName, checks.ReadCut, checks.InstructionsNotRead, checks.FileNotRead,
 	checks.PartsNotRead,
 	checks.SecretToNetwork, checks.EnvToNetwork, checks.FileRemoteShell, checks.SendsSecrets, checks.HiddenComment, checks.PushedText,

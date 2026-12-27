@@ -1,15 +1,13 @@
  ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
  OVERVIEW                25 extensions · 4 apps · lookups on · checked at 14:05
- ▲ Nothing bad found. There are 3 things worth a look.
+ ▲ Nothing bad found. There are 2 things worth a look.
  ↑ Updated: 5. Nothing suspicious found in the updates.
  ✓ Also fine: 18.
 
-   [-] ▲ WORTH A LOOK                                                         3
+   [-] ▲ WORTH A LOOK                                                         2
  ──────────────────────────────────────────────────────────────────────────────
    ▲ flow-mcp: the server is gone, the permission without asking stayed
      Claude Code · flow-mcp is configured nowhere, and its actions are still a…
-   ▲ Claude Desktop: the mode without questions is allowed
-     Claude Desktop · Claude Desktop allows the "Bypass permissions" mode. In …
    ▲ changelog: asks to download and run something from the internet
      Codex · It asks to download and run something from https://pastebin.com/r…
 
@@ -20,5 +18,7 @@
    ↑ docx           skill · Claude Code           changed SKILL.md
    ↑ pdf            skill · Claude Code
                     changed SKILL.md, added EXAMPLES.md
+   ↑ review-kit     plugin · Codex                new version, changed SKILL.md
+   ↑ summarize      skill · config · Antigravity  changed SKILL.md
                                                                               ↓
   ↑↓ select  Enter open / collapse  ← menu  1-5 section  ? help  q quit

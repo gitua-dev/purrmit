@@ -15,8 +15,6 @@ import (
 const (
 	// RunsOnEveryAction: a hook started on every action of the agent.
 	RunsOnEveryAction = "runs-on-every-action"
-	// AppNoConfirmations: a switch of the app that allows the mode in which it acts without asking.
-	AppNoConfirmations = "app-no-confirmations"
 	// AllowWithoutServer: a rule that allows the tools of a server configured nowhere.
 	AllowWithoutServer = "allow-without-server"
 	// SyncedRemote: a plugin that came from the account and connects services on the internet.

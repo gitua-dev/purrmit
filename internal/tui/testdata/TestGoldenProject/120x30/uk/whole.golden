@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   ПЕРЕВІРКА › ПОВНИЙ СПИСОК                                                github.com/acme/shop
+  GitUA              │
+                     │   ✓ Це проєкт. Нічого підозрілого для агента не знайдено. Прочитано 8 файлів.
+                     │
+   1 Огляд           │   Що буде, коли відкриєш його в агенті
+   2 Застосунки      │     Запустить сам   Claude Code · 7 команд з цього ж проєкту
+ · 3 Перевірка       │                       при старті                     node .claude/run.mjs --include
+   4 Налаштування    │                                                      packages/server --include packages/server
+   5 Довідка         │                                                      --include packages/server --include
+                     │                                                      packages/server --include packages/server
+                     │                                                      --include packages/server --include
+                     │                                                      packages/server --include packages/server
+                     │                                                      --last
+                     │                       при завершенні                 node .claude/hook-2.mjs
+                     │                       на кожне твоє повідомлення     node .claude/hook-3.mjs
+                     │                       після відповіді агента         node .claude/hook-4.mjs
+                     │                       коли підагент закінчив         node .claude/hook-5.mjs
+                     │                       перед стисненням розмови       node .claude/hook-6.mjs
+                     │                       коли агент чекає на тебе       node .claude/hook-7.mjs
+                     │
+                     │   Claude Code спершу спитає, чи довіряєш ти папці. Після твого «так» ці налаштування почнуть у
+                     │   ньому діяти.
+                     │   Команди для Claude Code можуть запустити й Cursor та VS Code: вони читають ті самі
+  перевірено о 12:00 │   налаштування.
+  онлайн: увімкнено  │   Ще в 1 вкладеній папці є свої налаштування для агента. purrmit їх не читав. Вони діють, коли
+  вигаданий комп'ютер│   агент працює в такій папці.
+  test               │   Код самого проєкту purrmit не перевіряє.
+                     │
+  Esc назад   q вийти

@@ -1,11 +1,11 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK  github.com/kvitka-labs/skills…d3e4f5a6/skills/notes-export  step 1 of 2
- ✓ I found no dangerous commands and no hidden text. Read 1 file.
+ ✓ No dangerous commands and no hidden text found. Read 1 file.
 
    ✓ Published by          kvitka-labs · repository 2 years old
    ✓ Version               commit 4f2a91c
-   · Text for the agent    I do not judge whether the text itself is honest:
-                           the agent does what it says. It is the file
+   · Text for the agent    purrmit does not judge whether the text itself is
+                           honest: the agent does what it says. It is the file
                            SKILL.md.
    · Threat databases      there are none for skills
 
@@ -14,7 +14,7 @@
    This is a skill: text instructions for the agent.
    It has no scripts, commands or links: it is only text for the agent.
 
- I ran nothing, I only read.
+ purrmit ran nothing, it only read.
 
  › Install
    Do not install

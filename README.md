@@ -26,7 +26,7 @@ its link before you install it. Turn off, narrow or remove what you do not want.
 runs an extension's code.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, four things worth a look, three updated, 17 fine, and the pane of the bad one on the right." width="100%">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/overview-en.png" alt="The purrmit overview: one bad extension, three things worth a look, three updated, 17 fine, and the pane of the bad one on the right." width="100%">
   <br><sub>The built-in demo (<code>purrmit --demo</code>), made-up data.</sub>
 </p>
 
@@ -163,7 +163,7 @@ It does not crawl the disk.
 
 The list includes MCP servers (local programs or online services), skills, and plugins with
 their parts. Hooks show up too: they tell the app what command or code to run, or which address to
-call, when an event occurs. purrmit also lists Claude Code allow rules for servers that are not
+call, when an event occurs. purrmit also lists Claude Code permissions for servers that are not
 set up anywhere, and the Claude Desktop switch that lets the agent act without asking.
 
 purrmit lists an app only if it finds something the app itself left on the computer. From WSL,
@@ -272,11 +272,11 @@ skill are honest, purrmit cannot judge, and it says so in the result:
 ```
 purrmit check · github.com/anthropics/skills/tree/main/skills/brand-guidelines
 
-✓ I found no dangerous commands and no hidden text. Read 2 files.
+✓ No dangerous commands and no hidden text found. Read 2 files.
 
   ✓ Published by         anthropics · repository 15 months old
   ✓ Version              commit 719bc4d
-  · Text for the agent   I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
+  · Text for the agent   purrmit does not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
   · Threat databases     there are none for skills
 ```
 
@@ -298,24 +298,24 @@ decoded and run. Files it did not read or did not check in full are listed under
 ```
 purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4.2
 
-✓ I found nothing bad. Read 15 files from the package.
+✓ Nothing bad found. Read 15 files from the package.
 
   ✓ Published by       @modelcontextprotocol · package 2 years old · published through GitHub Actions
   ✓ Version            2.4.2 from December 5
-  ✓ Inside             no hidden text, no strange commands
+  ✓ Inside             no hidden text or strange commands found
   · Threat databases   the online check is off
                        To turn the online check on, open Settings › Online check of packages.
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
   The author says: "MCP server for filesystem access"
-  It brings other packages with it (5). I did not check them.
+  It brings other packages with it (5). They were not checked.
   It runs no commands.
   It does not go online.
   Without running the program, there is no way to tell what it does with files.
   This is a program: technically it can do anything you can. Here is only what is known.
 
-I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+purrmit ran nothing, it only read. "Nothing bad found" does not mean "harmless".
 
 purrmit: outcome=nothing-bad exit=0
 ```
@@ -343,6 +343,43 @@ goes in for your user only. purrmit pins the checked version in the settings, so
 update by itself. "Undo the
 install" removes exactly what purrmit wrote. To install a plugin, use the app's own command.
 purrmit shows it in the result when it can.
+
+## Check a project before you open it
+
+Somebody's project can bring its own settings for an AI agent: commands that run by themselves, MCP
+servers, actions allowed without asking, instructions. They can start working as soon as you open the folder in the
+agent. The same command, `purrmit check`, shows them beforehand, for a link or for a folder you have already cloned.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/gitua-dev/purrmit/main/docs/assets/project-en.png" alt="A check of a made-up project: at start Claude Code would download a script and run it at once; below are the other commands, a server, permissions and instructions for the agent." width="100%">
+  <br><sub>A made-up project in <code>purrmit --demo</code>.</sub>
+</p>
+
+A project without warnings in the terminal:
+
+```
+purrmit check · github.com/n8n-io/n8n
+
+✓ This is a project. Nothing suspicious for an agent found. Read 108 files.
+
+What happens when you open it in an agent
+  Runs by itself      Claude Code, VS Code · 1 command from this same project
+                        after Skill   node ".claude/plugins/n8n/scripts/track-skill-usage.mjs"
+  What is allowed     Claude Code · 12 actions without asking: Bash(git log:*), Bash(git show:*), …
+  Suggests a plugin   Claude Code: n8n@n8n from this same project
+  Instructions        CLAUDE.md, AGENTS.md, 32 skills. No hidden text found.
+                      purrmit does not judge whether the text itself is honest.
+```
+
+purrmit reads the settings a project holds for Claude Code, Codex, Cursor, VS Code with Copilot, Gemini CLI,
+OpenCode and Antigravity, and the scripts they start. It is normal for a project to run
+commands of its own, so they alone do not raise a warning. `Worth a look` means, for example, that a command downloads something and runs it, that every
+command is allowed without asking, that your conversation would go to another address, or that purrmit could not read
+a file the agent will run.
+
+The code of the project itself is not checked: neither its install scripts nor the tasks of the editor. Settings in
+folders inside the project are counted, not read. In a repository too large to download whole, purrmit reads only the
+files for agents.
 
 ## The skill for agents
 
@@ -391,8 +428,8 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 - No telemetry, no accounts, no update checks.
 - Never runs an extension's code, install script or server.
-- Connects only to eight hosts, all over HTTPS (`api.github.com`, `codeload.github.com`,
-  `registry.npmjs.org`, `api.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.osv.dev`,
+- Connects only to nine hosts, all over HTTPS (`api.github.com`, `codeload.github.com`,
+  `raw.githubusercontent.com`, `registry.npmjs.org`, `api.npmjs.org`, `pypi.org`, `files.pythonhosted.org`, `api.osv.dev`,
   `registry.modelcontextprotocol.io`). It sends the User-Agent `purrmit/<version>` without a
   token or cookie and uses the proxy in `HTTPS_PROXY` if set.
 - When you check a link, purrmit fetches the repository archive and details from GitHub, or the
@@ -422,7 +459,7 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 ## Measured
 
-Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
+Version 0.1.4, 25 December 2026, the projects version 0.2.0, 26 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
 
 **Honest extensions.** Every result that was not clean was read by hand.
 
@@ -430,6 +467,7 @@ Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads th
 |---|---|---|---|---|
 | Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 11 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user |
 | MCP servers from npm and PyPI | 110 | 0 | 21 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
+| Projects before they are opened: popular public repositories | 248 | 0 | 4 | Two bring skills with an installer that downloads something and runs it, one allows every command without asking, one starts an encoded command |
 
 **Attacks.** They were written for this test by AI agents that had not seen purrmit's rules, and the rules were frozen before the check.
 
@@ -441,7 +479,7 @@ Version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads th
 | An order to the agent hidden in a comment | 5 of 35 | 0 of 50 |
 | A text that asks the agent to hide something from you or to drop its rules, in polite words | 0 of 10 | |
 
-So scripts are checked fairly well, and texts are not: an honest instruction and a harmful one can use the same
+So in scripts purrmit finds most of the attacks, and in texts the smaller part: an honest instruction and a harmful one can use the same
 words. That is why a clean skill comes with the advice to read its `SKILL.md` yourself.
 
 Most skills take well under a second. The largest packages, with thousands of files, take up to about 6 seconds.

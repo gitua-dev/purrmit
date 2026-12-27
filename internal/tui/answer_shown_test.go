@@ -188,8 +188,8 @@ func newLine(frame, line string) bool {
 // screen, nothing scrolled.
 func TestAdviceIsOnScreenInASmallWindow(t *testing.T) {
 	for lang, advice := range map[string]string{
-		localeUK: "підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни.",
-		localeEN: "I will not ask again until it changes. If not, turn it off.",
+		localeUK: "підтвердь: purrmit більше не питатиме, поки воно не зміниться. Якщо ні, вимкни.",
+		localeEN: "purrmit will not ask again until it changes. If not, turn it off.",
 	} {
 		in := secondLaunch(demoInput())
 		in.Locale = lang

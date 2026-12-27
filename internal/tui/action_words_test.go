@@ -190,7 +190,7 @@ func other(t *testing.T, m *tui.Model, noFirst bool, yes string) {
 // Done of an install asks the same question as the history for the same recorded change.
 func TestDoneUndoQuestionByChange(t *testing.T) {
 	claudeCodeStops := byLang{
-		"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може записати старі налаштування поверх.",
+		"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може перезаписати цю зміну старими налаштуваннями.",
 		"If Claude Code is open now, restart it: until then the extension may still be running, and Claude Code may write its old settings over the change.",
 	}
 	for _, c := range []struct {
@@ -242,8 +242,8 @@ func TestDoneUndoQuestionByChange(t *testing.T) {
 					act(m, "enter")
 					if !yes {
 						wantSaid(t, m, byLang{
-							"«" + c.no.uk + "»: після встановлення були зміни.",
-							"\"" + c.no.en + "\": it changed after the install.",
+							"Після встановлення були зміни, вибрано «" + c.no.uk + "».",
+							"It changed after the install; chosen: \"" + c.no.en + "\".",
 						}.in(lang))
 						if len(f.forced) != 0 {
 							t.Errorf("forced %v", f.forced)
@@ -291,7 +291,7 @@ func TestCardRestartLineByAction(t *testing.T) {
 		}},
 		{"claude code settings", "claude-code-basic", []step{
 			{"Claude Code/local-weather", "Прибрати", []string{"enter", "up", "enter"}, []string{
-				"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може записати старі налаштування поверх.",
+				"Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати, а Claude Code може перезаписати цю зміну старими налаштуваннями.",
 			}, "інакше"},
 		}},
 		{"claude code skill folder", "claude-code-skills", []step{
@@ -369,8 +369,8 @@ func TestHistoryAndAboutWords(t *testing.T) {
 		t.Run(lang, func(t *testing.T) {
 			m := startHistory(t, &historyWriter{rows: historyRows()}, lang, [2]int{120, 36})
 			wantSaid(t, m, byLang{
-				"Копії зберігаються 30 днів у папці purrmit. У них можуть бути ключі.",
-				"Copies are kept for 30 days in purrmit's folder. They may hold keys.",
+				"Копія вимкненого зберігається, поки воно вимкнене. Інші копії purrmit тримає 30 днів. У копіях можуть бути ключі.",
+				"A copy of what is turned off is kept while it is off. purrmit keeps other copies for 30 days. Copies may hold keys.",
 			}.in(lang))
 			if err := m.Open(tui.ScreenAbout, ""); err != nil {
 				t.Fatal(err)

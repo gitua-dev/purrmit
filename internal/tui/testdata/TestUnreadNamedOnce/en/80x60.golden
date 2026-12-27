@@ -8,13 +8,13 @@
 
  ▌
  ▌ ▲ WHY IT IS WORTH A LOOK
- ▌ In venv (third-party libraries) I only checked for code disguised on
- ▌ purpose. I found none.
- ▌ Files I did not read: a.dat, b.dat, c.dat, …. What they hold is unknown, and
- ▌ the agent can open them.
- ▌ I skipped node_modules (third-party libraries): I saw no code in it.
- ▌ If you know what this is and you need it, confirm it: I will not ask again
- ▌ until it changes. If not, turn it off in the app itself.
+ ▌ In venv (third-party libraries) purrmit only checked for code disguised on
+ ▌ purpose. None was found.
+ ▌ Files that were not read: a.dat, b.dat, c.dat, …. What they hold is unknown,
+ ▌ and the agent can open them.
+ ▌ node_modules (third-party libraries) skipped: no code seen in it.
+ ▌ If you know what this is and you need it, confirm it: purrmit will not ask
+ ▌ again until it changes. If not, turn it off in the app itself.
  ▌
 
  WHAT IT IS
@@ -25,7 +25,8 @@
  ✦ PURRPRINT                                                     what it can do
  ──────────────────────────────────────────────────────────────────────────────
  This is a skill: text instructions for the agent.
- I do not judge whether the text itself is honest: the agent does what it says.
+ purrmit does not judge whether the text itself is honest: the agent does what
+ it says.
  Not read: 2 files (d.dat, e.dat).
 
  HOW THIS IS KNOWN
@@ -40,7 +41,6 @@
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
    Confirm
-
 
 
 

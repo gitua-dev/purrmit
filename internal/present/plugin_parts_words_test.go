@@ -38,7 +38,7 @@ func TestSearchCutIsSaid(t *testing.T) {
 	for _, f := range []*check.Failure{several, nothing} {
 		uk0 := CheckFailure(uk, f, time.Time{})[0]
 		en0 := CheckFailure(en, f, time.Time{})[0]
-		if !strings.Contains(en0, "I searched only up to a limit of 5000 files") || !strings.Contains(uk0, "до ліміту в 5000 файлів") {
+		if !strings.Contains(en0, "purrmit searched only up to a limit of 5000 files") || !strings.Contains(uk0, "до ліміту в 5000 файлів") {
 			t.Errorf("%v: %q / %q", f.State, en0, uk0)
 		}
 		f.Cut = false

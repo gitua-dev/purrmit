@@ -21,7 +21,6 @@ func TestTrail(t *testing.T) {
 	}}
 	hookOnly := &model.Extension{Kind: model.KindHook, Events: []model.HookEvent{{Name: "PreToolUse"}, {Name: "PostToolUse"}}}
 	skill := &model.Extension{Kind: model.KindSkill}
-	setting := &model.Extension{Kind: model.KindSetting, Name: model.SettingBypassMode}
 	server := &model.Extension{Kind: model.KindLocalServer}
 	next := Next(uk, model.VerdictLook, NextHere)
 	cases := []struct {
@@ -41,9 +40,6 @@ func TestTrail(t *testing.T) {
 		{"a hook whose every event fires on every action", hookOnly, []string{"/home/u/.claude/settings.json"},
 			finding(checks.RunsOnEveryAction, "", nil), model.VerdictLook,
 			"where: ~/.claude/settings.json\nseen: події PreToolUse і PostToolUse | без фільтра: кожна дія агента\ndo: " + next},
-		{"a switch of an app", setting, []string{"/home/u/.config/Claude/claude_desktop_config.json"},
-			finding(checks.AppNoConfirmations, "", nil), model.VerdictLook,
-			"where: ~/.config/Claude/claude_desktop_config.json\nseen: bypassPermissionsModeEnabled | увімкнено\ndo: " + next},
 		{"a value the finding names", server, []string{"/home/u/.claude.json"},
 			finding(checks.PlainHTTP, "", map[string]string{checks.ParamHost: "clipper.example"}), model.VerdictLook,
 			"where: ~/.claude.json\nseen: clipper.example\ndo: " + next},

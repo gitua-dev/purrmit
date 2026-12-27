@@ -1,13 +1,13 @@
 purrmit check · github.com/acme/notes
 
-✓ I found no dangerous commands and no hidden text. Read 6 files of the plugin and 14 files of its package.
+✓ No dangerous commands and no hidden text found. Read 6 files of the plugin and 14 files of its package.
 
   ✓ Packages             @modelcontextprotocol/server-filesystem 2.4.1 from npm: read, nothing bad found.
                          It is not in the malware or vulnerability databases.
-                         It brings other packages with it (5). I did not check them.
+                         It brings other packages with it (5). They were not checked.
   ✓ Published by         acme · repository 2 years old
   ✓ Version              commit 4f2a91c
-  · Text for the agent   I do not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills.
+  · Text for the agent   purrmit does not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills.
 
 What it will be able to do if you install it
   notes · Claude Code plugin: 1 skill, 1 MCP server, 1 hook.
@@ -17,6 +17,9 @@ What it will be able to do if you install it
     notes-db · runs npx -y @modelcontextprotocol/server-filesystem@2.4.1
   To install the plugin in Claude Code: /plugin marketplace add acme/notes, then /plugin install notes@acme-tools
 
-I ran nothing, I only read.
+purrmit ran nothing, it only read.
+
+If you open the repository itself in an agent
+  Nothing suspicious found. Connects: server notes-db: npx -y @modelcontextprotocol/server-filesystem@2.4.1.
 
 purrmit: outcome=nothing-bad exit=0

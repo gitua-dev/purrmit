@@ -38,7 +38,7 @@ func (m *Model) scanPage() page {
 	return pg
 }
 
-// greeting is the cat's one-time line on the first home; "" when no app was
+// greeting is the one-time line on the first home; "" when no app was
 // found (that state has its own lines).
 func (m *Model) greeting() string {
 	loc := m.loc
@@ -61,15 +61,11 @@ func (m *Model) greeting() string {
 	if verdict.Things(apps) == 0 {
 		return s
 	}
-	switch {
-	case bad+look > 0:
+	if bad+look > 0 {
 		return s + " " + greetingCounts(loc, bad, look)
-	case m.lookupPhase == lookupsRunning, m.lookupPhase == lookupsIncomplete:
-		// The verdict line right below says the lookups still run or lacked answers: nothing is
-		// final then.
-		return s
 	}
-	return s + " " + loc.T(i18n.GreetNothing)
+	// The verdict line right below says that nothing bad was found, or that the lookups still run.
+	return s
 }
 
 // greetingCounts is the sentence of the greeting on what was found: the bad things first, then the

@@ -1,11 +1,11 @@
 purrmit check · github.com/mallory/fs-fork
 
-▲ I found nothing bad, but there is something worth a look. Read 2 files.
+▲ Nothing bad found, but there is something worth a look. Read 2 files.
 
   ▲ Published by       mallory · repository 2 years old
-                       It calls itself @modelcontextprotocol/server-filesystem, but that package on npm comes from another repository: github.com/modelcontextprotocol/servers. Install it by name and different code will run.
+                       The name given here is @modelcontextprotocol/server-filesystem, but the package with that name on npm comes from another repository: github.com/modelcontextprotocol/servers. Install it by name and different code will run.
   ✓ Version            commit 4f2a91c
-  ✓ Inside             no hidden text, no strange commands
+  ✓ Inside             no hidden text or strange commands found
   · Threat databases   they cover packages only
 
 What it will be able to do if you install it
@@ -14,6 +14,6 @@ What it will be able to do if you install it
   This is a program: technically it can do anything you can.
   Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.
 
-I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+purrmit ran nothing, it only read. "Nothing bad found" does not mean "harmless".
 
 purrmit: outcome=worth-a-look exit=1

@@ -1,17 +1,17 @@
 purrmit check · github.com/acme/lonely
 
-✓ I found no dangerous commands and no hidden text. Read 1 file.
+✓ No dangerous commands and no hidden text found. Read 1 file.
 
   ✓ Version              commit 4f2a91c
-  · Text for the agent   I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
+  · Text for the agent   purrmit does not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md.
   · Threat databases     there are none for skills
 
-I could not find out: who published it (GitHub is limiting requests until 14:32).
+Could not find out: who published it (GitHub is limiting requests until 14:32).
 
 What it will be able to do if you install it
   This is a skill: text instructions for the agent.
   It has no scripts, commands or links: it is only text for the agent.
 
-I ran nothing, I only read.
+purrmit ran nothing, it only read.
 
 purrmit: outcome=nothing-bad exit=0

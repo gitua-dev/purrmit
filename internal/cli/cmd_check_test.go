@@ -147,7 +147,7 @@ func TestCheckFailures(t *testing.T) {
 		state  string
 	}{
 		{args: []string{"check", "github.com/designcomputer/does-not-exist-zz", "--lang", "uk"},
-			stderr: "Не можу відкрити це посилання. Такого репозиторію немає або він закритий.\n", state: "not-found"},
+			stderr: "Не вдалося відкрити це посилання. Такого репозиторію немає або він закритий.\n", state: "not-found"},
 		{args: []string{"check", "https://gitlab.com/a/b"},
 			stderr: "Supported links: GitHub, skills.sh, npm and PyPI.\n", state: "unsupported-site"},
 		{args: []string{"check", "npx skills add https://gitlab.com/a/b --skill pdf", "--lang", "uk"},
@@ -164,10 +164,10 @@ func TestCheckFailures(t *testing.T) {
 		{args: []string{"check", "github.com/acme/tools", "--lang", "uk"},
 			setup: func(rt *envtest.Replay) {
 				rt.Add("https://codeload.github.com/acme/tools/tar.gz/HEAD", 200, envtest.Codeload(t, "tools", "HEAD", checkSHA, map[string]string{
-					"README.md": "tools\n", "package.json": `{"name":"left-pad"}`,
+					"README.md": "tools\n", "server.json": "{}\x00",
 				}))
 			},
-			stderr: "За цим посиланням я не знайшов ні скіла, ні MCP-сервера, ні плагіна.\n", state: "nothing"},
+			stderr: "Тут є server.json, але прочитати його не вдалося, тож перевірити нічого. Не став це, поки не знаєш, що там.\n", state: "nothing"},
 		{args: []string{"check", "~/nowhere", "--lang", "uk"}, stderr: "Такої папки немає: ~/nowhere.\n", state: "not-found"},
 		{args: []string{"check", "github.com/acme/skills", "--lang", "uk"},
 			setup: func(rt *envtest.Replay) {

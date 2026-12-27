@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ▲ Do not open this in an agent until you have read the findings. Read 1 file.
+                     │
+   1 Overview        │     ▲ Runs by itself    Starts bin/tool, which could not be read.
+   2 Apps            │                           ./bin/tool                                      .claude/settings.json
+ · 3 Check           │     ▲ Where data goes   Claude Code will send everything you write to x.example instead of
+   4 Settings        │                         Anthropic.                                        .claude/settings.json
+   5 Help            │     ▲ Runs by itself    The variable NODE_OPTIONS changes how Claude Code starts programs on
+                     │                         your computer.                                    .claude/settings.json
+                     │     ▲ What is allowed   The agent will run any command without asking: Bash(*). The author of
+                     │                         the project set it up this way.                   .claude/settings.json
+                     │
+                     │   What else happens when you open it in an agent
+                     │     What is allowed   Claude Code changes the files of the project without asking.
+                     │
+                     │   Claude Code first asks whether you trust the folder. Once you say yes, these settings take
+                     │   effect in it.
+                     │   Cursor and VS Code may also run the commands meant for Claude Code: they read the same
+                     │   settings.
+                     │   purrmit does not check the code of the project itself.
+                     │
+                     │   › Home
+  checked at 12:00   │     Check another link
+  lookups on         │
+  made-up computer   │
+  test               │
+                     │
+  ↑↓ select   Enter confirm   Esc home   q quit

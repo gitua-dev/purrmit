@@ -1,15 +1,15 @@
                      │
   ◢●●◣ PURRMIT       │   SETTINGS › HISTORY OF CHANGES
   GitUA              │
-                     │   Copies are kept for 30 days in purrmit's folder. They may hold keys.
-                     │
-   1 Overview        │   filesystem has changed since then. Replace it with the saved copy?
-   2 Apps            │     Replace
-   3 Check           │   › Cancel
- · 4 Settings        │
-   5 Help            │     today 14:05          removed filesystem from Claude Desktop                         Restore
+                     │   A copy of what is turned off is kept while it is off. purrmit keeps other copies for 30 days.
+                     │   Copies may hold keys.
+   1 Overview        │
+   2 Apps            │   filesystem has changed since then. Replace it with the saved copy?
+   3 Check           │     Replace
+ · 4 Settings        │   › Cancel
+   5 Help            │
+                     │     today at 14:05       removed filesystem from Claude Desktop                         Restore
                      │     yesterday at 09:12   turned off github in Codex                 restored yesterday at 10:12
-                     │
                      │
                      │
                      │

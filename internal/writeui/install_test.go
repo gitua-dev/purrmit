@@ -345,10 +345,10 @@ func TestInstallReplaceThroughTheSeam(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	apps = written(t, e, s, inst)
 	if p := inst.Apps[0].Plan; p.Added != nil || len(p.Seen) != 1 {
 		t.Fatalf("replace plan: added %v, seen %v", p.Added != nil, p.Seen)
 	}
-	apps = written(t, e, s, inst)
 	for i := range apps {
 		for j := range apps[i].Extensions {
 			x := &apps[i].Extensions[j]

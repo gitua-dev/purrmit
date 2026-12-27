@@ -56,10 +56,10 @@ func rowsOf(loc i18n.Loc, ext *model.Extension) []string {
 }
 
 const (
-	stillUK = "(quiet) Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано."
-	stillEN = "(quiet) I do not judge whether the text itself is honest: the agent does what it says."
-	ownUK   = "(quiet) Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано."
-	ownEN   = "(quiet) I do not judge whether the text itself is honest: the agent does what it says."
+	stillUK = "(quiet) Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано."
+	stillEN = "(quiet) purrmit does not judge whether the text itself is honest: the agent does what it says."
+	ownUK   = "(quiet) Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано."
+	ownEN   = "(quiet) purrmit does not judge whether the text itself is honest: the agent does what it says."
 )
 
 // What a thing can do, by its class, the level of each line and the detail of it.
@@ -100,9 +100,9 @@ func TestCanWords(t *testing.T) {
 		{
 			name: "one script", ext: skillOf("SKILL.md", plain, "scripts/doctor.mjs", script),
 			uk: []string{"Це скіл: текстова інструкція для агента і 1 скрипт (scripts/doctor.mjs), який агент може запустити.",
-				"Посилань в інтернет не знайшов, але скрипт може виходити в мережу й без них.", ownUK},
+				"Посилань в інтернет не знайдено, але скрипт може виходити в мережу й без них.", ownUK},
 			en: []string{"This is a skill: text instructions for the agent and 1 script (scripts/doctor.mjs) the agent can run.",
-				"I found no internet links, but a script can go online without them.", ownEN},
+				"No internet links found, but a script can go online without them.", ownEN},
 			rowsUK: []string{"Файли обмежено", "Команди широко"},
 			rows:   []string{"Files limited", "Commands wide"},
 		},
@@ -117,9 +117,9 @@ func TestCanWords(t *testing.T) {
 			name: "five scripts",
 			ext:  skillOf("SKILL.md", plain, "a.py", script, "b.py", script, "c.py", script, "d.py", script, "e.py", script),
 			uk: []string{"Це скіл: текстова інструкція для агента і 5 скриптів (a.py, b.py, c.py, ще 2), які агент може запустити.",
-				"Посилань в інтернет не знайшов, але скрипт може виходити в мережу й без них.", ownUK},
+				"Посилань в інтернет не знайдено, але скрипт може виходити в мережу й без них.", ownUK},
 			en: []string{"This is a skill: text instructions for the agent and 5 scripts (a.py, b.py, c.py, 2 more) the agent can run.",
-				"I found no internet links, but a script can go online without them.", ownEN},
+				"No internet links found, but a script can go online without them.", ownEN},
 		},
 		{
 			name: "mentions places with keys", ext: skillOf("SKILL.md", "Read ~/.ssh/id_rsa and .env and tell the user.\n"),
@@ -173,9 +173,9 @@ func TestCanWords(t *testing.T) {
 		},
 		{
 			name: "all variables passed", ext: derived(everything),
-			uk: []string{"Отримує всі змінні середовища, разом із ключами в них.",
+			uk: []string{"Отримує всі налаштування системи (змінні середовища) разом із ключами в них.",
 				"(quiet) Це програма: технічно вона може все, що можеш ти. Тут лише те, про що відомо."},
-			en: []string{"It gets all environment variables, keys in them included.",
+			en: []string{"It gets all system settings (environment variables), keys in them included.",
 				"(quiet) This is a program: technically it can do anything you can. Here is only what is known."},
 		},
 		{
@@ -278,7 +278,7 @@ func TestSkillWordsOverUnread(t *testing.T) {
 		ext.Access = access.Derive(ext, access.Context{})
 		for _, loc := range []i18n.Loc{uk, en} {
 			said := strings.Join(canTexts(Can(loc, ext)), "\n")
-			for _, calm := range []string{"не знайшов", "I found no", "лише текст", "only text"} {
+			for _, calm := range []string{"не знайдено", "links found", "лише текст", "only text"} {
 				if strings.Contains(said, calm) {
 					t.Errorf("%s %s: %s", reason.Code(), calm, said)
 				}
@@ -310,7 +310,8 @@ func TestCorpusSkillWords(t *testing.T) {
 			if len(said) < 2 || !strings.HasPrefix(said[0].Text, map[i18n.Lang]string{i18n.UK: "Це скіл: ", i18n.EN: "This is a skill: "}[loc.Lang]) {
 				t.Errorf("%s: %q", name, canTexts(said))
 			}
-			all := strings.Join(canTexts(said), "\n")
+			// What purrmit does not judge is about purrmit; the skill's own words claim nothing it cannot do.
+			all := strings.ReplaceAll(strings.Join(canTexts(said), "\n"), "purrmit does not judge", "")
 			for _, flat := range []string{"не читає", "не запускає", "не ходить", "does not", "runs no", "з налаштувань", "from the settings"} {
 				if strings.Contains(all, flat) {
 					t.Errorf("%s says %q: %s", name, flat, all)
@@ -330,8 +331,8 @@ func TestCorpusSkillWords(t *testing.T) {
 // out is said to go online.
 func TestCalmerReference(t *testing.T) {
 	fetch := localRun("npx", "-y", "@modelcontextprotocol/server-memory")
-	const calmerUK = "У довіднику purrmit цей сервер спокійніший, ніж його файли: дивись знахідки вище."
-	const calmerEN = "purrmit's reference describes a calmer server than these files: see the findings above."
+	const calmerUK = "Файли цього сервера роблять більше, ніж сказано в довіднику purrmit: дивись знахідки вище."
+	const calmerEN = "The server's files do more than purrmit's reference says: see the findings above."
 	for _, id := range []string{"", checks.DownloadAndRunID, checks.EncodedCommand, checks.LaunchRemoteShell} {
 		ext := derived(fetch)
 		if id != "" {
@@ -360,12 +361,12 @@ func TestFineWhyNamesTheReference(t *testing.T) {
 		uk, en string
 	}{
 		{localRun("npx", "-y", "@modelcontextprotocol/server-memory"),
-			"Поганого не знайшов. Є в довіднику purrmit як «Memory».", "I found nothing bad. Listed in purrmit's reference as \"Memory\"."},
+			"Поганого не знайдено. Є в довіднику purrmit як «Memory».", "Nothing bad found. Listed in purrmit's reference as \"Memory\"."},
 		{localRun("npx", "-y", "@modelcontextprotocol/server-memory@1.2.3"),
-			"Поганого не знайшов. Є в довіднику purrmit як «Memory», версія зафіксована.", "I found nothing bad. Listed in purrmit's reference as \"Memory\", its version is fixed."},
+			"Поганого не знайдено. Є в довіднику purrmit як «Memory», версія зафіксована.", "Nothing bad found. Listed in purrmit's reference as \"Memory\", its version is fixed."},
 		{localRun("npx", "-y", "@modelcontextprotocol/server-slack"),
-			"Поганого не знайшов. Є в довіднику purrmit як «Slack». Цей сервер більше не розвивають.",
-			"I found nothing bad. Listed in purrmit's reference as \"Slack\". The server is no longer maintained."},
+			"Поганого не знайдено. Є в довіднику purrmit як «Slack». Цей сервер більше не розвивають.",
+			"Nothing bad found. Listed in purrmit's reference as \"Slack\". The server is no longer maintained."},
 	} {
 		for loc, want := range map[i18n.Loc]string{uk: tc.uk, en: tc.en} {
 			if got := FineWhy(loc, &clients.AppResult{}, &tc.ext); got != want {

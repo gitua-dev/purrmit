@@ -125,11 +125,6 @@ func (s *search) render(m *Model) page {
 		counts = append(counts, loc.N(i18n.CountPluginParts, parts))
 	}
 	right := strings.Join(counts, present.Sep)
-	// A thing several apps load has a row in each (each app's own state, a hook waiting for
-	// approval in one of them); then the count of rows says why the numbers differ.
-	if rows := len(s.hits); rows != top+parts {
-		right += present.Sep + loc.N(i18n.CountRows, rows)
-	}
 	pg.right = th.paint(stDim, right)
 	fw := min(m.contentWidth(), fieldWidth)
 	pg.add(th.box([]string{th.paint(stKey, "/") + " " + s.field.render(th, loc.T(i18n.SearchHint), fw-6)}, fw, stFrame)...)

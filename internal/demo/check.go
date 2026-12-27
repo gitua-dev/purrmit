@@ -40,7 +40,7 @@ const (
 )
 
 // Links are the demo's links in the order the hint shows them.
-var Links = []string{LinkOK, LinkLook, LinkBad, LinkSeveral, LinkInstalled, LinkOffline}
+var Links = []string{LinkOK, LinkLook, LinkBad, LinkProject, LinkSeveral, LinkInstalled, LinkOffline}
 
 // CheckDelay is how long each stage of a made-up check takes, so the progress can be seen.
 const CheckDelay = 400 * time.Millisecond
@@ -78,6 +78,8 @@ func Checker(e *env.Env, delay time.Duration) func(ctx context.Context, text str
 			return memoryReport(e, link, lookups), nil
 		case link == LinkBad:
 			return badSkill(e, link), nil
+		case link == LinkProject:
+			return projectReport(e, link), nil
 		case link == LinkSeveral:
 			f := &check.Failure{State: check.StateSeveral, Repo: LinkSeveral}
 			for _, name := range severalSkills {
@@ -89,7 +91,7 @@ func Checker(e *env.Env, delay time.Duration) func(ctx context.Context, text str
 		case link == LinkOffline:
 			return nil, &check.Failure{State: check.StateNoConnection, Host: "pypi.org"}
 		}
-		return nil, &check.Failure{State: check.StateNotFound}
+		return nil, &check.Failure{State: check.StateDemo}
 	}
 }
 

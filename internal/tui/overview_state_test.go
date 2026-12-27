@@ -103,7 +103,7 @@ func fixture(set string) func(*testing.T) *env.Env {
 
 var (
 	noneFound = []string{"0 розширень", "розширень немає", "розширень поки немає", "0 extensions", "no extensions"}
-	allCalm   = []string{"✓ У ПОРЯДКУ", "✓ FINE", "Поганого не знайшов", "I found nothing bad"}
+	allCalm   = []string{"✓ У ПОРЯДКУ", "✓ FINE", "Поганого не знайдено", "Nothing bad found"}
 )
 
 var stateCases = []stateCase{
@@ -112,16 +112,16 @@ var stateCases = []stateCase{
 		[]string{"extensions unknown · 1 app", "Not everything could be read, so the list is incomplete. Nothing bad in what was read.", "Claude Code extensions unknown ▲ worth a look: 1"},
 		noneFound},
 	{"unread-none-greeting", fromHome(fixture("claude-code-broken"), store.LookupsYes, true), nil,
-		[]string{"Привіт. Знайшов 1 застосунок, але його налаштування прочитати не вдалося."},
-		[]string{"Hi. I found 1 app but could not read its settings."},
+		[]string{"Знайдено 1 застосунок, але його налаштування прочитати не вдалося."},
+		[]string{"Found 1 app, but its settings could not be read."},
 		noneFound},
 	{"unread-all-greeting", fromHome(fixture("readonly-broken"), store.LookupsYes, true), nil,
-		[]string{"Привіт. Знайшов 5 застосунків, але налаштування Antigravity, Gemini CLI, OpenCode, Cursor, Devin Desktop прочитати не вдалося."},
-		[]string{"Hi. I found 5 apps but could not read the settings of Antigravity, Gemini CLI, OpenCode, Cursor, Devin Desktop."},
+		[]string{"Знайдено 5 застосунків, але налаштування Antigravity, Gemini CLI, OpenCode, Cursor, Devin Desktop прочитати не вдалося."},
+		[]string{"Found 5 apps, but the settings of Antigravity, Gemini CLI, OpenCode, Cursor, Devin Desktop could not be read."},
 		noneFound},
 	{"unread-part", fromHome(fixture("claude-code-broken-settings"), store.LookupsYes, true), nil,
-		[]string{"Привіт. Знайшов 3 розширення у 1 застосунку, список неповний.", "3 розширення, список неповний"},
-		[]string{"Hi. I found 3 extensions in 1 app, list incomplete.", "3 extensions, list incomplete"},
+		[]string{"Знайдено 3 розширення у 1 застосунку, список неповний.", "3 розширення, список неповний"},
+		[]string{"Found 3 extensions in 1 app, list incomplete.", "3 extensions, list incomplete"},
 		append([]string{"у 1 застосунку. "}, noneFound...)},
 	{"unread-one-of-two", fromHome(brokenAmong, store.LookupsYes, false), nil,
 		[]string{"8 розширень, список неповний", "Codex розширення невідомі"},
@@ -141,7 +141,7 @@ var stateCases = []stateCase{
 		[]string{"○ OFF", "It is off now. Before you turn it on, note this:"},
 		allCalm},
 	{"off-fine-card", demoSecond, open(tui.ScreenCard, "Claude Desktop/quick-notes"),
-		[]string{"○ ВИМКНЕНО", "Поганого не знайшов."}, []string{"○ OFF", "I found nothing bad."},
+		[]string{"○ ВИМКНЕНО", "Поганого не знайдено."}, []string{"○ OFF", "Nothing bad found."},
 		[]string{"✓ У ПОРЯДКУ", "✓ FINE"}},
 	{"off-bad-overview", demoSecond, nil,
 		[]string{"Серед вимкнених є погане: 1. Перш ніж вмикати, глянь у картку.", "↑ Оновилось: 3.", "✓ Решта 17 у порядку, вимкнено 3."},
@@ -155,17 +155,17 @@ var stateCases = []stateCase{
 		[]string{"○ OFF", "It is off now. Before you turn it on, note this:"},
 		allCalm},
 	{"off-plugin-part-card", fromHome(offPlugin, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/night"),
-		[]string{"○ ВИМКНЕНО", "Небезпечних команд і прихованого тексту не знайшов."}, []string{"○ OFF", "I found no dangerous commands and no hidden text."},
+		[]string{"○ ВИМКНЕНО", "Небезпечних команд і прихованого тексту не знайдено."}, []string{"○ OFF", "No dangerous commands and no hidden text found."},
 		[]string{"✓ У ПОРЯДКУ", "✓ FINE"}},
 	{"off-plugin-overview", fromHome(offPlugin, store.LookupsYes, false), toLine("○ night-kit"),
 		[]string{"Серед вимкнених є погане: 1.", "night-kit плагін · Claude Code є погане, вимкнено", "Серед увімкнених поганого не знайдено, нового з минулого разу немає.", "✓ у порядку, крім вимкненого"},
 		[]string{"Bad ones among the turned off: 1.", "night-kit plugin · Claude Code something bad in it, off", "Nothing bad among the turned on, nothing new since last time.", "✓ fine, except what is off"},
-		[]string{"Усе спокійно", "✓ У ПОРЯДКУ", "All calm", "✓ FINE"}},
+		[]string{"✓ Поганого не знайдено", "✓ У ПОРЯДКУ", "✓ Nothing bad found", "✓ FINE"}},
 
 	{"known-card", fromHome(answered, store.LookupsYes, false), open(tui.ScreenCard, "Claude Code/local-weather"),
 		[]string{"✓ У ПОРЯДКУ", "Підтверджено сьогодні. Про це вже відомо:", "Ключ api-key записано відкритим текстом у файлі .claude.json."},
 		[]string{"✓ FINE", "Confirmed today. Already known:"},
-		[]string{"Поганого не знайшов", "I found nothing bad"}},
+		[]string{"Поганого не знайдено", "Nothing bad found"}},
 
 	{"unasked-overview", fromHome(packagesHome, store.LookupsYes, false), nil,
 		[]string{"6 пакетів не звірено з базами шкідливих пакетів: у команді запуску немає точної версії з публічного реєстру."},

@@ -21,13 +21,13 @@ var (
 	// not be read; GreetUnreadApps does it for several apps, {apps} names the ones whose settings
 	// they are.
 	GreetUnread = M(
-		"Привіт. Знайшов 1 застосунок, але його налаштування прочитати не вдалося.",
-		"Hi. I found 1 app but could not read its settings.")
+		"Знайдено 1 застосунок, але його налаштування прочитати не вдалося.",
+		"Found 1 app, but its settings could not be read.")
 	GreetUnreadApps = M(
-		"Привіт. Знайшов {found}, але налаштування {apps} прочитати не вдалося.",
-		"Hi. I found {found} but could not read the settings of {apps}.")
+		"Знайдено {found}, але налаштування {apps} прочитати не вдалося.",
+		"Found {found}, but the settings of {apps} could not be read.")
 	// GreetFoundPart is GreetFound for a list that lacks what could not be read.
-	GreetFoundPart = M("Привіт. Знайшов {extensions} {apps}, список неповний.", "Hi. I found {extensions} {apps}, list incomplete.")
+	GreetFoundPart = M("Знайдено {extensions} {apps}, список неповний.", "Found {extensions} {apps}, list incomplete.")
 )
 
 // A thing that is off.
@@ -42,7 +42,8 @@ var (
 	HomeCalmOn = M(
 		"Серед увімкнених поганого не знайдено, нового з минулого разу немає.",
 		"Nothing bad among the turned on, nothing new since last time.")
-	HomeLookOn = P(
+	HomeFirstOn = M("Серед увімкнених поганого не знайдено.", "Nothing bad among the turned on.")
+	HomeLookOn  = P(
 		Forms{
 			One:  "Серед увімкнених поганого не знайдено. Є {n} річ, на яку варто глянути.",
 			Few:  "Серед увімкнених поганого не знайдено. Є {n} речі, на які варто глянути.",
@@ -53,10 +54,10 @@ var (
 			Other: "Nothing bad among the turned on. There are {n} things worth a look.",
 		})
 	HomeCalmPendingOn = M(
-		"Перевіряю пакети онлайн. Поки серед увімкнених поганого не знайдено.",
+		"Триває онлайн-перевірка пакетів. Поки що серед увімкнених поганого не знайдено.",
 		"Package lookups are in progress. Nothing bad among the turned on so far.")
 	HomeCalmIncompleteOn = M(
-		"Не всі пакети вдалося перевірити онлайн. Поки серед увімкнених поганого не знайдено.",
+		"Не всі пакети вдалося перевірити онлайн. Поки що серед увімкнених поганого не знайдено.",
 		"Some package lookups could not finish. Nothing bad among the turned on so far.")
 	HomeReadCalmOn = M(
 		"У прочитаному серед увімкнених поганого не знайдено.",
@@ -87,6 +88,6 @@ var (
 	// NoteLaunchNotRead: the launch has a part purrmit does not read, so which package it starts
 	// is not certain even when it names a version.
 	NoteLaunchNotRead = M(
-		"Пакет не звірено з базами шкідливих пакетів: не можу розібрати команду запуску.",
+		"Пакет не звірено з базами шкідливих пакетів: не вдалося розібрати команду запуску.",
 		"The package was not checked against malware databases: the launch command could not be read.")
 )

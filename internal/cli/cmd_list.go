@@ -36,7 +36,13 @@ func printable(s string) string { return sanitize.Line(s) }
 //
 // slow is called once when the lookups take long (the plain list says it is waiting); may be nil.
 func scan(e *env.Env, remember, lookups bool, progress func(clients.AppResult), slow func()) (inventory.Inventory, *verdict.Session, *check.Lookups) {
-	found := inventory.LoadProgress(e, progress)
+	return scanAgain(e, &inventory.Memory{}, remember, lookups, progress, slow)
+}
+
+// scanAgain is scan for a launch that scans more than once: a folder that is the same as in the scan
+// before is not searched again (inventory.Memory).
+func scanAgain(e *env.Env, memory *inventory.Memory, remember, lookups bool, progress func(clients.AppResult), slow func()) (inventory.Inventory, *verdict.Session, *check.Lookups) {
+	found := memory.Load(e, progress)
 	var l *check.Lookups
 	if lookups {
 		l = lookupScan(e, found.Apps, slow)
@@ -50,7 +56,7 @@ func scan(e *env.Env, remember, lookups bool, progress func(clients.AppResult), 
 }
 
 func runList(inv *invocation) int {
-	found, _, lookups := scan(inv.env, false, lookupsOn(inv.settings), nil, func() {
+	found, session, lookups := scan(inv.env, false, lookupsOn(inv.settings), nil, func() {
 		inv.errorln(inv.loc.T(i18n.ListLookupsWaiting, i18n.Args{"seconds": fmt.Sprint(int(lookupsTimeout / time.Second))}))
 	})
 	if inv.json {
@@ -72,7 +78,7 @@ func runList(inv *invocation) int {
 		"apps":       present.Apps(loc, len(apps)),
 	}))
 	listSystemNote(inv)
-	listVerdict(inv, apps, lookups != nil && lookups.Missing > 0)
+	listVerdict(inv, apps, lookups != nil && lookups.Missing > 0, session.First())
 	if lookups != nil && lookups.Missing > 0 {
 		inv.println(loc.N(i18n.ListLookupsMissing, lookups.Missing))
 	}
@@ -119,11 +125,12 @@ func runList(inv *invocation) int {
 
 // listVerdict prints the verdict of the whole computer and the things behind it, before any
 // app: what is bad, what is worth a look, each with its reason and where it is. incomplete: the
-// lookups lacked some answers, so the line never says nothing bad was found.
-func listVerdict(inv *invocation, apps []clients.AppResult, incomplete bool) {
+// lookups lacked some answers, so the line never says nothing bad was found. first: nothing was
+// remembered before (verdict.Session.First).
+func listVerdict(inv *invocation, apps []clients.AppResult, incomplete, first bool) {
 	loc := inv.loc
 	sum := verdict.Machine(apps)
-	sum.Incomplete = incomplete
+	sum.Incomplete, sum.First = incomplete, first
 	inv.println()
 	inv.println(present.Mark(sum.Verdict, false), " ", present.HomeLine(loc, sum))
 	if last := present.HomeLast(loc, sum, inv.env.Now()); last != "" && sum.Verdict == model.VerdictOK && !incomplete {
@@ -215,7 +222,11 @@ func listSystemNote(inv *invocation) {
 // under it, moved in by two spaces.
 func listRows(inv *invocation, app *clients.AppResult) {
 	loc := inv.loc
-	type row struct{ mark, name, kind, text, tail string }
+	type row struct {
+		mark, name, kind, text, tail string
+		// fact: a sentence told whole, which no column is sized for.
+		fact bool
+	}
 	order, nested := present.Rows(app)
 	rows := make([]row, 0, len(order))
 	var nameW, kindW, textW int
@@ -229,6 +240,9 @@ func listRows(inv *invocation, app *clients.AppResult) {
 			tail: present.RowTail(loc, inv.env, ext),
 		}
 		switch {
+		case ext.Kind == model.KindSetting:
+			r.mark = present.CheckMark(model.VerdictNone, false)
+			r.text, r.fact = present.RowText(loc, inv.env, app, ext), true
 		case ext.Judgement.Verdict > model.VerdictOK:
 			r.mark = present.Mark(ext.Judgement.Verdict, false)
 		case ext.Judgement.Updated():
@@ -239,11 +253,17 @@ func listRows(inv *invocation, app *clients.AppResult) {
 		}
 		nameW = max(nameW, present.Width(r.name))
 		kindW = max(kindW, present.Width(r.kind))
-		textW = max(textW, present.Width(r.text))
+		if !r.fact {
+			textW = max(textW, present.Width(r.text))
+		}
 		rows = append(rows, r)
 	}
 	for _, r := range rows {
-		line := "  " + r.mark + " " + present.Pad(r.name, nameW) + listGap + present.Pad(r.kind, kindW) + listGap + present.Pad(r.text, textW)
+		text := r.text
+		if !r.fact {
+			text = present.Pad(text, textW)
+		}
+		line := "  " + r.mark + " " + present.Pad(r.name, nameW) + listGap + present.Pad(r.kind, kindW) + listGap + text
 		if r.tail != "" {
 			line += listGap + r.tail
 		}

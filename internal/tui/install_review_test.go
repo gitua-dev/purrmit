@@ -180,7 +180,7 @@ func TestInstallUndoOfAHeldFileOffersRetry(t *testing.T) {
 	}
 }
 
-// Right after an install the home said «Усе спокійно», `purrmit list` and the
+// Right after an install the home read calm, `purrmit list` and the
 // next start said the new server's release was just out. The round of lookups of this launch did not
 // know the package the install brought; it is asked about after the write, it alone, once.
 func TestInstallBringsALookupOfItsPackage(t *testing.T) {

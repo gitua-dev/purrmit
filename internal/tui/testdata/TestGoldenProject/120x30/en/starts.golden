@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ✓ This is a project. Nothing suspicious for an agent found. Read 20 files.
+                     │
+   1 Overview        │   What happens when you open it in an agent
+   2 Apps            │     Runs by itself    Claude Code · 3 commands from this same project
+ · 3 Check           │                         before every action
+   4 Settings        │                           node .claude/scripts/enforce-tools.mjs
+   5 Help            │                         after every action
+                     │                           node .claude/scripts/format-ts.mjs
+                     │                         when it makes a copy of the project
+                     │                           node .claude/scripts/worktree-create.mjs
+                     │     What is allowed   Claude Code · 26 actions without asking: Bash(find:*), Bash(grep:*) and
+                     │                       24 more
+                     │     Instructions      CLAUDE.md, AGENTS.md, 14 skills. No hidden text found.
+                     │                       purrmit does not judge whether the text itself is honest.
+                     │
+                     │   Claude Code first asks whether you trust the folder. Once you say yes, these settings take
+                     │   effect in it.
+                     │   Cursor and VS Code may also run the commands meant for Claude Code: they read the same
+                     │   settings.
+                     │   purrmit does not check the code of the project itself.
+                     │
+  checked at 12:00   │   › Home
+  lookups on         │     Show everything
+  made-up computer   │     Check another link
+  test               │
+                     │
+  ↑↓ select   Enter confirm   Esc home   q quit

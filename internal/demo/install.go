@@ -171,7 +171,10 @@ func (in *installer) prepare(r *check.Report, c tui.InstallChoice, ticked []tui.
 	id := c.ID
 	if id == "" {
 		in.seq++
-		id = "demo-inst-" + strconv.Itoa(in.seq)
+		id = installRow + strconv.Itoa(in.seq)
+		if r.Ext.Kind == model.KindSkill {
+			id = skillRow + strconv.Itoa(in.seq)
+		}
 	}
 	inst := &tui.Install{ID: id}
 	for _, t := range ticked {
@@ -179,7 +182,9 @@ func (in *installer) prepare(r *check.Report, c tui.InstallChoice, ticked []tui.
 		if name == "" {
 			name = r.Ext.Name
 		}
-		inst.Apps = append(inst.Apps, tui.InstallApp{App: t.App, Name: name, Plan: &tui.Plan{How: store.HowAdd, Restart: t.App}})
+		inst.Apps = append(inst.Apps, tui.InstallApp{App: t.App, Name: name, Plan: &tui.Plan{
+			How: store.HowAdd, Restart: t.App, RestartToSee: r.Ext.Kind == model.KindSkill,
+		}})
 		row := store.HistoryRow{
 			ID: id + "-" + string(t.App), Time: Now, App: string(t.App), Kind: r.Ext.Kind.Code(), Name: name,
 			Scope: "user", Action: store.ActionInstall, How: store.HowAdd, Copy: true, State: store.StateDone, Install: id,

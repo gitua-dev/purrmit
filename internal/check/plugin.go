@@ -59,6 +59,10 @@ type Plugin struct {
 	// HooksNotRead is true when the plugin has a hook file purrmit could not turn into hooks (a
 	// shape it does not read yet, such as code modules): its hooks are unknown, not absent.
 	HooksNotRead bool
+	// AgentFiles are the Markdown files of the plugin's agents and commands, SkillFiles the
+	// SKILL.md of each of its skills, relative to the plugin root.
+	AgentFiles []string
+	SkillFiles []string
 }
 
 // pluginRef is a plugin thing of a bundle: the app, and the catalog entry that lists it.
@@ -378,6 +382,10 @@ func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bu
 		ownedDirs = append(ownedDirs, dir)
 	}
 	own := inventory.PluginFiles(sub, ownedDirs, declaredParts)
+	for _, dir := range skillDirs {
+		plugin.SkillFiles = append(plugin.SkillFiles, joinPath(dir, clients.SkillFile))
+	}
+	plugin.AgentFiles = agentFiles(sub, plugin.SkillFiles, made)
 	// The programs its servers and hooks start are what the plugin does.
 	markPluginEntries(sub, own, partEntries(parts))
 	markUnreadPluginParts(bundle, t.dir, sub, own, declaredParts, o.cut)

@@ -95,9 +95,12 @@ const titleLinesMax = 6
 
 // titleLines breaks the title of a thing into lines of at most width cells. Its end is what the
 // person needs ("... run commands on your computer"), so it goes on to the next line, it is not cut.
-func (t theme) titleLines(s string, width int) []string {
+func (t theme) titleLines(s string, width int) []string { return t.titleLinesAt(s, width, "") }
+
+// titleLinesAt is titleLines with the characters a long word may be broken after (wrapWordsAt).
+func (t theme) titleLinesAt(s string, width int, after string) []string {
 	// What these lines have no room for is cut before it is measured word by word.
-	lines := wrapWords(t.truncate(s, titleLinesMax*width), width)
+	lines := wrapWordsAt(t.truncate(s, titleLinesMax*width), width, after)
 	if len(lines) > titleLinesMax {
 		rest := strings.Join(lines[titleLinesMax-1:], " ")
 		lines = append(lines[:titleLinesMax-1:titleLinesMax-1], t.truncate(rest, width))
@@ -108,7 +111,11 @@ func (t theme) titleLines(s string, width int) []string {
 // wrapWords breaks a plain text into as few lines of at most width cells as its words allow. It
 // breaks at spaces only (wrap also breaks after a hyphen, which splits a flag or a name in two); a
 // word longer than a line fills what is left of the line it starts on and goes on.
-func wrapWords(s string, width int) []string {
+func wrapWords(s string, width int) []string { return wrapWordsAt(s, width, "") }
+
+// wrapWordsAt is wrapWords that breaks a word longer than a line after one of the characters of after,
+// when there is one in the second half of the line ("clipper." / "example", not "clipper.exa").
+func wrapWordsAt(s string, width int, after string) []string {
 	if present.Width(s) <= width {
 		return []string{s}
 	}
@@ -129,6 +136,9 @@ func wrapWords(s string, width int) []string {
 			if head == "" {
 				// One letter wider than the line.
 				break
+			}
+			if at := strings.LastIndexAny(head, after) + 1; at > 0 && present.Width(head[:at])*2 >= width {
+				head = head[:at]
 			}
 			out = append(out, head)
 			line = line[len(head):]

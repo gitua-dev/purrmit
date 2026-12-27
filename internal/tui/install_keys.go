@@ -253,8 +253,16 @@ func (k *keysScreen) render(m *Model) page {
 	if secret {
 		pg.add(wrap(loc.T(i18n.InstallKeyWhere), tw)...)
 		apps, vscode := k.keepers()
-		for _, a := range apps {
-			pg.add(wrap(loc.T(i18n.InstallKeyPlain, i18n.Args{"app": present.AppName(a)}), tw)...)
+		names := make([]string, len(apps))
+		for i, a := range apps {
+			names[i] = present.AppName(a)
+		}
+		switch len(names) {
+		case 0:
+		case 1:
+			pg.add(wrap(loc.T(i18n.InstallKeyPlain, i18n.Args{"app": names[0]}), tw)...)
+		default:
+			pg.add(wrap(loc.T(i18n.InstallKeyPlainMany, i18n.Args{"apps": present.JoinAnd(loc, names)}), tw)...)
 		}
 		if vscode {
 			pg.add(wrap(loc.T(i18n.InstallKeyVSCode), tw)...)

@@ -31,12 +31,14 @@ func SkillWriter() *tui.SkillWriter {
 		Prepare: func(ticked []tui.SkillTarget) (*tui.Install, error) {
 			inst := &tui.Install{ID: "demo-skill"}
 			for _, t := range ticked {
-				inst.Apps = append(inst.Apps, tui.InstallApp{App: t.App, Name: agentskill.Name, Plan: &tui.Plan{How: store.HowAdd, Restart: t.App}})
+				inst.Apps = append(inst.Apps, tui.InstallApp{App: t.App, Name: agentskill.Name, Plan: &tui.Plan{
+					How: store.HowAdd, Restart: t.App, RestartToSee: true,
+				}})
 			}
 			return inst, nil
 		},
 		Remove: func(t tui.SkillTarget) (*tui.Plan, error) {
-			return &tui.Plan{How: store.HowMove, Restart: t.App}, nil
+			return &tui.Plan{How: store.HowMove, Restart: t.App, RestartToSee: true}, nil
 		},
 	}
 }

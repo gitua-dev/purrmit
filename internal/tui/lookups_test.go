@@ -18,7 +18,7 @@ import (
 // A build without the lookups never says it checks online (an earlier build said the lookups
 // were on and asked about them while no code of it used the network): no first-run question,
 // "онлайн: вимкнено" in the sidebar and the narrow header whatever was answered, and the
-// setting reads "у демо вимкнене" and does not change.
+// setting reads "у демо вимкнена" and does not change.
 func TestNoLookupsNoOnlineClaim(t *testing.T) {
 	first := demoInput()
 	first.Lookups = false
@@ -51,7 +51,7 @@ func TestNoLookupsNoOnlineClaim(t *testing.T) {
 	in.Save = func(s store.Settings) error { saved = append(saved, s); return nil }
 	m = start(t, in, 134, 40)
 	press(m, "4", "down")
-	if l := selectedLine(m); !strings.Contains(l, "у демо вимкнене") || strings.Contains(l, "Так") {
+	if l := selectedLine(m); !strings.Contains(l, "у демо вимкнена") || strings.Contains(l, "Так") {
 		t.Errorf("the lookups row: %q", l)
 	}
 	press(m, "enter")
@@ -84,7 +84,7 @@ func TestLookupsRunAndTurnTheRows(t *testing.T) {
 		m := tui.New(in)
 		m.Send(tea.WindowSizeMsg{Width: 134, Height: 40})
 		cmd := m.LoadNowCmd()
-		if f := plain(m); !strings.Contains(f, "онлайн: перевіряю…") || strings.Contains(f, "MAL-2025-4242") {
+		if f := plain(m); !strings.Contains(f, "онлайн: перевірка…") || strings.Contains(f, "MAL-2025-4242") {
 			t.Fatalf("while the lookups run:\n%s", f)
 		}
 		drive(m, cmd, 10)
@@ -92,7 +92,7 @@ func TestLookupsRunAndTurnTheRows(t *testing.T) {
 			t.Fatalf("asked %d rounds, consent %v, judged %d", len(asked), consent, judged)
 		}
 		f := plain(m)
-		if strings.Contains(f, "онлайн: перевіряю…") {
+		if strings.Contains(f, "онлайн: перевірка…") {
 			t.Errorf("still running:\n%s", f)
 		}
 		want := "онлайн: увімкнено"
@@ -135,7 +135,7 @@ func TestLookupsFollowTheAnswer(t *testing.T) {
 	}
 	// «Так, перевіряти онлайн» is the first choice, and the cursor starts on it.
 	cmd := m.Send(key("enter"))
-	if f := plain(m); !strings.Contains(f, "онлайн: перевіряю…") {
+	if f := plain(m); !strings.Contains(f, "онлайн: перевірка…") {
 		t.Fatalf("after «Так, перевіряти онлайн»:\n%s", f)
 	}
 	// Turned off before the answer came back: cancelled, and the answer is dropped.

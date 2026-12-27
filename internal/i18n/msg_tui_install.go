@@ -43,8 +43,8 @@ var (
 	InstallNotRemoved = M(
 		"Реєстр прибрав пакет, а відкриті списки називають його шкідливим, тож purrmit його не ставить.",
 		"The registry took the package down and public lists name it malicious, so purrmit does not install it.")
-	InstallNotLaunch      = M("Як його запускати, я не з'ясував.", "I could not work out how to start it.")
-	InstallNotLaunchFiles = M("Файли я перевірив: поганого не знайдено.", "I checked the files: nothing bad found.")
+	InstallNotLaunch      = M("Не вдалося з'ясувати, як його запускати.", "Could not work out how to start it.")
+	InstallNotLaunchFiles = M("Файли перевірено: поганого не знайдено.", "The files were checked: nothing bad found.")
 	// InstallNoCommand: the package's commands could not be told apart.
 	InstallNoCommand = M("Не вдалося визначити команду запуску пакета.", "Could not determine the package's launch command.")
 	// InstallNotLocal: a server in a folder on this computer.
@@ -107,13 +107,15 @@ var (
 	InstallKeyTitle = M("Ключ для {name}", "Key for {name}")
 	InstallKeyNeed  = M("Без ключа {key} він не працюватиме.", "Without the key {key} it will not work.")
 	// InstallVarNeed: a required variable that is not a key.
-	InstallVarNeed   = M("Без {key} він не працюватиме.", "Without {key} it will not work.")
-	InstallKeyLabel  = M("Ключ", "Key")
-	InstallKeyWhere  = M("Ключ буде записано лише в налаштування застосунку.", "The key will be written only to the app's settings.")
-	InstallKeyPlain  = M("{app} зберігає ключі відкритим текстом у своєму файлі, іншого способу в нього немає.", "{app} keeps keys as plain text in its file, it has no other way.")
-	InstallKeyVSCode = M("VS Code спитає ключ сам при першому запуску і збереже його захищено.", "VS Code will ask for the key itself at the first start and keep it protected.")
-	InstallNext      = M("Далі", "Next")
-	InstallNoKey     = M("Поставити без ключа", "Install without the key")
+	InstallVarNeed  = M("Без {key} він не працюватиме.", "Without {key} it will not work.")
+	InstallKeyLabel = M("Ключ", "Key")
+	InstallKeyWhere = M("Ключ буде записано лише в налаштування застосунку.", "The key will be written only to the app's settings.")
+	InstallKeyPlain = M("{app} зберігає ключі відкритим текстом у своєму файлі, іншого способу в нього немає.", "{app} keeps keys as plain text in its file, it has no other way.")
+	// InstallKeyPlainMany is InstallKeyPlain for several apps in one sentence.
+	InstallKeyPlainMany = M("{apps} зберігають ключі відкритим текстом у своїх файлах, іншого способу в них немає.", "{apps} keep keys as plain text in their files, they have no other way.")
+	InstallKeyVSCode    = M("VS Code спитає ключ сам при першому запуску і збереже його захищено.", "VS Code will ask for the key itself at the first start and keep it protected.")
+	InstallNext         = M("Далі", "Next")
+	InstallNoKey        = M("Поставити без ключа", "Install without the key")
 	// InstallVarTitle, InstallNoVar, InstallNoVars and InstallVarUnset: the same for plain
 	// variables, no key among them.
 	InstallVarTitle = M("Значення для {name}", "Values for {name}")
@@ -126,8 +128,6 @@ var (
 
 // The writes and Done.
 var (
-	// InstallWriting: the plans are being written.
-	InstallWriting = M("Ставлю…", "Installing…")
 	// InstallCrumb: the crumb of Done.
 	InstallCrumb = M("Встановлення", "Install")
 	InstallDone  = M("Готово.", "Done.")
@@ -162,18 +162,18 @@ var (
 
 // «Скасувати встановлення».
 var (
-	InstallUndoing = M("Прибираю…", "Removing…")
+	InstallUndoing = M("Видалення…", "Removing…")
 	InstallUndone  = M("Скасовано. Нічого не лишилось.", "Undone. Nothing is left.")
 	// InstallUndoneShort, InstallUndoneVersion and InstallUndoneEntry: the undo of an install
 	// that replaced another release puts it back.
 	InstallUndoneShort   = M("Скасовано.", "Undone.")
-	InstallUndoneVersion = M("Повернув версію {version} у {app}.", "Put version {version} back in {app}.")
-	InstallUndoneEntry   = M("Повернув попередній запис у {app}.", "Put the previous entry back in {app}.")
+	InstallUndoneVersion = M("Версію {version} повернуто в {app}.", "Version {version} is back in {app}.")
+	InstallUndoneEntry   = M("Попередній запис повернуто в {app}.", "The previous entry is back in {app}.")
 	// InstallUndoKept and InstallUndoKeptAnswer: an app that kept the install.
 	InstallUndoKept = M("У {app} лишилось:", "Kept in {app}:")
 	// InstallUndoKeptAnswer: {answer} is the button the user chose. No past tense of a verb
 	// addressed to the user.
-	InstallUndoKeptAnswer = M("«{answer}»: після встановлення були зміни.", "\"{answer}\": it changed after the install.")
+	InstallUndoKeptAnswer = M("Після встановлення були зміни, вибрано «{answer}».", "It changed after the install; chosen: \"{answer}\".")
 )
 
 // HistoryInstalled is a row of the history of changes.

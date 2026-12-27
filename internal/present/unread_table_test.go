@@ -20,88 +20,88 @@ var unreadSamples = []struct {
 }{
 	{"dependencies searched whole",
 		model.UnreadEntry{Path: "node_modules/", Reason: model.UnreadSkippedFolder, Files: 7, Program: true, Searched: model.SearchedWhole},
-		"У node_modules (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
-		"In node_modules (third-party libraries) I only checked for code disguised on purpose. I found none."},
+		"У node_modules (сторонні бібліотеки) перевірено лише, чи немає навмисно замаскованого коду. Його не знайдено.",
+		"In node_modules (third-party libraries) purrmit only checked for code disguised on purpose. None was found."},
 	{"compiled files searched whole",
 		model.UnreadEntry{Path: "lib/__pycache__/", Reason: model.UnreadSkippedFolder, Files: 2, Program: true, Searched: model.SearchedWhole},
-		"У lib/__pycache__ лежать скомпільовані файли Python, повністю прочитати їх я не вмію. Шукав лише навмисно схований код і не знайшов.",
-		"lib/__pycache__ holds compiled Python files, and I cannot read them in full. I only looked for code hidden on purpose and found none."},
+		"У lib/__pycache__ лежать скомпільовані файли Python, повністю прочитати їх purrmit не вміє. Він шукав лише навмисно схований код і не знайшов.",
+		"lib/__pycache__ holds compiled Python files, and purrmit cannot read them in full. It only looked for code hidden on purpose and found none."},
 	{"dependencies past the limits",
 		model.UnreadEntry{Path: "venv/", Reason: model.UnreadSkippedFolder, Files: 1000, More: true, Program: true, Searched: model.SearchedCut},
-		"Папка venv завелика: схований код шукав лише в частині файлів. Що в решті, невідомо.",
-		"The folder venv is too large: I looked for hidden code in only some of its files. The rest is unknown."},
+		"Папка venv завелика: схований код purrmit шукав лише в частині файлів. Що в решті, невідомо.",
+		"The folder venv is too large: purrmit looked for hidden code in only some of its files. The rest is unknown."},
 	{"dependencies not all of which opened",
 		model.UnreadEntry{Path: ".venv/", Reason: model.UnreadSkippedFolder, Files: 3, Program: true, Searched: model.SearchedPart},
-		"У .venv схований код шукав лише в частині файлів. Що в решті, невідомо.",
-		"In .venv I looked for hidden code in only some of the files. The rest is unknown."},
+		"У .venv схований код purrmit шукав лише в частині файлів. Що в решті, невідомо.",
+		"In .venv purrmit looked for hidden code in only some of the files. The rest is unknown."},
 	{"version control of an archive",
 		model.UnreadEntry{Path: ".git/", Reason: model.UnreadSkippedFolder, Files: 3, Searched: model.SearchedWhole},
-		"Файли, яких я не прочитав: .git/. Що в них, невідомо, а агент може їх відкрити.",
-		"Files I did not read: .git/. What they hold is unknown, and the agent can open them."},
+		"Непрочитані файли: .git/. Що в них, невідомо, а агент може їх відкрити.",
+		"Files that were not read: .git/. What they hold is unknown, and the agent can open them."},
 	{"too big",
 		model.UnreadEntry{Path: "big.md", Reason: model.UnreadTooBig, Files: 1},
-		"big.md завеликий: прочитав лише початок, а решту не бачив. Якщо там є щось погане, я цього не помічу.",
-		"big.md is too large: I read only the beginning and did not see the rest. If there is something bad in it, I will not notice."},
+		"big.md завеликий: прочитано лише початок. Якщо далі є щось погане, purrmit цього не помітить.",
+		"big.md is too large: only the beginning was read. If there is something bad further on, purrmit will not notice."},
 	{"a script too big",
 		model.UnreadEntry{Path: "run.sh", Reason: model.UnreadTooBig, Files: 1, Program: true},
-		"run.sh завеликий: прочитав лише початок, а решту не бачив. Якщо там є щось погане, я цього не помічу.",
-		"run.sh is too large: I read only the beginning and did not see the rest. If there is something bad in it, I will not notice."},
+		"run.sh завеликий: прочитано лише початок. Якщо далі є щось погане, purrmit цього не помітить.",
+		"run.sh is too large: only the beginning was read. If there is something bad further on, purrmit will not notice."},
 	{"a program",
 		model.UnreadEntry{Path: "tool.bin", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedWhole},
-		"tool.bin: це програма, а не текст. Шукав у ній лише команди, що вона робить, невідомо.",
-		"tool.bin is a program, not text. I searched it only for commands; what it does is unknown."},
+		"tool.bin: це програма, а не текст. purrmit шукав у ній лише команди. Що вона робить, невідомо.",
+		"tool.bin is a program, not text. purrmit searched it only for commands; what it does is unknown."},
 	{"a big program",
 		model.UnreadEntry{Path: "tool.exe", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedCut},
-		"tool.exe: це програма, а не текст. Шукав лише команди й лише на початку файлу, що вона робить, невідомо.",
-		"tool.exe is a program, not text. I searched only its beginning, and only for commands; what it does is unknown."},
+		"tool.exe: це програма, а не текст. purrmit шукав лише команди й лише на початку файлу. Що вона робить, невідомо.",
+		"tool.exe is a program, not text. purrmit searched only its beginning, and only for commands; what it does is unknown."},
 	{"a program nobody searched",
 		model.UnreadEntry{Path: "tool.so", Reason: model.UnreadBinary, Files: 1, Program: true},
-		"Скрипти або програми, яких я не прочитав: tool.so. Що вони роблять, невідомо, а агент може їх запустити.",
-		"Scripts or programs I did not read: tool.so. What they do is unknown, and the agent can run them."},
+		"Непрочитані скрипти або програми: tool.so. Що вони роблять, невідомо, а агент може їх запустити.",
+		"Scripts or programs that were not read: tool.so. What they do is unknown, and the agent can run them."},
 	{"a package",
 		model.UnreadEntry{Path: "app.mcpb", Reason: model.UnreadBinary, Files: 1, Program: true, Searched: model.SearchedWhole},
-		"Скрипти або програми, яких я не прочитав: app.mcpb. Що вони роблять, невідомо, а агент може їх запустити.",
-		"Scripts or programs I did not read: app.mcpb. What they do is unknown, and the agent can run them."},
+		"Непрочитані скрипти або програми: app.mcpb. Що вони роблять, невідомо, а агент може їх запустити.",
+		"Scripts or programs that were not read: app.mcpb. What they do is unknown, and the agent can run them."},
 	{"data",
 		model.UnreadEntry{Path: "x.dat", Reason: model.UnreadBinary, Files: 1, Searched: model.SearchedWhole},
-		"Файли, яких я не прочитав: x.dat. Що в них, невідомо, а агент може їх відкрити.",
-		"Files I did not read: x.dat. What they hold is unknown, and the agent can open them."},
+		"Непрочитані файли: x.dat. Що в них, невідомо, а агент може їх відкрити.",
+		"Files that were not read: x.dat. What they hold is unknown, and the agent can open them."},
 	{"a hidden name of an archive",
 		model.UnreadEntry{Path: "a\u200Bb.sh", Reason: model.UnreadHiddenName, Files: 1, Program: true},
-		"Назва файлу має невидимі або керівні символи: «a<U+200B>b.sh». Так назву роблять, щоб щось сховати, тож цей файл я не читав.",
-		"A file name has invisible or control characters: \"a<U+200B>b.sh\". Names are made like that to hide something, so I did not read this file."},
+		"Назва файлу має невидимі або керівні символи: «a<U+200B>b.sh». Так назву роблять, щоб щось сховати, тож цей файл не прочитано.",
+		"A file name has invisible or control characters: \"a<U+200B>b.sh\". Names are made like that to hide something, so this file was not read."},
 	{"a hidden name of a file that is not text",
 		model.UnreadEntry{Path: "c\u200Bd.dat", Reason: model.UnreadBinary, Files: 1},
 		"Назва файлу має невидимі або керівні символи: «c<U+200B>d.dat». Так роблять, щоб щось сховати.",
 		"A file name has invisible or control characters: \"c<U+200B>d.dat\". This is done to hide something."},
 	{"an unsafe path",
 		model.UnreadEntry{Path: "../up.md", Reason: model.UnreadUnsafePath, Files: 1},
-		"Інструкції, яких я не прочитав: ../up.md. Агент їх читає, а що в них написано, невідомо.",
-		"Instructions I did not read: ../up.md. The agent reads them, and what they say is unknown."},
+		"Непрочитані інструкції: ../up.md. Агент їх читає, а що в них написано, невідомо.",
+		"Instructions that were not read: ../up.md. The agent reads them, and what they say is unknown."},
 	{"a link",
 		model.UnreadEntry{Path: "link.md", Reason: model.UnreadLink, Files: 1},
-		"Інструкції, яких я не прочитав: link.md. Агент їх читає, а що в них написано, невідомо.",
-		"Instructions I did not read: link.md. The agent reads them, and what they say is unknown."},
+		"Непрочитані інструкції: link.md. Агент їх читає, а що в них написано, невідомо.",
+		"Instructions that were not read: link.md. The agent reads them, and what they say is unknown."},
 	{"past a stop",
 		model.UnreadEntry{Path: "deep/f907.txt", Reason: model.UnreadLimit, Files: 1, More: true},
-		"Файлів забагато, зупинився на deep/f907.txt. Що далі, невідомо.",
-		"Too many files, I stopped at deep/f907.txt. What comes after is unknown."},
+		"Файлів забагато, читання зупинилось на deep/f907.txt. Що далі, невідомо.",
+		"Too many files, reading stopped at deep/f907.txt. What comes after is unknown."},
 	{"a folder too deep",
 		model.UnreadEntry{Path: "a/b/c/", Reason: model.UnreadLimit, Files: 3},
-		"Файли, яких я не прочитав: a/b/c/. Що в них, невідомо, а агент може їх відкрити.",
-		"Files I did not read: a/b/c/. What they hold is unknown, and the agent can open them."},
+		"Непрочитані файли: a/b/c/. Що в них, невідомо, а агент може їх відкрити.",
+		"Files that were not read: a/b/c/. What they hold is unknown, and the agent can open them."},
 	{"a script past the bytes of a check",
 		model.UnreadEntry{Path: "last.sh", Reason: model.UnreadLimit, Files: 1, Program: true},
-		"Скрипти або програми, яких я не прочитав: last.sh. Що вони роблять, невідомо, а агент може їх запустити.",
-		"Scripts or programs I did not read: last.sh. What they do is unknown, and the agent can run them."},
+		"Непрочитані скрипти або програми: last.sh. Що вони роблять, невідомо, а агент може їх запустити.",
+		"Scripts or programs that were not read: last.sh. What they do is unknown, and the agent can run them."},
 	{"no permission",
 		model.UnreadEntry{Path: "secret.md", Reason: model.UnreadFailed, Files: 1},
-		"Не зміг відкрити secret.md, можливо, бракує прав. Що там, невідомо.",
-		"I could not open secret.md, permission may be missing. What is there is unknown."},
+		"Не вдалося відкрити secret.md, можливо, бракує прав. Що там, невідомо.",
+		"Could not open secret.md, permission may be missing. What is there is unknown."},
 	{"a folder without permission",
 		model.UnreadEntry{Path: "closed/", Reason: model.UnreadFailed, Files: 1, More: true},
-		"Не зміг відкрити closed/, можливо, бракує прав. Що там, невідомо.",
-		"I could not open closed/, permission may be missing. What is there is unknown."},
+		"Не вдалося відкрити closed/, можливо, бракує прав. Що там, невідомо.",
+		"Could not open closed/, permission may be missing. What is there is unknown."},
 }
 
 func unreadTexts(loc i18n.Loc, ext *model.Extension) []string {
@@ -199,7 +199,7 @@ func TestNoPermissionIsNoLimit(t *testing.T) {
 		{Path: "sub/", Reason: model.UnreadFailed, Files: 1, More: true},
 	}
 	ext := &model.Extension{Kind: model.KindSkill, Bundle: &model.Bundle{Unread: closed, Skipped: true}}
-	if got := unreadTexts(uk, ext); len(got) != 1 || got[0] != "Не зміг відкрити b.md, run.sh, sub/, можливо, бракує прав. Що там, невідомо." {
+	if got := unreadTexts(uk, ext); len(got) != 1 || got[0] != "Не вдалося відкрити b.md, run.sh, sub/, можливо, бракує прав. Що там, невідомо." {
 		t.Errorf("uk: %q", got)
 	}
 	for loc, words := range map[i18n.Loc][]string{uk: {"ліміт", "забагато", "завелик"}, en: {"limit", "too many", "too large"}} {
@@ -231,15 +231,15 @@ func TestUnreadSentencesForSeveral(t *testing.T) {
 		ext    *model.Extension
 		uk, en string
 	}{
-		{at(big, "a.md", "b.sh"), "Завеликі файли, прочитав лише початок, а решту не бачив: a.md, b.sh. Якщо там є щось погане, я цього не помічу.",
-			"Files that are too large, I read only the beginning and did not see the rest: a.md, b.sh. If there is something bad in them, I will not notice."},
-		{at(exe, "a.exe", "b.exe"), "a.exe, b.exe: це програми, а не текст. Шукав у них лише команди, що вони роблять, невідомо.",
-			"a.exe, b.exe are programs, not text. I searched them only for commands; what they do is unknown."},
-		{at(deps, "a/node_modules/", "venv/"), "Папки a/node_modules, venv завеликі: схований код шукав лише в частині файлів. Що в решті, невідомо.",
-			"The folders a/node_modules, venv are too large: I looked for hidden code in only some of their files. The rest is unknown."},
+		{at(big, "a.md", "b.sh"), "Завеликі файли, прочитано лише початок: a.md, b.sh. Якщо далі в них є щось погане, purrmit цього не помітить.",
+			"These files are too large, only the beginning was read: a.md, b.sh. If there is something bad further on in them, purrmit will not notice."},
+		{at(exe, "a.exe", "b.exe"), "a.exe, b.exe: це програми, а не текст. purrmit шукав у них лише команди. Що вони роблять, невідомо.",
+			"a.exe, b.exe are programs, not text. purrmit searched them only for commands; what they do is unknown."},
+		{at(deps, "a/node_modules/", "venv/"), "Папки a/node_modules, venv завеликі: схований код purrmit шукав лише в частині файлів. Що в решті, невідомо.",
+			"The folders a/node_modules, venv are too large: purrmit looked for hidden code in only some of their files. The rest is unknown."},
 		{at(whole, "a/node_modules/", "b/node_modules/", "c/node_modules/", "d/node_modules/"),
-			"У a/node_modules, b/node_modules, c/node_modules, … (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
-			"In a/node_modules, b/node_modules, c/node_modules, … (third-party libraries) I only checked for code disguised on purpose. I found none."},
+			"У a/node_modules, b/node_modules, c/node_modules, … (сторонні бібліотеки) перевірено лише, чи немає навмисно замаскованого коду. Його не знайдено.",
+			"In a/node_modules, b/node_modules, c/node_modules, … (third-party libraries) purrmit only checked for code disguised on purpose. None was found."},
 	} {
 		if got := unreadTexts(uk, tc.ext); len(got) != 1 || got[0] != tc.uk {
 			t.Errorf("uk: %q\nwant %q", got, tc.uk)
@@ -270,11 +270,11 @@ func TestHiddenCodeInDependenciesTexts(t *testing.T) {
 		want []string
 	}{
 		{uk, []string{"Файл node_modules/probe/index.js розкодовує схований код і запускає його.", "Так роблять, коли не хочуть, щоб код прочитали.",
-			"У решті node_modules (сторонні бібліотеки) шукав лише схований код, іншого не перевіряв.",
-			"У tools/node_modules (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов."}},
+			"У решті node_modules (сторонні бібліотеки) purrmit шукав лише схований код, іншого не перевіряв.",
+			"У tools/node_modules (сторонні бібліотеки) перевірено лише, чи немає навмисно замаскованого коду. Його не знайдено."}},
 		{en, []string{"The file node_modules/probe/index.js decodes hidden code and runs it.", "This is done when someone does not want the code to be read.",
-			"In the rest of node_modules (third-party libraries) I looked only for hidden code and checked nothing else.",
-			"In tools/node_modules (third-party libraries) I only checked for code disguised on purpose. I found none."}},
+			"In the rest of node_modules (third-party libraries) purrmit looked only for hidden code and checked nothing else.",
+			"In tools/node_modules (third-party libraries) purrmit only checked for code disguised on purpose. None was found."}},
 	} {
 		first := Finding(tc.loc, fs[0], "")
 		got := []string{first.Text, first.Why, Finding(tc.loc, fs[1], "").Text, Finding(tc.loc, fs[2], "").Text}
@@ -301,7 +301,7 @@ func TestCheckLabel(t *testing.T) {
 			t.Errorf("%s: %q", id, uk.T(got))
 		}
 	}
-	if uk.T(i18n.CheckLabelUnchecked) != "Перевірив не все" || en.T(i18n.CheckLabelUnchecked) != "Not all checked" ||
+	if uk.T(i18n.CheckLabelUnchecked) != "Перевірено не все" || en.T(i18n.CheckLabelUnchecked) != "Not all checked" ||
 		uk.T(i18n.CheckLabelHiddenCode) != "Схований код" || en.T(i18n.CheckLabelHiddenCode) != "Hidden code" {
 		t.Error("the words of the labels")
 	}
@@ -312,13 +312,13 @@ func TestNothingUnreadLines(t *testing.T) {
 	if got := NothingUnread(uk, f); got != "Тут є SKILL.md, але прочитати його не вдалося, тож перевірити нічого. Не став це, поки не знаєш, що там." {
 		t.Errorf("uk: %q", got)
 	}
-	if got := NothingUnread(en, f); got != "There is a SKILL.md here, but I could not read it, so there is nothing to check. Do not install this until you know what it holds." {
+	if got := NothingUnread(en, f); got != "There is a SKILL.md here, but it could not be read, so there is nothing to check. Do not install this until you know what it holds." {
 		t.Errorf("en: %q", got)
 	}
 	if NothingUnread(uk, &check.Failure{State: check.StateNothing}) != "" || NothingUnread(uk, &check.Failure{State: check.StateSeveral, Unread: "SKILL.md"}) != "" {
 		t.Error("a line where there is nothing to say")
 	}
-	if got := Unopened(uk, &check.Failure{State: check.StateNothing, Unopened: "sub/"}); got != "Не зміг відкрити sub/, можливо, бракує прав. Що там, невідомо." || Unopened(uk, f) != "" {
+	if got := Unopened(uk, &check.Failure{State: check.StateNothing, Unopened: "sub/"}); got != "Не вдалося відкрити sub/, можливо, бракує прав. Що там, невідомо." || Unopened(uk, f) != "" {
 		t.Errorf("unopened: %q", got)
 	}
 }

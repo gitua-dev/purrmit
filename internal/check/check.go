@@ -24,6 +24,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/fetch"
 	"github.com/gitua-dev/purrmit/internal/inventory"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/project"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
 	"github.com/gitua-dev/purrmit/internal/store"
 	"github.com/gitua-dev/purrmit/internal/verdict"
@@ -35,6 +36,8 @@ type Step uint8
 // The stages, in order.
 const (
 	StepDownload Step = iota + 1
+	// StepBig: the repository is over the limits, and only its files for the agent are fetched.
+	StepBig
 	StepRead
 	StepFacts
 )
@@ -256,7 +259,15 @@ type Report struct {
 	// HiddenNames holds raw manifest or frontmatter names that held hidden or control characters
 	// and had to be cleaned before display.
 	HiddenNames []string
+	// Project is what the repository or the folder does to an app it is opened in: the whole result
+	// when Ext is a project, else a block beside the check of the thing; nil when there is nothing
+	// for an app in it.
+	Project *Project
 }
+
+// Outcome is the worst of the check and of the project around the thing that was checked: what a
+// script is told.
+func (r *Report) Outcome() model.Verdict { return max(r.Verdict(), r.Project.Verdict()) }
 
 // Verdict is the verdict of the check: of the thing, and for a plugin the worst of it, its parts
 // and the packages they start.
@@ -434,6 +445,9 @@ func (o *origin) root() string {
 func runGitHub(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.Link, progress func(Step)) (*Report, error) {
 	progress(StepDownload)
 	bundle, info, used, err := download(ctx, c, link)
+	if tooBigForThings(link, used, err) {
+		return bigProject(ctx, e, c, link, used, progress)
+	}
 	if err != nil {
 		f := failure(err)
 		if f.Host == "" {
@@ -456,6 +470,9 @@ func runGitHub(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.Link
 	}
 	o := &origin{link: link, used: used, info: info, pin: pin, e: e}
 	if link.Skill == "" {
+		if used.Path == "" && link.Via == fetch.ViaNone {
+			return fromRoot(ctx, e, c, o, bundle, progress)
+		}
 		return fromThings(ctx, e, c, o, bundle, things(bundle), progress)
 	}
 	// A skills.sh page or a --skill option names the skill: found as the skills CLI finds it.
@@ -494,7 +511,47 @@ func runLocal(ctx context.Context, e *env.Env, c *fetch.Client, link fetch.Link,
 		return nil, &Failure{State: StateNotFound, Local: e.TildePath(dir)}
 	}
 	o := &origin{local: dir, e: e, cut: searchCut(bundle)}
-	return fromThings(ctx, e, c, o, bundle, things(bundle), progress)
+	return fromRoot(ctx, e, c, o, bundle, progress)
+}
+
+// fromRoot checks a whole repository or folder: as a project somebody opens in an app, and as a
+// place with something to install in it.
+func fromRoot(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bundle *model.Bundle, progress func(Step)) (*Report, error) {
+	read := project.Read(project.Input{Bundle: bundle})
+	if o.cut {
+		var err error
+		if read, err = readProject(ctx, &localSource{env: e, dir: o.local}); err != nil {
+			return nil, failure(err)
+		}
+	}
+	// What lies in the folder of an app belongs to the project, and is no thing on offer.
+	ts := slices.DeleteFunc(things(bundle), func(t thing) bool { return project.AgentFolder(t.dir) })
+	if read.Empty() && (len(ts) > 0 || unreadManifest(bundle) != "") {
+		return fromThings(ctx, e, c, o, bundle, ts, progress)
+	}
+	p, err := judgeProject(ctx, e, c, read, o.local != "", progress)
+	if err != nil {
+		return nil, err
+	}
+	p.Big = o.cut
+	switch len(ts) {
+	case 0:
+		return o.projectReport(e, p), nil
+	case 1:
+		r, err := fromThings(ctx, e, c, o, bundle, ts, progress)
+		if err != nil {
+			return nil, err
+		}
+		r.Project = p
+		return r, nil
+	}
+	_, err = fromThings(ctx, e, c, o, bundle, ts, progress)
+	var several *Failure
+	if !errors.As(err, &several) || several.State != StateSeveral {
+		return nil, err
+	}
+	p.Choices = several.Choices
+	return o.projectReport(e, p), nil
 }
 
 // localPath is the absolute path a typed local path names: "~" is the home folder, a relative
@@ -941,6 +998,10 @@ func programDigests(sources []string) []string {
 // Remember saves a finished check as digests of the target and record, plus the verdict and time.
 // Nothing from the checked target is kept in clear text.
 func Remember(e *env.Env, r *Report) error {
+	if r.Ext.Kind == model.KindProject {
+		// A project is never installed: nothing would look for it.
+		return nil
+	}
 	var newest string
 	if r.newest != "" {
 		newest = store.CheckedDigest(r.newest)

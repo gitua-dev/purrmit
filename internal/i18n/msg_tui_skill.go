@@ -13,8 +13,8 @@ var (
 	SkillRowNote = M("перевіряти до встановлення", "check before install")
 	// SkillGroupAbout: the pane of the group's header.
 	SkillGroupAbout = M(
-		"Порада, не проблема: скіл просить агента перевіряти розширення перед встановленням. «Не зараз» прибере її назавжди.",
-		"A tip, not a problem: the skill asks the agent to check extensions before install. \"Not now\" dismisses it permanently.")
+		"Скіл просить агента перевіряти розширення перед встановленням. Кнопка «Не зараз» у вікні поради прибере її назавжди.",
+		"The skill asks the agent to check extensions before install. \"Not now\" in the window of the tip dismisses it permanently.")
 )
 
 // The skill screen.
@@ -23,8 +23,8 @@ var (
 		"Скіл просить агента перед встановленням перевірити розширення через purrmit, показати тобі результат і ставити лише після твого «так».",
 		"The skill asks the agent to check an extension with purrmit before installing it, show you the result and install only after your \"yes\".")
 	SkillNotALock = M(
-		"Це прохання до агента, а не замок: інколи він може його пропустити. Усе, що пройде повз, я покажу при наступному запуску.",
-		"This is a request to the agent, not a lock: sometimes it may skip it. Whatever gets past it, I will show at the next launch.")
+		"Агент інколи може пропустити це прохання. Розширення, поставлені без перевірки, з'являться як нові під час наступного запуску purrmit.",
+		"The agent may sometimes skip this request. Extensions installed without a check will show as new the next time you start purrmit.")
 
 	// The notes of a row that has no tick.
 	SkillRowAdded = M("додано", "added")
@@ -33,7 +33,7 @@ var (
 		"твій скіл purrmit-check лишиться як є",
 		"your purrmit-check skill stays as is")
 	SkillRowAccountOnly = M("скіли додаються лише в самому застосунку", "skills are added only in the app itself")
-	SkillRowNotYet      = M("сюди я ще не вмію додавати скіли", "I cannot add skills here yet")
+	SkillRowNotYet      = M("сюди purrmit ще не ставить", "purrmit cannot install here yet")
 
 	SkillAdd = M("Додати скіл", "Add the skill")
 	// SkillUpdate: a stale skill is replaced.
@@ -46,9 +46,9 @@ var (
 		"Оновити скіл {name} у {apps}?",
 		"Update the {name} skill in {apps}?")
 
-	SkillAdded = M("Додано. Спробуй: попроси агента щось поставити.", "Added. Try it: ask an agent to install something.")
+	SkillAdded = M("Додано. Тепер агент має перевіряти розширення перед встановленням.", "Added. The agent should now check extensions before installing them.")
 	// SkillWriting: the plans are being written.
-	SkillWriting = M("Записую…", "Writing…")
+	SkillWriting = M("Збереження…", "Writing…")
 )
 
 // The row `Скіл для агентів` of the settings.

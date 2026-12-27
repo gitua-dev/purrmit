@@ -9,15 +9,15 @@
  ▌ This looks like a key: a long random value named
  ▌ GITHUB_PERSONAL_ACCESS_TOKEN.
  ▌ This may be fine: sometimes it is an ordinary setting, not a key.
- ▌ If you know what this is and you need it, confirm it: I will not ask again
- ▌ until it changes. If not, turn it off.
+ ▌ If you know what this is and you need it, confirm it: purrmit will not ask
+ ▌ again until it changes. If not, turn it off.
  ▌
                                                                               ↓
  ACTIONS
  ──────────────────────────────────────────────────────────────────────────────
  Claude Desktop has no switch for it.
- I will take github out of the settings of Claude Desktop and keep a copy. If
- you change your mind, put it back from "History of changes".
+ purrmit will take github out of the settings of Claude Desktop and keep a
+ copy. If you change your mind, put it back from "History of changes".
  › Yes, turn it off
    Cancel
 

@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gitua-dev/purrmit/internal/checks"
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -59,8 +58,8 @@ func TestCan(t *testing.T) {
 		}},
 		{"skill", skill, []string{
 			"Це скіл: текстова інструкція для агента і 2 скрипти (fill.py, merge.py), які агент може запустити.",
-			"Посилань в інтернет не знайшов, але скрипт може виходити в мережу й без них.",
-			"(quiet) Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано.",
+			"Посилань в інтернет не знайдено, але скрипт може виходити в мережу й без них.",
+			"(quiet) Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано.",
 		}},
 		{"allow rule", model.Extension{Kind: model.KindAllowRule}, []string{
 			"Сам дозвіл нічого не запускає: він лише дає серверу з такою назвою діяти без запитань.",
@@ -139,17 +138,17 @@ func TestGroups(t *testing.T) {
 // knows.
 func TestFineWhyAndAnswers(t *testing.T) {
 	pinned := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp@1.0.14"}}}
-	if got := FineWhy(uk, &clients.AppResult{}, &pinned); !strings.HasPrefix(got, "Поганого не знайшов. Є в довіднику purrmit як «") || !strings.HasSuffix(got, ", версія зафіксована.") {
+	if got := FineWhy(uk, &clients.AppResult{}, &pinned); !strings.HasPrefix(got, "Поганого не знайдено. Є в довіднику purrmit як «") || !strings.HasSuffix(got, ", версія зафіксована.") {
 		t.Errorf("known and pinned: %q", got)
 	}
 	loose := model.Extension{Kind: model.KindLocalServer, Launch: &model.Launch{Command: "npx", Args: []string{"-y", "@upstash/context7-mcp"}}}
 	if got := FineWhy(uk, &clients.AppResult{}, &loose); strings.Contains(got, "версія") || !strings.Contains(got, "в довіднику purrmit") {
 		t.Errorf("known, not pinned: %q", got)
 	}
-	if got := FineWhy(uk, &clients.AppResult{}, &model.Extension{Kind: model.KindHook}); got != "Поганого не знайшов." {
+	if got := FineWhy(uk, &clients.AppResult{}, &model.Extension{Kind: model.KindHook}); got != "Поганого не знайдено." {
 		t.Errorf("unknown: %q", got)
 	}
-	const looked = "Небезпечних команд і прихованого тексту не знайшов."
+	const looked = "Небезпечних команд і прихованого тексту не знайдено."
 	plugin := model.Extension{ID: "p", Kind: model.KindPlugin}
 	app := clients.AppResult{Extensions: []model.Extension{plugin, {ID: "p/s", Parent: "p", Kind: model.KindSkill}}}
 	if got := FineWhy(uk, &app, &app.Extensions[1]); got != looked {
@@ -159,17 +158,17 @@ func TestFineWhyAndAnswers(t *testing.T) {
 		t.Errorf("a plugin with a skill: %q", got)
 	}
 	app.Extensions[1].Kind = model.KindHook
-	if got := FineWhy(uk, &app, &plugin); got != "Поганого не знайшов." {
+	if got := FineWhy(uk, &app, &plugin); got != "Поганого не знайдено." {
 		t.Errorf("a plugin with a hook only: %q", got)
 	}
-	if got := FineWhy(en, &clients.AppResult{}, &model.Extension{}); got != "I found nothing bad." {
+	if got := FineWhy(en, &clients.AppResult{}, &model.Extension{}); got != "Nothing bad found." {
 		t.Errorf("en: %q", got)
 	}
 	now := time.Date(2026, 12, 4, 14, 0, 0, 0, time.UTC)
 	if got := Confirmed(uk, now.Add(-24*time.Hour), now); got != "Підтверджено вчора." {
 		t.Errorf("confirmed: %q", got)
 	}
-	if got := KeptLine(uk, now, now); got != "Лишено попри погане, сьогодні." {
+	if got := KeptLine(uk, now, now); got != "Лишено сьогодні попри погане." {
 		t.Errorf("kept: %q", got)
 	}
 	for v, want := range map[model.Verdict]string{model.VerdictBad: "Погане", model.VerdictLook: "Варто глянути", model.VerdictOK: "У порядку", model.VerdictNone: "У порядку"} {
@@ -203,9 +202,9 @@ func TestHookEventsLine(t *testing.T) {
 }
 
 func TestSetting(t *testing.T) {
-	sw := model.Extension{Kind: model.KindSetting, Findings: []model.Finding{{ID: checks.AppNoConfirmations, Outcome: model.OutcomeWorthALook}}}
+	sw := model.Extension{Kind: model.KindSetting, Name: model.SettingBypassMode}
 	got, ok := Setting(uk, &sw, "Claude Desktop")
-	if !ok || len(got.Means) != 2 || !strings.HasPrefix(got.HowOff, "У самому Claude Desktop: Settings") || !strings.HasPrefix(got.HowOffNote, "Застосунок не документує") {
+	if !ok || len(got.Means) != 2 || !strings.HasPrefix(got.HowOff, "У самому Claude Desktop: Settings") || !strings.HasPrefix(got.HowOffNote, "Застосунок ніде не описує") {
 		t.Errorf("Claude Desktop setting card: %+v", got)
 	}
 	if _, ok := Setting(uk, &model.Extension{Kind: model.KindSetting}, "Codex"); ok {

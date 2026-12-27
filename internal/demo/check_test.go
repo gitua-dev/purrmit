@@ -66,8 +66,11 @@ func TestDemoCheck(t *testing.T) {
 	if _, f := run(LinkOffline, true); f == nil || f.State != check.StateNoConnection || f.Host != "pypi.org" {
 		t.Errorf("offline: %+v", f)
 	}
-	if _, f := run("github.com/nobody/nothing", true); f == nil || f.State != check.StateNotFound {
-		t.Errorf("other: %+v", f)
+	// The demo looks nothing up: it must not say of a link or a folder of the user that it is not there.
+	for _, own := range []string{"github.com/nobody/nothing", "npmjs.com/package/express", "~/work/shop", `C:\work\shop`} {
+		if _, f := run(own, true); f == nil || f.State != check.StateDemo {
+			t.Errorf("%s: %+v", own, f)
+		}
 	}
 
 	ctx, cancel := context.WithCancel(context.Background())
@@ -78,7 +81,7 @@ func TestDemoCheck(t *testing.T) {
 	}
 	var in tui.Input
 	Fill(&in)
-	if in.Check == nil || len(in.CheckExamples) != 6 {
+	if in.Check == nil || len(in.CheckExamples) != 7 {
 		t.Error("the demo checks links and shows them")
 	}
 	// No made-up report carries a secret.

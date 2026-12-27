@@ -67,9 +67,14 @@ func tuiInput(inv *invocation) tui.Input {
 		in.Settings = settings
 		in.FirstRun = !exists
 		var session *verdict.Session
+		var first bool
+		in.FirstScan = func() bool { return first }
+		var memory inventory.Memory
 		in.Load = func(progress func(clients.AppResult)) inventory.Inventory {
-			found, s, _ := scan(e, true, false, progress, nil)
+			found, s, _ := scanAgain(e, &memory, true, false, progress, nil)
 			session = s
+			// It stays the first launch after a scan that follows a change.
+			first = first || s.First()
 			return found
 		}
 		in.Answer = func(apps []clients.AppResult, refs []verdict.Ref, kind string) error {

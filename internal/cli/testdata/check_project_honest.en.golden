@@ -1,0 +1,20 @@
+purrmit check · github.com/acme/shop
+
+✓ This is a project. Nothing suspicious for an agent found. Read 6 files.
+
+What happens when you open it in an agent
+  Runs by itself    Claude Code · 1 command from this same project
+                      after an answer of the agent   node .claude/format.mjs
+  Connects          server db: node dist/server.js --token ••••
+                      there is no such file in the project yet, so it was not checked
+                    server docs: docs.example
+  What is allowed   Claude Code · 3 actions without asking: Bash(ls:*), Read, Bash(go test:*)
+  Instructions      CLAUDE.md, AGENTS.md, 1 skill. No hidden text found.
+                    purrmit does not judge whether the text itself is honest.
+
+Claude Code first asks whether you trust the folder. Once you say yes, these settings take effect in it.
+Cursor and VS Code may also run the commands meant for Claude Code: they read the same settings.
+1 folder inside has its own settings for an agent. purrmit did not read them. They apply when the agent works in such a folder.
+purrmit does not check the code of the project itself.
+
+purrmit: outcome=nothing-bad exit=0

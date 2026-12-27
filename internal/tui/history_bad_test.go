@@ -342,7 +342,7 @@ func TestPutBackOfAKeptThingAsks(t *testing.T) {
 	if err := m.Open(tui.ScreenCard, "Claude Desktop/setup"); err != nil {
 		t.Fatal(err)
 	}
-	wantSaid(t, m, "Лишено попри погане")
+	wantSaid(t, m, "Лишено сьогодні попри погане.")
 	choose(t, m, "Вимкнути")
 	do(m, "enter", "enter")
 	if strings.Contains(read(t, desktopConfig(e)), "evil.example") {
@@ -552,7 +552,7 @@ func TestDemoAsksBeforeABadThingIsPutBack(t *testing.T) {
 	wantSaid(t, m, badAsk.uk)
 	lineOf(t, m, "› Ні")
 	do(m, "down", "enter")
-	wantSaid(t, m, "Повернуто.", "Це демо: насправді я нічого не змінив.")
+	wantSaid(t, m, "Повернуто.", "Це демо: насправді нічого не змінено.")
 	toLine("прибрано filesystem")(t, m)
 	do(m, "enter")
 	noBadAsk(t, m)

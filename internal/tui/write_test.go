@@ -117,7 +117,7 @@ func TestTurnOffAndOnDesktop(t *testing.T) {
 	}
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
-	wantIn(t, m, "У Claude Desktop немає вимикача.", "Я приберу github з налаштувань Claude Desktop і збережу копію.", "› Так, вимкнути", "Скасувати")
+	wantIn(t, m, "У Claude Desktop немає вимикача.", "purrmit прибере github з налаштувань Claude Desktop і збереже копію.", "› Так, вимкнути", "Скасувати")
 	if read(t, desktopConfig(e)) != before {
 		t.Fatal("the question wrote something")
 	}
@@ -193,7 +193,7 @@ func TestRemoveLeavesNotice(t *testing.T) {
 	if !strings.Contains(m.Screen(), "notice") {
 		t.Fatalf("screen %q:\n%s", m.Screen(), plain(m))
 	}
-	wantIn(t, m, "github", "Прибрано. Повернути можна в історії змін.", "Назад")
+	wantIn(t, m, "github", "Прибрано. Повернути можна в «Історії змін».", "Назад")
 	wantSaid(t, m, stopsDesktop.uk)
 	do(m, "enter")
 	if strings.Contains(m.Screen(), "notice") || strings.HasPrefix(m.Screen(), "card") {
@@ -357,7 +357,7 @@ func TestHookActionsPerApp(t *testing.T) {
 	codexBefore := read(t, filepath.Join(e.Home, ".codex", "config.toml"))
 	choose(t, m, "Вимкнути в Claude Code")
 	do(m, "enter")
-	wantIn(t, m, "Claude Code не вміє вимикати один хук, тому я приберу audit з його налаштувань")
+	wantIn(t, m, "Claude Code не вміє вимикати один хук, тому purrmit прибере audit з його налаштувань")
 	do(m, "enter")
 	if read(t, filepath.Join(e.Home, ".codex", "config.toml")) != codexBefore {
 		t.Error("turning off in Claude Code changed Codex")
@@ -376,7 +376,10 @@ func TestDemoActionsSayDemo(t *testing.T) {
 	}
 	choose(t, m, "Вимкнути")
 	do(m, "enter")
-	wantIn(t, m, "Вимкнено. Увімкнути можна тут же.", "Це демо: насправді я нічого не змінив.")
+	wantIn(t, m, "Вимкнено.", "Це демо: насправді нічого не змінено.")
+	if strings.Contains(plain(m), "Увімкнути можна тут же") {
+		t.Error("the demo offers to turn on what it did not turn off")
+	}
 }
 
 // writeCases are the states of the actions drawn as golden frames: the questions, the

@@ -54,6 +54,9 @@ type Input struct {
 	// Rejudge judges the scan again after the answers of the lookups were put on it
 	// (verdict.Session.Judge). nil: the findings stay unjudged.
 	Rejudge func(apps []clients.AppResult)
+	// FirstScan reports that nothing was remembered before this launch (verdict.Session.First); nil:
+	// something was.
+	FirstScan func() bool
 	// Acknowledge remembers a change made through purrmit as seen and judges the scan again
 	// (verdict.Session.Acknowledge); before is Plan.Seen. nil: nothing is remembered.
 	Acknowledge func(apps []clients.AppResult, before map[string]map[string]string)

@@ -10,10 +10,12 @@ var (
 	HistoryNarrowedTo = M("{name}: доступ у {app} звужено до {folder}", "{name}: access in {app} narrowed to {folder}")
 	HistoryRestore    = M("Повернути", "Restore")
 	HistoryUndone     = M("повернуто {when}", "restored {when}")
-	HistoryCopies     = M("Копії зберігаються 30 днів у папці purrmit. У них можуть бути ключі.", "Copies are kept for 30 days in purrmit's folder. They may hold keys.")
-	HistoryEmpty      = M("Змін ще не було.", "No changes yet.")
-	HistoryReadError  = M("Не вдалося прочитати історію змін. Файл не змінено.", "Could not read the history of changes. The file was left unchanged.")
-	HistoryRestored   = M("Повернуто.", "Restored.")
+	HistoryCopies     = M(
+		"Копія вимкненого зберігається, поки воно вимкнене. Інші копії purrmit тримає 30 днів. У копіях можуть бути ключі.",
+		"A copy of what is turned off is kept while it is off. purrmit keeps other copies for 30 days. Copies may hold keys.")
+	HistoryEmpty     = M("Змін ще не було.", "No changes yet.")
+	HistoryReadError = M("Не вдалося прочитати історію змін. Файл не змінено.", "Could not read the history of changes. The file was left unchanged.")
+	HistoryRestored  = M("Повернуто.", "Restored.")
 	// HistoryAlreadyGone and HistoryAlreadyBack: «Повернути» found nothing to change, what the
 	// change did is gone already; the row is marked undone.
 	HistoryAlreadyGone = M("Вже прибрано.", "Already removed.")

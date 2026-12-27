@@ -32,6 +32,10 @@ func (c *card) render(m *Model) page {
 	refs := c.refs(m)
 	_, judged := c.judged(m)
 	badge := th.statusBadge(loc, present.StatusOf(judged.Judgement))
+	if judged.Kind == model.KindSetting {
+		// A fact has no verdict to badge.
+		badge = ""
+	}
 	if update, _ := c.update(m); update != nil {
 		badge = th.updateBadge(loc)
 	}
@@ -130,7 +134,12 @@ func (c *card) call(m *Model, refs []verdict.Ref, tw int) (block []string, trail
 	if also := m.alsoUpdated(judged, refs); also != "" {
 		lines = append(lines, wrap(also, tw-2)...)
 	}
-	block = m.callout(statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii), lines)
+	tint, style, head := statusTint(status), statusStyle(status), statusHead(loc, status, th.ascii)
+	if judged.Kind == model.KindSetting {
+		// A fact stands on a neutral ground with no verdict at its head.
+		tint, style, head = lineSurf, stOff, present.CheckMark(model.VerdictNone, th.ascii)+" "+strings.ToUpper(present.Kind(loc, judged.Kind))
+	}
+	block = m.callout(tint, style, head, lines)
 	if m.low() {
 		// The empty row over the head: what to do stands under it and has to be on screen.
 		block = block[1:]
@@ -394,10 +403,11 @@ func (c *card) can(m *Model, ext *model.Extension, w int) (sentences, table []st
 		// What a detail has no room for goes on below, under itself; a long one (the names of many
 		// scripts) stands below as a whole, from the column of the level, where names have room.
 		text, under := present.Detail(loc, a.Detail), nameW+3+levelW+3
-		details := th.titleLines(text, detailW)
+		// An address is broken between its names.
+		details := th.titleLinesAt(text, detailW, "./")
 		if room := w - nameW - 3; len(details) > detailBeside && room > detailW {
 			under = nameW + 3
-			details = append([]string{""}, th.titleLines(text, min(room, detailMax))...)
+			details = append([]string{""}, th.titleLinesAt(text, min(room, detailMax), "./")...)
 		}
 		detail := th.pad(details[0], detailW)
 		source := present.Source(loc, a.Source)

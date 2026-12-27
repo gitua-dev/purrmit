@@ -5,13 +5,13 @@
                          installing it, show you the result and install only after your
  ▌ 1 Overview            "yes".
    2 Apps
-   3 Check               This is a request to the agent, not a lock: sometimes it may skip
-   4 Settings            it. Whatever gets past it, I will show at the next launch.
+   3 Check               The agent may sometimes skip this request. Extensions installed
+   4 Settings            without a check will show as new the next time you start purrmit.
    5 Help
                            [x] Claude Code
                            [x] Codex
                                Claude Desktop      skills are added only in the app itself
-                               VS Code             I cannot add skills here yet
+                               VS Code             purrmit cannot install here yet
 
                          ▌ Add the skill
                            Not now

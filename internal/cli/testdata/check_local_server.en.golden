@@ -1,17 +1,17 @@
 purrmit check · ~/work/notes
 
-✓ I found nothing bad. Read 1 file.
+✓ Nothing bad found. Read 1 file.
 
-  ✓ Inside             no hidden text, no strange commands
+  ✓ Inside             no hidden text or strange commands found
   · Threat databases   they cover packages only
 
 What it will be able to do if you install it
   @modelcontextprotocol/server-filesystem · MCP server: a program the app will run on your computer.
-  I could not work out how to start it: this is a folder on your computer, and purrmit does not look for the launch command in local folders.
+  Could not work out how to start it: this is a folder on your computer, and purrmit does not look for the launch command in local folders.
   The author says: "MCP server for filesystem access"
   This is a program: technically it can do anything you can.
   Without running the program, there is no way to tell what it does with files, commands, the internet, accounts and keys.
 
-I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+purrmit ran nothing, it only read. "Nothing bad found" does not mean "harmless".
 
 purrmit: outcome=nothing-bad exit=0

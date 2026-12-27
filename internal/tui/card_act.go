@@ -16,11 +16,12 @@ import (
 	"github.com/gitua-dev/purrmit/internal/present"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
 	"github.com/gitua-dev/purrmit/internal/store"
+	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
 // The actions of a card: Вимкнути, Увімкнути, Прибрати, Звузити до папки. A change
 // that takes an entry out of its file, moves a folder, removes, or writes into a team's file is
-// asked about first; a switch is flipped at once. What happened is said in the block of the
+// asked about first, and so is turning on something bad; any other switch is flipped at once. What happened is said in the block of the
 // choices; when the record is gone after the change (removed), the card gives way to a screen
 // with the same lines.
 
@@ -112,10 +113,10 @@ func (c *card) goOn(m *Model) tea.Cmd {
 	return c.apply(m, ask.action, ask.on, plan, ask.folder)
 }
 
-// askCursor is the choice a question opens on: «Скасувати» (the second) for a removal, so a
-// double Enter does not confirm it; the yes otherwise.
+// askCursor is the choice a question opens on: «Скасувати» (the second) for a removal and for
+// something bad that would be turned on, so a double Enter does not confirm it; the yes otherwise.
 func askCursor(yes *i18n.Msg) int {
-	if yes == i18n.GoRemove {
+	if yes == i18n.GoRemove || yes == i18n.GoTurnOnBad {
 		return 1
 	}
 	return 0
@@ -161,7 +162,13 @@ func (c *card) question(m *Model, app *clients.AppResult, ext *model.Extension, 
 		lines = append(lines, Text(i18n.AskMove, i18n.Args{"name": name, "app": appName}))
 		return lines, i18n.GoTurnOff
 	}
-	if there := stayThere(m, ext, a); there != nil {
+	there := stayThere(m, ext, a)
+	if short := offBadShort(m, app, ext); a == ActionTurnOn && short != nil {
+		return append(append(lines, there...), func(loc i18n.Loc) string {
+			return loc.T(i18n.AskTurnOnBad, i18n.Args{"short": short(loc)})
+		}), i18n.GoTurnOnBad
+	}
+	if there != nil {
 		lines = append(lines, there...)
 		if a == ActionTurnOff {
 			return lines, i18n.GoTurnOff
@@ -173,6 +180,18 @@ func (c *card) question(m *Model, app *clients.AppResult, ext *model.Extension, 
 		return lines, actionMsg(a)
 	}
 	return nil, nil
+}
+
+// offBadShort is the short form of the first bad reason of a record that is off, its own or of a
+// part of it; nil when there is none.
+func offBadShort(m *Model, app *clients.AppResult, ext *model.Extension) Words {
+	if !verdict.IsOffBad(app, ext) {
+		return nil
+	}
+	reasons, _ := verdict.Behind(app, ext)
+	return func(loc i18n.Loc) string {
+		return present.Reason(loc, reasons[0], app.Spec.Name, m.in.Env.Now()).Short
+	}
 }
 
 // holdsKeys reports an entry whose settings hold a key in the file itself, as the checks read
@@ -265,7 +284,8 @@ func doneLines(m *Model, a Action, plan *Plan, name, folder string, demo bool) [
 	var lines []Words
 	switch a {
 	case ActionTurnOff:
-		if plan.How == store.HowSwitch || plan.How == store.HowRule {
+		// The demo turns nothing off, so its card does not offer to turn it on.
+		if !demo && (plan.How == store.HowSwitch || plan.How == store.HowRule) {
 			lines = append(lines, Text(i18n.DoneOffHere))
 		} else {
 			lines = append(lines, Text(i18n.DoneOff))

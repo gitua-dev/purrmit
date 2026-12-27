@@ -163,7 +163,7 @@ func TestSkillOfferOnOverview(t *testing.T) {
 			// Its pane says what the skill does; Enter opens the screen.
 			wantIn(t, m, "Скіл просить агента перед", "Enter відкрити")
 			press(m, "home")
-			wantIn(t, m, "Є погане: 1. І ще 4 речі, на які варто глянути.", "Оновилось: 3.", "Решта 17 у порядку, вимкнено 3.")
+			wantIn(t, m, "Є погане: 1. І ще 3 речі, на які варто глянути.", "Оновилось: 3.", "Решта 17 у порядку, вимкнено 3.")
 			press(m, "end")
 			do(m, "enter")
 			wantScreen(t, m, "skill")
@@ -320,7 +320,7 @@ func TestSkillOnlyTickedRowsArePrepared(t *testing.T) {
 	if len(f.prepared) != 1 || !slices.Equal(f.prepared[0], []model.ClientID{"codex"}) {
 		t.Fatalf("Prepare got %v, want [codex]", f.prepared)
 	}
-	wantIn(t, m, "Додано. Спробуй: попроси агента щось поставити.", "Якщо Codex зараз відкритий, перезапусти його")
+	wantIn(t, m, "Додано. Тепер агент має перевіряти розширення перед встановленням.", "Якщо Codex зараз відкритий, перезапусти його")
 
 	// Every state but SkillMissing: no box, nothing to tick; Prepare never sees them.
 	g := newFakeSkill("claude-code", tui.SkillAdded, "codex", tui.SkillMissing, "claude-desktop", tui.SkillAccountOnly,
@@ -334,7 +334,7 @@ func TestSkillOnlyTickedRowsArePrepared(t *testing.T) {
 		t.Fatalf("%d boxes, want 1 (Codex):\n%s", n, plain(m))
 	}
 	wantIn(t, m, "Claude Code додано", "Claude Desktop скіли додаються лише в самому застосунку",
-		"VS Code сюди я ще не вмію додавати скіли", "Antigravity твій скіл purrmit-check лишиться як є")
+		"VS Code сюди purrmit ще не ставить", "Antigravity твій скіл purrmit-check лишиться як є")
 	// Space on every item down from the first: only Codex flips; the last choice is «Назад».
 	do(m, "home")
 	for range 6 {
@@ -445,7 +445,7 @@ func TestSkillRemoveAsksFirst(t *testing.T) {
 	if !slices.Equal(f.removed, []model.ClientID{"claude-code", "codex"}) {
 		t.Fatalf("removed %v", f.removed)
 	}
-	wantIn(t, m, "Прибрано. Повернути можна в історії змін.", "[x] Claude Code", "[x] Codex")
+	wantIn(t, m, "Прибрано. Повернути можна в «Історії змін».", "[x] Claude Code", "[x] Codex")
 	do(m, "esc")
 	wantIn(t, m, "Скіл для агентів не додано")
 }
@@ -488,7 +488,7 @@ func TestSkillUpdateStale(t *testing.T) {
 	if !slices.Equal(f.removed, []model.ClientID{"codex"}) || len(f.prepared) != 1 || !slices.Equal(f.prepared[0], []model.ClientID{"codex"}) {
 		t.Fatalf("removed %v, prepared %v", f.removed, f.prepared)
 	}
-	wantIn(t, m, "Додано. Спробуй: попроси агента щось поставити.", "Codex додано")
+	wantIn(t, m, "Додано. Тепер агент має перевіряти розширення перед встановленням.", "Codex додано")
 	do(m, "esc")
 	wantIn(t, m, "Скіл для агентів додано в Codex")
 }
@@ -603,9 +603,9 @@ func TestSkillDemo(t *testing.T) {
 	toSkillRow(t, m)
 	do(m, "enter")
 	wantIn(t, m, "[x] Claude Code", "[x] Codex", "Claude Desktop скіли додаються лише в самому застосунку",
-		"Antigravity сюди я ще не вмію додавати скіли", "› Додати скіл", "Не зараз")
+		"Antigravity сюди purrmit ще не ставить", "› Додати скіл", "Не зараз")
 	do(m, "enter")
-	wantIn(t, m, "Додано.", "Це демо: насправді я нічого не змінив.")
+	wantIn(t, m, "Додано.", "Це демо: насправді нічого не змінено.")
 	if !m.Settings().SkillOffer {
 		t.Error("the demo's offer is not answered for the run")
 	}
@@ -633,7 +633,7 @@ func TestSkillThroughTheRealSeam(t *testing.T) {
 	do(m, "enter")
 	wantIn(t, m, "[x] Claude Code", "[x] Codex", "Claude Desktop скіли додаються лише в самому застосунку", "› Додати скіл")
 	do(m, "enter")
-	wantIn(t, m, "Додано. Спробуй: попроси агента щось поставити.", "Claude Code додано", "Codex додано")
+	wantIn(t, m, "Додано. Тепер агент має перевіряти розширення перед встановленням.", "Claude Code додано", "Codex додано")
 	for _, d := range dirs {
 		if _, err := os.Stat(filepath.Join(d, "SKILL.md")); err != nil {
 			t.Fatalf("no skill in %s: %v", d, err)
@@ -654,7 +654,7 @@ func TestSkillThroughTheRealSeam(t *testing.T) {
 	do(m, "enter")
 	wantIn(t, m, "Прибрати purrmit-check з Claude Code і Codex?")
 	do(m, "up", "enter")
-	wantIn(t, m, "Прибрано. Повернути можна в історії змін.")
+	wantIn(t, m, "Прибрано. Повернути можна в «Історії змін».")
 	do(m, "esc")
 	wantIn(t, m, "Скіл для агентів не додано")
 	for _, d := range dirs {

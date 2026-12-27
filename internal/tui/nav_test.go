@@ -312,7 +312,7 @@ func TestLookupsQuestion(t *testing.T) {
 		in2 := inputFor(e)
 		in2.Settings, in2.FirstRun = s, false
 		m2 := start(t, in2, 120, 36)
-		if m2.Asking() || strings.Contains(plain(m2), "Привіт") {
+		if m2.Asking() || strings.Contains(plain(m2), "Знайдено ") {
 			t.Errorf("second launch asks or greets:\n%s", plain(m2))
 		}
 	}
@@ -352,17 +352,17 @@ func TestScanOnlyWhenSlow(t *testing.T) {
 	}
 	fast.LoadNow()
 	fast.ScanSlow()
-	if strings.Contains(plain(fast), "Шукаю") {
+	if strings.Contains(plain(fast), "Пошук AI") {
 		t.Error("a scan that finished in time is never shown")
 	}
 	slow := tui.New(in)
 	slow.Send(tea.WindowSizeMsg{Width: 120, Height: 36})
 	slow.ScanSlow()
-	if f := plain(slow); !strings.Contains(f, "Шукаю AI-застосунки на твоєму комп'ютері.") || !strings.Contains(f, "Claude Code       шукаю…") {
+	if f := plain(slow); !strings.Contains(f, "Пошук AI-застосунків на твоєму комп'ютері.") || !strings.Contains(f, "Claude Code       пошук…") {
 		t.Fatalf("slow scan:\n%s", f)
 	}
 	slow.ScanApp(demo.Inventory().Apps[0])
-	if f := plain(slow); !strings.Contains(f, "Claude Code       знайдено") || !strings.Contains(f, "Claude Desktop    шукаю…") {
+	if f := plain(slow); !strings.Contains(f, "Claude Code       знайдено") || !strings.Contains(f, "Claude Desktop    пошук…") {
 		t.Fatalf("lines update in place:\n%s", f)
 	}
 }
@@ -494,9 +494,9 @@ func TestItemOpensCard(t *testing.T) {
 	press(m, "enter")
 	wantScreen(t, m, "card:claude-code:agent-hub")
 	press(m, "esc")
-	toLine("Claude Desktop:")(t, m)
+	toLine("flow-mcp")(t, m)
 	press(m, "enter")
-	wantScreen(t, m, "card:claude-desktop:bypass-permissions-mode")
+	wantScreen(t, m, "card:claude-code:flow-mcp")
 }
 
 // Groups of home: none flagged on a calm home; the demo lists every thing in its
@@ -504,13 +504,13 @@ func TestItemOpensCard(t *testing.T) {
 // number of its rows.
 func TestItemsBlock(t *testing.T) {
 	in, _ := realInput(t, "claude-code-hooks")
-	if f := plain(start(t, secondLaunch(in), 120, 36)); strings.Contains(f, "▲") || !strings.Contains(f, "Усе спокійно.") || strings.Contains(f, "ПОГАНЕ") {
+	if f := plain(start(t, secondLaunch(in), 120, 36)); strings.Contains(f, "▲") || !strings.Contains(f, "✓ Поганого не знайдено, нового з минулого разу немає.") || strings.Contains(f, "ПОГАНЕ") {
 		t.Errorf("a calm home lists nothing:\n%s", f)
 	}
 	m := start(t, secondLaunch(demoInput()), 120, 40)
 	f := plain(m)
-	if !strings.Contains(f, "Є погане: 1. І ще 4 речі, на які варто глянути.") || strings.Contains(f, "ще 1") {
-		t.Fatalf("five things:\n%s", f)
+	if !strings.Contains(f, "Є погане: 1. І ще 3 речі, на які варто глянути.") || strings.Contains(f, "ще 1") {
+		t.Fatalf("four things:\n%s", f)
 	}
 	if !strings.Contains(f, demo.NewServer+": з'явився вчора, ставив не purrmit") || strings.Index(f, "✗ pdf-tools") > strings.Index(f, "▲ agent-hub") {
 		t.Errorf("every thing listed, bad first:\n%s", f)
@@ -547,7 +547,7 @@ func TestFineGroupCountsItsRows(t *testing.T) {
 // bad ones are named by the verdict line below it.
 func TestGreeting(t *testing.T) {
 	look := start(t, demoInput(), 99, 36)
-	if !strings.Contains(plain(look), "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще чотири варто") {
+	if !strings.Contains(plain(look), "Знайдено 27 розширень у 5 застосунках. Одне погане, ще три варто") {
 		t.Errorf("findings:\n%s", plain(look))
 	}
 	clean := demoWith(func(inv *inventory.Inventory) {
@@ -559,7 +559,7 @@ func TestGreeting(t *testing.T) {
 			}
 		}
 	})
-	if f := plain(start(t, clean, 99, 36)); !strings.Contains(f, "Привіт. Знайшов 25 розширень у 5 застосунках. Поганого не бачу.") {
+	if f := plain(start(t, clean, 99, 36)); !strings.Contains(f, "Знайдено 25 розширень у 5 застосунках.") || strings.Count(f, "оганого не знайдено") != 1 {
 		t.Errorf("no findings:\n%s", f)
 	}
 	// One bad thing and nothing worth a look never reads "nothing bad".
@@ -573,7 +573,7 @@ func TestGreeting(t *testing.T) {
 		}
 		inv.Apps[0].Extensions[0].Findings = []model.Finding{{ID: "known-malicious", Outcome: model.OutcomeBad, Params: map[string]string{"id": "MAL-2025-1"}}}
 	})
-	if f := plain(start(t, bad, 99, 36)); strings.Contains(f, "Поганого не бачу") || !strings.Contains(f, "Привіт. Знайшов 25 розширень у 5 застосунках. Одне погане.") {
+	if f := plain(start(t, bad, 99, 36)); strings.Contains(f, "Поганого не знайдено") || !strings.Contains(f, "Знайдено 25 розширень у 5 застосунках. Одне погане.") {
 		t.Errorf("one bad thing:\n%s", f)
 	}
 	// The words of the counts, in every plural form.
@@ -597,7 +597,7 @@ func TestGreeting(t *testing.T) {
 	}
 	en := demoInput()
 	en.Locale = localeEN
-	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Hi. I found 27 extensions in 5 apps. One is bad, four more are worth a look.") {
+	if f := plain(start(t, en, 99, 36)); !strings.Contains(f, "Found 27 extensions in 5 apps. One is bad, three more are worth a look.") {
 		t.Errorf("english:\n%s", f)
 	}
 }
@@ -695,7 +695,7 @@ func TestTallCardKeepsVerdictAndChoice(t *testing.T) {
 		// A click on the choice held at the bottom answers, as Enter does.
 		m.Send(tea.MouseClickMsg{X: 6, Y: lineOf(t, m, "› Підтвердити"), Button: tea.MouseLeft})
 		wantScreen(t, m, "home")
-		if line := homeVerdict(t, m); !strings.Contains(line, "Є 2 речі") {
+		if line := homeVerdict(t, m); !strings.Contains(line, "Є 1 річ") {
 			t.Errorf("%v: after the answer: %q", size, line)
 		}
 	}

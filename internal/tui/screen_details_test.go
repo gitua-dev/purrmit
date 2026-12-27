@@ -149,7 +149,7 @@ func TestLookupsWords(t *testing.T) {
 	if got := uk.T(i18n.LookupsNo); got != "Ні, тільки на комп'ютері" {
 		t.Errorf("LookupsNo %q", got)
 	}
-	if got := uk.T(i18n.CheckStepListsOff); got != "онлайн-перевірка вимкнена" {
+	if got := uk.T(i18n.CheckStepListsOff); got != "вимкнено" {
 		t.Errorf("CheckStepListsOff %q", got)
 	}
 }
@@ -588,7 +588,7 @@ func TestUndoOfReplaceSaysVersion(t *testing.T) {
 		want []string
 		not  string
 	}{
-		{"replace", []string{"down", "space", "down", "enter"}, []string{"Скасовано.", "Повернув версію 1.0.0 у Claude Desktop."}, "Нічого не лишилось"},
+		{"replace", []string{"down", "space", "down", "enter"}, []string{"Скасовано.", "Версію 1.0.0 повернуто в Claude Desktop."}, "Нічого не лишилось"},
 		{"new", []string{"space", "down", "down", "enter"}, []string{"Скасовано. Нічого не лишилось."}, "Повернув"},
 	} {
 		t.Run(c.name, func(t *testing.T) {

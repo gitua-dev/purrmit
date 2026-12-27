@@ -1,0 +1,15 @@
+purrmit check · github.com/acme/shop
+
+✓ Це проєкт. Нічого підозрілого для агента не знайдено. Прочитано 1 файл.
+
+Що буде, коли відкриєш його в агенті
+  Вказівки агенту   AGENTS.md. Прихованого тексту не знайдено.
+                    Чи чесний сам текст, purrmit не оцінює.
+
+Код самого проєкту purrmit не перевіряє.
+
+Ще тут є 2 скіли, які можна поставити собі. Їх ще не перевірено.
+  purrmit check github.com/acme/shop/tree/4f2a91c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6/skills/a
+  purrmit check github.com/acme/shop/tree/4f2a91c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6/skills/b
+
+purrmit: outcome=several exit=3

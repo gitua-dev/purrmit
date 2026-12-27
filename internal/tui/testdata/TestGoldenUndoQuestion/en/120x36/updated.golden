@@ -1,14 +1,14 @@
                      │
   ◢●●◣ PURRMIT       │   SETTINGS › HISTORY OF CHANGES
   GitUA              │
-                     │   Copies are kept for 30 days in purrmit's folder. They may hold keys.
-                     │
-   1 Overview        │   filesystem has changed since the update. Put the previous version back anyway?
-   2 Apps            │   › No, leave it
-   3 Check           │     Yes, put it back
- · 4 Settings        │
-   5 Help            │     today 14:05   installed filesystem in Claude Desktop                                Restore
-                     │
+                     │   A copy of what is turned off is kept while it is off. purrmit keeps other copies for 30 days.
+                     │   Copies may hold keys.
+   1 Overview        │
+   2 Apps            │   filesystem has changed since the update. Put the previous version back anyway?
+   3 Check           │   › No, leave it
+ · 4 Settings        │     Yes, put it back
+   5 Help            │
+                     │     today at 14:05   installed filesystem in Claude Desktop                             Restore
                      │
                      │
                      │

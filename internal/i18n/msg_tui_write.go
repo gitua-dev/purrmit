@@ -12,16 +12,16 @@ var (
 		"Claude Code's switch of a server acts in one project only.")
 	// AskNoSwitchHook: Claude Code turns all hooks off or none.
 	AskNoSwitchHook = M(
-		"Claude Code не вміє вимикати один хук, тому я приберу {name} з його налаштувань і збережу копію. Якщо передумаєш, повернеш його в «Історії змін».",
-		"Claude Code cannot turn off a single hook, so I will take {name} out of its settings and keep a copy. If you change your mind, put it back from \"History of changes\".")
+		"Claude Code не вміє вимикати один хук, тому purrmit прибере {name} з його налаштувань і збереже копію. Якщо передумаєш, повернеш його в «Історії змін».",
+		"Claude Code cannot turn off a single hook, so purrmit will take {name} out of its settings and keep a copy. If you change your mind, put it back from \"History of changes\".")
 	// AskTakeOut follows AskNoSwitch or AskNoSwitchServer.
 	AskTakeOut = M(
-		"Я приберу {name} з налаштувань {app} і збережу копію. Якщо передумаєш, повернеш його в «Історії змін».",
-		"I will take {name} out of the settings of {app} and keep a copy. If you change your mind, put it back from \"History of changes\".")
+		"purrmit прибере {name} з налаштувань {app} і збереже копію. Якщо передумаєш, повернеш його в «Історії змін».",
+		"purrmit will take {name} out of the settings of {app} and keep a copy. If you change your mind, put it back from \"History of changes\".")
 	// AskMove: a skill is moved into purrmit's store.
 	AskMove = M(
-		"{app} не вміє вимикати скіли, тому я заберу папку {name} до себе. Якщо передумаєш, повернеш її в «Історії змін».",
-		"{app} cannot turn skills off, so I will take the folder {name} into my own storage. If you change your mind, put it back from \"History of changes\".")
+		"{app} не вміє вимикати скіли, тому purrmit перенесе папку {name} у своє сховище. Якщо передумаєш, повернеш її в «Історії змін».",
+		"{app} cannot turn skills off, so purrmit will move the folder {name} to its own storage. If you change your mind, put it back from \"History of changes\".")
 	AskRemove     = M("Прибрати {name} з {app}?", "Remove {name} from {app}?")
 	AskRemoveKeep = M("Копія зберігатиметься 30 днів.", "A copy will be kept for 30 days.")
 	// AskTeam: a file in a project's folder.
@@ -41,6 +41,11 @@ var (
 		"Щоб змінити його там, запусти purrmit у папці проєкту.",
 		"To change it there, start purrmit in that project's folder.")
 
+	// AskTurnOnBad is asked before something bad that is off is turned on; {short} is its first bad
+	// reason. GoTurnOnBad is its yes.
+	AskTurnOnBad = M("Увімкнути попри це? Знайдено погане: {short}.", "Turn it on anyway? Found something bad: {short}.")
+	GoTurnOnBad  = M("Увімкнути попри це", "Turn it on anyway")
+
 	GoTurnOff = M("Так, вимкнути", "Yes, turn it off")
 	GoRemove  = M("Прибрати", "Remove")
 	GoRetry   = M("Спробувати ще", "Try again")
@@ -53,15 +58,15 @@ var (
 	// DoneOffHere is the result of a switch.
 	DoneOffHere = M("Вимкнено. Увімкнути можна тут же.", "Turned off. You can turn it on right here.")
 	DoneOn      = M("Увімкнено.", "Turned on.")
-	DoneRemoved = M("Прибрано. Повернути можна в історії змін.", "Removed. You can put it back from the history of changes.")
+	DoneRemoved = M("Прибрано. Повернути можна в «Історії змін».", "Removed. You can put it back from \"History of changes\".")
 	DoneNarrow  = M("{name} тепер налаштовано лише на {folder}.", "{name} is now set to {folder} only.")
 	// DoneDemo: the demo writes nothing.
-	DoneDemo = M("Це демо: насправді я нічого не змінив.", "This is the demo: nothing was really changed.")
+	DoneDemo = M("Це демо: насправді нічого не змінено.", "This is the demo: nothing was really changed.")
 
 	// The restart lines.
 	RestartDesktop = M("Перезапусти Claude Desktop, щоб він побачив зміну.", "Restart Claude Desktop for it to see the change.")
 	RestartClaude  = M(
-		"Якщо Claude Code зараз відкритий, перезапусти його: інакше він може записати свої старі налаштування поверх.",
+		"Якщо Claude Code зараз відкритий, перезапусти його: інакше він може перезаписати цю зміну старими налаштуваннями.",
 		"If Claude Code is open now, restart it: otherwise it may write its old settings over the change.")
 	// RestartSee: a change of folders only (a skill), which the app cannot write over.
 	RestartSee = M("Перезапусти {app}, щоб він побачив зміну.", "Restart {app} for it to see the change.")
@@ -105,7 +110,7 @@ var (
 	// NarrowNotInside: a narrowing to a folder that is not inside the current ones and does not
 	// hold them either (a sibling).
 	NarrowNotInside  = M("Ця папка поза межами поточного доступу.", "This folder is outside the current access scope.")
-	NarrowWiderAgain = M("Enter ще раз, щоб звузити саме так.", "Press Enter again to set it anyway.")
+	NarrowWiderAgain = M("Натисни Enter ще раз, щоб підтвердити цю папку.", "Press Enter again to confirm this folder.")
 	NarrowSame       = M("{name} уже має доступ лише до цієї папки. Нічого не записано.", "{name} already has access only to this folder. Nothing was written.")
 	NarrowOffered    = M("Можна взяти одну з теперішніх:", "Or take one of the current ones:")
 	KeyNarrow        = M("звузити", "narrow")

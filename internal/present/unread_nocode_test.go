@@ -27,12 +27,12 @@ func TestNoCodeFolderWords(t *testing.T) {
 		other  string
 		line   string
 	}{
-		{i18n.UK, ".venv, node_modules (сторонні бібліотеки) пропустив: коду там не побачив.",
-			"У venv (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов.",
-			"У venv шукав лише схований код. .venv, node_modules (сторонні бібліотеки) пропустив: коду там не побачив."},
-		{i18n.EN, "I skipped .venv, node_modules (third-party libraries): I saw no code in it.",
-			"In venv (third-party libraries) I only checked for code disguised on purpose. I found none.",
-			"In venv I looked only for hidden code. I skipped .venv, node_modules (third-party libraries): I saw no code in it."},
+		{i18n.UK, ".venv, node_modules (сторонні бібліотеки) пропущено: коду там не видно.",
+			"У venv (сторонні бібліотеки) перевірено лише, чи немає навмисно замаскованого коду. Його не знайдено.",
+			"У venv purrmit шукав лише схований код. .venv, node_modules (сторонні бібліотеки) пропущено: коду там не видно."},
+		{i18n.EN, ".venv, node_modules (third-party libraries) skipped: no code seen in it.",
+			"In venv (third-party libraries) purrmit only checked for code disguised on purpose. None was found.",
+			"In venv purrmit looked only for hidden code. .venv, node_modules (third-party libraries) skipped: no code seen in it."},
 	} {
 		loc := i18n.Loc{Lang: tc.lang}
 		var got []string

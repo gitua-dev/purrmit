@@ -158,10 +158,7 @@ func Run(ext *model.Extension, ctx Context) []model.Finding {
 	}
 	checkSynced(ext, add)
 	checkPluginHooks(ext, add)
-	switch {
-	case ext.Kind == model.KindSetting && ext.Name == model.SettingBypassMode:
-		add(AppNoConfirmations, model.OutcomeWorthALook, "", nil)
-	case ext.Kind == model.KindAllowRule:
+	if ext.Kind == model.KindAllowRule {
 		// Discovery lists an allow rule only when its server is configured nowhere.
 		add(AllowWithoutServer, model.OutcomeWorthALook, "", map[string]string{ParamServer: ext.Name})
 	}
@@ -700,9 +697,9 @@ func checkFileCommands(f model.BundleFile, text string, isScript bool, file map[
 
 // checkFileText looks at what a text file asks for.
 func checkFileText(f model.BundleFile, text string, isScript bool, file map[string]string, add adder) {
-	prose := text
+	prose := cleanLetters(text)
 	if markdown(f.Path) {
-		prose = checkTextAsks(text, file[ParamFile], add)
+		prose = prose.asks(file[ParamFile], add)
 	}
 
 	// Instructions in disguise. A skill's text is instructions by nature, so a directive
@@ -713,10 +710,10 @@ func checkFileText(f model.BundleFile, text string, isScript bool, file map[stri
 	quoted, found := "", false
 	switch {
 	case strings.EqualFold(path.Base(f.Path), "description.txt"):
-		signals, sentence := InstructionSignals(condenseAround(text, directiveAnchors), access.SensitiveMentions)
+		signals, sentence := prose.instructionSignals(access.SensitiveMentions)
 		quoted, found = sentence, signals >= instructionSignsDescription
 	case strings.EqualFold(path.Ext(f.Path), ".md"), isScript:
-		quoted, found = InstructionText(condenseAround(prose, directiveAnchors), access.SensitiveMentions)
+		quoted, found = prose.instructionText(access.SensitiveMentions)
 	}
 	if found {
 		add(InstructionLike, model.OutcomeWorthALook, quoted, file)

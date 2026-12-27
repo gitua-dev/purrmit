@@ -96,7 +96,7 @@ on purpose to slip past purrmit itself can go unnoticed.
 // ListLookupsWaiting goes to stderr when the lookups of the plain list take a few seconds.
 
 var ListLookupsWaiting = M(
-	"Перевіряю пакети онлайн, до {seconds} с…",
+	"Онлайн-перевірка пакетів, до {seconds} с…",
 	"Checking packages against public lists, up to {seconds} s…")
 
 // ListLookupsMissing follows the verdict of the list when some packages lacked an answer of the

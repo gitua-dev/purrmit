@@ -138,6 +138,12 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 			}
 		}
 	}
+	if ext.Kind == model.KindSetting {
+		// A switch of the app is told, never judged: neither "nothing bad" nor a next step.
+		add(SettingFact(loc, ext, app.Spec.Name), false)
+		add(SettingScope(loc), true)
+		return out
+	}
 	switch {
 	case v > model.VerdictOK:
 		for _, r := range reasons {
@@ -148,9 +154,6 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 		switch {
 		case j.Kept:
 			add(KeptLine(loc, j.Answered, now), true)
-		case ext.Kind == model.KindSetting:
-			add(SettingScope(loc), true)
-			add(Next(loc, v, next), false)
 		default:
 			add(Next(loc, v, next), false)
 		}

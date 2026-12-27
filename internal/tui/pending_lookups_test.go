@@ -16,7 +16,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
-// On a start with the lookups on, the home said "Поганого не знайшов" for
+// On a start with the lookups on, the home said "Поганого не знайдено" for
 // the seconds the lookups ran, and only then "Є погане: 1". While they run, no line of the home
 // (verdict line or greeting) says that nothing bad was found: it says the lookups still run.
 func TestHomeWhileLookupsRunIsNotFinal(t *testing.T) {
@@ -47,11 +47,11 @@ func TestHomeWhileLookupsRunIsNotFinal(t *testing.T) {
 		m.Send(tea.WindowSizeMsg{Width: 134, Height: 40})
 		cmd := m.LoadNowCmd()
 		f := plain(m)
-		if strings.Contains(f, "Поганого не знайдено") || strings.Contains(f, "Поганого не бачу") || !strings.Contains(f, "Перевіряю пакети онлайн. Поки є") {
+		if strings.Contains(f, "Поганого не знайдено") || !strings.Contains(f, "Триває онлайн-перевірка пакетів. Поки що є") {
 			t.Errorf("while the lookups run:\n%s", f)
 		}
 		drive(m, cmd, 10)
-		if f := plain(m); strings.Contains(f, "Перевіряю пакети онлайн") || !strings.Contains(f, "Є погане: 1.") {
+		if f := plain(m); strings.Contains(f, "Триває онлайн-перевірка") || !strings.Contains(f, "Є погане: 1.") {
 			t.Errorf("after the lookups:\n%s", f)
 		}
 	}

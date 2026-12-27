@@ -11,8 +11,8 @@
      Claude Code · Takes the package from another source (npm.example.test).
    ▲ git: takes the package from another source
      Claude Code · Takes the package from another source (git.example.test).
-   ▲ extra: I cannot read the launch command
-     Claude Code · I cannot read this launch command to the end, so I do not k…
+   ▲ extra: the launch command could not be read
+     Claude Code · This launch command could not be read to the end, so it is …
 
    [+] ✓ FINE                                                                 5
  ──────────────────────────────────────────────────────────────────────────────

@@ -16,7 +16,7 @@ import (
 )
 
 // A round of lookups that ended without some answers (no connection, a list that
-// never answered) left the home saying "Поганого не знайшов" for a package the lists name as
+// never answered) left the home saying "Поганого не знайдено" for a package the lists name as
 // malicious; only the sidebar said "онлайн: не все". No line of the home says
 // nothing bad was found while the lists were not asked about every package.
 func TestHomeAfterIncompleteLookupsIsNotFinal(t *testing.T) {
@@ -46,7 +46,7 @@ func TestHomeAfterIncompleteLookupsIsNotFinal(t *testing.T) {
 	if !strings.Contains(f, "онлайн: не все") {
 		t.Fatalf("the round did not end incomplete:\n%s", f)
 	}
-	if strings.Contains(f, "Поганого не знайшов") || strings.Contains(f, "Поганого не бачу") || !strings.Contains(f, "Не всі пакети вдалося перевірити онлайн.") {
+	if strings.Contains(f, "Поганого не знайдено") || !strings.Contains(f, "Не всі пакети вдалося перевірити онлайн.") {
 		t.Errorf("after an incomplete round:\n%s", f)
 	}
 }

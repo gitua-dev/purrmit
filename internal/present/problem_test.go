@@ -20,7 +20,7 @@ func TestProblemLineNamesThePlugin(t *testing.T) {
 		{clients.Problem{File: "a"}, "Не вдалося прочитати налаштування Claude Code.", "налаштування не читаються"},
 		{clients.Problem{File: "a", Line: 2, Plugin: "demo"}, "Claude Code: у файлі плагіна demo помилка в рядку 2.", "не вдалося прочитати файл плагіна demo"},
 		{clients.Problem{File: "a", Plugin: "demo"}, "Claude Code: не вдалося прочитати файл плагіна demo.", "не вдалося прочитати файл плагіна demo"},
-		{clients.Problem{File: "a", SkillsCut: 2000}, "Claude Code: у папці скілів понад 2000 скілів, я прочитав лише перші 2000. Решту не перевірено.", "скіли прочитано не всі"},
+		{clients.Problem{File: "a", SkillsCut: 2000}, "Claude Code: у папці скілів понад 2000 скілів, прочитано лише перші 2000. Решту не перевірено.", "скіли прочитано не всі"},
 	} {
 		if got := ProblemLine(uk, "Claude Code", tc.p); got != tc.line {
 			t.Errorf("ProblemLine(%+v) = %q, want %q", tc.p, got, tc.line)

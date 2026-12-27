@@ -108,8 +108,8 @@ func TestInstallThroughTheRealSeam(t *testing.T) {
 	// Claude Code (row 1) and Codex (row 3), then «Поставити».
 	act(m, "space", "down", "down", "space", "down", "enter")
 	wantScreen(t, m, "install:keys")
-	wantIn(t, m, "Без ключа NOTES_TOKEN він не працюватиме.", "Без NOTES_MODE він не працюватиме.",
-		"Claude Code зберігає ключі відкритим текстом", "Codex зберігає ключі відкритим текстом")
+	wantIn(t, m, "Без ключа NOTES_TOKEN він не працюватиме.", "Без NOTES_MODE він не працюватиме.")
+	wantSaid(t, m, "Claude Code і Codex зберігають ключі відкритим текстом у своїх файлах, іншого способу в них немає.")
 	act(m, realKey, "down", "fast", "down", "enter")
 	wantScreen(t, m, "install:done")
 	wantSaid(t, m, "Готово.", "filesystem стоїть у Claude Code і Codex.",

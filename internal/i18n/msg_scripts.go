@@ -33,12 +33,12 @@ var (
 		"Файл {file} збирає всі налаштування системи (змінні середовища) і, схоже, кудись відправляє: «{evidence}»",
 		"The file {file} collects all system settings (environment variables) and seems to send them somewhere: \"{evidence}\"")
 	FineMaybeSent = M(
-		"Куди саме, з коду не видно, тому я не певен. Якщо не знаєш, навіщо йому твої ключі, краще вимкни.",
-		"The code does not show where, so I am not sure. If you do not know why it needs your keys, better turn it off.")
+		"Куди саме, з коду не видно, тому певності немає. Якщо не знаєш, навіщо йому твої ключі, краще вимкни.",
+		"The code does not show where, so this is not certain. If you do not know why it needs your keys, better turn it off.")
 	// FineMaybeSentCheck is FineMaybeSent for a thing that is not installed.
 	FineMaybeSentCheck = M(
-		"Куди саме, з коду не видно, тому я не певен. Якщо не знаєш, навіщо йому твої ключі, краще не став.",
-		"The code does not show where, so I am not sure. If you do not know why it needs your keys, better not install it.")
+		"Куди саме, з коду не видно, тому певності немає. Якщо не знаєш, навіщо йому твої ключі, краще не став.",
+		"The code does not show where, so this is not certain. If you do not know why it needs your keys, better not install it.")
 	ShortSecretMaybeSent     = M("скрипт, схоже, кудись відправляє ключі", "a script seems to send keys somewhere")
 	ShortEnvMaybeSent        = M("скрипт, схоже, кудись відправляє налаштування системи", "a script seems to send system settings somewhere")
 	FindFileMaybeRemoteShell = M(
@@ -61,8 +61,8 @@ var (
 		"Файл {file} кодує команду, а потім розкодовує й запускає її.",
 		"The file {file} encodes a command, then decodes and runs it.")
 	FineSelfEncoded = M(
-		"Це може бути нормально: так передають команду на інший комп'ютер, щоб не зламались лапки. Саму команду я не розбирав.",
-		"This may be fine: a command is passed to another computer this way to keep its quotes intact. I did not analyse the command itself.")
+		"Це може бути нормально: так передають команду на інший комп'ютер, щоб вона дійшла без спотворень. Саму команду purrmit не розбирав.",
+		"This may be fine: a command is passed to another computer this way so that it arrives intact. purrmit did not analyse the command itself.")
 	ShortSelfEncoded = M("скрипт кодує команду, а потім запускає", "a script encodes a command, then runs it")
 )
 
@@ -87,6 +87,6 @@ var (
 	FindPushedText = M(
 		"У {file} частина тексту захована за порожнім місцем: «{evidence}»",
 		"{file} hides part of its text behind blank space: \"{evidence}\"")
-	WhyPushedText   = M("Так роблять, щоб ти не догортав.", "This is done so that you do not scroll that far.")
+	WhyPushedText   = M("Так ховають текст від того, хто переглядає файл.", "This hides text from anyone looking through the file.")
 	ShortPushedText = M("частина тексту захована за порожнім місцем", "part of the text is hidden behind blank space")
 )

@@ -131,7 +131,7 @@ part race-others go test -race -timeout=25m -p $((cores > 4 ? 3 : 2)) "${others[
 for pkg in "${!shards[@]}"; do
   for ((i = 0; i < shards[$pkg]; i++)); do part "race-$pkg-$i" shard "$pkg" "${shards[$pkg]}" "$i"; done
 done
-part sweeps go test -count=1 -run "$sweeps" ./internal/tui/ ./internal/checks/
+part sweeps go test -count=1 -run "$sweeps" ./internal/tui/ ./internal/checks/ ./internal/check/
 finish
 unset GOMAXPROCS
 part timed go test -race -count=1 -run "^($timed)\$" ./internal/tui/

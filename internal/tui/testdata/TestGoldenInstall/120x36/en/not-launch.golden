@@ -1,12 +1,12 @@
                      │
   ◢●●◣ PURRMIT       │   CHECK                                                    npmjs.com/package/notes-sync/v/1.4.2
   GitUA              │
-                     │   ✓ I found nothing bad. Read 3 files from the package.
+                     │   ✓ Nothing bad found. Read 3 files from the package.
                      │
    1 Overview        │     ✓ Published by        kvitka-labs · package 2 years old · 12k downloads a week
-   2 Apps            │     ✓ Version             1.4.2 from October 12
+   2 Apps            │     ✓ Version             1.4.2 of October 12
  · 3 Check           │     ✓ Threat databases    not among the known malicious or vulnerable packages
-   4 Settings        │     ✓ Inside              no hidden text, no strange commands
+   4 Settings        │     ✓ Inside              no hidden text or strange commands found
    5 Help            │
                      │   What it will be able to do if you install it
                      │     notes-sync · MCP server: a program the app will run on your computer.
@@ -15,10 +15,10 @@
                      │     Without running the program, there is no way to tell what it does with files, commands, the
                      │     internet and accounts.
                      │
-                     │   I ran nothing, I only read. "Found nothing bad" does not mean "harmless".
+                     │   purrmit ran nothing, it only read. "Nothing bad found" does not mean "harmless".
                      │
-                     │   I could not work out how to start it.
-                     │   I checked the files: nothing bad found.
+                     │   Could not work out how to start it.
+                     │   The files were checked: nothing bad found.
                      │
                      │   › Home
                      │     Check another link

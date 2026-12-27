@@ -181,7 +181,7 @@ func TestSections(t *testing.T) {
 	s.Send(tea.WindowSizeMsg{Width: 134, Height: 40})
 	s.ScanSlow()
 	press(s, "3")
-	if f := plain(s); !strings.Contains(f, "Шукаю") || strings.Contains(f, "▌ 3") || strings.Contains(f, "› 3") {
+	if f := plain(s); !strings.Contains(f, "Пошук AI") || strings.Contains(f, "▌ 3") || strings.Contains(f, "› 3") {
 		t.Errorf("during the scan:\n%s", f)
 	}
 }
@@ -219,7 +219,7 @@ func TestPaneFollowsCursor(t *testing.T) {
 	}
 	// Down: the header of "Варто глянути", then its first thing.
 	press(m, "down")
-	if p := paneOf(m, from); !strings.Contains(p, "Варто глянути · 4") || !strings.Contains(p, "Enter згорнути") {
+	if p := paneOf(m, from); !strings.Contains(p, "Варто глянути · 3") || !strings.Contains(p, "Enter згорнути") {
 		t.Fatalf("the pane of a group header:\n%s", p)
 	}
 	press(m, "down")
@@ -281,7 +281,7 @@ func TestNoCat(t *testing.T) {
 	}
 	first := start(t, demoInput(), 134, 40)
 	press(first, "esc")
-	if f := plain(first); !strings.Contains(f, "Привіт. Знайшов 27 розширень у 5 застосунках. Одне погане, ще чотири варто") {
+	if f := plain(first); !strings.Contains(f, "Знайдено 27 розширень у 5 застосунках. Одне погане, ще три варто") {
 		t.Errorf("the greeting:\n%s", f)
 	}
 }

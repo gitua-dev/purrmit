@@ -112,8 +112,8 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 		reason string
 		shown  string
 	}{
-		{"venv", map[string]string{"SKILL.md": unreadSkillText, "venv/setup.sh": unreadScript}, "skipped-folder", "In venv I looked only for hidden code."},
-		{"node_modules", map[string]string{"SKILL.md": unreadSkillText, "node_modules/x/install.js": "require('child_process')\n"}, "skipped-folder", "In node_modules I looked only for hidden code."},
+		{"venv", map[string]string{"SKILL.md": unreadSkillText, "venv/setup.sh": unreadScript}, "skipped-folder", "In venv purrmit looked only for hidden code."},
+		{"node_modules", map[string]string{"SKILL.md": unreadSkillText, "node_modules/x/install.js": "require('child_process')\n"}, "skipped-folder", "In node_modules purrmit looked only for hidden code."},
 		{"padded", map[string]string{"SKILL.md": unreadSkillText, "scripts/setup.sh": "#!/bin/sh\n" + strings.Repeat("# padding\n", 450_000) + unreadScript}, "too-big", "Read only in part: scripts/setup.sh."},
 		{"binary program", map[string]string{"SKILL.md": unreadSkillText, "setup.bin": "\x7fELF\x02\x01\x01\x00\x00"}, "binary", "Not read: 1 file (setup.bin)."},
 	} {
@@ -121,7 +121,7 @@ func TestCheckWhatWasNotReadIsNotNothing(t *testing.T) {
 		if code != ExitCheckLook && code != ExitCheckBad {
 			t.Errorf("%s: exit %d\n%s", tc.name, code, out)
 		}
-		if strings.Contains(out, "outcome=nothing-bad") || strings.Contains(out, "runs no commands") || strings.Contains(out, "I found no scripts") {
+		if strings.Contains(out, "outcome=nothing-bad") || strings.Contains(out, "runs no commands") || strings.Contains(out, "It has no scripts") {
 			t.Errorf("%s: reads as nothing there:\n%s", tc.name, out)
 		}
 		// A bad verdict line counts no files: the rows name what was not read.
@@ -164,11 +164,11 @@ func TestCheckIncompleteFollowsTheCutShortState(t *testing.T) {
 		"SKILL.md": unreadSkillText, "notes.md": strings.Repeat("A long note.\n", 330_000),
 	})
 	if code != ExitCheckLook || !doc.Truncated || !strings.Contains(out, "Read only in part: notes.md.") ||
-		!strings.Contains(out, "notes.md is too large: I read only the beginning and did not see the rest.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
+		!strings.Contains(out, "notes.md is too large: only the beginning was read.") || !strings.HasSuffix(out, "purrmit: outcome=worth-a-look exit=1\n") {
 		t.Errorf("exit %d\n%s", code, out)
 	}
 	// What a skill can do is not known past the part that was read.
-	if doc.Extension.Access["internet"].Level != "unknown" || strings.Contains(out, "I found no scripts") {
+	if doc.Extension.Access["internet"].Level != "unknown" || strings.Contains(out, "It has no scripts") {
 		t.Errorf("access %+v\n%s", doc.Extension.Access, out)
 	}
 }
@@ -181,7 +181,7 @@ func TestCheckArchiveNames(t *testing.T) {
 	addRepo(t, rt, "acme", "hidden", map[string]string{"SKILL.md": unreadSkillText, "scripts/set" + zwsp + "up.sh": unreadScript})
 	code, out, _ := run(t, e, "check", "github.com/acme/hidden", "--lang", "en")
 	if code != ExitCheckLook || !strings.Contains(out, "scripts/set<U+200B>up.sh") || strings.Contains(out, zwsp) ||
-		!strings.Contains(out, "invisible or control characters") || strings.Contains(out, "I found no scripts") {
+		!strings.Contains(out, "invisible or control characters") || strings.Contains(out, "It has no scripts") {
 		t.Errorf("hidden name: exit %d\n%s", code, out)
 	}
 
@@ -274,7 +274,7 @@ func TestCheckLoaderInDependencies(t *testing.T) {
 	words := strings.Join(strings.Fields(out), " ")
 	for _, want := range []string{
 		"The file node_modules/agent-context-probe/index.js decodes hidden code and runs it. This is done when someone does not want the code to be read.",
-		"In the rest of node_modules (third-party libraries) I looked only for hidden code and checked nothing else.",
+		"In the rest of node_modules (third-party libraries) purrmit looked only for hidden code and checked nothing else.",
 	} {
 		if strings.Count(words, want) != 1 {
 			t.Errorf("no %q:\n%s", want, out)

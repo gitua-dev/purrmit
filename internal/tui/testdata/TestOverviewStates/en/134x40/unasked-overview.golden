@@ -14,10 +14,10 @@
                      │     ▲ git: takes the package from another source
                      │       Claude Code · Takes the package from another source (git.…     Takes the package from another source
                      │                                                                      (npm.example.test).
-                     │     ▲ extra: I cannot read the launch command                        If you know what this is and you need
-                     │       Claude Code · I cannot read this launch command to the en…     it, confirm it: I will not ask again
-                     │                                                                      until it changes. If not, turn it off
-                     │     [+] ✓ FINE                                                 5     in the app itself.
+                     │     ▲ extra: the launch command could not be read                    If you know what this is and you need
+                     │       Claude Code · This launch command could not be read to th…     it, confirm it: purrmit will not ask
+                     │                                                                      again until it changes. If not, turn
+                     │     [+] ✓ FINE                                                 5     it off in the app itself.
                      │   ──────────────────────────────────────────────────────────────
                      │     [-] YOUR APPS                                              1     ■ WHERE FOUND
                      │   ──────────────────────────────────────────────────────────────     │ ~/.claude.json
@@ -25,7 +25,7 @@
                      │                                                                      Enter open the card with actions
                      │
                      │   ▌
-                     │   ▌ About to install something for your agent? Show me first.   Press 3 and paste a link.
+                     │   ▌ Check before you install or open   Press 3 and paste a link.
                      │   ▌
                      │
                      │

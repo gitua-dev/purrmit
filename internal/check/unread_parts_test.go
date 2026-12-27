@@ -222,7 +222,7 @@ func TestLocalSearchCutAtTheLimit(t *testing.T) {
 		t.Errorf("one: findings %v", findingIDs(&r.Ext))
 	}
 
-	// Several things and nothing at all: the failure says the search was cut.
+	// Several things and nothing at all: the result says the search was cut.
 	writeFiles(t, w, map[string]string{
 		"work/one/a2-skill/SKILL.md": "---\nname: a2-skill\n---\nSummarize.\n",
 	})
@@ -231,8 +231,8 @@ func TestLocalSearchCutAtTheLimit(t *testing.T) {
 	}
 	manyFiles(t, w, "work/none/a", 5001)
 	writeFiles(t, w, map[string]string{"work/none/z-skill/SKILL.md": "---\nname: z\n---\n" + runLine})
-	if _, f := run(t, w, "~/work/none"); f == nil || f.State != StateNothing || !f.Cut {
-		t.Errorf("nothing: %+v", f)
+	if r, f := run(t, w, "~/work/none"); f != nil || !r.Project.Empty() || !r.Project.Big {
+		t.Errorf("nothing: %+v %+v", r, f)
 	}
 }
 

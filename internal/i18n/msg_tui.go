@@ -32,17 +32,16 @@ var (
 
 // First run: scan and greeting.
 var (
-	ScanLooking  = M("Шукаю AI-застосунки на твоєму комп'ютері.", "Looking for AI apps on your computer.")
+	ScanLooking  = M("Пошук AI-застосунків на твоєму комп'ютері.", "Looking for AI apps on your computer.")
 	ScanReadOnly = M(
-		"Нічого не запускаю і не змінюю, лише читаю налаштування.",
-		"I run nothing and change nothing, I only read the settings.")
+		"purrmit нічого не запускає і не змінює, лише читає налаштування.",
+		"purrmit runs nothing and changes nothing, it only reads the settings.")
 	ScanFound     = M("знайдено", "found")
-	ScanSearching = M("шукаю…", "looking…")
+	ScanSearching = M("пошук…", "looking…")
 	// ScanNotFound: the app was looked for and is not there.
 	ScanNotFound = M("не знайдено", "not found")
 
-	GreetFound   = M("Привіт. Знайшов {extensions} {apps}.", "Hi. I found {extensions} {apps}.")
-	GreetNothing = M("Поганого не бачу.", "I see nothing bad.")
+	GreetFound = M("Знайдено {extensions} {apps}.", "Found {extensions} {apps}.")
 )
 
 // One-time question about lookups.
@@ -52,8 +51,8 @@ var (
 		"Частину розширень ставлять з npm або PyPI. Шкідливий пакет на вигляд нічим не відрізняється від звичайного: його видно лише в базах відомих загроз.",
 		"Some extensions are installed from npm or PyPI. A malicious package looks just like an ordinary one: only databases of known threats tell them apart.")
 	LookupsWhat = M(
-		"Раджу ввімкнути. У npm, PyPI та OSV піде тільки назва й версія пакета, твої файли й ключі нікуди не йдуть.",
-		"I recommend turning it on. Only the package name and version go to npm, PyPI and OSV; your files and keys go nowhere.")
+		"Краще ввімкнути. У npm, PyPI та OSV піде тільки назва й версія пакета, твої файли й ключі нікуди не йдуть.",
+		"It is better to turn it on. Only the package name and version go to npm, PyPI and OSV; your files and keys go nowhere.")
 	LookupsYes = M("Так, перевіряти онлайн", "Yes, check online")
 	// LookupsNo names what the choice stops, not the network: a link check still goes online.
 
@@ -63,8 +62,8 @@ var (
 
 // Home, with the verdict first.
 var (
-	HomeLinkTitle = M("Збираєшся щось поставити агенту? Спершу покажи мені.", "About to install something for your agent? Show me first.")
-	HomeLinkHint  = M("встав посилання на скіл, MCP-сервер чи плагін", "paste a link to a skill, MCP server or plugin")
+	HomeLinkTitle = M("Перевір, перш ніж ставити чи відкривати", "Check before you install or open")
+	HomeLinkHint  = M("встав посилання на скіл, MCP-сервер, плагін чи проєкт", "paste a link to a skill, MCP server, plugin or project")
 	HomeApps      = M("Твої застосунки", "Your apps")
 	// HomeNoExtensions stands in an app row for a count of zero.
 	HomeNoExtensions = M("розширень немає", "no extensions")
@@ -89,7 +88,7 @@ var (
 		"Звузити доступ тут неможливо: у цієї програми немає такого налаштування.",
 		"Access cannot be narrowed here: this program has no such setting.")
 	CardReadOnly = M("Змінити це можна лише в самому застосунку {app}.", "This can be changed only in {app} itself.")
-	CardManaged  = M("Розширення із загальносистемних налаштувань, purrmit його не змінює.", "From system-wide settings; purrmit does not change it.")
+	CardManaged  = M("Розширення задано для всього комп'ютера, тому purrmit його не змінює.", "It is set for the whole computer, so purrmit does not change it.")
 	CardPartOf   = M("Частина плагіна {plugin}.", "Part of the plugin {plugin}.")
 	// CardOnInProjects and CardOffInProjects: a project's own
 	// settings decide a plugin there.
@@ -125,20 +124,22 @@ var (
 
 // Answers on a card.
 var (
-	AnswerConfirm  = M("Підтвердити", "Confirm")
-	AnswerKeep     = M("Лишити попри це", "Keep it anyway")
-	AnswerBack     = M("Назад", "Back")
-	ConfirmKeep    = M("Лишити попри це? Знайдено погане: {short}.", "Keep it anyway? Found something bad: {short}.")
-	ConfirmNo      = M("Ні", "No")
-	ConfirmYes     = M("Так, лишити", "Yes, keep it")
-	Remembered     = M("Підтверджено.", "Confirmed.")
+	AnswerConfirm = M("Підтвердити", "Confirm")
+	AnswerKeep    = M("Лишити попри це", "Keep it anyway")
+	AnswerBack    = M("Назад", "Back")
+	ConfirmKeep   = M("Лишити попри це? Знайдено погане: {short}.", "Keep it anyway? Found something bad: {short}.")
+	ConfirmNo     = M("Ні", "No")
+	ConfirmYes    = M("Так, лишити", "Yes, keep it")
+	Remembered    = M("Підтверджено.", "Confirmed.")
+	// RememberedKept: something bad is kept, which confirms nothing.
+	RememberedKept = M("Лишено.", "Kept.")
 	RememberFailed = M(
-		"Не зміг це записати: діятиме лише до виходу.",
-		"I could not save this: it holds only until you quit.")
+		"Не вдалося це записати: діятиме лише до виходу.",
+		"Could not save this: it holds only until you quit.")
 	// HomeNotSaved and HomeNotSavedCheck: nothing answered or set in this launch will be kept.
 	HomeNotSaved = M(
-		"Не можу зберегти свою пам'ять у {dir}. Коли закриєш purrmit, твої відповіді й налаштування забудуться.",
-		"I cannot save my memory in {dir}. When you close purrmit, your answers and settings will be forgotten.")
+		"Не вдалося записати дані в {dir}. Коли закриєш purrmit, твої відповіді й налаштування не збережуться.",
+		"Could not save data in {dir}. When you close purrmit, your answers and settings will not be kept.")
 	HomeNotSavedCheck = M(
 		"Перевір, чи можна писати в цю папку.",
 		"Check that this folder can be written to.")
@@ -161,7 +162,7 @@ var (
 	SettingsLookups    = M("Онлайн-перевірка пакетів", "Online check of packages")
 	// SettingsLookupsLaterShort is the value of that row in a build without the lookups, and
 	// SettingsLookupsLater the line Enter on it shows.
-	SettingsLookupsLaterShort = M("у демо вимкнене", "off in the demo")
+	SettingsLookupsLaterShort = M("у демо вимкнена", "off in the demo")
 	// The lookups vocabulary, not "the internet".
 	SettingsLookupsLater = M("У демо онлайн-перевірка вимкнена.", "The online check is off in the demo.")
 	SettingsYes          = M("так", "yes")
@@ -205,16 +206,16 @@ var (
 	HelpNoVerdict = M(
 		"Жодна позначка не доводить, що розширення нешкідливе.",
 		"No mark proves that an extension is harmless.")
-	HelpNotSeen      = M("Чого не видно:", "What purrmit cannot see:")
+	HelpNotSeen      = M("Чого не видно", "What purrmit cannot see")
 	HelpNotSeenCloud = M(
-		"конектори, додані в акаунті claude.ai чи ChatGPT;",
-		"connectors added in a claude.ai or ChatGPT account;")
+		"конектори, додані в акаунті claude.ai чи ChatGPT",
+		"connectors added in a claude.ai or ChatGPT account")
 	HelpNotSeenRun = M(
-		"що програма насправді робить, коли вже запущена;",
-		"what a program really does once it runs;")
+		"що програма насправді робить, коли вже запущена",
+		"what a program really does once it runs")
 	HelpNotSeenWSL = M(
-		"застосунки у WSL, коли purrmit запущено у Windows.",
-		"apps inside WSL when purrmit runs on Windows.")
+		"застосунки у WSL, коли purrmit запущено у Windows",
+		"apps inside WSL when purrmit runs on Windows")
 	HelpKeys   = M("Клавіші", "Keys")
 	HelpTick   = M("поставити чи зняти галочку", "tick or untick")
 	HelpOrJK   = M("або j k", "or j k")
@@ -246,7 +247,7 @@ var (
 	HomeCallHint = M("Натисни {key} і встав посилання.", "Press {key} and paste a link.")
 	PaneOpenCard = M("відкрити картку з діями", "open the card with actions")
 	// CheckNote stands on the right of the header of the section "Перевірка".
-	CheckNote = M("я нічого не запускаю, лише читаю", "I run nothing, I only read")
+	CheckNote = M("purrmit нічого не запускає, лише читає", "purrmit runs nothing, it only reads")
 
 	TabEssence    = M("Суть", "Summary")
 	TabSource     = M("Джерело", "Source")
@@ -277,7 +278,7 @@ var (
 	// sidebar slot leaves a cell of gap in it (sideW-4 cells).
 	NetOnline = M("онлайн: увімкнено", "lookups on")
 	// NetLookupsRunning: a round of lookups of what is installed runs.
-	NetLookupsRunning = M("онлайн: перевіряю…", "looking up…")
+	NetLookupsRunning = M("онлайн: перевірка…", "looking up…")
 	// NetLookupsIncomplete: the round finished, some package without an answer.
 	NetLookupsIncomplete = M("онлайн: не все", "partial lookups")
 
@@ -303,8 +304,8 @@ var (
 		"Review the reason on the card. If it is as it should be, you can confirm it.")
 	GroupChecked      = M("Нове, перевірене", "New, checked")
 	GroupAboutChecked = M(
-		"Ці розширення перевірено через purrmit перед встановленням. Група з'являється один раз, без запиту.",
-		"These extensions were checked with purrmit before install. The group appears once, with no prompt.")
+		"Ці розширення перевірено через purrmit перед встановленням. Підтверджувати їх не треба, група з'являється один раз.",
+		"These extensions were checked with purrmit before install. No need to confirm them; the group appears once.")
 	GroupAboutApps = M(
 		"Знайдені AI-застосунки та їхні вердикти.",
 		"AI apps found and their verdicts.")
@@ -314,7 +315,7 @@ var (
 var (
 	CardWorthKnowing = M("Варто знати", "Worth knowing")
 	// NoteUnpinnedInstall follows the note of an unpinned version: how to get a pinned one.
-	NoteUnpinnedInstall = M("Через «Перевірка» purrmit ставить точну версію.", "Installed through «Check», purrmit pins the exact version.")
+	NoteUnpinnedInstall = M("Якщо ставити з розділу «Перевірка», purrmit зафіксує точну версію.", "Installed through «Check», purrmit pins the exact version.")
 	// NoteSyncedCount follows the note of a synced plugin: how many services it connects.
 	NoteSyncedCount = P(
 		Forms{

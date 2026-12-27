@@ -62,5 +62,14 @@ trap 'rm -f "$tmp"' EXIT
   echo
   cat "$goroot/LICENSE"
   [[ -z $(tail -c1 "$goroot/LICENSE") ]] || echo
+  # The table of look-alike letters is adapted from Unicode data; its licence stands beside it.
+  unicode=$(sed -n '/^UNICODE LICENSE V3$/,/^\*\/$/p' internal/checks/ask_letters.go | sed '$d')
+  [[ -n $unicode ]] || { echo "third_party_licenses: no Unicode licence in internal/checks/ask_letters.go" >&2; exit 1; }
+  echo
+  echo "================================================================================"
+  echo "Unicode data: look-alike letters (unicode.org/reports/tr39)"
+  echo "================================================================================"
+  echo
+  echo "$unicode"
 } >"$tmp"
 cat "$tmp" >"$out"

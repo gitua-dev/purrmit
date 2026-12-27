@@ -57,10 +57,10 @@ func TestCheckNameLinesIncludesManifestAndFrontmatterNames(t *testing.T) {
 
 func TestProblemLineHooksCut(t *testing.T) {
 	p := clients.Problem{File: "settings.json", HooksCut: 5000}
-	if got := ProblemLine(en, "Claude Code", p); got != "Claude Code: the hooks file holds more than 5000 hooks; I read only the first 5000. The rest were not checked." {
+	if got := ProblemLine(en, "Claude Code", p); got != "Claude Code: the hooks file holds more than 5000 hooks; only the first 5000 were read. The rest were not checked." {
 		t.Errorf("en line = %q", got)
 	}
-	if got := ProblemLine(uk, "Claude Code", p); got != "Claude Code: у файлі хуків понад 5000 хуків, я прочитав лише перші 5000. Решту не перевірено." {
+	if got := ProblemLine(uk, "Claude Code", p); got != "Claude Code: у файлі хуків понад 5000 хуків, прочитано лише перші 5000. Решту не перевірено." {
 		t.Errorf("uk line = %q", got)
 	}
 	if got := ProblemShort(en, p); got != "not all hooks were read" {

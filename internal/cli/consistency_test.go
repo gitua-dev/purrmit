@@ -40,11 +40,13 @@ func TestListTextJSONAndRecordAgree(t *testing.T) {
 				t.Fatalf("%s: %v", set, err)
 			}
 			inv := inventory.Load(e)
-			verdict.Peek(e).Judge(inv.Apps)
+			session := verdict.Peek(e)
+			session.Judge(inv.Apps)
 			apps := inv.Present()
 
 			// The whole computer: one line, the same verdict in the JSON.
 			sum := verdict.Machine(apps)
+			sum.First = session.First()
 			if line := present.Mark(sum.Verdict, false) + " " + present.HomeLine(loc, sum); !strings.Contains(text, "\n\n"+line+"\n") {
 				t.Errorf("%s %s: no verdict line %q in\n%s", set, lang, line, text)
 			}

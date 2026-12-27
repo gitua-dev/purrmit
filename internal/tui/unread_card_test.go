@@ -27,10 +27,11 @@ func TestUnreadSkillCard(t *testing.T) {
 	m := start(t, in, 100, 40)
 	open(tui.ScreenCard, "Claude Code/setup")(t, m)
 	card := plain(m)
-	if want := "У venv (сторонні бібліотеки) перевірив лише, чи немає навмисно замаскованого коду. Не знайшов."; !strings.Contains(card, want) {
+	oneLine := strings.Join(strings.Fields(strings.ReplaceAll(card, "▌", " ")), " ")
+	if want := "У venv (сторонні бібліотеки) перевірено лише, чи немає навмисно замаскованого коду. Його не знайдено."; !strings.Contains(oneLine, want) {
 		t.Fatalf("card lacks %q:\n%s", want, card)
 	}
-	for _, never := range []string{"У venv шукав лише схований код.", "Не прочитав", "команд не запускає", "Команд не запускає", "лише текст", "Скриптів, команд і посилань", "Але агент зробить"} {
+	for _, never := range []string{"У venv purrmit шукав лише схований код.", "Не прочитано", "команд не запускає", "Команд не запускає", "лише текст", "Скриптів, команд і посилань", "Але агент зробить"} {
 		if strings.Contains(card, never) {
 			t.Fatalf("card says %q:\n%s", never, card)
 		}

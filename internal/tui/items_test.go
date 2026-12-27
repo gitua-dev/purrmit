@@ -474,3 +474,22 @@ func TestClickOnAnyLineOfAThing(t *testing.T) {
 		}
 	}
 }
+
+// A long address is broken between its names, any other long word where the line ends.
+func TestWrapWordsAtBreaksAnAddress(t *testing.T) {
+	for _, tt := range []struct {
+		text  string
+		width int
+		after string
+		want  []string
+	}{
+		{"clipper.example", 11, "./", []string{"clipper.", "example"}},
+		{"clipper.example", 11, "", []string{"clipper.exa", "mple"}},
+		{"clipper.example", 15, "./", []string{"clipper.example"}},
+		{"a.averylongname", 11, "./", []string{"a.averylong", "name"}},
+	} {
+		if got := wrapWordsAt(tt.text, tt.width, tt.after); !slices.Equal(got, tt.want) {
+			t.Errorf("%q in %d after %q: %q, want %q", tt.text, tt.width, tt.after, got, tt.want)
+		}
+	}
+}

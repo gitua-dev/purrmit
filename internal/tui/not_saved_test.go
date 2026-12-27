@@ -11,7 +11,7 @@ import (
 // Home says when answers and settings end with this launch, whichever of the two could not be
 // written, and says nothing when they are saved. The folder is named as the cause only when it is.
 func TestHomeSaysWhatIsNotSaved(t *testing.T) {
-	const lost, check = "Коли закриєш purrmit, твої відповіді й налаштування забудуться.", "Перевір, чи можна писати в цю папку."
+	const lost, check = "Коли закриєш purrmit, твої відповіді й налаштування не збережуться.", "Перевір, чи можна писати в цю папку."
 	failed := errors.New("read-only")
 	for _, c := range []struct {
 		name             string

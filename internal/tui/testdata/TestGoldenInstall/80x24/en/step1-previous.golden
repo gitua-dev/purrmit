@@ -1,16 +1,16 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                npmjs.com/package/notes-sync  step 1 of 2
- ▲ I found nothing bad, but there is something worth a look. Read 4 files from
+ ▲ Nothing bad found, but there is something worth a look. Read 4 files from
    the package.
 
    ▲ Inside              The file scripts/postinstall.sh downloads something
                          from https://get.notes.example/install.sh and runs it.
                          This may be fine: ordinary programs are often
                          installed this way.
-   ▲ Version             1.5.0 from December 4
+   ▲ Version             1.5.0 of December 4
                          This version is 5 hours old. Recent releases sometimes
                          turn out to be fake.
-                         Previous version: 1.4.2 from October 12.
+                         Previous version: 1.4.2 of October 12.
    ✓ Published by        kvitka-labs · package 2 years old · 12k downloads a
                          week
    ✓ Threat databases    not among the known malicious or vulnerable packages

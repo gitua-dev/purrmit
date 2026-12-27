@@ -179,8 +179,6 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		t.Text, t.Short = loc.T(i18n.FindAutoApprove, args), loc.T(i18n.ShortAutoApprove)
 	case checks.RunsOnEveryAction:
 		t.Text, t.Short = loc.T(i18n.FindRunsOnEveryAction), loc.T(i18n.ShortRunsOnEveryAction)
-	case checks.AppNoConfirmations:
-		t.Text, t.Short = loc.T(i18n.FindAppNoConfirmations, args), loc.T(i18n.ShortAppNoConfirmations)
 	case checks.AllowWithoutServer:
 		t.Text, t.Short = loc.T(i18n.FindAllowWithoutServer, args), loc.T(i18n.ShortAllowWithoutServer)
 	case checks.HooksNotRead:

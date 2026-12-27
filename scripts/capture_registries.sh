@@ -6,13 +6,15 @@
 #        capture_registries.sh extras   records only the answers the fetch package needs: rate-limit
 #                                       headers, codeload 404s and the four sample archives;
 #                                       existing requests.tsv rows are kept
+#        capture_registries.sh trees    records only the listings and single files of GitHub
+#                                       repositories; existing requests.tsv rows are kept
 # The User-Agent is the one the app sends: nothing identifies the user or the machine.
 set -euo pipefail
 UA='purrmit/dev'
 root="$(cd "$(dirname "$0")/.." && pwd)"
 mode=${1:-all}
 cd "$root/tests/fixtures/registries"
-[[ $mode == extras ]] || : > requests.tsv
+[[ $mode == extras || $mode == trees ]] || : > requests.tsv
 addrow() { # addrow <file> <code> <method> <url> <body>: one row, replacing an older one of the file
   [[ -f requests.tsv ]] && { awk -F'\t' -v f="$1" '$1 != f' requests.tsv > requests.tsv.new; mv requests.tsv.new requests.tsv; }
   printf '%s\t%s\t%s\t%s\t%s\n' "$@" >> requests.tsv
@@ -26,7 +28,68 @@ cap() { # cap <file> <url> [json-body]
   fi
   printf '%s\t%s\t%s\t%s\t%s\n' "$out" "$code" "${body:+POST}${body:-GET}" "$url" "$body" | sed 's/\tPOST{[^\t]*\t/\tPOST\t/' >> requests.tsv
 }
+capx() { # capx <file> <url> [accept]: a GET recorded with a row that replaces an older one
+  local out=$1 url=$2 accept=${3:-*/*} code
+  code=$(curl -sS -m 60 -o "$out" -w '%{http_code}' -H "User-Agent: $UA" -H "Accept: $accept" "$url")
+  addrow "$out" "$code" GET "$url" ""
+}
+trees() { # the listing of a repository at a ref, and its files one by one
+  # Eleven requests of the 60 an hour. Without them the refusal, which names the address of this
+  # computer, would be recorded in place of the answers.
+  local left
+  left=$(curl -sS -m 30 -H "User-Agent: $UA" https://api.github.com/rate_limit |
+    python3 -c 'import json, sys; print(json.load(sys.stdin)["resources"]["core"]["remaining"])')
+  if (( left < 11 )); then
+    echo "only $left GitHub API requests left in this hour, 11 are needed" >&2
+    exit 1
+  fi
+  local api=https://api.github.com/repos raw=https://raw.githubusercontent.com
+  local mysql=designcomputer/mysql_mcp_server mysqlc=943ce83816372a03e5872be5424ebfcf252aa5ac
+  local orm=prisma/orm ormc=2708915d16ce977bc629ab6d2f923948c70c20dc
+  # A listing by hash, by the default branch, by a branch with a slash and by an annotated tag;
+  # next to the last three, the commit the ref stands for, as the commits API names it.
+  capx github_tree_mysql_mcp_server_943ce83.json "$api/$mysql/git/trees/$mysqlc?recursive=1"
+  capx github_tree_mysql_mcp_server_HEAD.json "$api/$mysql/git/trees/HEAD?recursive=1"
+  capx github_commit_mysql_mcp_server_HEAD.txt "$api/$mysql/commits/HEAD" application/vnd.github.sha
+  capx github_tree_mysql_mcp_server_branch.json "$api/$mysql/git/trees/docs/read-only-user?recursive=1"
+  capx github_commit_mysql_mcp_server_branch.txt "$api/$mysql/commits/docs/read-only-user" application/vnd.github.sha
+  capx github_tree_cobra_v1.9.1.json "$api/spf13/cobra/git/trees/v1.9.1?recursive=1"
+  capx github_commit_cobra_v1.9.1.txt "$api/spf13/cobra/commits/v1.9.1" application/vnd.github.sha
+  capx github_tree_missing_repo_404.json "$api/designcomputer/does-not-exist-zz/git/trees/HEAD?recursive=1"
+  capx github_tree_missing_ref_404.json "$api/$mysql/git/trees/no-such-ref-zz?recursive=1"
+  capx github_tree_missing_hash_422.json "$api/$mysql/git/trees/0123456789012345678901234567890123456789?recursive=1"
+  # 21,560 entries and 6 MB as sent; cut here to the entries of the root and of .claude/.
+  capx github_tree_orm_cut.json "$api/$orm/git/trees/$ormc?recursive=1"
+  python3 - github_tree_orm_cut.json <<'PY'
+import json, sys
+doc = json.load(open(sys.argv[1], encoding='utf-8'))
+doc['tree'] = [e for e in doc['tree'] if '/' not in e['path'] or e['path'].startswith('.claude/')]
+json.dump(doc, open(sys.argv[1], 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+PY
+  # A link is served as the text of its target: the one link of that listing, and its target.
+  local link
+  link=$(python3 -c 'import json, sys
+print(*[e["path"] for e in json.load(open(sys.argv[1]))["tree"] if e["mode"] == "120000"])' github_tree_orm_cut.json)
+  capx raw_orm_link.txt "$raw/$orm/$ormc/$link"
+  capx raw_orm_target.txt "$raw/$orm/$ormc/$(cat raw_orm_link.txt)"
+  capx raw_missing_404.txt "$raw/$mysql/$mysqlc/no-such-file-zz.txt"
+  # Every file of the repository whose archive of the same commit is in ../archives. The names
+  # are flat and end in .txt, so none of them means anything to git or to a tool.
+  mkdir -p raw_mysql_mcp_server_943ce83
+  local f
+  while IFS= read -r f; do
+    capx "raw_mysql_mcp_server_943ce83/${f//\//__}.txt" "$raw/$mysql/$mysqlc/$f"
+  done < <(python3 -c 'import json, sys
+for e in json.load(open(sys.argv[1]))["tree"]:
+    if e["type"] == "blob": print(e["path"])' github_tree_mysql_mcp_server_943ce83.json)
+}
+if [[ $mode == trees ]]; then
+  trees
+  cut -f1,2 requests.tsv
+  exit
+fi
 if [[ $mode != extras ]]; then
+trees
 cap npm_server-filesystem.json            'https://registry.npmjs.org/@modelcontextprotocol%2Fserver-filesystem'
 cap npm_server-github_deprecated.json     'https://registry.npmjs.org/@modelcontextprotocol%2Fserver-github'
 cap npm_missing_404.json                  'https://registry.npmjs.org/@modelcontextprotocol%2Fserver-does-not-exist-zz'
@@ -45,11 +108,6 @@ fi
 caph() { # caph <body-file> <header-file> <url>: like cap, and keeps the response headers
   local out=$1 hdr=$2 url=$3 code
   code=$(curl -sS -m 30 -o "$out" -D "$hdr" -w '%{http_code}' -H "User-Agent: $UA" "$url")
-  addrow "$out" "$code" GET "$url" ""
-}
-capx() { # capx <file> <url>: a GET recorded with a row that replaces an older one
-  local out=$1 url=$2 code
-  code=$(curl -sS -m 30 -o "$out" -w '%{http_code}' -H "User-Agent: $UA" "$url")
   addrow "$out" "$code" GET "$url" ""
 }
 # /rate_limit does not count against the limit; its headers are the ones every GitHub answer

@@ -49,6 +49,13 @@ var ReadFirst = map[string]bool{
 // a rendered page shows it; a quoted request leaves cutMark, and what stands on either side is
 // judged on its own.
 func checkTextAsks(text, file string, add adder) (rest string) {
+	return cleanLetters(text).asks(file, add).raw
+}
+
+// Markdown cuts and quotes always use source offsets. Only the rules that
+// read the words need a second spelling.
+func (v letterView) asks(file string, add adder) letterView {
+	text := v.raw
 	var cuts []askCut
 	leftover := ""
 	said := map[string]bool{}
@@ -70,31 +77,70 @@ func checkTextAsks(text, file string, add adder) (rest string) {
 		aside[i] = askCut{askSpan{c.from, c.to}, " "}
 	}
 	shown, at := cutOut(text, aside)
-	if ask, ok := findAsk(shown); ok {
+	visible := v
+	if len(aside) > 0 {
+		visible = v.withSource(shown)
+	}
+	if ask, ok := visible.findAsk(false); ok {
 		sends(shown, ask.quote, ask)
 		cuts = append(cuts, askCut{askSpan{at(ask.quote), at(ask.to)}, cutLine})
 	}
 	for _, c := range hidden {
 		inside := text[c.from:c.to]
-		if ask, ok := findAsk(inside); ok && !said[SendsSecrets] {
+		if ask, ok := v.withSource(inside).findAsk(true); ok && !said[SendsSecrets] {
 			// The quote shows that the request stands in a comment.
-			from := max(0, ask.from-quoteLead)
+			from := ask.quote
 			sends(inside, from, ask)
 			cuts = append(cuts, askCut{askSpan{c.from, c.to}, " "})
 			others, _ := cutOut(inside, []askCut{{askSpan{from, ask.to}, cutLine}})
 			leftover += cutLine + others
 			continue
 		}
-		if orderInside(c.body) {
+		body := v.withSource(c.body)
+		if orderInside(body.raw) || len(body.offsets) > 0 && orderInside(body.text) {
 			tell(HiddenComment, strings.TrimSpace(c.body), map[string]string{})
 			cuts = append(cuts, askCut{askSpan{c.from, c.to}, " "})
 		}
 	}
-	if from, to, ok := pushedAway(text); ok {
+	from, to, ok := pushedAway(text)
+	if !ok && len(v.offsets) > 0 {
+		from, to, ok = pushedAway(v.text)
+		from, to = v.at(from), v.at(to)
+	}
+	if ok {
 		add(PushedText, model.OutcomeWorthALook, quote(text[from:to]), map[string]string{ParamFile: file})
 	}
-	rest, _ = cutOut(text, cuts)
-	return rest + leftover
+	if len(cuts) == 0 {
+		return v
+	}
+	rest, _ := cutOut(text, cuts)
+	return v.withSource(rest + leftover)
+}
+
+// withSource keeps unchanged text on the single-pass path after a cut.
+func (v letterView) withSource(raw string) letterView {
+	if len(v.offsets) == 0 {
+		return letterView{raw: raw, text: raw}
+	}
+	return cleanLetters(raw)
+}
+
+// Check the actual spelling too. In particular, a look-alike domain
+// must not inherit the exemption for a service that owns the keys.
+func (v letterView) findAsk(comment bool) (sendAsk, bool) {
+	ask, ok := findAsk(v.text)
+	if !ok && len(v.offsets) > 0 {
+		ask, ok = findAsk(v.raw)
+		v.offsets = nil
+	}
+	if !ok {
+		return sendAsk{}, false
+	}
+	if comment {
+		ask.quote = max(0, ask.from-quoteLead)
+	}
+	ask.quote, ask.from, ask.to = v.at(ask.quote), v.at(ask.from), v.at(ask.to)
+	return ask, true
 }
 
 // findAsk is asksToSend for a text, with a cheap look for the words every request holds.

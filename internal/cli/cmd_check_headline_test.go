@@ -34,13 +34,13 @@ func TestCheckNewHeadlinesKeepTheOutcome(t *testing.T) {
 		code     int
 	}{
 		{"clean", map[string]string{"SKILL.md": plain},
-			"✓ I found no dangerous commands and no hidden text. Read 1 file.",
+			"✓ No dangerous commands and no hidden text found. Read 1 file.",
 			"ok", "purrmit: outcome=nothing-bad exit=0", ExitOK},
 		{"in part", map[string]string{"SKILL.md": plain, "data.bin": "\x7fELF\x02\x01\x01\x00\x00"},
-			"▲ In what I read I found no dangerous commands and no hidden text. Read 1 file. Not read: 1 file (data.bin).",
+			"▲ No dangerous commands and no hidden text found in what was read. Read 1 file. Not read: 1 file (data.bin).",
 			"worth-a-look", "purrmit: outcome=worth-a-look exit=1", ExitCheckLook},
 		{"read first", map[string]string{"SKILL.md": order},
-			"▲ Do not install this until you have read what I found. Read 1 file.",
+			"▲ Do not install this until you have read the findings. Read 1 file.",
 			"worth-a-look", "purrmit: outcome=worth-a-look exit=1", ExitCheckLook},
 	}
 	var keys []string
@@ -71,7 +71,7 @@ func TestCheckNewHeadlinesKeepTheOutcome(t *testing.T) {
 		if jcode != c.code || doc.Verdict != c.verdict {
 			t.Errorf("%s: --json exit %d verdict %q, want %d %q", c.name, jcode, doc.Verdict, c.code, c.verdict)
 		}
-		for _, words := range []string{"I found no dangerous", "until you have read", "I cannot judge"} {
+		for _, words := range []string{"No dangerous commands", "until you have read", "purrmit does not judge"} {
 			if strings.Contains(raw, words) {
 				t.Errorf("%s: the JSON words the screen: %q", c.name, words)
 			}

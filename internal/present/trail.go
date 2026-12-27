@@ -44,11 +44,6 @@ func TrailLabel(loc i18n.Loc, k TrailKind) string {
 	return loc.T(i18n.TrailWhatToDo)
 }
 
-// settingKeys are the keys of the settings files behind a switch of an app (KindSetting): the
-// record carries a code, the file the key. claudedesktop.go in internal/clients reads
-// "preferences.bypassPermissionsModeEnabled" and lists the record only when it is true.
-var settingKeys = map[string]string{model.SettingBypassMode: "bypassPermissionsModeEnabled"}
-
 // Trail words the trail of one open reason. rec is the record the reason is about (the
 // extension, or the part of a plugin the reason names); files are the files it was found in (a
 // hook program two apps start has two). step is where the thing is turned off. Nothing
@@ -130,11 +125,6 @@ func trailSeen(loc i18n.Loc, rec *model.Extension, r model.Reason) []string {
 			msg = i18n.TrailEventsAmong
 		}
 		return []string{loc.T(msg, i18n.Args{"events": joinAnd(loc, names)}), loc.T(i18n.TrailNoFilter)}
-	case checks.AppNoConfirmations:
-		if key := settingKeys[rec.Name]; key != "" && rec.Kind == model.KindSetting {
-			return []string{key, loc.T(i18n.TrailOn)}
-		}
-		return nil
 	case checks.LaunchSuspiciousPath, checks.LaunchHiddenPath, checks.WideFolder:
 		return paramLine(f, checks.ParamPath)
 	case checks.DownloadAndRunID:
@@ -176,7 +166,7 @@ func AppMark(app *clients.AppResult) (v model.Verdict, n int, ok bool) {
 		return model.VerdictBad, s.Kept, true
 	case s.Look > 0:
 		return model.VerdictLook, s.Look, true
-	case len(app.Extensions) == 0:
+	case TopLevelCount(app) == 0:
 		return model.VerdictOK, 0, false
 	}
 	return model.VerdictOK, 0, true

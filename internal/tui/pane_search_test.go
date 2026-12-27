@@ -63,7 +63,7 @@ func TestSearchSaysWhatItCounts(t *testing.T) {
 	m := start(t, secondLaunch(in), 134, 40)
 	press(m, "/", "agent-hub")
 	f := plain(m)
-	if n := strings.Count(f, "agent-hub "); n != 2 || !strings.Contains(f, "1 розширення · 2 рядки") {
+	if n := strings.Count(f, "agent-hub "); n != 2 || !strings.Contains(f, "1 розширення") || strings.Contains(f, "рядки") {
 		t.Errorf("agent-hub: %d rows, header:\n%s", n, f)
 	}
 	for range len("agent-hub") {

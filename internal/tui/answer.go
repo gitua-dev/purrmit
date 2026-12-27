@@ -27,12 +27,15 @@ func (m *Model) acceptUpdates(refs []verdict.Ref, said Words) {
 	}
 }
 
-// record gives an answer about every record of an item, says "Підтверджено." and goes back.
+// record gives an answer about every record of an item, says "Підтверджено." (or "Лишено.") and goes back.
 func (m *Model) record(refs []verdict.Ref, kind string) {
 	if m.in.Answer == nil {
 		return
 	}
 	m.flash = Text(i18n.Remembered)
+	if kind == answerKeep {
+		m.flash = Text(i18n.RememberedKept)
+	}
 	if err := m.in.Answer(m.inv.Apps, refs, kind); err != nil {
 		m.flash = Text(i18n.RememberFailed)
 	}

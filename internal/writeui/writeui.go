@@ -30,7 +30,7 @@ func New(e *env.Env) *tui.Writer {
 			if err != nil {
 				return nil, writeError(e, err, ext.File)
 			}
-			return seenBy(planOf(e, c, ext.Client), e, ext), nil
+			return planOf(e, c, ext.Client, ext.Project), nil
 		},
 		Folders: func(_ *clients.AppResult, ext *model.Extension) []string {
 			folders, _ := actions.NarrowFolders(e, ext)
@@ -45,7 +45,7 @@ func New(e *env.Env) *tui.Writer {
 				}
 				return nil, we
 			}
-			return seenBy(planOf(e, c, ext.Client), e, ext), nil
+			return planOf(e, c, ext.Client, ext.Project), nil
 		},
 		History: func() ([]store.HistoryRow, error) {
 			// Opening the history is where expired rows lose their copies for a user who changes
@@ -140,7 +140,7 @@ func undo(e *env.Env, id string, replace bool) (*tui.Plan, error) {
 	if err != nil {
 		return nil, writeError(e, err, file)
 	}
-	return planOf(e, c, model.ClientID(row.App)), nil
+	return planOf(e, c, model.ClientID(row.App), row.Project), nil
 }
 
 // back is the record an undo of row leaves in its app, as a scan would find and check it then; nil
@@ -165,7 +165,9 @@ func back(e *env.Env, row store.HistoryRow) *model.Extension {
 	return inventory.Find(after, model.ClientID(row.App), func(ext *model.Extension) bool { return ext.ID == row.Ext })
 }
 
-func planOf(e *env.Env, c *actions.Change, app model.ClientID) *tui.Plan {
+// planOf is the plan of a change of an app; project is the folder of the record it is about, "" for
+// none.
+func planOf(e *env.Env, c *actions.Change, app model.ClientID, project string) *tui.Plan {
 	p := &tui.Plan{How: c.How(), Team: c.Team(), Wider: c.Wider(), AlreadyBack: c.AlreadyBack()}
 	if c.Restart() {
 		p.Restart = app
@@ -176,20 +178,65 @@ func planOf(e *env.Env, c *actions.Change, app model.ClientID) *tui.Plan {
 		file = in.File
 	}
 	p.Apply = func() error {
+		own := ownChange(e, c, app, project)
 		_, err := c.Apply(e)
 		if err != nil {
 			return writeError(e, err, file)
 		}
+		p.Seen = own
 		return nil
 	}
 	return p
 }
 
-// seenBy adds to a plan what its record looks like now, so the change is remembered as seen
-// once it is written.
-func seenBy(p *tui.Plan, e *env.Env, ext *model.Extension) *tui.Plan {
-	p.Seen = map[string]map[string]string{ext.ID: verdict.Fingerprint(e, ext)}
-	return p
+// ownChange is what a change does to the records of its app by itself, for Plan.Seen: by record ID,
+// the fields of the fingerprint it changes, each as it was before. Both sides are read from the
+// bytes the change was planned on, not from the scan on screen: what somebody else changed since
+// that scan is then no part of it, and is told. A record the change adds, takes away or
+// leaves as it was has no entry, and so does a moved folder, which looks the same in either place.
+func ownChange(e *env.Env, c *actions.Change, app model.ClientID, project string) map[string]map[string]string {
+	if c.How() == store.HowAdd {
+		return nil
+	}
+	before, after := c.Before(e), c.After(e)
+	if before == nil || after == nil {
+		return nil
+	}
+	was, now := fingerprints(before, app, project), fingerprints(after, app, project)
+	own := map[string]map[string]string{}
+	for id, fields := range now {
+		for field, v := range fields {
+			old, had := was[id][field]
+			if !had || old == v {
+				continue
+			}
+			if own[id] == nil {
+				own[id] = map[string]string{}
+			}
+			own[id][field] = old
+		}
+	}
+	return own
+}
+
+// fingerprints are the fingerprints of the records of an app, by ID, as its settings files make
+// them: the files of skills and plugins are not read.
+func fingerprints(e *env.Env, app model.ClientID, project string) map[string]map[string]string {
+	if project != "" {
+		// The app reads a project's settings when it runs there.
+		e.Cwd = project
+	}
+	out := map[string]map[string]string{}
+	for _, cl := range clients.Registry {
+		if cl.Spec.ID != app {
+			continue
+		}
+		found := clients.DiscoverOne(e, cl).Extensions
+		for i := range found {
+			out[found[i].ID] = verdict.Fingerprint(e, &found[i])
+		}
+	}
+	return out
 }
 
 // writeError names what the user is told for an error of internal/actions or the writer.

@@ -49,7 +49,12 @@ type Session struct {
 	// that show the notice, once in the launch that found them.
 	checked []store.CheckedItem
 	noticed map[string]bool
+	// first: the memory held nothing when this session judged for the first time.
+	first bool
 }
+
+// First reports a session that began without a memory: there was no launch before it.
+func (s *Session) First() bool { return s.first }
 
 // Open reads the memory of the environment. A memory written by a newer purrmit is never written
 // over: the session judges as on a first run and saves nothing.
@@ -107,6 +112,7 @@ func recordGroup(ext *model.Extension, fp map[string]string) knownRecord {
 // plugin includes the reasons of its parts.
 func (s *Session) Judge(apps []clients.AppResult) {
 	now := s.env.Now()
+	s.first = s.first || s.seen.Fresh
 	upgrade := !s.seen.Fresh && s.seen.Epoch < Epoch
 	if upgrade && s.seen.Epoch < bundleTextEpoch {
 		for _, item := range s.seen.Items {
@@ -312,6 +318,11 @@ func root(ext *model.Extension, byID map[string]*model.Extension) *model.Extensi
 // judge is the verdict of one record on its own: bad when a finding of that level
 // exists, worth a look when a reason is not answered, fine otherwise.
 func judge(ext *model.Extension, item *store.SeenItem, fp map[string]string) model.Judgement {
+	if ext.Kind == model.KindSetting {
+		// A switch of the app itself is the user's own choice: it is told as a fact, never
+		// judged and never asked about, whatever the memory holds of an earlier answer.
+		return model.Judgement{Verdict: model.VerdictNone}
+	}
 	var j model.Judgement
 	changed := changedFields(item.Accepted, fp)
 	// An answer is about the extension as it was then. Once a meaningful field differs, the
@@ -827,6 +838,9 @@ type Summary struct {
 	// ListPart: something that lists extensions (a settings file, a plugin's file, a folder past
 	// its limit) could not be read to the end, so what was found is not all there is.
 	ListPart bool
+	// The caller sets First when nothing was remembered before this launch (Session.First): what is
+	// new since last time cannot be told.
+	First bool
 }
 
 // notAllRead reports a record whose files were not all read in a way that could matter.

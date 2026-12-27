@@ -10,7 +10,7 @@
    5 Help            │   ▌
                      │   ▌ ↑ UPDATED
                      │   ▌ File changes: changed SKILL.md, added EXAMPLES.md.
-                     │   ▌ I found nothing suspicious after the update.
+                     │   ▌ Nothing suspicious found after the update.
                      │   ▌
                      │
                      │   WHAT IT IS                                                       HOW THIS IS KNOWN
@@ -23,8 +23,8 @@
                      │   This is a skill: text instructions for the agent.                │ time to time, that is normal.
                      │   It has no scripts, commands or links: it is only text for the    │ Choose "OK" and purrmit will compare
                      │   agent.                                                           │ with this version from now on.
-                     │   I do not judge whether the text itself is honest: the agent
-                     │   does what it says.
+                     │   purrmit does not judge whether the text itself is honest: the
+                     │   agent does what it says.
                      │
                      │   ACTIONS
                      │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────

@@ -41,8 +41,8 @@ func TestHomeLineOverAPartOfTheList(t *testing.T) {
 	}{
 		{verdict.Summary{ListPart: true, Look: 1}, part + "У прочитаному поганого не знайдено."},
 		{verdict.Summary{ListPart: true, Look: 3}, part + "У прочитаному поганого не знайдено."},
-		{verdict.Summary{ListPart: true, Look: 1, Pending: true}, part + "Перевіряю пакети онлайн. Поки є 1 річ, на яку варто глянути."},
-		{verdict.Summary{ListPart: true, Look: 1, Incomplete: true}, part + "Не всі пакети вдалося перевірити онлайн. Поки є 1 річ, на яку варто глянути."},
+		{verdict.Summary{ListPart: true, Look: 1, Pending: true}, part + "Триває онлайн-перевірка пакетів. Поки що є 1 річ, на яку варто глянути."},
+		{verdict.Summary{ListPart: true, Look: 1, Incomplete: true}, part + "Не всі пакети вдалося перевірити онлайн. Поки що є 1 річ, на яку варто глянути."},
 		{verdict.Summary{ListPart: true, Look: 1, Bad: 1}, "Є погане: 1. І ще 1 річ, на яку варто глянути."},
 	} {
 		if got := HomeLine(uk, tc.sum); got != tc.want {
@@ -60,8 +60,8 @@ func TestHomeLineWithSomethingBadOff(t *testing.T) {
 	}{
 		{verdict.Summary{}, on + ", нового з минулого разу немає."},
 		{verdict.Summary{Look: 2}, on + ". Є 2 речі, на які варто глянути."},
-		{verdict.Summary{Pending: true}, "Перевіряю пакети онлайн. Поки серед увімкнених поганого не знайдено."},
-		{verdict.Summary{Incomplete: true}, "Не всі пакети вдалося перевірити онлайн. Поки серед увімкнених поганого не знайдено."},
+		{verdict.Summary{Pending: true}, "Триває онлайн-перевірка пакетів. Поки що серед увімкнених поганого не знайдено."},
+		{verdict.Summary{Incomplete: true}, "Не всі пакети вдалося перевірити онлайн. Поки що серед увімкнених поганого не знайдено."},
 		{verdict.Summary{ListPart: true, Look: 1}, "Не все вдалося прочитати, тож список неповний. У прочитаному серед увімкнених поганого не знайдено."},
 		{verdict.Summary{Bad: 1}, "Є погане: 1."},
 	} {

@@ -20,9 +20,11 @@ var (
 // "safe": the calm line says what was not found.
 var (
 	HomeCalm = M(
-		"Усе спокійно. Поганого не знайдено, нового з минулого разу немає.",
-		"All calm. Nothing bad found, nothing new since last time.")
-	HomeLook = P(
+		"Поганого не знайдено, нового з минулого разу немає.",
+		"Nothing bad found, nothing new since last time.")
+	// HomeFirst stands for HomeCalm when nothing was remembered before: there was no last time.
+	HomeFirst = M("Поганого не знайдено.", "Nothing bad found.")
+	HomeLook  = P(
 		Forms{
 			One:  "Поганого не знайдено. Є {n} річ, на яку варто глянути.",
 			Few:  "Поганого не знайдено. Є {n} речі, на які варто глянути.",
@@ -35,13 +37,13 @@ var (
 	// HomeCalmPending and HomeLookPending stand for HomeCalm and HomeLook while the lookups of
 	// this start still run: nothing is final yet.
 	HomeCalmPending = M(
-		"Перевіряю пакети онлайн. Поки поганого не знайдено.",
+		"Триває онлайн-перевірка пакетів. Поки що поганого не знайдено.",
 		"Package lookups are in progress. Nothing bad found so far.")
 	HomeLookPending = P(
 		Forms{
-			One:  "Перевіряю пакети онлайн. Поки є {n} річ, на яку варто глянути.",
-			Few:  "Перевіряю пакети онлайн. Поки є {n} речі, на які варто глянути.",
-			Many: "Перевіряю пакети онлайн. Поки є {n} речей, на які варто глянути.",
+			One:  "Триває онлайн-перевірка пакетів. Поки що є {n} річ, на яку варто глянути.",
+			Few:  "Триває онлайн-перевірка пакетів. Поки що є {n} речі, на які варто глянути.",
+			Many: "Триває онлайн-перевірка пакетів. Поки що є {n} речей, на які варто глянути.",
 		},
 		Forms{
 			One:   "Package lookups are in progress. So far there is {n} thing worth a look.",
@@ -50,20 +52,20 @@ var (
 	// HomeCalmIncomplete and HomeLookIncomplete stand for HomeCalm and HomeLook after a round of
 	// lookups that lacked some answers: the lists were not asked about every package.
 	HomeCalmIncomplete = M(
-		"Не всі пакети вдалося перевірити онлайн. Поки поганого не знайдено.",
+		"Не всі пакети вдалося перевірити онлайн. Поки що поганого не знайдено.",
 		"Some package lookups could not finish. Nothing bad found so far.")
 	HomeLookIncomplete = P(
 		Forms{
-			One:  "Не всі пакети вдалося перевірити онлайн. Поки є {n} річ, на яку варто глянути.",
-			Few:  "Не всі пакети вдалося перевірити онлайн. Поки є {n} речі, на які варто глянути.",
-			Many: "Не всі пакети вдалося перевірити онлайн. Поки є {n} речей, на які варто глянути.",
+			One:  "Не всі пакети вдалося перевірити онлайн. Поки що є {n} річ, на яку варто глянути.",
+			Few:  "Не всі пакети вдалося перевірити онлайн. Поки що є {n} речі, на які варто глянути.",
+			Many: "Не всі пакети вдалося перевірити онлайн. Поки що є {n} речей, на які варто глянути.",
 		},
 		Forms{
 			One:   "Some package lookups could not finish. So far there is {n} thing worth a look.",
 			Other: "Some package lookups could not finish. So far there are {n} things worth a look.",
 		})
 	HomeBad     = M("Є погане: {n}.", "Found something bad: {n}.")
-	HomeBadKept = M("Лишено попри погане: {n}.", "Kept despite the bad: {n}.")
+	HomeBadKept = M("Лишено попри погане: {n}.", "Kept despite a finding: {n}.")
 	HomeAndLook = P(
 		Forms{
 			One:  "І ще {n} річ, на яку варто глянути.",
@@ -80,7 +82,7 @@ var (
 
 // More kinds.
 var (
-	KindAllowRule = M("дозвіл", "allow rule")
+	KindAllowRule = M("дозвіл", "permission")
 	KindSetting   = M("налаштування", "setting")
 )
 
@@ -110,9 +112,14 @@ var (
 	RowAllowRule      = M("усі дії сервера {server} дозволені без запитань", "every action of the server {server} is allowed without asking")
 	// The mode is called by the name the app shows for it.
 	SettingBypassTitle = M("Режим «Bypass permissions»", "\"Bypass permissions\" mode")
-	RowSetting         = M("налаштування застосунку", "app setting")
-	RowRuns            = M("запускає {command}", "runs {command}")
-	RowPartOf          = M("частина плагіна {plugin}", "part of the plugin {plugin}")
+	// The switch allows the mode, it does not put every session into it (code.claude.com/docs/en/
+	// desktop, "Allow bypass permissions mode", read 2026-12-04): the sentence says exactly that.
+	SettingBypassFact = M(
+		"У {app} дозволено режим «Bypass permissions». У сесії з цим режимом агент виконує дії, не питаючи тебе.",
+		"{app} allows the \"Bypass permissions\" mode. In a session set to it the agent acts without asking you.")
+	RowSetting = M("налаштування застосунку", "app setting")
+	RowRuns    = M("запускає {command}", "runs {command}")
+	RowPartOf  = M("частина плагіна {plugin}", "part of the plugin {plugin}")
 )
 
 // Hook events in words. An event without a word here is shown by its own name.
@@ -175,7 +182,6 @@ var (
 	ShortConfigReadable      = M("файл із ключами можуть читати інші користувачі", "other users can read the file with the keys")
 	ShortAutoApprove         = M("його дії виконуються без запитань", "its actions run without asking")
 	ShortRunsOnEveryAction   = M("запускається на кожну дію агента", "runs on every action of the agent")
-	ShortAppNoConfirmations  = M("дозволено режим без запитань", "the mode without questions is allowed")
 	ShortAllowWithoutServer  = M("сервера вже немає, а дозвіл без запитань лишився", "the server is gone, the permission without asking stayed")
 	ShortSyncedRemote        = P(
 		Forms{
@@ -190,7 +196,7 @@ var (
 	ShortHooksNotRead    = M("має хуки, яких не прочитано", "has hooks that could not be read")
 	ShortHookSendsOnline = M("надсилає дії агента в інтернет", "sends agent actions online")
 	ShortHookNotRead     = M("хук не прочитано", "hook could not be read")
-	ShortLaunchNotRead   = M("не можу розібрати команду запуску", "I cannot read the launch command")
+	ShortLaunchNotRead   = M("не вдалося розібрати команду запуску", "the launch command could not be read")
 	ShortSyncedRemoteAny = M("прийшов із твого акаунта, під'єднує сервіси в інтернеті", "came from your account, connects services on the internet")
 	ShortNew             = M("з'явився {date}, ставив не purrmit", "appeared {date}, not installed by purrmit")
 	// ShortCheckedNew follows a thing checked before it was installed: it is new, and
@@ -207,11 +213,6 @@ var (
 	FindRunsOnEveryAction = M(
 		"Запускається на кожну дію агента, тож бачить усе, що він робить.",
 		"It runs on every action of the agent, so it sees everything the agent does.")
-	// The switch allows the mode, it does not put every session into it (code.claude.com/docs/en/
-	// desktop, "Allow bypass permissions mode", read 2026-12-04): the sentence says exactly that.
-	FindAppNoConfirmations = M(
-		"У {app} дозволено режим «Bypass permissions». У сесії з цим режимом агент виконує дії, не питаючи тебе.",
-		"{app} allows the \"Bypass permissions\" mode. In a session set to it the agent acts without asking you.")
 	FindAllowWithoutServer = M(
 		"{server} ніде не налаштований, а його дії досі дозволені без запитань.",
 		"{server} is configured nowhere, and its actions are still allowed without asking.")
@@ -228,8 +229,8 @@ var (
 		"Could not read the hook: the type is unsupported or a required field is missing. What it does is unknown, and it can fire on every agent action.")
 	// FindLaunchNotRead: a launch outside the shapes purrmit reads to the end.
 	FindLaunchNotRead = M(
-		"Не можу розібрати цю команду запуску до кінця, тож не знаю, що саме вона запускає.",
-		"I cannot read this launch command to the end, so I do not know what exactly it starts.")
+		"Цю команду запуску не вдалося розібрати до кінця, тож не видно, що саме вона запускає.",
+		"This launch command could not be read to the end, so it is not clear what exactly it starts.")
 	// FindHookSendsOnline: an HTTP hook to an address that is not the user's own.
 	FindHookSendsOnline = M(
 		"На кожну подію цього хука застосунок надсилає на {host}, що робить агент: інструмент і що йому дали, тобто команди, шляхи й вміст файлів.",
@@ -243,19 +244,19 @@ var (
 	// ReasonUpdateNotRead says why an update is a question and not told calmly: files of it could
 	// not be read to the end.
 	ReasonUpdateNotRead = M(
-		"Частину нових файлів я не зміг прочитати, тому питаю тебе.",
-		"I could not read some of the new files, so I am asking you.")
+		"Частину нових файлів не вдалося прочитати, тому рішення за тобою.",
+		"Some of the new files could not be read, so the decision is yours.")
 	// CheckedBefore is the line of a thing checked with purrmit before it was installed,
 	// in the launch that found it.
 	CheckedBefore = M("Перевірено перед встановленням {date}.", "Checked before install {date}.")
 	NextLook      = M(
-		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни.",
-		"If you know what this is and you need it, confirm it: I will not ask again until it changes. If not, turn it off.")
+		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: purrmit більше не питатиме, поки воно не зміниться. Якщо ні, вимкни.",
+		"If you know what this is and you need it, confirm it: purrmit will not ask again until it changes. If not, turn it off.")
 	// NextLookInApp is NextLook for a thing purrmit has no way to turn off.
 	NextLookInApp = M(
-		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: більше не питатиму, поки воно не зміниться. Якщо ні, вимкни це в самому застосунку.",
-		"If you know what this is and you need it, confirm it: I will not ask again until it changes. If not, turn it off in the app itself.")
-	NextBad = M("Краще вимкнути.", "Consider turning it off.")
+		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: purrmit більше не питатиме, поки воно не зміниться. Якщо ні, вимкни це в самому застосунку.",
+		"If you know what this is and you need it, confirm it: purrmit will not ask again until it changes. If not, turn it off in the app itself.")
+	NextBad = M("Краще вимкнути.", "Better to turn it off.")
 )
 
 // What changed among the files: the short text names up to three, the reason
@@ -287,7 +288,7 @@ var (
 	UpdatedAllGood     = M("Усе гаразд", "All good")
 	UpdatedAllGoodHint = M("запам'ятати всі {n}, вони перейдуть в «У порядку»", "remember all {n}; they move to \"Fine\"")
 	UpdatedRemembered  = P(
-		Forms{One: "Запам'ятав {n} оновлення.", Few: "Запам'ятав {n} оновлення.", Many: "Запам'ятав {n} оновлень."},
+		Forms{One: "Запам'ятано {n} оновлення.", Few: "Запам'ятано {n} оновлення.", Many: "Запам'ятано {n} оновлень."},
 		Forms{One: "Remembered {n} update.", Other: "Remembered {n} updates."})
 	// AnswerUpdateOK is the answer on the card of one updated thing.
 	AnswerUpdateOK = M("Гаразд", "OK")
@@ -299,7 +300,7 @@ var (
 	// The sentences of the card.
 	UpdateVersionLine      = M("Нова версія.", "New version.")
 	UpdateFilesUnnamedLine = M("Змінились файли.", "Its files changed.")
-	UpdateNothingFound     = M("Підозрілого після оновлення не знайшов.", "I found nothing suspicious after the update.")
+	UpdateNothingFound     = M("Підозрілого після оновлення не знайдено.", "Nothing suspicious found after the update.")
 	// UpdateAlso is the line of a thing that is worth a look or bad and was updated too.
 	UpdateAlso  = M("Також оновилось: {what}.", "It also updated: {what}.")
 	NextUpdated = M(

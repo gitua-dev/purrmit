@@ -14,9 +14,8 @@ import (
 )
 
 // Done of an install. It opens with the plans of Prepare
-// and writes them one after another through Model.write (one change at a time, a scan after
-// each); a failed app does not stop the others. Then it says where the thing stands, its access
-// and release, the restart line of each app written, the keys left unset and what failed, and
+// and writes them one after another through Model.writeAll (one scan after the last); a failed app
+// does not stop the others. Then it says where the thing stands, its access and release, the restart line of each app written, the keys left unset and what failed, and
 // offers «Скасувати встановлення» and «Спробувати ще для …». The undo plans Writer.Undo of every
 // row of the install, newest first, written the same way.
 //
@@ -38,6 +37,8 @@ type doneScreen struct {
 	// pending are the plans left to write; busy is set while a write, a scan or an undo runs.
 	pending []InstallApp
 	busy    bool
+	// writing are the names of the apps being written to.
+	writing []string
 	written []installedApp
 	failed  []failedApp
 
@@ -170,29 +171,38 @@ func (d *doneScreen) nav() *nav { return &d.n }
 
 func (d *doneScreen) crumb(m *Model) string { return m.loc.T(i18n.InstallCrumb) }
 
-// next writes the next plan; once none is left, the install is through.
+// next writes the plans, one after another with one scan after the last; then the install is
+// through.
 func (d *doneScreen) next(m *Model) tea.Cmd {
-	for len(d.pending) > 0 {
-		a := d.pending[0]
-		d.pending[0] = InstallApp{}
-		d.pending = d.pending[1:]
+	var apps []InstallApp
+	var plans []*Plan
+	d.writing = nil
+	for _, a := range d.pending {
 		if a.Err != nil || a.Plan == nil {
 			d.fail(a.App, a.Err)
 			continue
 		}
-		plan := a.Plan
-		cmd := m.write(plan, func(m *Model, err error) {
-			if err != nil {
-				d.fail(a.App, err)
-			} else {
-				d.ok(a.App, a.Name, restartOf(plan))
+		apps, plans = append(apps, a), append(plans, a.Plan)
+		d.writing = append(d.writing, present.AppName(a.App))
+	}
+	d.pending = nil
+	if len(plans) > 0 {
+		cmd := m.writeAll(plans, func(_ *Model, errs []error) {
+			for i, a := range apps {
+				if errs[i] != nil {
+					d.fail(a.App, errs[i])
+				} else {
+					d.ok(a.App, a.Name, restartOf(a.Plan))
+				}
 			}
-			m.then = d.next(m)
+			d.finish()
 		})
 		if cmd != nil {
 			return cmd
 		}
-		d.fail(a.App, &WriteError{Fail: FailBusy})
+		for _, a := range apps {
+			d.fail(a.App, &WriteError{Fail: FailBusy})
+		}
 	}
 	d.finish()
 	return nil
@@ -510,7 +520,7 @@ func (d *doneScreen) render(m *Model) page {
 		return pg
 	case d.busy:
 		pg.keys = nil
-		pg.add(th.paint(stDim, loc.T(i18n.InstallWriting)))
+		pg.add(th.paint(stDim, m.waitLine(d.writing)))
 		return pg
 	case d.undone:
 		d.renderUndone(m, &pg, tw)

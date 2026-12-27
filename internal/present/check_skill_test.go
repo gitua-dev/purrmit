@@ -82,27 +82,27 @@ func shape(loc i18n.Loc, r *check.Report) []string {
 }
 
 const (
-	headClean     = "Небезпечних команд і прихованого тексту не знайшов. Прочитав 2 файли."
-	headCleanRead = "У прочитаному небезпечних команд і прихованого тексту не знайшов. Прочитав 2 файли."
-	headOld       = "Поганого не знайшов. Прочитав 2 файли."
-	headLook      = "Поганого не знайшов, але є на що глянути. Прочитав 2 файли."
-	headUnchecked = "Поганого не знайшов, але перевірив не все. Прочитав 2 файли."
-	headReadFirst = "Не став, поки не прочитаєш, що я знайшов. Прочитав 2 файли."
-	headBad       = "Не став це: знайшов погане."
+	headClean     = "Небезпечних команд і прихованого тексту не знайдено. Прочитано 2 файли."
+	headCleanRead = "У прочитаному небезпечних команд і прихованого тексту не знайдено. Прочитано 2 файли."
+	headOld       = "Поганого не знайдено. Прочитано 2 файли."
+	headLook      = "Поганого не знайдено, але є на що глянути. Прочитано 2 файли."
+	headUnchecked = "Поганого не знайдено, але перевірено не все. Прочитано 2 файли."
+	headReadFirst = "Не став, поки не прочитаєш знахідки. Прочитано 2 файли."
+	headBad       = "Не став це: знайдено погане."
 
-	closingShort = "Нічого не запускав, лише читав."
-	closingLong  = "Нічого не запускав, лише читав. «Поганого не знайшов» не означає «нешкідливе»."
+	closingShort = "purrmit нічого не запускав, лише читав."
+	closingLong  = "purrmit нічого не запускав, лише читав. «Поганого не знайдено» не означає «нешкідливе»."
 )
 
 const (
 	rowInside       = "▲ Що всередині"
 	rowBad          = "✗ Що всередині"
 	rowVersion      = "▲ Версія"
-	rowUnchecked    = "▲ Перевірив не все"
+	rowUnchecked    = "▲ Перевірено не все"
 	rowClean        = "✓ Що всередині"
 	rowListsChecked = "✓ Бази загроз"
 	rowInstructions = "· Текст для агента"
-	rowNotRead      = "· Не прочитав"
+	rowNotRead      = "· Не прочитано"
 	rowLists        = "· Бази загроз"
 )
 
@@ -111,7 +111,7 @@ const (
 func TestCheckScreenByKindAndVerdict(t *testing.T) {
 	instruction := readFirstFinding(checks.InstructionLike)
 	unread := []model.UnreadEntry{unreadFile}
-	notReadTail := " Не прочитав: 1 файл (x.dat)."
+	notReadTail := " Не прочитано: 1 файл (x.dat)."
 	cases := []struct {
 		name    string
 		r       *check.Report
@@ -147,9 +147,9 @@ func TestCheckScreenByKindAndVerdict(t *testing.T) {
 		{"server unread, no finding", checked(aServer, unread), headOld, []string{rowClean, rowNotRead, rowLists}, closingLong},
 		{"server read first", checked(aServer, nil, instruction), headReadFirst, []string{rowInside, rowLists}, closingShort},
 		{"server bad", checked(aServer, unread, findingBad), headBad, []string{rowBad, rowLists}, ""},
-		{"package unread", checked(aPackage, unread, findingUnread), "Поганого не знайшов, але перевірив не все. Прочитав 2 файли пакета.",
+		{"package unread", checked(aPackage, unread, findingUnread), "Поганого не знайдено, але перевірено не все. Прочитано 2 файли пакета.",
 			[]string{rowUnchecked, "✓ Версія", rowListsChecked}, closingLong},
-		{"package read first", checked(aPackage, nil, instruction), "Не став, поки не прочитаєш, що я знайшов. Прочитав 2 файли пакета.",
+		{"package read first", checked(aPackage, nil, instruction), "Не став, поки не прочитаєш знахідки. Прочитано 2 файли пакета.",
 			[]string{rowInside, "✓ Версія", rowListsChecked}, closingShort},
 	}
 	for _, c := range cases {
@@ -180,7 +180,7 @@ func TestReadFirstByFindingAndKind(t *testing.T) {
 				t.Errorf("%s %s: not to be read first", kind, id)
 			}
 			for _, loc := range []i18n.Loc{uk, en} {
-				want := map[i18n.Lang]string{i18n.UK: "Не став, поки не прочитаєш, що я знайшов. ", i18n.EN: "Do not install this until you have read what I found. "}[loc.Lang]
+				want := map[i18n.Lang]string{i18n.UK: "Не став, поки не прочитаєш знахідки. ", i18n.EN: "Do not install this until you have read the findings. "}[loc.Lang]
 				if got := CheckVerdict(loc, r); !strings.HasPrefix(got, want) {
 					t.Errorf("%s %s: %q", kind, id, got)
 				}
@@ -226,15 +226,15 @@ func TestCheckScreenWords(t *testing.T) {
 		row  string
 		want string
 	}{
-		{uk, checked(aSkill, nil), "Текст для агента", "Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файл SKILL.md."},
-		{en, checked(aSkill, nil), "Text for the agent", "I do not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md."},
-		{uk, checked(aPlugin, nil), "Текст для агента", "Чи чесний сам текст, я не оцінюю: агент робить те, що в ньому написано. Це файли SKILL.md його скілів."},
-		{en, checked(aPlugin, nil), "Text for the agent", "I do not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills."},
-		{uk, checked(aServer, []model.UnreadEntry{unreadFile}), "Не прочитав", "x.dat"},
+		{uk, checked(aSkill, nil), "Текст для агента", "Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано. Це файл SKILL.md."},
+		{en, checked(aSkill, nil), "Text for the agent", "purrmit does not judge whether the text itself is honest: the agent does what it says. It is the file SKILL.md."},
+		{uk, checked(aPlugin, nil), "Текст для агента", "Чи чесний сам текст, purrmit не оцінює: агент робить те, що в ньому написано. Це файли SKILL.md його скілів."},
+		{en, checked(aPlugin, nil), "Text for the agent", "purrmit does not judge whether the text itself is honest: the agent does what it says. It is in the SKILL.md files of its skills."},
+		{uk, checked(aServer, []model.UnreadEntry{unreadFile}), "Не прочитано", "x.dat"},
 		{en, checked(aServer, []model.UnreadEntry{unreadFile}), "Not read", "x.dat"},
-		{uk, checked(aServer, long), "Не прочитав", "a.bin, b.bin, c.bin, …|Прочитав не до кінця: big.md. У node_modules шукав лише схований код."},
+		{uk, checked(aServer, long), "Не прочитано", "a.bin, b.bin, c.bin, …|Прочитано не до кінця: big.md. У node_modules purrmit шукав лише схований код."},
 		{en, checked(aServer, long[4:5]), "Not read", "Read only in part: big.md."},
-		{uk, checked(aServer, []model.UnreadEntry{{Path: "logo.png", Reason: model.UnreadBinary, Inert: true}}), "Не прочитав", ""},
+		{uk, checked(aServer, []model.UnreadEntry{{Path: "logo.png", Reason: model.UnreadBinary, Inert: true}}), "Не прочитано", ""},
 	}
 	for _, w := range words {
 		if got := row(w.loc, w.r, w.row); got != w.want {
@@ -246,16 +246,16 @@ func TestCheckScreenWords(t *testing.T) {
 		r    *check.Report
 		want string
 	}{
-		{en, checked(aSkill, nil), "I found no dangerous commands and no hidden text. Read 2 files."},
+		{en, checked(aSkill, nil), "No dangerous commands and no hidden text found. Read 2 files."},
 		{en, checked(aSkill, []model.UnreadEntry{unreadFile}, findingUnread),
-			"In what I read I found no dangerous commands and no hidden text. Read 2 files. Not read: 1 file (x.dat)."},
-		{en, checked(aServer, []model.UnreadEntry{unreadFile}, findingUnread), "I found nothing bad, but I did not check everything. Read 2 files."},
+			"No dangerous commands and no hidden text found in what was read. Read 2 files. Not read: 1 file (x.dat)."},
+		{en, checked(aServer, []model.UnreadEntry{unreadFile}, findingUnread), "Nothing bad found, but not everything was checked. Read 2 files."},
 	} {
 		if got := CheckVerdict(c.loc, c.r); got != c.want {
 			t.Errorf("got %q, want %q", got, c.want)
 		}
 	}
-	if got := CheckClosing(en, checked(aSkill, nil)); got != "I ran nothing, I only read." {
+	if got := CheckClosing(en, checked(aSkill, nil)); got != "purrmit ran nothing, it only read." {
 		t.Errorf("closing of a skill: %q", got)
 	}
 }

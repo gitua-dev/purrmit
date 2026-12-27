@@ -12,7 +12,7 @@ import (
 // What stands under the title of a changed thing adds to it and never says it again, and an update
 // that is a question says why it is one.
 func TestUnderTheTitleOfAChange(t *testing.T) {
-	const unread = "Частину нових файлів я не зміг прочитати, тому питаю тебе."
+	const unread = "Частину нових файлів не вдалося прочитати, тому рішення за тобою."
 	for _, c := range []struct {
 		name   string
 		reason model.Reason

@@ -37,7 +37,7 @@ type Model struct {
 	// skills caches the targets of the agent skill for the inventory on screen (skill.go).
 	skills skillCache
 
-	// greet is true for the whole first session: home shows the cat's greeting.
+	// greet is true for the whole first session: home shows the greeting.
 	greet bool
 	// firstSaved: the settings of a first run without the lookups question were saved.
 	firstSaved bool
@@ -92,7 +92,9 @@ type Model struct {
 	writeAfter writeAfter
 	// writePlan is the plan of the write in progress: its Seen and Added are read after it.
 	writePlan *Plan
-	// then is what a writeAfter left to run next: the next plan of an install, or the write a
+	// written: that plan is written, and the scan after it runs.
+	written bool
+	// then is what a writeAfter left to run next: the writes of an install, or the write a
 	// scan was made for (install_done.go). It runs once the write it followed is told.
 	then    tea.Cmd
 	lookups *check.Lookups

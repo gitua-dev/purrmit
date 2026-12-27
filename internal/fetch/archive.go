@@ -25,6 +25,8 @@ import (
 const (
 	// maxNameLen bounds an entry name.
 	maxNameLen = 4096
+	// maxLinkTarget bounds the target of a symbolic link that is kept (model.Bundle.Links).
+	maxLinkTarget = 4096
 	// rawSlack is what the decompressed stream may carry above MaxUnpackedBytes: tar headers and
 	// padding. The sum of the declared file sizes is the real limit.
 	rawSlack = 16 << 20
@@ -237,7 +239,9 @@ func readTarGz(ctx context.Context, br *bufio.Reader, sub string, st *capState, 
 			continue
 		case tar.TypeSymlink, tar.TypeLink:
 			info.SkippedLinks++
-			files.supersede(hdr.Name, true, true)
+			if n := files.supersede(hdr.Name, true, true); n != "" && hdr.Typeflag == tar.TypeSymlink {
+				files.link(n, hdr.Linkname)
+			}
 			continue
 		case tar.TypeReg:
 		default:
@@ -318,7 +322,9 @@ func readZip(ctx context.Context, br *bufio.Reader, sub string, info *ArchiveInf
 		switch {
 		case mode&fs.ModeSymlink != 0:
 			info.SkippedLinks++
-			files.supersede(f.Name, false, true)
+			if n := files.supersede(f.Name, false, true); n != "" {
+				files.link(n, zipLinkTarget(f))
+			}
 			continue
 		case !mode.IsRegular():
 			info.SkippedSpecial++
@@ -374,6 +380,24 @@ func readZip(ctx context.Context, br *bufio.Reader, sub string, info *ArchiveInf
 	return files.bundle(), nil
 }
 
+// zipLinkTarget reads the target of a symbolic link of a zip, which is the body of its entry; ""
+// when it is too long or cannot be read.
+func zipLinkTarget(f *zip.File) string {
+	if f.UncompressedSize64 > maxLinkTarget {
+		return ""
+	}
+	rc, err := f.Open()
+	if err != nil {
+		return ""
+	}
+	defer func() { _ = rc.Close() }()
+	body, err := io.ReadAll(io.LimitReader(rc, maxLinkTarget+1))
+	if err != nil || uint64(len(body)) != f.UncompressedSize64 {
+		return ""
+	}
+	return string(body)
+}
+
 var errSizeMismatch = errors.New("entry is longer than it declares")
 
 // fileSet collects the kept files of an archive, and the entries it did not read.
@@ -396,6 +420,8 @@ type fileSet struct {
 	skipped bool
 	// unfollowed holds the links and special files inside the sub-folder (model.Bundle.Unfollowed).
 	unfollowed map[string]bool
+	// links holds the targets of the symbolic links among them (model.Bundle.Links).
+	links map[string]string
 	// unread holds the entries inside the sub-folder that were not read, or not read in full
 	// (model.Bundle.Unread), by path; a skipped folder is one entry, its path ending in "/".
 	unread map[string]*model.UnreadEntry
@@ -417,7 +443,7 @@ func newFileSet(sub string, info *ArchiveInfo, opts ArchiveOptions) *fileSet {
 	return &fileSet{
 		sub: sub, info: info, opts: opts,
 		files: map[string][]byte{}, raw: map[string][]byte{}, binary: map[string][]byte{}, exec: map[string]bool{}, seen: map[string]bool{},
-		unfollowed: map[string]bool{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{}, deps: map[string][]byte{}, cutViews: map[string]bool{},
+		unfollowed: map[string]bool{}, links: map[string]string{}, unread: map[string]*model.UnreadEntry{}, views: map[string][]byte{}, deps: map[string][]byte{}, cutViews: map[string]bool{},
 	}
 }
 
@@ -437,6 +463,7 @@ func (s *fileSet) enter(rel string) bool {
 		delete(s.binary, n)
 		delete(s.exec, n)
 		delete(s.unfollowed, n)
+		delete(s.links, n)
 		delete(s.unread, n)
 		s.viewBytes -= len(s.views[n])
 		delete(s.views, n)
@@ -450,8 +477,9 @@ func (s *fileSet) enter(rel string) bool {
 // supersede registers an entry that has no file bytes under its name, so
 // it replaces an earlier file of the same path. A folder whose name is not usable is ignored
 // (the files under it carry the same name); a link or special file with such a name is an
-// unread entry of its own.
-func (s *fileSet) supersede(name string, stripRoot, unfollowed bool) {
+// unread entry of its own. It returns the path a link or special file was recorded under as not
+// followed, "" when it was not.
+func (s *fileSet) supersede(name string, stripRoot, unfollowed bool) string {
 	rel, why := cleanEntryName(name, stripRoot)
 	switch {
 	case why != 0:
@@ -463,6 +491,16 @@ func (s *fileSet) supersede(name string, stripRoot, unfollowed bool) {
 		n, _ := s.narrow(rel)
 		s.unfollowed[n] = true
 		s.unread[n] = &model.UnreadEntry{Path: n, Reason: model.UnreadLink, Files: 1, Program: textfile.Program(n, 0, nil)}
+		return n
+	}
+	return ""
+}
+
+// link keeps the target of a symbolic link recorded by supersede, as written. An empty one and
+// one that is too long are left out.
+func (s *fileSet) link(n, target string) {
+	if target != "" && len(target) <= maxLinkTarget {
+		s.links[n] = target
 	}
 }
 
@@ -688,6 +726,9 @@ func (s *fileSet) bundle() *model.Bundle {
 		b.Unfollowed = append(b.Unfollowed, n)
 	}
 	sort.Strings(b.Unfollowed)
+	if len(s.links) > 0 {
+		b.Links = s.links
+	}
 	for n := range s.binary {
 		s.info.BinaryFiles = append(s.info.BinaryFiles, n)
 	}

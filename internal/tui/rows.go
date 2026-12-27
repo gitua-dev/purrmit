@@ -32,6 +32,8 @@ type row struct {
 	off bool
 	// update: an ordinary update, its mark is "↑" whatever v says.
 	update bool
+	// fact: something told and not judged, its mark is the neutral "·".
+	fact bool
 }
 
 // columns are the widths shared by the rows of one block. mark is false for a block without the
@@ -55,7 +57,7 @@ const minTail = 10
 func (m *Model) fitColumns(rows []row) columns {
 	var c columns
 	for _, r := range rows {
-		c.mark = c.mark || r.off || r.update || r.v != model.VerdictNone
+		c.mark = c.mark || r.off || r.update || r.fact || r.v != model.VerdictNone
 		c.nameW = max(c.nameW, present.Width(r.name))
 		c.kindW = max(c.kindW, present.Width(r.kind))
 	}
@@ -142,6 +144,9 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		if r.update {
 			symbol = present.UpdateMark(th.ascii)
 		}
+		if r.fact {
+			symbol = present.CheckMark(model.VerdictNone, th.ascii)
+		}
 		symbol += " "
 	}
 	if selected {
@@ -162,6 +167,8 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 		symbol = th.updateMark() + " "
 	case c.mark && r.off:
 		symbol = th.paint(stOff, strings.TrimSuffix(symbol, " ")) + " "
+	case c.mark && r.fact:
+		symbol = th.paint(stDim, strings.TrimSuffix(symbol, " ")) + " "
 	case c.mark && r.v != model.VerdictNone:
 		symbol = th.mark(r.v) + " "
 	}
@@ -191,6 +198,20 @@ func (m *Model) textFits(r row, c columns) bool {
 		need += len(rowGap) + present.Width(r.tail)
 	}
 	return need <= m.contentWidth()-used
+}
+
+// drawFact draws the row of a fact, which is read whole: one line when it fits, else the name and
+// the sentences under it.
+func (m *Model) drawFact(r row, c columns, selected bool) []string {
+	if m.textFits(r, c) && present.Width(r.name) <= c.nameW {
+		return []string{m.drawRow(r, c, selected)}
+	}
+	first := r
+	first.text = ""
+	under := m.rowIndent(c)
+	c.nameW = m.contentWidth() - under - len(rowGap)
+	lines := m.th.titleLines(r.text, max(m.contentWidth()-under, 1))
+	return append([]string{m.drawRow(first, c, selected)}, m.th.underRow(lines, under, selected)...)
 }
 
 // drawRowTwo draws a row whose text does not fit beside its columns as two lines: the name, the

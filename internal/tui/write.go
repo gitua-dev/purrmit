@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"errors"
 	"maps"
 	"slices"
 
@@ -8,8 +9,10 @@ import (
 
 	"github.com/gitua-dev/purrmit/internal/check"
 	"github.com/gitua-dev/purrmit/internal/clients"
+	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/inventory"
 	"github.com/gitua-dev/purrmit/internal/model"
+	"github.com/gitua-dev/purrmit/internal/present"
 )
 
 // Changes of files: a screen asks Input.Write for a Plan, asks the user when
@@ -45,21 +48,57 @@ func (m *Model) write(p *Plan, after writeAfter) tea.Cmd {
 	m.writeSeq++
 	run := m.writeSeq
 	m.writeAfter = after
-	m.writePlan = p
-	apply := p.Apply
-	return func() (msg tea.Msg) {
-		defer func() {
-			// A seam that panics must not take the terminal down: the write reads as failed.
-			if r := recover(); r != nil {
-				msg = writeDoneMsg{run: run, err: &WriteError{Fail: FailOther}}
+	m.writePlan, m.written = p, false
+	// A seam that panics must not take the terminal down: the write reads as failed.
+	return func() tea.Msg { return writeDoneMsg{run: run, err: applied(p)} }
+}
+
+// writeAll applies plans one after another and scans once after the last; then it calls after with
+// the error of each. One that fails, or panics, holds up no other. When none was written there is
+// nothing to scan for. Each plan checks at its own write that its file is still as it was planned
+// on, so of two plans for one file the second is refused, not written over the first.
+func (m *Model) writeAll(plans []*Plan, after func(m *Model, errs []error)) tea.Cmd {
+	errs := make([]error, len(plans))
+	all := &Plan{Seen: map[string]map[string]string{}}
+	all.Apply = func() error {
+		wrote := false
+		for i, p := range plans {
+			if errs[i] = applied(p); errs[i] == nil {
+				wrote = true
+				maps.Copy(all.Seen, p.Seen)
 			}
-		}()
-		var err error
-		if apply != nil {
-			err = apply()
 		}
-		return writeDoneMsg{run: run, err: err}
+		if !wrote {
+			return errNoneWritten
+		}
+		return nil
 	}
+	all.Added = func(apps []clients.AppResult) []string {
+		var ids []string
+		for i, p := range plans {
+			if errs[i] == nil && p.Added != nil {
+				ids = append(ids, p.Added(apps)...)
+			}
+		}
+		return ids
+	}
+	return m.write(all, func(m *Model, _ error) { after(m, errs) })
+}
+
+// errNoneWritten ends a writeAll of which no plan was written.
+var errNoneWritten = errors.New("tui: none of the plans was written")
+
+// applied applies one plan; one that panics reads as failed.
+func applied(p *Plan) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = &WriteError{Fail: FailOther}
+		}
+	}()
+	if p.Apply == nil {
+		return nil
+	}
+	return p.Apply()
 }
 
 // refresh scans again and then calls after, without a write first (an entry that was gone when
@@ -69,7 +108,7 @@ func (m *Model) refresh(after writeAfter) tea.Cmd {
 		return nil
 	}
 	m.writeSeq++
-	m.writeAfter, m.writePlan = after, nil
+	m.writeAfter, m.writePlan, m.written = after, nil, false
 	return m.rescan(m.writeSeq)
 }
 
@@ -83,6 +122,7 @@ func (m *Model) onWrite(msg tea.Msg) tea.Cmd {
 		if msg.err != nil {
 			return m.finishWrite(msg.err)
 		}
+		m.written = true
 		return m.rescan(msg.run)
 	case rescanDoneMsg:
 		if msg.run != m.writeSeq || m.writeAfter == nil {
@@ -97,11 +137,22 @@ func (m *Model) onWrite(msg tea.Msg) tea.Cmd {
 	return nil
 }
 
+// waitLine says what the write in progress is doing now; apps are the names of the apps it writes to.
+func (m *Model) waitLine(apps []string) string {
+	switch {
+	case m.writePlan == nil:
+		return m.loc.T(i18n.InstallReading)
+	case m.written:
+		return m.loc.T(i18n.InstallChecking)
+	}
+	return m.loc.T(i18n.InstallWritingTo, i18n.Args{"app": present.JoinAnd(m.loc, apps)})
+}
+
 // finishWrite tells the screen how the write went and runs what it left to run next (Model.then:
 // writes that follow one another).
 func (m *Model) finishWrite(err error) tea.Cmd {
 	after := m.writeAfter
-	m.writeAfter, m.writePlan = nil, nil
+	m.writeAfter, m.writePlan, m.written = nil, nil, false
 	after(m, err)
 	next := m.then
 	m.then = nil

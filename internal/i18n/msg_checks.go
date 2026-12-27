@@ -39,7 +39,7 @@ var (
 
 	// The "why it matters" sentence of the "є погане" findings.
 	WhyHidden         = M("Агент його прочитає, а ти ні.", "The agent will read it and you will not.")
-	WhyKnownMalicious = M("Його вже ловили на шкідливих діях.", "It has already been caught doing harm.")
+	WhyKnownMalicious = M("Туди потрапляють пакети, які визнали шкідливими.", "Packages found to be malicious are put there.")
 	WhySuspiciousPath = M("Звичайні програми так не ставлять, а шкідливі часто ховаються саме там.", "Ordinary programs are not installed this way, and harmful ones often hide there.")
 	WhyEncodedCommand = M("Команди кодують, коли не хочуть, щоб їх прочитали.", "Commands get encoded when someone does not want them read.")
 
@@ -48,5 +48,5 @@ var (
 	FineDownloadAndRun  = M("Це може бути нормально: так часто ставлять звичайні програми.", "This may be fine: ordinary programs are often installed this way.")
 	FineHiddenPath      = M("Це може бути нормально: деякі програми ставлять себе саме так.", "This may be fine: some programs install themselves this way.")
 	FineSecretLooksLike = M("Це може бути нормально: інколи це звичайне налаштування, а не ключ.", "This may be fine: sometimes it is an ordinary setting, not a key.")
-	FineEncodedCommand  = M("Це може бути нормально: так застосунки передають скрипт у PowerShell, щоб інша оболонка не зіпсувала лапки. Розкодована команда не виходить у мережу і не запускає коду, який збирає сама.", "This may be fine: apps pass a script to PowerShell this way so that another shell does not break its quotes. The decoded command does not go online and runs no code it builds itself.")
+	FineEncodedCommand  = M("Це може бути нормально: так застосунки передають скрипт у PowerShell, щоб він дійшов без спотворень. Розкодована команда не виходить у мережу і не запускає коду, який збирає сама.", "This may be fine: apps pass a script to PowerShell this way so that it arrives intact. The decoded command does not go online and runs no code it builds itself.")
 )

@@ -44,6 +44,8 @@ const (
 	// StateRemoved: the registry serves nothing of the package any more (unpublished, or npm's
 	// placeholder for a malicious package: Placeholder), and the lists did not name it.
 	StateRemoved
+	// StateDemo: the demo knows only its made-up links and looks nothing else up.
+	StateDemo
 )
 
 // Code is the stable name of a state in JSON.
@@ -77,6 +79,8 @@ func (s State) Code() string {
 		return "not-a-skill-page"
 	case StateRemoved:
 		return "removed"
+	case StateDemo:
+		return "demo"
 	}
 	return ""
 }
@@ -197,7 +201,7 @@ func failure(err error) *Failure {
 // github.com.
 func siteOf(host string) string {
 	switch host {
-	case "codeload.github.com", "api.github.com":
+	case "codeload.github.com", "api.github.com", "raw.githubusercontent.com":
 		return "github.com"
 	case "registry.npmjs.org", "api.npmjs.org":
 		return "npmjs.com"

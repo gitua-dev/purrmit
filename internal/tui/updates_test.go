@@ -56,14 +56,14 @@ func TestAllGoodAcceptsTheGroup(t *testing.T) {
 	}
 	wait("Оновилось: 5.")
 	// From the first thing worth a look down to the header of the updates, then into them.
-	for range 3 {
+	for range 2 {
 		tm.Send(key("down"))
 	}
 	tm.Send(key("enter"))
 	wait("Усе гаразд")
 	tm.Send(key("down"))
 	tm.Send(key("enter"))
-	wait("Запам'ятав 5 оновлень.")
+	wait("Запам'ятано 5 оновлень.")
 	tm.Send(key("q"))
 	tm.WaitFinished(t, teatest.WithFinalTimeout(2*time.Second))
 	m, ok := tm.FinalModel(t).(*tui.Model)
@@ -117,7 +117,7 @@ func TestCardOKAcceptsOne(t *testing.T) {
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
 	f := plain(m)
-	if !strings.Contains(f, "Запам'ятав 1 оновлення.") || !strings.Contains(f, "Оновилось: 5.") || frameLine(f, "↑ pdf") != "" {
+	if !strings.Contains(f, "Запам'ятано 1 оновлення.") || !strings.Contains(f, "Оновилось: 5.") || frameLine(f, "↑ pdf") != "" {
 		t.Errorf("after the answer:\n%s", f)
 	}
 	// The next thing of the group is selected.
@@ -269,10 +269,10 @@ func TestManyUpdatesScroll(t *testing.T) {
 // The flash counts what was remembered, in the Ukrainian plural forms.
 func TestAcceptFlashPlurals(t *testing.T) {
 	for n, want := range map[int]string{
-		1:  "Запам'ятав 1 оновлення.",
-		2:  "Запам'ятав 2 оновлення.",
-		5:  "Запам'ятав 5 оновлень.",
-		21: "Запам'ятав 21 оновлення.",
+		1:  "Запам'ятано 1 оновлення.",
+		2:  "Запам'ятано 2 оновлення.",
+		5:  "Запам'ятано 5 оновлень.",
+		21: "Запам'ятано 21 оновлення.",
 	} {
 		t.Run(fmt.Sprint(n), func(t *testing.T) {
 			m := startShapes(t, manyUpdated(t, n), localeUK, 100, 30)
@@ -395,14 +395,14 @@ func TestUpdatesWithoutSeamOfferNoAnswer(t *testing.T) {
 	}
 }
 
-// With nothing but updates the computer reads calm and the greeting sees nothing bad.
+// With nothing but updates the computer reads calm and the greeting counts nothing to look at.
 func TestOnlyUpdatesIsCalm(t *testing.T) {
 	in := secondLaunch(inputFor(updatedShapes(t, true, false)))
 	in.FirstRun = true
 	in.Settings.Lookups = "no"
 	m := start(t, in, 100, 40)
 	f := plain(m)
-	for _, want := range []string{"Поганого не бачу.", "✓ Усе спокійно.", "↑ Оновилось: 6. Підозрілого в оновленнях не знайдено."} {
+	for _, want := range []string{"Знайдено 25 розширень у 4 застосунках.", "✓ Поганого не знайдено, нового", "↑ Оновилось: 6. Підозрілого в оновленнях не знайдено."} {
 		if !strings.Contains(f, want) {
 			t.Errorf("no %q:\n%s", want, f)
 		}

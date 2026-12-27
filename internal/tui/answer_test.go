@@ -40,7 +40,7 @@ func homeVerdict(t *testing.T, m *tui.Model) string {
 }
 
 // The flow on a real home and the real memory: home lists the things to
-// look at; the answer on each; home reads "Усе спокійно"; a second program started on the same
+// look at; the answer on each; home reads calm; a second program started on the same
 // home still reads it. real-shapes is built after the shapes of the files of a real machine.
 func TestAnswerFlowConverges(t *testing.T) {
 	// On real-shapes the hook program agent-hub is new since the launch before, so the flow
@@ -51,7 +51,7 @@ func TestAnswerFlowConverges(t *testing.T) {
 		items, h int
 		count    string
 		newHook  bool
-	}{{"readonly-apps", 6, 30, "Є 6 речей", false}, {"real-shapes", 3, 50, "Є 3 речі", true}} {
+	}{{"readonly-apps", 6, 30, "Є 6 речей", false}, {"real-shapes", 2, 50, "Є 2 речі", true}} {
 		t.Run(c.set, func(t *testing.T) {
 			in, e := realInput(t, c.set)
 			if c.newHook {
@@ -94,7 +94,7 @@ func TestAnswerFlowConverges(t *testing.T) {
 			}
 
 			again := start(t, secondLaunch(inputFor(e)), 100, c.h)
-			if line := homeVerdict(t, again); !strings.HasPrefix(line, "✓ Усе спокійно.") {
+			if line := homeVerdict(t, again); !strings.HasPrefix(line, "✓ Поганого не знайдено, нового") {
 				t.Fatalf("a relaunch forgot the answers: %q", line)
 			}
 			if !strings.Contains(plain(again), "Останнє підтвердження:") {
@@ -126,7 +126,6 @@ func TestRealShapesItems(t *testing.T) {
 	}
 	want := []string{
 		"flow-mcp | allow-without-server | claude-code",
-		"Claude Desktop | app-no-confirmations | claude-desktop",
 	}
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Errorf("items of the mirror:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -164,7 +163,7 @@ func TestAnswerShowsAtOnce(t *testing.T) {
 	}
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	if f := plain(m); !strings.Contains(f, "Підтверджено.") || !strings.Contains(f, "І ще 3 речі") || strings.Contains(f, "agent-hub:") {
+	if f := plain(m); !strings.Contains(f, "Підтверджено.") || !strings.Contains(f, "І ще 2 речі") || strings.Contains(f, "agent-hub:") {
 		t.Fatalf("home after the answer:\n%s", f)
 	}
 	for _, app := range []string{"Claude Code", "Codex"} {
@@ -203,9 +202,9 @@ func TestAnswerCoversOnlyWhatTheCardShowed(t *testing.T) {
 	}
 	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	// Four things were worth a look and four still are: the thing stays, for the app that was
+	// Three things were worth a look and three still are: the thing stays, for the app that was
 	// not answered about.
-	if f := plain(m); !strings.Contains(f, "І ще 4 речі") {
+	if f := plain(m); !strings.Contains(f, "І ще 3 речі") {
 		t.Fatalf("the thing is still counted on home:\n%s", f)
 	}
 	for app, confirmed := range map[string]bool{"Claude Code": true, "Codex": false} {
@@ -284,6 +283,9 @@ func TestKeepNeedsTwoPressesAndStaysBad(t *testing.T) {
 	wantScreen(t, m, "card:claude-code:"+demo.BadSkill)
 	press(m, "enter", "down", "enter")
 	wantScreen(t, m, "home")
+	if f := plain(m); !strings.Contains(f, "Лишено.") || strings.Contains(f, "Підтверджено.") {
+		t.Errorf("what is said after keeping:\n%s", f)
+	}
 	j, _ := m.Judgement(name)
 	if !j.Kept || j.Verdict != model.VerdictBad {
 		t.Fatalf("kept: %+v", j)
@@ -309,7 +311,7 @@ func TestKeepNeedsTwoPressesAndStaysBad(t *testing.T) {
 	if err := m.Open(tui.ScreenCard, name); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); strings.Contains(f, "Підтвердити") || strings.Contains(f, "Лишити попри це") || !strings.Contains(f, "Лишено попри погане") {
+	if f := plain(m); strings.Contains(f, "Підтвердити") || strings.Contains(f, "Лишити попри це") || !strings.Contains(f, "Лишено сьогодні попри погане") {
 		t.Errorf("the card of a kept bad thing:\n%s", f)
 	}
 }
@@ -367,18 +369,19 @@ func TestAnswersOffered(t *testing.T) {
 		t.Errorf("a read-only app still offers the answer:\n%s", f)
 	}
 
-	// The switch of an app offers the same answer and "Назад".
+	// The switch of an app is a fact: it asks for no answer and offers only "Назад".
 	m = start(t, secondLaunch(demoInput()), 100, 40)
 	if err := m.Open(tui.ScreenCard, "Claude Desktop/bypass-permissions-mode"); err != nil {
 		t.Fatal(err)
 	}
-	if f := plain(m); !strings.Contains(f, "  Підтвердити") || !strings.Contains(f, "   Назад") {
+	f := plain(m)
+	if strings.Contains(f, "Підтвердити") || !strings.Contains(f, "  Назад") || strings.ContainsAny(f, "▲✓✗") {
 		t.Errorf("the switch:\n%s", f)
 	}
-	press(m, "down", "down", "enter")
+	press(m, "down", "enter")
 	wantScreen(t, m, "home")
-	if j, _ := m.Judgement("Claude Desktop/bypass-permissions-mode"); j.Verdict != model.VerdictLook {
-		t.Error("Назад answers nothing")
+	if j, _ := m.Judgement("Claude Desktop/bypass-permissions-mode"); j.Verdict != model.VerdictNone {
+		t.Errorf("the switch is judged: %+v", j)
 	}
 }
 

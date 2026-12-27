@@ -188,7 +188,7 @@ func TestInstallOrderAndRetry(t *testing.T) {
 	// Enter on «Поставити», then a key while the first write is not through yet.
 	cmd := m.Send(key("enter"))
 	wantScreen(t, m, "install:done")
-	wantIn(t, m, "Ставлю…")
+	wantIn(t, m, "Повторне читання налаштувань застосунків…")
 	run(m, m.Send(key("esc")))
 	wantScreen(t, m, "install:done")
 	run(m, cmd)
@@ -245,7 +245,7 @@ func TestInstallHistoryRow(t *testing.T) {
 	wantIn(t, m, "поставлено memory у Claude Code")
 	// Newest first: the install of three days ago is the third row.
 	act(m, "down", "down", "enter")
-	wantSaid(t, m, "Прибрано.", "Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати", "Це демо: насправді я нічого не змінив.")
+	wantSaid(t, m, "Прибрано.", "Якщо Claude Code зараз відкритий, перезапусти його: до того розширення може ще працювати", "Це демо: насправді нічого не змінено.")
 }
 
 // secretKey is the key typed in the tests of the key step.

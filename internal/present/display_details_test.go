@@ -59,7 +59,7 @@ func TestPackageFilesAndRuntime(t *testing.T) {
 		loc                       i18n.Loc
 		read, runtime, oldRuntime string
 	}{
-		{uk, "Прочитав 15 файлів пакета.", "під час роботи", "не бачу її коду"},
+		{uk, "Прочитано 15 файлів пакета.", "під час роботи", "не бачу її коду"},
 		{en, "Read 15 files from the package.", "Without running the program", "cannot see its code"},
 	} {
 		verdict := CheckVerdict(tc.loc, r)

@@ -20,7 +20,9 @@ func TestHomeLine(t *testing.T) {
 		sum  verdict.Summary
 		want string
 	}{
-		{verdict.Summary{}, "Усе спокійно. Поганого не знайдено, нового з минулого разу немає."},
+		{verdict.Summary{}, "Поганого не знайдено, нового з минулого разу немає."},
+		{verdict.Summary{First: true}, "Поганого не знайдено."},
+		{verdict.Summary{First: true, OffBad: 1}, "Серед увімкнених поганого не знайдено."},
 		{verdict.Summary{Look: 1}, "Поганого не знайдено. Є 1 річ, на яку варто глянути."},
 		{verdict.Summary{Look: 4}, "Поганого не знайдено. Є 4 речі, на які варто глянути."},
 		{verdict.Summary{Look: 5}, "Поганого не знайдено. Є 5 речей, на які варто глянути."},
@@ -32,8 +34,8 @@ func TestHomeLine(t *testing.T) {
 		{verdict.Summary{Kept: 1, Look: 7}, "Лишено попри погане: 1. І ще 7 речей, на які варто глянути."},
 		{verdict.Summary{Bad: 1, Kept: 1}, "Є погане: 1. Лишено попри погане: 1."},
 		// While lookups run, the verdict text stays provisional.
-		{verdict.Summary{Pending: true}, "Перевіряю пакети онлайн. Поки поганого не знайдено."},
-		{verdict.Summary{Look: 3, Pending: true}, "Перевіряю пакети онлайн. Поки є 3 речі, на які варто глянути."},
+		{verdict.Summary{Pending: true}, "Триває онлайн-перевірка пакетів. Поки що поганого не знайдено."},
+		{verdict.Summary{Look: 3, Pending: true}, "Триває онлайн-перевірка пакетів. Поки що є 3 речі, на які варто глянути."},
 		{verdict.Summary{Bad: 1, Pending: true}, "Є погане: 1."},
 	}
 	for _, c := range cases {

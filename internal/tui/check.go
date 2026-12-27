@@ -52,9 +52,14 @@ type checkScreen struct {
 	hits      []int
 	// flow is the install a finished check offers (install.go); nil without Writer.Install.
 	flow *installFlow
-	// back is the list of several things this check was chosen from, as it was left (its filter
-	// and cursor): Esc goes back to it, not home.
+	// back is where this was opened from, as it was left: the list of several things a check was
+	// chosen from (its filter and cursor), or the project whose list this is. Esc goes back to it,
+	// not home.
 	back *checkScreen
+	// big: the project is over the limits, and only its files for the agent are taken.
+	big bool
+	// more: the result of a project leaves something to «Показати все».
+	more bool
 }
 
 func newCheck(m *Model, arg any) screen {
@@ -157,6 +162,7 @@ func (m *Model) onCheck(msg tea.Msg) tea.Cmd {
 	case checkStepMsg:
 		if s := m.checkOf(msg.run); s != nil && msg.step > s.step {
 			s.step = msg.step
+			s.big = s.big || msg.step == check.StepBig
 		}
 		return waitCheck(msg.ch)
 	case checkDoneMsg:
@@ -192,6 +198,11 @@ func (s *checkScreen) finish(m *Model, msg checkDoneMsg) {
 	s.n = nav{}
 	if msg.err == nil && msg.report != nil {
 		s.phase, s.report = phaseResult, msg.report
+		if isProject(msg.report) {
+			// Nothing in it is installed from here: it has no flow at all.
+			s.more = projectCuts(m.loc, msg.report)
+			return
+		}
 		s.flow = newInstallFlow(m, msg.report)
 		return
 	}
@@ -250,6 +261,8 @@ const (
 	checkChoiceOther
 	checkChoiceRetry
 	checkChoiceBack
+	checkChoicePick
+	checkChoiceWhole
 )
 
 // choices are the lines at the bottom of the screen: the check's own, or the choices of step 1 of an install
@@ -257,6 +270,9 @@ const (
 func (s *checkScreen) choices() []checkChoice {
 	switch s.phase {
 	case phaseResult:
+		if isProject(s.report) {
+			return s.projectChoices()
+		}
 		if s.flow.offers() {
 			return s.flow.choices(s.report.Verdict())
 		}
@@ -283,6 +299,10 @@ func choiceLabel(loc i18n.Loc, c checkChoice) string {
 		return loc.T(i18n.CheckOtherLink)
 	case checkChoiceRetry:
 		return loc.T(i18n.CheckRetry)
+	case checkChoicePick:
+		return loc.T(i18n.ProjectPick)
+	case checkChoiceWhole:
+		return loc.T(i18n.ProjectShowWhole)
 	}
 	return loc.T(i18n.AnswerBack)
 }
@@ -318,6 +338,10 @@ func (s *checkScreen) activate(m *Model, i int) tea.Cmd {
 		return m.startCheck(s)
 	case checkChoiceBack:
 		m.backToField(false)
+	case checkChoicePick:
+		s.pick()
+	case checkChoiceWhole:
+		m.push(&projectWhole{report: s.report})
 	}
 	return nil
 }
@@ -370,8 +394,8 @@ func (s *checkScreen) key(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
 	return false, nil
 }
 
-// toList goes back to the list of several things the check was chosen from, as it was left;
-// false when it was not chosen from one.
+// toList goes back to where the check was opened from (back), as it was left; false when it was
+// opened from the field.
 func (s *checkScreen) toList() bool {
 	if s.back == nil {
 		return false
@@ -390,7 +414,9 @@ func (s *checkScreen) severalKey(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
 			s.filtering = true
 			return true, nil
 		case "esc", "left", "h", "backspace":
-			m.backToField(false)
+			if !s.toList() {
+				m.backToField(false)
+			}
 			return true, nil
 		}
 		return false, nil

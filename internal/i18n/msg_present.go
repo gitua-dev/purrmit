@@ -22,11 +22,11 @@ var (
 		Forms{One: "{bad}, {count} more is worth a look.", Other: "{bad}, {count} more are worth a look."})
 	GreetNoExtensions = P(
 		Forms{
-			One:  "Привіт. Знайшов {n} застосунок, розширень поки немає.",
-			Few:  "Привіт. Знайшов {n} застосунки, розширень поки немає.",
-			Many: "Привіт. Знайшов {n} застосунків, розширень поки немає.",
+			One:  "Знайдено {n} застосунок, розширень поки немає.",
+			Few:  "Знайдено {n} застосунки, розширень поки немає.",
+			Many: "Знайдено {n} застосунків, розширень поки немає.",
 		},
-		Forms{One: "Hi. I found {n} app, no extensions in it yet.", Other: "Hi. I found {n} apps, no extensions in them yet."})
+		Forms{One: "Found {n} app, no extensions in it yet.", Other: "Found {n} apps, no extensions in them yet."})
 	// CountInApps is the place form of a count of apps ("у 5 застосунках").
 	CountInApps = P(
 		Forms{One: "у {n} застосунку", Few: "у {n} застосунках", Many: "у {n} застосунках"},
@@ -46,7 +46,7 @@ var (
 	GroupHooks              = M("Хуки · {n}", "Hooks · {n}")
 	GroupServers            = M("MCP-сервери · {n}", "MCP servers · {n}")
 	GroupPlugins            = M("Плагіни · {n}", "Plugins · {n}")
-	GroupAllowRules         = M("Дозволи · {n}", "Allow rules · {n}")
+	GroupAllowRules         = M("Дозволи · {n}", "Permissions · {n}")
 	GroupSettings           = M("Налаштування застосунку · {n}", "App settings · {n}")
 	GroupSkillsSentence     = M("інструкції для агента: що робити і як", "instructions for the agent: what to do and how")
 	GroupHooksSentence      = M("команди, які {app} сам запускає на певні події", "commands that {app} runs by itself on certain events")
@@ -106,13 +106,13 @@ var (
 	CardVerdictBad  = M("Погане", "Bad")
 	CardVerdictLook = M("Варто глянути", "Worth a look")
 	CardVerdictOK   = M("У порядку", "Fine")
-	CardNothingBad  = M("Поганого не знайшов.", "I found nothing bad.")
+	CardNothingBad  = M("Поганого не знайдено.", "Nothing bad found.")
 	// CardKnownServer is the short form for a server whose version is not fixed.
 	CardKnownServer       = M("Є в довіднику purrmit як «{name}».", "Listed in purrmit's reference as \"{name}\".")
 	CardKnownServerPinned = M("Є в довіднику purrmit як «{name}», версія зафіксована.", "Listed in purrmit's reference as \"{name}\", its version is fixed.")
 	// The user's own answer, and something the app does not load.
 	CardConfirmed  = M("Підтверджено {date}.", "Confirmed {date}.")
-	CardKept       = M("Лишено попри погане, {date}.", "Kept despite the bad, {date}.")
+	CardKept       = M("Лишено {date} попри погане.", "Kept {date} despite the finding.")
 	CardHookEvents = P(
 		Forms{One: "Спрацьовує на {n} подію: {events}.", Few: "Спрацьовує на {n} події: {events}.", Many: "Спрацьовує на {n} подій: {events}."},
 		Forms{One: "It fires on {n} event: {events}.", Other: "It fires on {n} events: {events}."})
@@ -135,8 +135,8 @@ var (
 		"Handy when you trust the task. Risky if the agent reads someone else's text with instructions: it will follow them without stopping.")
 	HowOffInApp    = M("У самому {app}: Settings, розділ Claude Code, «Allow bypass permissions mode».", "In {app} itself: Settings, the Claude Code section, \"Allow bypass permissions mode\".")
 	HowOffReadOnly = M(
-		"Застосунок не документує формат цього налаштування у файлі. purrmit лише читає його.",
-		"The app does not document this setting's file format. purrmit only reads it.")
+		"Застосунок ніде не описує, як це налаштування записане у файлі, тому purrmit його лише читає.",
+		"The app does not describe anywhere how this setting is written in the file, so purrmit only reads it.")
 )
 
 // "Що може" in sentences.
@@ -221,8 +221,6 @@ var (
 	// and the two named here do not read as a contradiction.
 	TrailEventsAmong = M("серед подій {events}", "among its events, {events}")
 	TrailNoFilter    = M("без фільтра: кожна дія агента", "no filter: every action of the agent")
-	// TrailOn is the value of a switch that is on.
-	TrailOn = M("увімкнено", "on")
 )
 
 var (
@@ -246,6 +244,6 @@ var (
 	KindGroupHooks      = M("Хуки", "Hooks")
 	KindGroupServers    = M("MCP-сервери", "MCP servers")
 	KindGroupPlugins    = M("Плагіни", "Plugins")
-	KindGroupAllowRules = M("Дозволи", "Allow rules")
+	KindGroupAllowRules = M("Дозволи", "Permissions")
 	KindGroupSettings   = M("Налаштування застосунку", "App settings")
 )
