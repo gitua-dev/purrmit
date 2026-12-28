@@ -21,20 +21,20 @@
                      │     ↑ release-notes  skill · Claude Code    changed SKILL.md         │ pdf
                      │     ↑ docx           skill · Claude Code    changed SKILL.md         │
                      │   › ↑ pdf            skill · Claude Code                             ■ WHAT TO DO
-                     │                      changed SKILL.md, added EXAMPLES.md             │ Nothing to do: extensions update
+                     │       changed SKILL.md, added EXAMPLES.md                            │ Nothing to do: extensions update
                      │     ↑ review-kit     plugin · Codex                                  │ from time to time, that is normal.
-                     │                      new version, changed SKILL.md                   │ Choose "OK" and purrmit will compare
+                     │       new version, changed SKILL.md                                  │ Choose "OK" and purrmit will compare
                      │     ↑ summarize      skill · config · Antigravity                    │ with this version from now on.
-                     │                      changed SKILL.md
+                     │       changed SKILL.md
                      │                                                                      Enter open the card with actions
                      │     [+] ✓ FINE                                                18
                      │   ──────────────────────────────────────────────────────────────
                      │     [-] YOUR APPS                                              4
                      │   ──────────────────────────────────────────────────────────────
                      │     Claude Code     10 extensions  ▲ worth a look: 1
-  checked at 14:05   │     Claude Desktop  no extensions
-  lookups on         │     Codex           8 extensions   ▲ worth a look: 1
-  your computer      │     Antigravity     8 extensions   ✓ fine              view only
+                     │     Claude Desktop  no extensions
+  checked at 14:05   │     Codex           8 extensions   ▲ worth a look: 1
+  lookups on         │     Antigravity     8 extensions   ✓ fine              view only
   test               │
                      │                                                                                                             ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

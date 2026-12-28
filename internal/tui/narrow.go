@@ -116,7 +116,11 @@ func (s *narrowScreen) activate(_ *Model, i int) tea.Cmd {
 // said once for this text.
 func (s *narrowScreen) submit(m *Model) tea.Cmd {
 	text := strings.TrimSpace(s.field.text)
-	if text == "" || m.writing() {
+	if m.writing() {
+		return nil
+	}
+	if text == "" {
+		s.note = Text(i18n.NarrowEmpty)
 		return nil
 	}
 	c := s.card

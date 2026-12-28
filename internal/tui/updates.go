@@ -162,22 +162,22 @@ func (m *Model) addUpdates(pg *page, g homeGroup, next func() bool) {
 
 // acceptRow is the answer for all n updates: the words and what they do, the second starting
 // where the kind column of the rows below does (column cells after the marker) and going on under
-// itself.
+// the words.
 func (m *Model) acceptRow(n, column int, selected bool) []string {
 	th := m.th
 	label := m.loc.T(i18n.UpdatedAllGood)
 	gap := max(column-present.Width(label), 0) + len(rowGap)
 	room := m.contentWidth() - 2 - present.Width(label) - gap
-	lines := th.titleLines(m.loc.T(i18n.UpdatedAllGoodHint, i18n.Args{"n": n}), max(room, 1))
-	for i, l := range lines {
-		lines[i] = th.paint(stDim, l)
+	text := m.loc.T(i18n.UpdatedAllGoodHint, i18n.Args{"n": n})
+	hint, under := "", th.titleLines(text, max(m.contentWidth()-2, 1))
+	if present.Width(text) <= room {
+		hint, under = spaces(gap)+th.paint(stDim, text), nil
 	}
-	hint := spaces(gap) + lines[0]
 	out := []string{"  " + th.paint(stBold, label) + hint}
 	if selected {
 		out[0] = th.selected(th.marker()+" ", model.VerdictNone, label) + hint
 	}
-	return append(out, th.underRow(lines[1:], 2+present.Width(label)+gap, selected)...)
+	return append(out, th.underRow(dimLines(th, under), 2, selected)...)
 }
 
 // acceptPreview is the pane of the answer for all n updates.

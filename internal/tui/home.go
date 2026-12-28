@@ -522,12 +522,7 @@ func (m *Model) itemPreview(it verdict.Item, w int) []string {
 	out := append(m.paneHead(ref, refs, w), "", th.statusBadge(loc, status), "")
 	steps := m.reasonTrail(app, judged, refs)
 	for _, l := range present.VerdictLines(loc, app, judged, m.in.Env.Now(), m.nextAfter(steps, refs)) {
-		for _, s := range wrap(l.Text, w) {
-			if l.Quiet {
-				s = th.paint(stDim, s)
-			}
-			out = append(out, s)
-		}
+		out = append(out, th.verdictLine(l, w)...)
 	}
 	if also := m.alsoUpdated(judged, refs); also != "" {
 		out = append(out, wrap(also, w)...)

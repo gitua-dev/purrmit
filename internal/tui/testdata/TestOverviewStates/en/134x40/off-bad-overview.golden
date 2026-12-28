@@ -30,11 +30,11 @@
                      │     [-] ○ OFF                                                  3
                      │   ──────────────────────────────────────────────────────────────
                      │     ○ runner       MCP server · Codex
-                     │                    something bad in it, turned off by purrmit
+                     │       something bad in it, turned off by purrmit
                      │     ○ quick-notes  MCP server · Claude Desktop
-  checked at 14:05   │                    turned off by purrmit
+  checked at 14:05   │       turned off by purrmit
   lookups on         │     ○ docs         MCP server · Codex                        off
-  made-up computer   │
+  demo mode          │
   test               │
                      │                                                                                                             ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

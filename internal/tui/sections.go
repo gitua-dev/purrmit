@@ -267,6 +267,8 @@ type linkScreen struct {
 	// (a digit, a click); a letter, a paste or Enter gives it, Esc on an empty field takes it
 	// back (Esc with text in the field clears it first).
 	focus bool
+	// empty is true after Enter in the empty field, until something is typed or the focus goes.
+	empty bool
 }
 
 func newLink() screen { return &linkScreen{} }
@@ -276,7 +278,7 @@ func (s *linkScreen) crumb(m *Model) string        { return m.loc.T(i18n.MenuChe
 func (s *linkScreen) activate(*Model, int) tea.Cmd { return nil }
 
 func (s *linkScreen) paste(_ *Model, text string) {
-	s.focus = true
+	s.focus, s.empty = true, false
 	s.field.insert(text)
 }
 
@@ -302,12 +304,14 @@ func (s *linkScreen) key(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
 	switch k.String() {
 	case "enter":
 		if strings.TrimSpace(s.field.text) == "" {
+			s.empty = true
 			return true, nil
 		}
 		// The interface goes online only here, when the user asks. An input without the
 		// check (a demo of an older input) leaves the link in the field.
 		return true, m.openCheck(s.field.text)
 	case "esc":
+		s.empty = false
 		if s.field.text != "" {
 			s.field.clear()
 		} else {
@@ -315,10 +319,15 @@ func (s *linkScreen) key(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
 		}
 		return true, nil
 	case "space":
+		s.empty = false
 		s.field.typeText(" ")
 		return true, nil
 	}
-	if s.field.move(k) || s.field.edit(k) {
+	if s.field.move(k) {
+		return true, nil
+	}
+	if s.field.edit(k) {
+		s.empty = false
 		return true, nil
 	}
 	return false, nil
@@ -373,6 +382,9 @@ func (s *linkScreen) render(m *Model) page {
 			}
 			pg.add(prefix + l)
 		}
+	}
+	if s.empty {
+		pg.add(indent("  ", wrap(th.paint(stLook, loc.T(i18n.HomeLinkEmpty)), m.contentWidth()-2))...)
 	}
 	pg.add("", "  "+th.paint(stKey, keyEnter)+" "+th.paint(stDim, loc.T(i18n.KeyCheck)))
 	if len(m.in.CheckExamples) > 0 {

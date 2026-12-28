@@ -291,14 +291,58 @@ func (c *card) verdictLines(m *Model, w int, next present.NextStep) []string {
 	app, ext := c.judged(m)
 	var out []string
 	for _, line := range present.VerdictLines(m.loc, app, ext, m.in.Env.Now(), next) {
-		for _, l := range wrap(line.Text, w) {
-			if line.Quiet {
-				l = m.th.paint(stDim, l)
-			}
-			out = append(out, l)
-		}
+		out = append(out, m.th.verdictLine(line, w)...)
 	}
 	return out
+}
+
+// verdictLine draws one sentence under a badge in lines of at most w cells: one with a mark hangs
+// under its own first letter.
+func (t theme) verdictLine(line present.VerdictLine, w int) []string {
+	if line.Mark != model.VerdictNone {
+		return t.marked(line.Mark, wrap(line.Text, max(w-t.markWidth()-1, 1)))
+	}
+	out := wrap(line.Text, w)
+	if line.Quiet {
+		out = dimLines(t, out)
+	}
+	return out
+}
+
+// marked puts the symbol of a verdict before the first of the lines and the rest under its text.
+func (t theme) marked(v model.Verdict, lines []string) []string {
+	out := make([]string, len(lines))
+	for i, l := range lines {
+		lead := spaces(t.markWidth())
+		if i == 0 {
+			lead = t.mark(v)
+		}
+		out[i] = lead + " " + l
+	}
+	return out
+}
+
+// badAsk draws a question about something bad: its mark, the question itself in the colour of
+// the verdict, and what was found in bold.
+func (t theme) badAsk(text string, w int) []string {
+	lines := wrap(text, max(w-t.markWidth()-1, 1))
+	asked := false
+	for i, l := range lines {
+		head, rest := l, ""
+		if asked {
+			head, rest = "", l
+		} else if q := strings.Index(l, "?"); q >= 0 {
+			head, rest, asked = l[:q+1], l[q+1:], true
+		}
+		lines[i] = ""
+		if head != "" {
+			lines[i] = t.paint(stBad, head)
+		}
+		if rest != "" {
+			lines[i] += t.paint(stBold, rest)
+		}
+	}
+	return t.marked(model.VerdictBad, lines)
 }
 
 // low reports a window with few rows (80x24), where a card gives up empty rows for its text.
@@ -770,10 +814,14 @@ func (c *card) tailHead(m *Model, tw int) []string {
 	loc, th := m.loc, m.th
 	out := m.sectionTitle(loc.T(i18n.CardWhatToDo), "")
 	if c.confirm {
-		out = append(out, wrap(th.paint(stBold, loc.T(i18n.ConfirmKeep, i18n.Args{"short": c.badShort(m)})), tw)...)
+		out = append(out, th.badAsk(loc.T(i18n.ConfirmKeep, i18n.Args{"short": c.badShort(m)}), tw)...)
 	}
 	if c.ask != nil {
-		for _, l := range c.ask.lines {
+		for i, l := range c.ask.lines {
+			if c.ask.yes == i18n.GoTurnOnBad && i == len(c.ask.lines)-1 {
+				out = append(out, th.badAsk(l(loc), tw)...)
+				continue
+			}
 			out = append(out, wrap(th.paint(stBold, l(loc)), tw)...)
 		}
 		return out

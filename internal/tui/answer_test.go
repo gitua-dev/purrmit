@@ -418,18 +418,19 @@ func TestFooterShowsOnlyLiveKeys(t *testing.T) {
 	}
 }
 
-// In a narrow terminal the name and the verdict symbol stay, the tail on the right goes first and
-// the reason is cut last, with "…". The rows of an app's page sit in a group of their kind and no
-// longer repeat the kind, so the row of flow-mcp fits 80 columns whole; the cut is checked at 66.
+// In a narrow terminal the name and the verdict symbol stay on the first line and the reason goes on
+// below, whole. The rows of an app's page sit in a group of their kind and do not repeat the kind,
+// so the row of flow-mcp fits 80 columns on one line; two lines are checked at 66.
 func TestNarrowRowsKeepNameAndMark(t *testing.T) {
 	cut := start(t, secondLaunch(demoInput()), 66, 24)
 	if err := cut.Open(tui.ScreenApp, "Claude Code"); err != nil {
 		t.Fatal(err)
 	}
 	row := lineWith(t, cut, "flow-mcp")
-	if !strings.Contains(row, "▲ flow-mcp") || !strings.HasSuffix(row, "…") || ansi.StringWidth(row) > 66 {
+	if !strings.Contains(row, "▲ flow-mcp") || strings.Contains(row, "…") || ansi.StringWidth(row) > 66 {
 		t.Errorf("a long reason at 66 columns: %q", row)
 	}
+	wantIn(t, cut, "▲ flow-mcp сервера вже немає, а дозвіл без запитань лишився")
 	m := start(t, secondLaunch(demoInput()), 80, 24)
 	if err := m.Open(tui.ScreenApp, "Claude Code"); err != nil {
 		t.Fatal(err)

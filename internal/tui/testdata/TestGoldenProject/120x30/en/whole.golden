@@ -24,7 +24,7 @@
                      │                          node .claude/hook-7.mjs
   checked at 12:00   │
   lookups on         │   Claude Code first asks whether you trust the folder. Once you say yes, these settings take
-  made-up computer   │   effect in it.
+  demo mode          │   effect in it.
   test               │   Cursor and VS Code may also run the commands meant for Claude Code: they read the same
                      │                                                                                               ↓
   ↑↓ scroll   Esc back   q quit

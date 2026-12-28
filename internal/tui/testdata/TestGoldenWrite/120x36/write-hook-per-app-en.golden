@@ -28,9 +28,9 @@
                      │   internet and accounts.
                      │                                                                                               ↓
                      │   ACTIONS
-  checked at 14:05   │   ─────────────────────────────────────────────────────────────────────────────────────────────
-  lookups on         │     Turn off in Claude Code
-  your computer      │     Remove in Claude Code
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+  checked at 14:05   │     Turn off in Claude Code
+  lookups on         │     Remove in Claude Code
   test               │     Turn off in Codex
                      │
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

@@ -14,11 +14,11 @@
                      │     [-] ▲ WORTH A LOOK                                         3
                      │   ──────────────────────────────────────────────────────────────     It is off now. Before you turn it on,
                      │     ▲ agent-hub: appeared yesterday, not installed by purrmit        note this:
-                     │       Claude Code, Codex · There is no way to tell which progra…     It starts from a temporary or a
-                     │                                                                      download folder: ~/.cache/tmp/run.sh.
-                     │     ▲ flow-mcp: the server is gone, the permission without
-                     │       asking stayed                                                  Enter open the card with actions
-                     │       Claude Code · flow-mcp is configured nowhere, and its act…
+                     │       Claude Code, Codex · There is no way to tell which progra…     ✗ It starts from a temporary or a
+                     │                                                                        download folder:
+                     │     ▲ flow-mcp: the server is gone, the permission without             ~/.cache/tmp/run.sh.
+                     │       asking stayed
+                     │       Claude Code · flow-mcp is configured nowhere, and its act…     Enter open the card with actions
                      │
                      │     ▲ web-clipper: appeared yesterday, not installed by purrmit
                      │       VS Code · There is no way to tell which program added it.
@@ -30,11 +30,11 @@
                      │     [-] ○ OFF                                                  3
                      │   ──────────────────────────────────────────────────────────────
                      │   › ○ runner       MCP server · Codex
-                     │                    something bad in it, turned off by purrmit
+                     │       something bad in it, turned off by purrmit
                      │     ○ quick-notes  MCP server · Claude Desktop
-  checked at 14:05   │                    turned off by purrmit
+  checked at 14:05   │       turned off by purrmit
   lookups on         │     ○ docs         MCP server · Codex                        off
-  made-up computer   │
+  demo mode          │
   test               │
                      │                                                                                                             ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

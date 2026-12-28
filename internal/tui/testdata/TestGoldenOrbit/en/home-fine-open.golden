@@ -34,7 +34,7 @@
                            ✓ refactor       skill · Claude Code
   checked at 14:05         ✓ test-runner    skill · Claude Code
   lookups on               ✓ pdf-skill      skill · Claude Code
-  made-up computer         ✓ deck-status    hook · Claude Code
+  demo mode                ✓ deck-status    hook · Claude Code
   test                     ✓ context7       MCP server · Claude Code
                                                                                                                                    ↓
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

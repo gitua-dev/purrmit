@@ -10,7 +10,7 @@
    5 Help            │   ▌
                      │   ▌ ○ OFF
                      │   ▌ It is off now. Before you turn it on, note this:
-                     │   ▌ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
+                     │   ▌ ▲ This looks like a key: a long random value named GITHUB_PERSONAL_ACCESS_TOKEN.
                      │   ▌
                      │
                      │   WORTH KNOWING
@@ -28,9 +28,9 @@
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────
                      │   Turned off.
-  checked at 14:05   │   If Claude Desktop is open now, restart it: until then the extension may still be running.
-  lookups on         │     Turn on
-  your computer      │     Remove
+                     │   If Claude Desktop is open now, restart it: until then the extension may still be running.
+  checked at 14:05   │     Turn on
+  lookups on         │     Remove
   test               │
                      │
   ↓ actions   PgDn scroll   Tab tab   Esc back   ? help

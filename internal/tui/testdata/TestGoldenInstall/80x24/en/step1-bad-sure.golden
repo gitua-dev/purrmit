@@ -16,7 +16,7 @@
    (scripts/convert.py, scripts/upload.py) the agent can run.
    The text links to evil.example.
                                                                               ↓
- Really install it? It has hidden text with instructions for the agent.
+ ✗ Really install it? It has hidden text with instructions for the agent.
 
  › No, do not install
    Yes, install

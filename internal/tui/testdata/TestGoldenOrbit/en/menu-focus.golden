@@ -18,8 +18,10 @@
 
                                                              ▾ Hooks                                                               2
                                                            ─────────────────────────────────────────────────────────────────────────
-                                                             ▲ agent-hub      appeared yesterday, not installed by purrmit
-                                                             ✓ deck-status    2 events: the agent waits for you, the agent finished
+                                                             ▲ agent-hub      also in: Codex
+                                                               appeared yesterday, not installed by purrmit
+                                                             ✓ deck-status    confirmed yesterday
+                                                               2 events: the agent waits for you, the agent finished
 
                                                              ▸ MCP servers                                                         2
                                                            ─────────────────────────────────────────────────────────────────────────
@@ -27,14 +29,12 @@
                                                            ─────────────────────────────────────────────────────────────────────────
                                                              ▾ Permissions                                                         1
                                                            ─────────────────────────────────────────────────────────────────────────
-                                                             ▲ flow-mcp       the server is gone, the permission without asking sta…
-
-
-
+                                                             ▲ flow-mcp
+                                                               the server is gone, the permission without asking stayed
 
   checked at 14:05
   lookups on
-  made-up computer
+  demo mode
   test
 
   ↑↓ section   → Enter to the content   Esc back to the content   q quit

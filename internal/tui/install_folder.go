@@ -74,6 +74,7 @@ func (f *folderField) key(m *Model, k tea.KeyPressMsg) (bool, tea.Cmd) {
 func (f *folderField) submit(m *Model) tea.Cmd {
 	text := strings.TrimSpace(f.field.text)
 	if text == "" {
+		f.note = Text(i18n.NarrowEmpty)
 		return nil
 	}
 	folder, err := m.in.Write.Install.Folder(text)

@@ -165,7 +165,7 @@ func (m *Model) checkedAtLines() []string {
 }
 
 // sidebarBottom is the block at the bottom of the sidebar, top to bottom: the scan time (two lines
-// for a scan of another day), the network, the computer label, the version. In a
+// for a scan of another day), the network, the word of the demo, the version. In a
 // short window the items that do not fit below the menu (with one empty row between) are
 // dropped, the version first: the time goes last, its two lines as one item (and its one-line
 // form when only one row is left). The version links to the releases.
@@ -179,11 +179,10 @@ func (m *Model) sidebarBottom() []string {
 	if t := m.checkedAtLines(); len(t) > 0 {
 		items = append(items, item{lines: t})
 	}
-	computer := i18n.SidebarThisComputer
+	items = append(items, item{lines: []string{m.network()}})
 	if m.in.Demo {
-		computer = i18n.SidebarDemoComputer
+		items = append(items, item{lines: []string{m.loc.T(i18n.SidebarDemo)}})
 	}
-	items = append(items, item{lines: []string{m.network()}}, item{lines: []string{m.loc.T(computer)}})
 	if v := m.version(); v != "" {
 		items = append(items, item{lines: []string{v}, url: linkReleases})
 	}

@@ -18,7 +18,7 @@
                      │     It mentions places where keys are kept: .ssh/id_rsa.
                      │     purrmit does not judge whether the text itself is honest: the agent does what it says.
                      │
-                     │   Really install it? It has hidden text with instructions for the agent.
+                     │   ✗ Really install it? It has hidden text with instructions for the agent.
                      │
                      │   › No, do not install
                      │     Yes, install
@@ -30,7 +30,7 @@
                      │
   checked at 14:05   │
   lookups on         │
-  made-up computer   │
+  demo mode          │
   test               │
                      │
   ↑↓ select   Enter confirm   Esc cancel   q quit

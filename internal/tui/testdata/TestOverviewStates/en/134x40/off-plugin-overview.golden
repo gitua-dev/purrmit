@@ -12,8 +12,8 @@
                      │   ──────────────────────────────────────────────────────────────
                      │     Claude Code  1 extension  ✓ fine, except what is off             It is off now. Before you turn it on,
                      │                                                                      note this:
-                     │                                                                      It starts from a temporary or a
-                     │                                                                      download folder: /tmp/run.sh.
+                     │                                                                      ✗ It starts from a temporary or a
+                     │                                                                        download folder: /tmp/run.sh.
                      │
                      │                                                                      Enter open the card with actions
                      │
@@ -32,9 +32,9 @@
                      │
                      │
                      │
+                     │
   checked at 14:05   │
   lookups on         │
-  your computer      │
   test               │
                      │
   ↑↓ select   Enter open / collapse   ← menu   1-5 section   / search   ? help   q quit

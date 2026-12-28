@@ -3,10 +3,10 @@
  > brainstorming            скіл        лише текст
    writing-plans            скіл        лише текст
    test-driven-development  скіл        лише текст
-   superpowers-chrome       MCP-сервер  запускає node ${CLAUDE_PLUGIN_ROOT}/...
+   superpowers-chrome       MCP-сервер
+   запускає node ${CLAUDE_PLUGIN_ROOT}/mcp/chrome.js
    session-start            хук         1 подія: початок сесії
    pre-tool-use             хук         1 подія: перед кожною дією агента
-
 
 
 

@@ -63,6 +63,8 @@ var (
 // Home, with the verdict first.
 var (
 	HomeLinkTitle = M("Перевір, перш ніж ставити чи відкривати", "Check before you install or open")
+	// HomeLinkEmpty: Enter in the empty field.
+	HomeLinkEmpty = M("Встав посилання або шлях до папки.", "Paste a link or a path to a folder.")
 	HomeLinkHint  = M("встав посилання на скіл, MCP-сервер, плагін чи проєкт", "paste a link to a skill, MCP server, plugin or project")
 	HomeApps      = M("Твої застосунки", "Your apps")
 	// HomeNoExtensions stands in an app row for a count of zero.
@@ -227,9 +229,8 @@ var (
 // sidebar, the five sections, section titles, the card's tabs and the trail. The English texts
 // mirror the Ukrainian ones.
 var (
-	SidebarProject      = M("GitUA", "GitUA")
-	SidebarThisComputer = M("твій комп'ютер", "your computer")
-	SidebarDemoComputer = M("вигаданий комп'ютер", "made-up computer")
+	SidebarProject = M("GitUA", "GitUA")
+	SidebarDemo    = M("демо-режим", "demo mode")
 
 	MenuOverview = M("Огляд", "Overview")
 	MenuApps     = M("Застосунки", "Apps")

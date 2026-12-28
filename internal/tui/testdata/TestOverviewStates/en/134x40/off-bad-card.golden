@@ -10,7 +10,7 @@
    5 Help            │   ▌
                      │   ▌ ○ OFF
                      │   ▌ It is off now. Before you turn it on, note this:
-                     │   ▌ It starts from a temporary or a download folder: ~/.cache/tmp/run.sh.
+                     │   ▌ ✗ It starts from a temporary or a download folder: ~/.cache/tmp/run.sh.
                      │   ▌
                      │
                      │   WHAT IT IS                                 ✦ PURRPRINT                                       what it can do
@@ -34,7 +34,7 @@
                      │
   checked at 14:05   │
   lookups on         │
-  made-up computer   │
+  demo mode          │
   test               │
                      │
   ↓ actions   Tab tab   Esc back   ? help

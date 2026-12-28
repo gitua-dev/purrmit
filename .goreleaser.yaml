@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.2.0-snapshot+{{ .ShortCommit }}"
+  version_template: "0.2.1-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,19 +87,15 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    **Check a project before you open it in an agent.** `purrmit check <link or folder>` now tells what somebody's project does to an AI agent: commands that run by themselves, MCP servers, actions allowed without asking, where your conversation goes, instructions and skills. It reads the files of Claude Code, Codex, Cursor, VS Code with Copilot, Gemini CLI, OpenCode and Antigravity, and the scripts they start. In repositories too large to download, only the files for agents are read.
+    **Long rows are no longer cut.** In search and on the screen of an app, a row that does not fit goes on to a second line, so you always see why something was marked and what state it is in.
 
     Also in this version:
 
-    - Installing into several apps on a computer with many skills takes seconds: one scan after all the changes instead of one after each.
-    - "Bypass permissions" in Claude Desktop is a plain fact in the list now, not something to look at.
-    - A plugin that brings only agents or commands says which text files the agent will read.
-    - Undo no longer marks purrmit's own change as new.
-    - Instructions written with look-alike letters or invisible characters are recognised.
-    - Turning on something that is off and has a bad finding asks first.
+    - The card of something bad that is turned off shows the reason with a red mark, and every question about something bad is red.
+    - Enter in an empty field says what to put there.
+    - The demo says "demo mode", and a plugin with hooks reads there as it does in the real program.
 
-    For scripts: `list --json` no longer has the finding `app-no-confirmations`. `check --json` has a new part, `project`.
-    purrmit connects to one more host, `raw.githubusercontent.com`, to read single files of large repositories.
+    Nothing changed in the checks, in what purrmit writes to settings, or in the JSON output.
 
     Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 

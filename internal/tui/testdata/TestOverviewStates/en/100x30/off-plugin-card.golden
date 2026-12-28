@@ -9,7 +9,7 @@
  ▌
  ▌ ○ OFF
  ▌ It is off now. Before you turn it on, note this:
- ▌ It starts from a temporary or a download folder: /tmp/run.sh.
+ ▌ ✗ It starts from a temporary or a download folder: /tmp/run.sh.
  ▌
 
  WHAT IT IS

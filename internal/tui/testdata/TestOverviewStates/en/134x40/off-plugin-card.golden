@@ -10,7 +10,7 @@
    5 Help            │   ▌
                      │   ▌ ○ OFF
                      │   ▌ It is off now. Before you turn it on, note this:
-                     │   ▌ It starts from a temporary or a download folder: /tmp/run.sh.
+                     │   ▌ ✗ It starts from a temporary or a download folder: /tmp/run.sh.
                      │   ▌
                      │
                      │   WHAT IT IS
@@ -32,9 +32,9 @@
                      │
                      │
                      │
+                     │
   checked at 14:05   │
   lookups on         │
-  your computer      │
   test               │
                      │
   Tab tab   Esc back   ? help

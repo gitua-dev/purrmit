@@ -370,7 +370,11 @@ func (s *history) render(m *Model) page {
 		if ask.bad != nil {
 			args["short"] = ask.bad(loc)
 		}
-		pg.add(wrap(th.paint(stLook, loc.T(ask.line, args)), width)...)
+		if text := loc.T(ask.line, args); ask.line == i18n.UndoBad {
+			pg.add(th.badAsk(text, width)...)
+		} else {
+			pg.add(wrap(th.paint(stLook, text), width)...)
+		}
 		for i, answer := range ask.answers {
 			pg.item(m.button(loc.T(answer), ask.n.cursor == i))
 		}

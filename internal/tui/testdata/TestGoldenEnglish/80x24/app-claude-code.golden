@@ -14,11 +14,11 @@
 
    [-] Hooks                                                                  2
  ──────────────────────────────────────────────────────────────────────────────
-   ▲ agent-hub      appeared yesterday, not installed by purrmit  also in: Cod…
-   ✓ deck-status    2 events: the agent waits for you, the agent finished
+   ▲ agent-hub      also in: Codex
+     appeared yesterday, not installed by purrmit
+   ✓ deck-status    confirmed yesterday
+     2 events: the agent waits for you, the agent finished
 
    [+] MCP servers                                                            2
- ──────────────────────────────────────────────────────────────────────────────
-   [+] Plugins                                                                2
                                                                               ↓
   ↑↓ select   Enter open / collapse   Esc back

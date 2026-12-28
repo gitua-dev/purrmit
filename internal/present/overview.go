@@ -109,10 +109,12 @@ func StatusWord(loc i18n.Loc, s Status) string {
 	return CardVerdict(loc, s.Verdict)
 }
 
-// VerdictLine is one sentence under the badge; Quiet ones are drawn dim.
+// VerdictLine is one sentence under the badge; Quiet ones are drawn dim. Mark is the verdict whose
+// symbol leads the sentence, VerdictNone for a sentence without one.
 type VerdictLine struct {
 	Text  string
 	Quiet bool
+	Mark  model.Verdict
 }
 
 // VerdictLines are the sentences under the badge of a card and of its preview, from this one
@@ -127,7 +129,7 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 	add := func(text string, quiet bool) {
 		// The parts of a plugin may each have the same thing to say.
 		if text != "" && !slices.ContainsFunc(out, func(l VerdictLine) bool { return l.Text == text }) {
-			out = append(out, VerdictLine{text, quiet})
+			out = append(out, VerdictLine{Text: text, Quiet: quiet})
 		}
 	}
 	// short is the first sentence of each reason: what it is, without why it matters.
@@ -158,9 +160,20 @@ func VerdictLines(loc i18n.Loc, app *clients.AppResult, ext *model.Extension, no
 			add(Next(loc, v, next), false)
 		}
 	case j.Off && len(reasons) > 0:
+		// The badge says "off", so each reason carries its own verdict.
 		add(loc.T(i18n.CardOff), false)
 		short(reasons)
 		short(settled)
+		marks := append(slices.Clone(reasons), settled...)
+		for i := range out[1:] {
+			line := &out[i+1]
+			line.Quiet = false
+			for _, r := range marks {
+				if lines := Reason(loc, r, app.Spec.Name, now).Lines; len(lines) > 0 && lines[0] == line.Text {
+					line.Mark = max(line.Mark, r.Verdict)
+				}
+			}
+		}
 	case len(settled) > 0:
 		add(loc.T(i18n.CardConfirmedKnown, i18n.Args{"date": Day(loc, answeredAt(app, ext), now)}), false)
 		short(settled)

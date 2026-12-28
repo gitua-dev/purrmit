@@ -269,7 +269,7 @@ func (s *appScreen) render(m *Model) page {
 			}
 			// Every row of a group carries its mark: ✓ for what is fine.
 			r.v = max(r.v, model.VerdictOK)
-			pg.item(m.drawRow(r, c, sel()))
+			pg.item(m.drawExt(r, c, sel())...)
 		}
 	}
 	if len(top) == 0 && len(app.Problems) == 0 {
@@ -289,7 +289,7 @@ func (s *appScreen) renderParts(m *Model, pg *page, app *clients.AppResult) {
 	}
 	c := m.fitColumns(rows)
 	for k, r := range rows {
-		pg.item(m.drawRow(r, c, s.n.cursor == k))
+		pg.item(m.drawExt(r, c, s.n.cursor == k)...)
 	}
 }
 

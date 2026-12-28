@@ -28,9 +28,9 @@
                      │   ACTIONS
                      │   ─────────────────────────────────────────────────────────────────────────────────────────────
                      │   Claude Desktop has no switch for it.
-  checked at 14:05   │   purrmit will take github out of the settings of Claude Desktop and keep a copy. If you change
-  lookups on         │   your mind, put it back from "History of changes".
-  your computer      │   › Yes, turn it off
+                     │   purrmit will take github out of the settings of Claude Desktop and keep a copy. If you change
+  checked at 14:05   │   your mind, put it back from "History of changes".
+  lookups on         │   › Yes, turn it off
   test               │     Cancel
                      │
   ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

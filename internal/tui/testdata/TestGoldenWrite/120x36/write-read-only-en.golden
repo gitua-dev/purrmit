@@ -28,9 +28,9 @@
                      │   The file is write-protected. Nothing was written.
                      │   ~/.config/Claude/claude_desktop_config.json
                      │   Launch   npx -y @modelcontextprotocol/server-github
-  checked at 14:05   │
-  lookups on         │   › Confirm
-  your computer      │     Turn off
+                     │
+  checked at 14:05   │   › Confirm
+  lookups on         │     Turn off
   test               │     Remove
                      │
   ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

@@ -32,9 +32,9 @@
                      │
                      │   ACTIONS
                      │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────
-  checked at 14:05   │   Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
-  lookups on         │
-  your computer      │     Confirm
+                     │   Launch   npx --registry https://npm.example.test -y mirror-pkg@1.0.0
+  checked at 14:05   │
+  lookups on         │     Confirm
   test               │
                      │
   ↓ actions   Tab tab   Esc back   ? help

@@ -24,6 +24,8 @@ type row struct {
 	text  string
 	dim   bool
 	style *lipgloss.Style
+	// quiet: the text stays dim in the selected row too, it only stands beside the name.
+	quiet bool
 	// tail stands on the right: other apps, a state, the user's answer.
 	tail string
 	// keepTail: the tail is a state the row must not lose; the text is cut before it.
@@ -151,16 +153,19 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 	}
 	if selected {
 		before, v := marker, model.VerdictNone
-		after := lead + kind + text
+		after, beside := lead+kind+text, ""
+		if r.quiet {
+			after, beside = lead+kind, th.paint(stDim, text)
+		}
 		if c.mark && r.update {
-			return th.selectedMarked(before, th.updateMark(), " "+after) + gap + th.paint(stDim, tail)
+			return th.selectedMarked(before, th.updateMark(), " "+after) + beside + gap + th.paint(stDim, tail)
 		}
 		if c.mark && !r.off && r.v != model.VerdictNone {
 			v, after = r.v, " "+after
 		} else {
 			before += symbol
 		}
-		return th.selected(before, v, after) + gap + th.paint(stDim, tail)
+		return th.selected(before, v, after) + beside + gap + th.paint(stDim, tail)
 	}
 	switch {
 	case c.mark && r.update:
@@ -172,12 +177,7 @@ func (m *Model) drawRow(r row, c columns, selected bool) string {
 	case c.mark && r.v != model.VerdictNone:
 		symbol = th.mark(r.v) + " "
 	}
-	switch {
-	case r.style != nil:
-		text = th.paint(*r.style, text)
-	case r.dim:
-		text = th.paint(stDim, text)
-	}
+	text = m.paintText(r, text)
 	return marker + symbol + lead + th.paint(stDim, kind) + text + gap + th.paint(stDim, tail)
 }
 
@@ -215,66 +215,89 @@ func (m *Model) drawFact(r row, c columns, selected bool) []string {
 }
 
 // drawRowTwo draws a row whose text does not fit beside its columns as two lines: the name, the
-// kind and the tail, then the text under the kind column. The verdict of an app on home keeps its
-// room this way and is never cut, while the columns stay aligned (at 112
-// columns «▲ варто глянути…» was cut).
+// kind and the tail, then the text under the name. The verdict of an app on home keeps its room
+// this way and is never cut, while the columns stay aligned (at 112 columns «▲ варто глянути…»
+// was cut).
 func (m *Model) drawRowTwo(r row, c columns, selected bool) []string {
-	th := m.th
 	first := r
 	first.text = ""
 	under := m.rowIndent(c)
-	if c.nameW > 0 {
-		under += c.nameW + len(rowGap)
-	}
-	text := th.truncate(r.text, max(m.contentWidth()-under, 1))
-	switch {
-	case r.style != nil:
-		text = th.paint(*r.style, text)
-	case r.dim:
-		text = th.paint(stDim, text)
-	}
-	return append([]string{m.drawRow(first, c, selected)}, th.underRow([]string{text}, under, selected)...)
+	text := m.paintText(r, m.th.truncate(r.text, max(m.contentWidth()-under, 1)))
+	return append([]string{m.drawRow(first, c, selected)}, m.th.underRow([]string{text}, under, selected)...)
 }
 
-// drawRowWhole draws a row that is never cut in what it says: one line when everything fits, else
-// the name with the kind and the apps, and on the lines below, under them, what changed or the
-// state the thing is in. A row that says neither stays on its one line.
-func (m *Model) drawRowWhole(r row, c columns, selected bool) []string {
-	first, below := r, r.tail
-	first.tail = ""
-	if r.kind != "" {
-		first.kind, first.text, first.dim = "", r.kind, true
-		below = r.text
-	}
-	if below == "" || m.textFits(r, c) && present.Width(r.kind) <= c.kindW && (r.kind == "" || present.Width(r.name) <= c.nameW) {
+// drawExt draws the row of one record (extRow), which is never cut in what it says: one line when
+// everything fits, else the name with the kind, the apps and the state, and what it is or what was
+// found below, from the first letter of the name.
+func (m *Model) drawExt(r row, c columns, selected bool) []string {
+	if m.rowFits(r, c) {
 		return []string{m.drawRow(r, c, selected)}
 	}
+	about := r.kind
+	if about != "" && r.tail != "" {
+		about += present.Sep
+	}
+	var below []string
+	if r.text != "" {
+		for _, l := range m.th.titleLines(r.text, m.underWidth(c)) {
+			below = append(below, m.paintText(r, l))
+		}
+	}
+	return m.drawLong(r, c, about+r.tail, below, selected)
+}
+
+// drawRowWhole draws a row of home that is never cut in what it says: one line when everything
+// fits, else the name with the kind and the apps, and below, from the first letter of the name,
+// what changed or the state the thing is in. A row that says neither stays on its one line.
+func (m *Model) drawRowWhole(r row, c columns, selected bool) []string {
+	about, says := r.kind, r.text
+	if r.kind == "" {
+		about, says = r.text, r.tail
+	}
+	if says == "" || m.rowFits(r, c) {
+		return []string{m.drawRow(r, c, selected)}
+	}
+	below := m.th.titleLines(says, m.underWidth(c))
+	if r.kind == "" {
+		below = dimLines(m.th, below)
+	}
+	return m.drawLong(r, c, about, below, selected)
+}
+
+// rowFits reports that a row is whole on one line next to the columns.
+func (m *Model) rowFits(r row, c columns) bool {
+	return m.textFits(r, c) && present.Width(r.kind) <= c.kindW && present.Width(r.name) <= c.nameW
+}
+
+// underWidth is the room of the further lines of a row, which start under its name.
+func (m *Model) underWidth(c columns) int { return max(m.contentWidth()-m.rowIndent(c), 1) }
+
+// drawLong draws a row on several lines: the name and what stands beside it (dim), then the lines
+// below, painted already. A name wider than its column has the first line to itself.
+func (m *Model) drawLong(r row, c columns, about string, below []string, selected bool) []string {
+	first := r
+	first.kind, first.text, first.tail, first.dim, first.style = "", "", "", true, nil
 	c.kindW = 0
-	under := m.rowIndent(c) + c.nameW + len(rowGap)
-	room := max(m.contentWidth()-under, 1)
-	lines := m.th.titleLines(below, room)
-	for i, l := range lines {
-		if r.kind == "" {
-			l = m.th.paint(stDim, l)
-		}
-		lines[i] = l
+	if beside := m.underWidth(c) - c.nameW - len(rowGap); present.Width(r.name) <= c.nameW && present.Width(about) <= beside {
+		first.text, first.quiet, about = about, true, ""
+	} else if present.Width(r.name) > c.nameW {
+		first.name, first.text, first.dim, c.nameW = "", r.name, false, 0
 	}
-	if r.kind != "" {
-		// The kind and the apps are whole too, and so is the name: one wider than its column has
-		// the first line to itself.
-		about := m.th.titleLines(r.kind, room)
-		first.text = about[0]
-		if present.Width(r.name) > c.nameW {
-			first.text, c.nameW = "", m.contentWidth()-m.rowIndent(c)-len(rowGap)
-		} else {
-			about = about[1:]
-		}
-		for i, l := range about {
-			about[i] = m.th.paint(stDim, l)
-		}
-		lines = append(about, lines...)
+	if about != "" {
+		below = append(dimLines(m.th, m.th.titleLines(about, m.underWidth(c))), below...)
 	}
-	return append([]string{m.drawRow(first, c, selected)}, m.th.underRow(lines, under, selected)...)
+	return append([]string{m.drawRow(first, c, selected)}, m.th.underRow(below, m.rowIndent(c), selected)...)
+}
+
+// paintText draws a piece of the text of a row in its style.
+func (m *Model) paintText(r row, s string) string {
+	switch {
+	case r.style != nil:
+		return m.th.paint(*r.style, s)
+	case r.dim:
+		return m.th.paint(stDim, s)
+	}
+	return s
 }
 
 // underRow draws the further lines of an entry, painted already, in cells from its start; the bar

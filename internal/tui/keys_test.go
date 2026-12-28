@@ -1,6 +1,7 @@
 package tui_test
 
 import (
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -354,7 +355,7 @@ func TestMenuWithoutGap(t *testing.T) {
 	}
 }
 
-// The bottom of the sidebar: the time of the scan, the network, the computer, the version;
+// The bottom of the sidebar: the time of the scan, the network, the word of the demo, the version;
 // the wide header keeps only the counts; a short window drops the version first, the time stays.
 func TestSidebarBottom(t *testing.T) {
 	for _, c := range []struct {
@@ -365,7 +366,7 @@ func TestSidebarBottom(t *testing.T) {
 		in.Settings.Lookups = c.lookups
 		m := start(t, in, 134, 40)
 		lines := strings.Split(plain(m), "\n")
-		bottom := []string{"перевірено о 14:05", c.net, "вигаданий комп'ютер", "test"}
+		bottom := []string{"перевірено о 14:05", c.net, "демо-режим", "test"}
 		for i, want := range bottom {
 			if got := strings.TrimSpace(strings.SplitN(lines[len(lines)-7+i], "│", 2)[0]); got != want {
 				t.Errorf("%q: line %d of the bottom %q, want %q:\n%s", c.lookups, i, got, want, plain(m))
@@ -388,39 +389,33 @@ func TestSidebarBottom(t *testing.T) {
 	}
 }
 
-func TestSidebarComputerLabel(t *testing.T) {
-	for _, tt := range []struct {
-		lang, real, demo string
-	}{
-		{"uk", "твій комп'ютер", "вигаданий комп'ютер"},
-		{"en", "your computer", "made-up computer"},
-	} {
-		t.Run(tt.lang, func(t *testing.T) {
-			real, _ := realInput(t, "claude-code-basic")
-			demo := demoInput()
-			real.Language = tt.lang
-			demo.Language = tt.lang
-			for _, c := range []struct {
-				in           tui.Input
-				want, absent string
-			}{
-				{real, tt.real, tt.demo},
-				{demo, tt.demo, tt.real},
-			} {
-				frame := plain(start(t, secondLaunch(c.in), 134, 40))
-				var found, wrong bool
-				for _, line := range strings.Split(frame, "\n") {
-					if cell, _, ok := strings.Cut(line, "│"); ok {
-						label := strings.TrimSpace(cell)
-						found = found || label == c.want
-						wrong = wrong || label == c.absent
-					}
-				}
-				if !found || wrong {
-					t.Errorf("sidebar should show %q exclusively:\n%s", c.want, frame)
+// Only the demo says what it is; the real program has no line about the computer.
+func TestSidebarSaysDemoOnlyInTheDemo(t *testing.T) {
+	for lang, want := range map[string]string{"uk": "демо-режим", "en": "demo mode"} {
+		real, _ := realInput(t, "claude-code-basic")
+		demo := demoInput()
+		real.Language, demo.Language = lang, lang
+		labels := func(in tui.Input) []string {
+			var out []string
+			for _, line := range strings.Split(plain(start(t, secondLaunch(in), 134, 40)), "\n") {
+				if cell, _, ok := strings.Cut(line, "│"); ok && strings.TrimSpace(cell) != "" {
+					out = append(out, strings.TrimSpace(cell))
 				}
 			}
-		})
+			return out
+		}
+		inDemo, inReal := labels(demo), labels(real)
+		if !slices.Contains(inDemo, want) {
+			t.Errorf("%s: the demo does not say %q: %q", lang, want, inDemo)
+		}
+		for _, l := range append(inReal, inDemo...) {
+			if strings.Contains(l, "комп'ютер") || strings.Contains(l, "computer") {
+				t.Errorf("%s: a line about the computer: %q", lang, l)
+			}
+		}
+		if slices.Contains(inReal, want) || len(inReal) != len(inDemo)-1 {
+			t.Errorf("%s: the real program: %q, the demo: %q", lang, inReal, inDemo)
+		}
 	}
 }
 
@@ -530,7 +525,7 @@ func TestSidebarScanFromAnotherDay(t *testing.T) {
 	m := start(t, in, 134, 16)
 	clock = demo.Now.Add(11 * time.Hour)
 	m.Send(tea.WindowSizeMsg{Width: 134, Height: 16})
-	if f := plain(m); !strings.Contains(f, "перевірено вчора") || !strings.Contains(f, "о 14:05") || strings.Contains(f, "вигаданий комп'ютер") {
+	if f := plain(m); !strings.Contains(f, "перевірено вчора") || !strings.Contains(f, "о 14:05") || strings.Contains(f, "демо-режим") {
 		t.Errorf("a short window keeps both lines of the time:\n%s", f)
 	}
 }

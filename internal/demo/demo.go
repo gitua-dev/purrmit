@@ -253,6 +253,9 @@ func text(level model.Level, source model.Source, uk, en string) model.AccessLin
 	return model.AccessLine{Level: level, Source: source, Detail: model.Detail{Kind: model.DetailText, Text: model.LocalText{UK: uk, EN: en}}}
 }
 
+// viaShell is what the commands of a plugin with hooks read as: the app runs them through a shell.
+var viaShell = model.AccessLine{Level: wide, Source: cfg, Detail: model.Detail{Kind: model.DetailShell}}
+
 func keys(names ...string) model.AccessLine {
 	return model.AccessLine{Level: model.LevelLimited, Source: model.SourceConfig, Detail: model.Detail{Kind: model.DetailKeys, Values: names}}
 }
@@ -353,7 +356,7 @@ func claudeCodeExts() []model.Extension {
 	plugin := ext(claudeCode, model.ScopeUser, filePlugin, "superpowers", model.KindPlugin)
 	plugin.AppKey = "superpowers@superpowers-marketplace"
 	plugin.Description = "Core skills library for Claude Code: TDD, debugging, collaboration patterns."
-	plugin.Access = model.Access{unknown, text(wide, files, "свої хуки при подіях", "its hooks on events"), unknown, unknown, noKeys}
+	plugin.Access = model.Access{unknown, viaShell, unknown, unknown, noKeys}
 	child := func(parent *model.Extension, name string, kind model.Kind, a model.Access) model.Extension {
 		e := ext(claudeCode, model.ScopePlugin, parent.File, name, kind)
 		e.Parent = parent.ID

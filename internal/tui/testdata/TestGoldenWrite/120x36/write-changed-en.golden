@@ -28,9 +28,9 @@
                      │                                                           │
                      │                                                                                               ↓
                      │   ACTIONS
-  checked at 14:05   │   ─────────────────────────────────────────────────────────────────────────────────────────────
-  lookups on         │   The settings file changed after reading. Nothing was written.
-  your computer      │   › Try again
+                     │   ─────────────────────────────────────────────────────────────────────────────────────────────
+  checked at 14:05   │   The settings file changed after reading. Nothing was written.
+  lookups on         │   › Try again
   test               │     Cancel
                      │
   ↑↓ select   PgDn scroll   Enter run   Tab tab   Esc back   ? help

@@ -44,7 +44,7 @@ var (
 	// AskTurnOnBad is asked before something bad that is off is turned on; {short} is its first bad
 	// reason. GoTurnOnBad is its yes.
 	AskTurnOnBad = M("Увімкнути попри це? Знайдено погане: {short}.", "Turn it on anyway? Found something bad: {short}.")
-	GoTurnOnBad  = M("Увімкнути попри це", "Turn it on anyway")
+	GoTurnOnBad  = M("Увімкнути", "Turn on")
 
 	GoTurnOff = M("Так, вимкнути", "Yes, turn it off")
 	GoRemove  = M("Прибрати", "Remove")
@@ -103,8 +103,10 @@ var (
 	NarrowAsk = M("До якої папки звузити {name}?", "Which folder should {name} be narrowed to?")
 	NarrowNow = M("Зараз: {folders}.", "Now: {folders}.")
 	// NarrowHome is "уся домашня папка".
-	NarrowHome     = M("уся домашня папка", "the whole home folder")
-	NarrowHint     = M("шлях до папки, наприклад ~/Notes", "a folder path, for example ~/Notes")
+	NarrowHome = M("уся домашня папка", "the whole home folder")
+	NarrowHint = M("шлях до папки, наприклад ~/Notes", "a folder path, for example ~/Notes")
+	// NarrowEmpty: Enter in the empty field.
+	NarrowEmpty    = M("Впиши шлях до папки, наприклад ~/Notes.", "Type a path to a folder, for example ~/Notes.")
 	NarrowNoFolder = M("Папки {folder} не існує.", "The folder {folder} does not exist.")
 	NarrowWider    = M("Це ширше, ніж зараз.", "This is wider than now.")
 	// NarrowNotInside: a narrowing to a folder that is not inside the current ones and does not

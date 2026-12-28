@@ -234,7 +234,7 @@ func (s *checkScreen) installTail(m *Model, tw int) []string {
 		return out
 	case f.sure:
 		reason := firstBadReason(m, r)
-		return boldLines(th, wrap(th.paint(stBad, loc.T(i18n.InstallSure, i18n.Args{"reason": reason})), tw))
+		return th.badAsk(loc.T(i18n.InstallSure, i18n.Args{"reason": reason}), tw)
 	case f.offer.Unread != "" && r.Ext.Kind == model.KindSkill:
 		return wrap(loc.T(i18n.InstallUnread, i18n.Args{"files": f.offer.Unread}), tw)
 	}

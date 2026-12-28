@@ -147,7 +147,7 @@ func (s *search) render(m *Model) page {
 	}
 	c := m.fitColumns(rows)
 	for k, r := range rows {
-		pg.item(m.drawRow(r, c, k == s.n.cursor))
+		pg.item(m.drawExt(r, c, k == s.n.cursor)...)
 	}
 	return pg
 }
