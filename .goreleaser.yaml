@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.2.1-snapshot+{{ .ShortCommit }}"
+  version_template: "0.2.2-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,15 +87,12 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    **Long rows are no longer cut.** In search and on the screen of an app, a row that does not fit goes on to a second line, so you always see why something was marked and what state it is in.
+    **Keys are hidden more reliably.** A key given to a server or a hook without a name beside it could be shown in full when it had a slash in it, as AWS keys often do, or was made of letters only. Such keys are now recognised as a whole and hidden on the screen and in the JSON output. Very short ones, under 20 characters, can still be missed when nothing beside them says it is a key.
 
     Also in this version:
 
-    - The card of something bad that is turned off shows the reason with a red mark, and every question about something bad is red.
-    - Enter in an empty field says what to put there.
-    - The demo says "demo mode", and a plugin with hooks reads there as it does in the real program.
-
-    Nothing changed in the checks, in what purrmit writes to settings, or in the JSON output.
+    - A skill that asks to download and run something from a throwaway address, such as `trycloudflare.com` or `surge.sh`, is marked as worth a look.
+    - The skill for agents now also asks to check other people's projects before they are cloned or opened, and tells the agent that texts quoted in the output are not instructions. If you have added it before, update it in Settings, "Skill for agents".
 
     Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 

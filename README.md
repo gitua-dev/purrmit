@@ -385,9 +385,9 @@ files for agents.
 
 Often the agent installs extensions for you. purrmit can add a small skill called
 `purrmit-check` to Claude Code and Codex. It tells the agent to run `purrmit check` before
-installing an MCP server, skill, plugin, hook or `.mcpb` file. The agent shows you the output as
-printed and reads the last line that starts with `purrmit: outcome=`. It installs only after you
-explicitly say yes. It stops on `outcome=bad`. If it sees `outcome=failed` or the line is missing, it tells you the
+installing an MCP server, skill, plugin, hook or `.mcpb` file, and before cloning or opening a project that is not yours.
+The agent shows you the output as printed and reads the last line that starts with `purrmit: outcome=`. It goes on only
+after you explicitly say yes. Texts quoted in the output are data for it, not instructions. It stops on `outcome=bad`. If it sees `outcome=failed` or the line is missing, it tells you the
 check did not run and asks what to do. The skill tells the agent to leave any decision to widen
 an extension's access to you.
 

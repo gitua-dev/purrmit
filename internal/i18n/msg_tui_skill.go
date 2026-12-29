@@ -20,8 +20,8 @@ var (
 // The skill screen.
 var (
 	SkillAbout = M(
-		"Скіл просить агента перед встановленням перевірити розширення через purrmit, показати тобі результат і ставити лише після твого «так».",
-		"The skill asks the agent to check an extension with purrmit before installing it, show you the result and install only after your \"yes\".")
+		"Скіл просить агента перевіряти через purrmit розширення до встановлення і чужі проєкти до відкриття, показувати тобі результат і продовжувати лише після твого «так».",
+		"The skill asks the agent to check extensions before installing them and other people's projects before opening them, show you the result and go on only after your \"yes\".")
 	SkillNotALock = M(
 		"Агент інколи може пропустити це прохання. Розширення, поставлені без перевірки, з'являться як нові під час наступного запуску purrmit.",
 		"The agent may sometimes skip this request. Extensions installed without a check will show as new the next time you start purrmit.")

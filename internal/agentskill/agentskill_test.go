@@ -89,7 +89,7 @@ func TestStates(t *testing.T) {
 	if s.State != Added || s.Record == nil || s.Tickable() {
 		t.Fatalf("added: %+v", s)
 	}
-	if d := s.Record.Description; !strings.HasPrefix(d, "Use BEFORE installing") || !strings.HasSuffix(d, "a command or a file.") {
+	if d := s.Record.Description; !strings.HasPrefix(d, "Use BEFORE installing") || !strings.HasSuffix(d, "a project that is not the user's own.") {
 		t.Errorf("description read as %q", d)
 	}
 	if got := AddedTo(states); len(got) != 1 || got[0] != "claude-code" {
@@ -114,13 +114,18 @@ func TestStates(t *testing.T) {
 		t.Error("the card is offered with nowhere to add the skill")
 	}
 
-	old := "---\nname: purrmit-check\ndescription: Older text.\n---\nRun purrmit check first.\n"
-	earlier = [][]byte{[]byte(old)}
-	t.Cleanup(func() { earlier = nil })
-	writeSkill(t, e.Home, old)
-	states = States(inventory.Load(e).Apps)
-	if s := stateIn(states, "claude-code"); s.State != Stale || s.Record == nil {
-		t.Errorf("earlier release's text: %+v", s)
+	if len(earlier) == 0 {
+		t.Fatal("no text of an earlier release is known")
+	}
+	for i, old := range earlier {
+		if string(old) == string(skillText) {
+			t.Errorf("earlier text %d is the text of this release", i+1)
+		}
+		writeSkill(t, e.Home, string(old))
+		states = States(inventory.Load(e).Apps)
+		if s := stateIn(states, "claude-code"); s.State != Stale || s.Record == nil {
+			t.Errorf("earlier release's text %d: %+v", i+1, s)
+		}
 	}
 	if Offer(false, states) {
 		t.Error("the card is offered with a stale skill: settings say «Оновити»")

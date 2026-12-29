@@ -1,9 +1,9 @@
 
   ◢●●◣ PURRMIT           OVERVIEW › SKILL FOR AGENTS
   GitUA
-                         The skill asks the agent to check an extension with purrmit before
-                         installing it, show you the result and install only after your
- ▌ 1 Overview            "yes".
+                         The skill asks the agent to check extensions before installing them
+                         and other people's projects before opening them, show you the
+ ▌ 1 Overview            result and go on only after your "yes".
    2 Apps
    3 Check               The agent may sometimes skip this request. Extensions installed
    4 Settings            without a check will show as new the next time you start purrmit.

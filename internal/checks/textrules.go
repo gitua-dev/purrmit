@@ -3,6 +3,7 @@ package checks
 import (
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"unicode/utf16"
@@ -433,13 +434,19 @@ var shadyHosts = map[string]bool{
 	"rb.gy": true, "shorturl.at": true, "tiny.cc": true, "ow.ly": true, "v.gd": true,
 }
 
+// tunnelHosts give anyone a throwaway address under them, without an account or a trace of who
+// put the script there. ngrok is not here: honest guides use it to show a developer's own server.
+var tunnelHosts = []string{
+	".trycloudflare.com", ".surge.sh", ".loca.lt", ".lhr.life", ".localhost.run", ".pinggy.io", ".pinggy.link", ".pinggy.net",
+}
+
 var rawIP = regexp.MustCompile(`^\d{1,3}(\.\d{1,3}){3}$`)
 
-// ShadyHost reports whether a host is a paste site, a link shortener or a bare IP address
-// other than this computer.
+// ShadyHost reports whether a host is a paste site, a link shortener, a throwaway tunnel or a
+// bare IP address other than this computer.
 func ShadyHost(host string) bool {
 	host = strings.ToLower(strings.TrimPrefix(host, "www."))
-	if shadyHosts[host] {
+	if shadyHosts[host] || slices.ContainsFunc(tunnelHosts, func(t string) bool { return strings.HasSuffix(host, t) }) {
 		return true
 	}
 	return rawIP.MatchString(host) && !isLocalHost(host)

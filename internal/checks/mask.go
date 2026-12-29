@@ -907,6 +907,9 @@ func maskUserPassword(v string) string {
 // scheme.
 func maskValue(v string) string {
 	if !strings.ContainsAny(v, " \t") {
+		if !strings.Contains(v, "://") {
+			v = maskSlashedKey(v)
+		}
 		v = maskAddress(v)
 		if !strings.Contains(v, "://") {
 			v = maskParts(maskNamed(v))
@@ -1130,13 +1133,7 @@ func maskAddress(s string) string {
 		authority = user + authority[i:]
 	}
 	if path != "" {
-		parts := strings.Split(path, "/")
-		for i, part := range parts {
-			if looksLikeKey(part) {
-				parts[i] = secrets.Mask
-			}
-		}
-		path = strings.Join(parts, "/")
+		path = maskParts(path)
 	}
 	out := scheme + authority + path
 	if hasQuery {
@@ -1173,28 +1170,6 @@ func maskPairs(pairs string) string {
 	return strings.Join(list, "&")
 }
 
-// maskParts hides the parts of an argument that look like a key, a part being what stands
-// between slashes of either kind: a key given as a plain argument, or one inside a path.
-func maskParts(s string) string {
-	var b strings.Builder
-	start := 0
-	for i := 0; i <= len(s); i++ {
-		if i < len(s) && s[i] != '/' && s[i] != '\\' {
-			continue
-		}
-		part := s[start:i]
-		if looksLikeKey(part) {
-			part = secrets.Mask
-		}
-		b.WriteString(part)
-		if i < len(s) {
-			b.WriteByte(s[i])
-		}
-		start = i + 1
-	}
-	return b.String()
-}
-
 // looksLikeKey reports whether a piece of an address or of an argument is a key by its form:
 // the fixed beginning of a well-known service's keys, or a long random run. A variable reference
 // is not a key, and neither is a name: "server-filesystem@2025.8.21" and
@@ -1210,7 +1185,7 @@ func looksLikeKey(part string) bool {
 	if i := strings.Index(part, "@sha256:"); i >= 0 && isHex(part[i+len("@sha256:"):], 64) {
 		part = part[:i]
 	}
-	return LooksRandom(part) && !readsAsName(part)
+	return LooksRandom(part) && !readsAsName(part) || hexKey(part) || unreadableRun(part)
 }
 
 func isHex(s string, n int) bool {
@@ -1234,13 +1209,20 @@ const nameSwitchShare = 0.25
 // inside its words (the words being what stands between "-", "_", ".", "@", ":" and the like).
 // A capital that starts a word (the "N" of "FolderName") is counted once, not twice.
 func readsAsName(part string) bool {
+	switches, chars := kindSwitches(part)
+	return chars > 0 && float64(switches) < nameSwitchShare*float64(chars)
+}
+
+// kindSwitches counts the letters and digits of a text and the places where their kind changes
+// inside a word (see readsAsName).
+func kindSwitches(part string) (switches, chars int) {
 	const (
 		none = iota
 		lower
 		upper
 		digit
 	)
-	prev, chars, switches := none, 0, 0
+	prev := none
 	for _, r := range part {
 		kind := none
 		switch {
@@ -1259,7 +1241,7 @@ func readsAsName(part string) bool {
 		}
 		prev = kind
 	}
-	return chars > 0 && float64(switches) < nameSwitchShare*float64(chars)
+	return switches, chars
 }
 
 // quoteArg wraps an argument that holds a space, so the line can be read back unambiguously.

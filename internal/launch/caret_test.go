@@ -148,8 +148,9 @@ func TestCmdVariableWithSpace(t *testing.T) {
 }
 
 // The check of the variables of cmd code grows with the code, not with its square.
+// The length leaves a linear reading a wide margin under the race detector on a busy machine.
 func TestCmdVariablesOfLongCode(t *testing.T) {
-	line := `cmd /c "echo y` + strings.Repeat(" %APPDATA%", 200000) + `"`
+	line := `cmd /c "echo y` + strings.Repeat(" %APPDATA%", 50000) + `"`
 	done := make(chan bool, 1)
 	go func() { done <- Understood(line) }()
 	select {

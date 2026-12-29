@@ -161,7 +161,7 @@ func TestSkillOfferOnOverview(t *testing.T) {
 			// The last group, open, one row; the verdict line and the header do not count it.
 			wantIn(t, m, "[-] ПОРАДА 1", "› Скіл для агентів перевіряти до встановлення", "27 розширень · 5 застосунків")
 			// Its pane says what the skill does; Enter opens the screen.
-			wantIn(t, m, "Скіл просить агента перед", "Enter відкрити")
+			wantIn(t, m, "Скіл просить агента", "Enter відкрити")
 			press(m, "home")
 			wantIn(t, m, "Є погане: 1. І ще 3 речі, на які варто глянути.", "Оновилось: 3.", "Решта 17 у порядку, вимкнено 3.")
 			press(m, "end")

@@ -228,7 +228,7 @@ func TestPaneFollowsCursor(t *testing.T) {
 	}
 	// The last row is the agent skill of the group "Порада": its pane says what it does.
 	press(m, "end")
-	if p := paneOf(m, from); !strings.Contains(p, "Скіл для агентів") || !strings.Contains(p, "показати тобі результат") {
+	if p := paneOf(m, from); !strings.Contains(p, "Скіл для агентів") || !strings.Contains(p, "тобі результат") {
 		t.Fatalf("the pane of the agent skill:\n%s", p)
 	}
 	press(m, "up", "up")

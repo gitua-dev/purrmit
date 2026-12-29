@@ -33,10 +33,13 @@ func digestOf(b []byte) string {
 	return hex.EncodeToString(sum[:])
 }
 
+//go:embed earlier/1.md
+var earlierText1 []byte
+
 // earlier holds the texts of SKILL.md from earlier releases, newest last. A folder that
-// holds one of them is purrmit's own skill gone stale: «Оновити» replaces it. v0.1 is the first
-// release, so the list is empty; a release that changes the text adds the previous one here.
-var earlier [][]byte
+// holds one of them is purrmit's own skill gone stale: «Оновити» replaces it. A release that
+// changes the text adds the previous one here.
+var earlier = [][]byte{earlierText1}
 
 // Request builds the same install request as a checked skill folder.
 func Request(id string) *install.Request {
