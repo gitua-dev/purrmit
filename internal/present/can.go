@@ -156,6 +156,7 @@ func Can(loc i18n.Loc, ext *model.Extension) []CanLine {
 	default:
 		if ext.Kind == model.KindPlugin {
 			fixed = loc.T(i18n.CanPlugin)
+			known = append(known, startSentences(loc, ext)...)
 		}
 	}
 	var out []CanLine
@@ -188,13 +189,16 @@ func skillLines(loc i18n.Loc, ext *model.Extension, known []string) []CanLine {
 		head = loc.N(i18n.CanSkillScripts, len(scripts), i18n.Args{"names": list(loc, masked(scripts))})
 	}
 	out := []CanLine{{Text: head}}
-	if commands.Level == model.LevelNone && internet.Level == model.LevelNone {
+	if commands.Level == model.LevelNone && internet.Level == model.LevelNone && ext.Starts.Empty() {
 		out = append(out, CanLine{Text: loc.T(i18n.CanSkillNothing)})
 	}
 	if len(scripts) > 0 && internet.Level == model.LevelNone {
 		out = append(out, CanLine{Text: loc.T(i18n.CanSkillNoLinks)})
 	}
 	for _, s := range known {
+		out = append(out, CanLine{Text: s})
+	}
+	for _, s := range startSentences(loc, ext) {
 		out = append(out, CanLine{Text: s})
 	}
 	return append(out, CanLine{Text: loc.T(i18n.CanSkillText), Quiet: true})
@@ -342,6 +346,9 @@ func skillFiles(loc i18n.Loc, ext *model.Extension, line model.Line, al model.Ac
 func skillCommands(loc i18n.Loc, ext *model.Extension, line model.Line, al model.AccessLine) string {
 	switch {
 	case al.Detail.Kind == model.DetailScripts:
+		return ""
+	case al.Detail.Kind == model.DetailShell && ext.Starts != nil && len(ext.Starts.Allowed) > 0:
+		// The line on what the header allows says it.
 		return ""
 	case al.Detail.Kind == model.DetailNone && al.Level == model.LevelLimited:
 		return loc.T(i18n.CanSkillCommands)

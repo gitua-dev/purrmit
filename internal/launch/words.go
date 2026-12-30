@@ -212,6 +212,34 @@ func Scan(line string) (out []Word, doubt bool) {
 // shellSpecial are the signs a backslash outside quotes takes literally.
 const shellSpecial = " \t;&|<>()'\"$`#*?[]{}!~"
 
+// WordCommands are the places of the commands written inside a word (`$(…)`, a pair of backticks), their
+// signs included; nested ones are part of the outer one. nil when one of them is not closed. A backtick
+// right after a letter or a digit is a sign of prose.
+func WordCommands(word string) (out [][2]int) {
+	for i := 0; i < len(word); i++ {
+		switch {
+		case word[i] == '\\':
+			i++
+			continue
+		case word[i] == '`' && (i == 0 || !isAlnum(word[i-1]) || strings.Contains(word[:i], "=")):
+		case word[i] == '$' && i+1 < len(word) && word[i+1] == '(':
+		default:
+			continue
+		}
+		end, ok := substitutionEnd(word, i)
+		if !ok || end-i < 2 {
+			return nil
+		}
+		out = append(out, [2]int{i, end})
+		i = end - 1
+	}
+	return out
+}
+
+func isAlnum(c byte) bool {
+	return c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z'
+}
+
 // substitutionEnd is where the substitution starting at at (`$(`, `${` or a backtick) ends: the
 // byte after its closing sign. Quotes, escapes and nested substitutions inside it are skipped
 // over. ok is false when it is not closed; the end is then the end of the line.

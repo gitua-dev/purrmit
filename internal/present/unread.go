@@ -236,6 +236,8 @@ func unreadFinding(loc i18n.Loc, f model.Finding, args i18n.Args) (t FindingText
 // checked, code hidden in a file, or what is inside.
 func CheckLabel(f model.Finding) *i18n.Msg {
 	switch {
+	case f.Params[checks.ParamStarts] != "":
+		return i18n.ProjectLabelStarts
 	case checks.Unchecked(f.ID):
 		return i18n.CheckLabelUnchecked
 	case f.ID == checks.EncodedCommand && f.Params[checks.ParamFile] != "" && f.Params[checks.ParamSelf] == "":

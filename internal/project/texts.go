@@ -8,6 +8,7 @@ import (
 
 	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/formats"
+	"github.com/gitua-dev/purrmit/internal/launch"
 	"github.com/gitua-dev/purrmit/internal/model"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
 	"github.com/gitua-dev/purrmit/internal/textfile"
@@ -198,11 +199,89 @@ func (p *Project) skills(app, dir string) {
 
 // header reads the header of a text. One that names something to start and cannot be read is told.
 func (p *Project) header(app, file string, data *model.BundleFile, agent bool) {
-	if clients.FrontmatterUnread(data.Data) {
+	if !agent {
+		p.textCommands(app, file, data)
+	}
+	head, unreadable := clients.Frontmatter(data.Data), clients.FrontmatterUnread(data.Data)
+	if app == ClaudeCode {
+		head, unreadable = clients.ClaudeHeader(data.Data)
+	}
+	if unreadable {
 		p.notAll(app, file)
 		return
 	}
-	p.frontmatter(app, file, clients.Frontmatter(data.Data), agent)
+	p.frontmatter(app, file, head, agent)
+}
+
+// Events of a part that starts because a text is used.
+const (
+	SkillUsed   = "SkillUsed"
+	CommandUsed = "CommandUsed"
+)
+
+// textCommands adds the commands Claude Code runs as it loads a skill or a command file.
+func (p *Project) textCommands(app, file string, data *model.BundleFile) {
+	commands, more := clients.TextCommands(data.Data)
+	if more {
+		p.Unread = append(p.Unread, Unread{App: app, File: file, Starts: true, Part: true})
+	}
+	event := CommandUsed
+	if strings.EqualFold(path.Base(file), clients.SkillFile) {
+		event = SkillUsed
+	}
+	for _, line := range commands {
+		if p.textStarts++; p.textStarts > maxTextStarts {
+			p.Unread = append(p.Unread, Unread{App: app, File: file, Starts: true, Part: true})
+			break
+		}
+		line = p.textLine(file)(line)
+		_, name := launch.HookProgram(sanitize.Block(line), nil)
+		concealed := sanitize.Conceals(line)
+		p.addPart(Part{App: app, Kind: Hook, File: file, Of: textName(file), Text: true, Ext: model.Extension{
+			Kind: model.KindHook, Name: sanitize.Line(name), Scope: model.ScopeProject, File: sanitize.Line(file),
+			Program: sanitize.Line(name),
+			Launch:  &model.Launch{Command: line, Concealed: concealed},
+			Events:  []model.HookEvent{{Name: event, Command: line, Concealed: concealed}},
+		}})
+	}
+}
+
+// maxTextStarts bounds the commands taken from the texts of one project.
+const maxTextStarts = 1000
+
+// textLine writes the folders a command of a text names by a variable as folders of the project.
+func (p *Project) textLine(file string) func(string) string {
+	dir, plugin, in := path.Dir(file), p.pluginAt, p.inPlugin
+	return func(line string) string {
+		line = fromSkill(dir, line)
+		if in {
+			line = inPluginFolder(plugin, line)
+		}
+		return line
+	}
+}
+
+// skillDir is how a command of a skill names a file by the skill's own folder.
+var skillDir = regexp.MustCompile(`\$\{CLAUDE_SKILL_DIR\}((?:/[\w.-]+)*)`)
+
+// fromSkill writes the files a command names by the folder of its skill as files of the project. One
+// outside of the project stays as it is.
+func fromSkill(dir, line string) string {
+	return skillDir.ReplaceAllStringFunc(line, func(m string) string {
+		at := path.Join(dir, strings.TrimPrefix(m, "${CLAUDE_SKILL_DIR}"))
+		if at == ".." || strings.HasPrefix(at, "../") {
+			return m
+		}
+		return "${CLAUDE_PROJECT_DIR}/" + at
+	})
+}
+
+// textName is the name a skill, a command or an agent goes by.
+func textName(file string) string {
+	if strings.EqualFold(path.Base(file), clients.SkillFile) {
+		return sanitize.Line(path.Base(path.Dir(file)))
+	}
+	return sanitize.Line(strings.TrimSuffix(path.Base(file), path.Ext(file)))
 }
 
 // frontmatter adds what the header of a skill, a command or an agent starts: hooks while it is in
@@ -212,11 +291,8 @@ func (p *Project) frontmatter(app, file string, head *formats.Node, agent bool) 
 	if head == nil {
 		return
 	}
-	of := strings.TrimSuffix(path.Base(file), path.Ext(file))
-	if strings.EqualFold(path.Base(file), clients.SkillFile) {
-		of = path.Base(path.Dir(file))
-	}
-	p.settingsHooks(app, file, sanitize.Line(of), head.Get("hooks"))
+	of := textName(file)
+	p.hookMap(app, file, of, head.Get("hooks"), p.textLine(file))
 	if !agent {
 		return
 	}

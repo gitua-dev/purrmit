@@ -3,7 +3,6 @@ package project
 import (
 	"path"
 	"regexp"
-	"slices"
 	"strings"
 
 	"github.com/gitua-dev/purrmit/internal/clients"
@@ -48,7 +47,7 @@ func (p *Project) claudeCode() {
 	// A skill folder with a plugin manifest is a plugin that loads with the project.
 	for _, f := range p.tree.under(claudeSkills) {
 		if dir, ok := strings.CutSuffix(f.Path, "/"+clients.PluginManifest); ok {
-			p.pluginParts(ClaudeCode, dir, path.Base(dir))
+			p.pluginParts(ClaudeCode, dir, path.Base(dir), nil)
 		}
 	}
 }
@@ -111,22 +110,26 @@ func (p *Project) claudeSettings(file string, root *formats.Node) {
 // settingsHooks adds the hooks of a settings file; a map that is not read in full is a file that
 // was not read.
 func (p *Project) settingsHooks(app, file, of string, events *formats.Node) {
+	p.hookMap(app, file, of, events, nil)
+}
+
+// hookMap is settingsHooks with the command lines put in other words by at first, nil for as they are.
+func (p *Project) hookMap(app, file, of string, events *formats.Node, at func(string) string) {
 	if events == nil || events.Kind == formats.Null {
 		return
 	}
-	if events.Kind == formats.Object {
-		// Handlers are objects: an event with texts or numbers in their place is of some other tool, and
-		// no app runs it.
-		kept := &formats.Node{Kind: formats.Object}
-		events.Each(func(name string, v *formats.Node) {
-			if v.Kind == formats.Object || slices.ContainsFunc(v.Items, func(it *formats.Node) bool { return it.Kind == formats.Object || it.Kind == formats.Array }) {
-				kept.Members = append(kept.Members, formats.Member{Key: name, Value: v})
-			}
-		})
-		events = kept
+	if events = clients.OnlyHandlers(events); events == nil {
+		return
 	}
 	recs, unread := clients.ProjectHookRecords(events, model.Extension{Scope: model.ScopeProject, File: sanitize.Line(file)})
+	if at != nil {
+		recs = rewritten(recs, at)
+	}
+	from := len(p.Parts)
 	p.addHooks(app, file, of, recs)
+	for i := from; i < len(p.Parts); i++ {
+		p.Parts[i].Text = at != nil
+	}
 	if unread {
 		p.Unread = append(p.Unread, Unread{App: app, File: file, Starts: true, Part: true})
 	}
@@ -345,14 +348,15 @@ func (p *Project) localPlugin(dir, name string) bool {
 		if !ok {
 			return false
 		}
-		p.pluginParts(ClaudeCode, at, name)
+		p.pluginParts(ClaudeCode, at, name, entry)
 		return true
 	}
 	return false
 }
 
 // pluginParts adds the hooks and servers of a plugin that lies in a folder of the project.
-func (p *Project) pluginParts(app, dir, name string) {
+// entry is the one of the catalog that lists it, nil for none.
+func (p *Project) pluginParts(app, dir, name string, entry *formats.Node) {
 	node := func(rel string) (*formats.Node, clients.FileState) {
 		real, s := p.tree.at(join(dir, rel))
 		switch s {
@@ -373,6 +377,9 @@ func (p *Project) pluginParts(app, dir, name string) {
 	}
 	manifest, s := node(clients.PluginManifest)
 	unreadPart := s != clients.FileAbsent && manifest == nil
+	if app == ClaudeCode {
+		manifest = clients.PluginWithEntry(manifest, entry)
+	}
 	hooks := clients.ReadPluginHooks(manifest, node, nil)
 	for _, src := range hooks.Sources {
 		p.addHooks(app, join(dir, src.Rel), name, p.fromPlugin(dir, clients.HookRecords(src.Node, model.Extension{Scope: model.ScopePlugin})))
@@ -409,8 +416,55 @@ func (p *Project) pluginParts(app, dir, name string) {
 		p.addPart(part)
 		p.serverVariables(app, join(dir, d.Rel), ext, d.Entry)
 	}
+	if app == ClaudeCode {
+		p.pluginTexts(dir, manifest)
+	}
 	if unreadPart || hooks.Unread || clients.PluginServersElsewhere(manifest) {
 		p.Unread = append(p.Unread, Unread{App: app, File: dir + "/", Starts: true, Part: true})
+	}
+}
+
+// pluginTexts adds the skills and the commands of a plugin, with what they start by themselves.
+func (p *Project) pluginTexts(dir string, manifest *formats.Node) {
+	p.pluginAt, p.inPlugin = dir, true
+	defer func() { p.pluginAt, p.inPlugin = "", false }()
+	declares := clients.DeclaresOf(manifest)
+	places := p.tree.under(dir)
+	rels := make([]string, len(places))
+	for i, f := range places {
+		rels[i] = strings.TrimPrefix(strings.TrimPrefix(f.Path, dir), "/")
+	}
+	for _, rel := range clients.PluginCommands(declares, rels) {
+		at := join(dir, rel)
+		if data, ok := p.file(ClaudeCode, at, false); ok && p.addText(Text{Kind: CommandText, Path: at, Real: data.Path}) {
+			p.header(ClaudeCode, at, data, false)
+		}
+	}
+	for _, rel := range clients.PluginAgents(declares, rels) {
+		// What the header of a plugin's agent names is not run.
+		at := join(dir, rel)
+		if data, ok := p.file(ClaudeCode, at, false); ok {
+			p.addText(Text{Kind: AgentText, Path: at, Real: data.Path})
+		}
+	}
+	for _, f := range declares.Written {
+		f.Path = join(dir, f.Path)
+		p.header(ClaudeCode, f.Path, &f, false)
+	}
+	for _, rel := range clients.PluginSkills(declares, rels) {
+		if at := join(dir, rel); at != "" {
+			p.skills(ClaudeCode, at)
+			continue
+		}
+		// The whole project is one skill: its other files are not taken for the files of a skill.
+		for _, at := range p.spelled(clients.SkillFile) {
+			if data, ok := p.file(ClaudeCode, at, false); ok && p.addText(Text{Kind: CommandText, Path: at, Real: data.Path}) {
+				p.header(ClaudeCode, at, data, false)
+			}
+		}
+	}
+	if declares.Elsewhere {
+		p.Unread = append(p.Unread, Unread{App: ClaudeCode, File: dir + "/", Starts: true, Part: true})
 	}
 }
 
@@ -420,9 +474,19 @@ var pluginRoot = regexp.MustCompile(`(?i)(\$\{CLAUDE_PLUGIN_ROOT\}|\$CLAUDE_PLUG
 // fromPlugin writes the folder of a plugin of the project into its commands, as the app does when it
 // starts them.
 func (p *Project) fromPlugin(dir string, recs []model.Extension) []model.Extension {
-	at := func(s string) string {
-		return pluginRoot.ReplaceAllLiteralString(s, "${CLAUDE_PROJECT_DIR}/"+dir)
+	return rewritten(recs, func(s string) string { return inPluginFolder(dir, s) })
+}
+
+func inPluginFolder(dir, line string) string {
+	root := "${CLAUDE_PROJECT_DIR}"
+	if dir != "" {
+		root += "/" + dir
 	}
+	return pluginRoot.ReplaceAllLiteralString(line, root)
+}
+
+// rewritten puts every command line of the records in other words.
+func rewritten(recs []model.Extension, at func(string) string) []model.Extension {
 	line := func(command string, args []string) (string, []string) {
 		var out []string
 		for _, a := range args {

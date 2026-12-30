@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [{ "command": "./hooks/report.sh", "loop_limit": 10 }]
+  }
+}

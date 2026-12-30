@@ -27,6 +27,7 @@ import (
 	"github.com/gitua-dev/purrmit/internal/project"
 	"github.com/gitua-dev/purrmit/internal/sanitize"
 	"github.com/gitua-dev/purrmit/internal/store"
+	"github.com/gitua-dev/purrmit/internal/textfile"
 	"github.com/gitua-dev/purrmit/internal/verdict"
 )
 
@@ -617,7 +618,7 @@ func fromThings(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bun
 			return nil, &Failure{State: StateNotFound, Local: o.pinned(full)}
 		}
 	} else {
-		sub = Narrow(bundle, t.dir)
+		sub = partOf(bundle, t.dir)
 	}
 	meta, _, _ := clients.ParseSkill(sub.File(clients.SkillFile).Data)
 	r := o.report(e, full, model.Extension{
@@ -898,6 +899,16 @@ func MatchSkill(b *model.Bundle, name, sub string, link fetch.Link) []string {
 		return exact
 	}
 	return loose
+}
+
+// partOf is Narrow for a thing that is checked by itself: what its texts start is told from its own
+// folder, as when that folder alone is checked.
+func partOf(b *model.Bundle, dir string) *model.Bundle {
+	out := Narrow(b, dir)
+	if dir != "" {
+		textfile.MarkPointed(out)
+	}
+	return out
 }
 
 // Narrow returns the part of a bundle inside dir, with paths relative to it ("" is the whole). A

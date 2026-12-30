@@ -227,6 +227,9 @@ func (s *appScreen) render(m *Model) page {
 	pg.right = th.paint(stDim, present.AppCount(loc, app))
 	if !app.Spec.Writable {
 		pg.add(wrap(loc.T(i18n.ListReadOnlyApp, i18n.Args{"app": app.Spec.Name}), m.contentWidth())...)
+		if text := present.ClaudeHooksToo(loc, m.in.Env, m.inv.Apps, app); text != "" {
+			pg.add(wrap(text, m.contentWidth())...)
+		}
 		pg.add("")
 	}
 	if line := present.AppNoProgram(loc, app); line != "" {

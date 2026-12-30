@@ -51,6 +51,15 @@ type Part struct {
 	// Also are the other apps that start or connect the same, May the ones that would too and that the
 	// project has no files of.
 	Also, May []string
+	// Stage is what makes it start; the fields below are for a part no agent starts. Written is the
+	// command as the file has it, to be shown: in Ext the variables of the editor are filled in.
+	Stage   Stage
+	Written model.Launch
+	// Place is the folder of a package, the name of a container or a workspace file it belongs to,
+	// System the system it is for; "" when there is nothing to tell apart.
+	Place, System string
+	// Text is true for a command that stands in a text for the agent or in its header.
+	Text bool
 	// in are the folders of the project the command is started in, none for the root.
 	in []string
 }
@@ -150,22 +159,35 @@ type Project struct {
 	Grants     []Grant
 	// Nested is how many folders deeper down have files of their own for an app.
 	Nested int
+	// Reach is what the dev container of the project gets of the computer of the user.
+	Reach Reach
+	// YarnFile is the copy of Yarn the project brings, which was not read. MorePackages is how many
+	// packages inside were left out: past the limit, or no part of an installation in the root.
+	YarnFile     string
+	MorePackages int
 	// Files are the files that were read, sorted.
 	Files []string
 	// Cut is true when the list of files is not complete.
 	Cut bool
 
-	wants map[string]bool
-	tree  *tree
-	in    Input
+	// broken are the manifests that could not be read.
+	broken []string
+	wants  map[string]bool
+	tree   *tree
+	in     Input
 	// folders are where the handlers of a file start a command, by startKey.
 	folders map[string][]string
+	// pluginAt is the folder of the plugin whose texts are being read, while inPlugin is true.
+	pluginAt string
+	inPlugin bool
+	// textStarts counts the commands taken from texts.
+	textStarts int
 }
 
 // Empty reports a project with nothing for an app.
 func (p *Project) Empty() bool {
 	return len(p.Parts) == 0 && len(p.Allows) == 0 && len(p.Redirects) == 0 && len(p.Steering) == 0 && len(p.Plugins) == 0 &&
-		len(p.Texts) == 0 && len(p.Unread) == 0 && len(p.Grants) == 0
+		len(p.Texts) == 0 && len(p.Unread) == 0 && len(p.Grants) == 0 && p.YarnFile == ""
 }
 
 // Unasked are the servers of the project that Claude Code connects without a question about each.
@@ -188,6 +210,11 @@ func (p *Project) MayRun() (apps []string) {
 		}
 	}
 	return apps
+}
+
+// Starts reports a part of the given stage.
+func (p *Project) Starts(s Stage) bool {
+	return slices.ContainsFunc(p.Parts, func(part Part) bool { return part.Stage == s })
 }
 
 // Wants are the files that are in the project, matter, and are not in the bundle yet, the ones that
@@ -238,6 +265,9 @@ func Read(in Input) *Project {
 	p.openCode()
 	p.antigravity()
 	p.devin()
+	p.editorTasks()
+	p.containers()
+	p.installs()
 	p.texts()
 	p.shareClaude()
 	p.merge()
@@ -254,6 +284,11 @@ func Read(in Input) *Project {
 
 // finish makes the lists stable.
 func (p *Project) finish() {
+	if !p.Empty() {
+		for _, file := range p.broken {
+			p.known(Installing, file, false)
+		}
+	}
 	files := map[string]bool{}
 	for _, f := range p.Files {
 		files[f] = true
@@ -325,11 +360,16 @@ func (p *Project) wantLinks(at string) bool {
 
 // doc is a settings file as a tree. A file that is not in its format is one that was not read.
 func (p *Project) doc(app, at string, format formats.Format) *formats.Node {
+	return p.docAs(app, at, format, func(data []byte) []byte { return data })
+}
+
+// docAs is doc of a file whose text is put in other words first.
+func (p *Project) docAs(app, at string, format formats.Format, as func([]byte) []byte) *formats.Node {
 	f, ok := p.file(app, at, true)
 	if !ok {
 		return nil
 	}
-	data := f.Data
+	data := as(f.Data)
 	if len(strings.TrimSpace(strings.TrimPrefix(string(data), "\ufeff"))) == 0 {
 		return nil
 	}

@@ -1,14 +1,14 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                                             ~/work/empty
- ✓ This is a project. Nothing for an agent found in it.
+ ✓ This is a project. Nothing that runs by itself and no instructions for an
+   agent found in it.
 
- purrmit looked for commands, servers and instructions an agent takes from a
- project by itself.
+ purrmit looked for commands, servers and instructions for an agent, automatic
+ tasks of the editor, a dev container and install scripts.
  purrmit does not check the code of the project itself.
 
  › Home
    Check another link
-
 
 
 

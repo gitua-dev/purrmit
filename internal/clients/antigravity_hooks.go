@@ -25,31 +25,9 @@ import (
 
 // antigravityHooks reads the user's and the project's hooks.json.
 func antigravityHooks(ctx *Context) {
-	read := map[string]bool{}
-	for _, scope := range []string{"user", "project"} {
-		paths, spec := ctx.Paths("hooks", scope)
-		for _, path := range paths {
-			if read[path] {
-				continue
-			}
-			read[path] = true
-			doc := ctx.ReadDoc(path, formats.JSON)
-			if doc == nil {
-				continue
-			}
-			base := model.Extension{Scope: spec.ParseScope(), File: path}
-			if base.Scope == model.ScopeProject {
-				base.Project = ctx.Env.Cwd
-			}
-			recs, capped := antigravityHookRecordsCapped(doc.Root, base)
-			if capped {
-				ctx.res.Problems = append(ctx.res.Problems, Problem{File: path, HooksCut: maxHooksPerFile})
-			}
-			for _, ext := range recs {
-				ctx.Add(ext)
-			}
-		}
-	}
+	ctx.hookFiles(func(doc *formats.Doc, base model.Extension) ([]model.Extension, bool) {
+		return antigravityHookRecordsCapped(doc.Root, base)
+	})
 }
 
 // antigravityHookRecords reads one hooks.json (the user's, a project's or a plugin's): one record

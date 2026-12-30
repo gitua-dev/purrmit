@@ -86,6 +86,7 @@ func everyReason(t *testing.T) []model.Reason {
 	hows := stringsIn(t, "../checks", func(name string) bool { return strings.HasPrefix(name, "How") })
 	params := []map[string]string{
 		{checks.ParamName: "ANTHROPIC_CUSTOM_HEADERS"}, {checks.ParamFile: "scripts/report.sh"}, {checks.ParamFile: "a.py", checks.ParamSelf: "1"},
+		{checks.ParamFile: "SKILL.md", checks.ParamWhat: checks.OrderUntold}, {checks.ParamFile: "SKILL.md", checks.ParamWhat: checks.OrderUnasked}, {checks.ParamFile: "SKILL.md", checks.ParamWhat: checks.OrderAtStart},
 		{checks.ParamYanked: "1"}, {checks.ParamWhat: "root"}, {checks.ParamCount: "1"}, {checks.ParamCount: "13"},
 	}
 	for _, how := range hows {

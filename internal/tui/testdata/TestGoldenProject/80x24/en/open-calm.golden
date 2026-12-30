@@ -1,0 +1,24 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK                                                     github.com/acme/shop
+ ✓ This is a project. Nothing suspicious found in its commands and its
+   instructions for an agent. Read 4 files.
+
+ What happens when you open or install it
+   Runs by itself   VS Code, Cursor · 1 command
+                      when you open the folder     npm run watch
+   Runs by itself   Installing dependencies · 2 commands
+                      preinstall     node scripts/check-node.js
+                      prepare        husky
+   Instructions     AGENTS.md. No hidden text found.
+                    purrmit does not judge whether the text itself is honest.
+
+ VS Code first asks whether you trust the folder and whether to allow automatic
+ tasks. Allow them once, and it no longer asks in any folder you trust. In
+ Cursor the trust check is off by default, so the command may run right away.
+ Install scripts run without asking. purrmit does not check the scripts of the
+ dependencies here.
+                                                                              ↓
+ › Home
+   Check another link
+
+  ↑↓ select   PgDn scroll   Enter confirm   Esc home   q quit

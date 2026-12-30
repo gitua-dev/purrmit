@@ -1,6 +1,6 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                                     github.com/acme/shop
- ▲ Do not open this in an agent until you have read the findings. Read 1 file.
+ ▲ Do not open or install this until you have read the findings. Read 1 file.
 
    ▲ Runs by itself    Starts bin/tool, which could not be read.
                          ./bin/tool                       .claude/settings.json
@@ -12,7 +12,7 @@
                        The author of the project set it up this way.
                          .claude/settings.json
 
- What else happens when you open it in an agent
+ What else happens when you open or install it
    What is allowed   Claude Code changes the files of the project without
                      asking.
 

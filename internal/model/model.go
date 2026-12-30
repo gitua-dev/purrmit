@@ -238,6 +238,60 @@ type Extension struct {
 	// TakenOut is the history row (internal/store) whose copy a record of StateDisabledByPurrmit
 	// was rebuilt from: what "Увімкнути" puts back. Empty on everything else.
 	TakenOut string
+	// Starts is what Claude Code runs by itself from the texts of a skill, or of the commands of a
+	// plugin; nil when nothing, and when another app loads them.
+	Starts *Starts
+	// Declares is what the manifest of a plugin of Claude Code and its catalog entry say about its
+	// texts; nil on everything else.
+	Declares *PluginDeclares
+}
+
+// PluginDeclares is what a plugin says about its own skills and commands. Paths are relative to its
+// root, "" is the root itself.
+type PluginDeclares struct {
+	// Skills are the folders skills are looked for in, skills/ first; SkillsKey is true when the
+	// manifest names some itself, Elsewhere when it names a place that is not the plugin's own.
+	Skills    []string
+	SkillsKey bool
+	Elsewhere bool
+	// Commands are the files and folders named as commands, Written the commands whose text stands in
+	// the manifest.
+	Commands []string
+	Written  []BundleFile
+	// Agents are the files and folders named as agents.
+	Agents []string
+	// Parts are all the files and folders the manifest names.
+	Parts []string
+}
+
+// Starts is what an app runs by itself once a text it gives its agent is used: the model does not
+// choose it, and the user is not asked.
+type Starts struct {
+	// Commands are run as the text is loaded, in the order of the files and of the text.
+	Commands []StartCommand
+	// Hooks are those of the header: one record per program, in use until the conversation ends.
+	Hooks []Extension
+	// Allowed are the rules of the header that let the agent run commands without a question, as
+	// written; AnyCommand is true when one of them allows every command.
+	Allowed    []string
+	AnyCommand bool
+	// Unread are the files not read in full, HeaderUnread the ones with a header that names hooks
+	// and could not be read.
+	Unread       []string
+	HeaderUnread []string
+}
+
+// StartCommand is one command of a text.
+type StartCommand struct {
+	// File is the text it stands in, relative to the folder of the extension.
+	File string
+	// Command is what goes to the shell, as written: one line, or a block of several.
+	Command string
+}
+
+// Empty reports that nothing is run or allowed.
+func (s *Starts) Empty() bool {
+	return s == nil || len(s.Commands)+len(s.Hooks)+len(s.Allowed)+len(s.Unread)+len(s.HeaderUnread) == 0
 }
 
 // SyncedInfo is what discovery learned about a plugin that came from the account, carried on
@@ -254,6 +308,9 @@ type HookEvent struct {
 	Name string
 	// Matcher narrows the event to some tools; "" and "*" mean every one.
 	Matcher string
+	// Label is the name the file gives this handler, "" without one. Gemini CLI switches a hook
+	// off by it.
+	Label string
 	// Command and Args are this handler's own command line, as written.
 	Command string
 	Args    []string

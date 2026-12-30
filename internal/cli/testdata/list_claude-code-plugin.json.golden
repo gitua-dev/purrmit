@@ -89,7 +89,15 @@
           "outcome": "nothing-found",
           "findings": [],
           "verdict": "ok",
-          "reasons": []
+          "reasons": [],
+          "starts": {
+            "commands": [
+              {
+                "file": "SKILL.md",
+                "command": "git diff HEAD"
+              }
+            ]
+          }
         },
         {
           "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/extra-skills/release-notes|release-notes",
@@ -124,7 +132,15 @@
           "outcome": "nothing-found",
           "findings": [],
           "verdict": "ok",
-          "reasons": []
+          "reasons": [],
+          "starts": {
+            "commands": [
+              {
+                "file": "SKILL.md",
+                "command": "git diff HEAD"
+              }
+            ]
+          }
         },
         {
           "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/deploy-tools/1.2.0/hooks/hooks.json|hook:af8b533bc9cc84b0",
@@ -508,7 +524,15 @@
           "outcome": "nothing-found",
           "findings": [],
           "verdict": "ok",
-          "reasons": []
+          "reasons": [],
+          "starts": {
+            "commands": [
+              {
+                "file": "SKILL.md",
+                "command": "git diff HEAD"
+              }
+            ]
+          }
         },
         {
           "id": "claude-code|plugin|~/.claude/plugins/cache/acme-tools/sleeper/1.0.0/hooks/hooks.json|hook:af8b533bc9cc84b0",
@@ -673,7 +697,15 @@
           "outcome": "nothing-found",
           "findings": [],
           "verdict": "ok",
-          "reasons": []
+          "reasons": [],
+          "starts": {
+            "commands": [
+              {
+                "file": "SKILL.md",
+                "command": "git diff HEAD"
+              }
+            ]
+          }
         }
       ]
     }

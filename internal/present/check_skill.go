@@ -31,7 +31,7 @@ func ReadFirst(r *check.Report) bool {
 
 func asksReading(r *check.Report) bool {
 	for _, reason := range reasonsOf(r) {
-		if reason.Verdict == model.VerdictLook && reason.Finding != nil && checks.ReadFirst[reason.Finding.ID] {
+		if reason.Verdict == model.VerdictLook && reason.Finding != nil && (checks.ReadFirst[reason.Finding.ID] || reason.Finding.Params[checks.ParamStarts] != "") {
 			return true
 		}
 	}

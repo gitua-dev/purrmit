@@ -5,21 +5,21 @@ package i18n
 // The headline and the lines around the rows.
 var (
 	ProjectOK = M(
-		"Це проєкт. Нічого підозрілого для агента не знайдено.",
-		"This is a project. Nothing suspicious for an agent found.")
+		"Це проєкт. У його командах і вказівках агенту нічого підозрілого не знайдено.",
+		"This is a project. Nothing suspicious found in its commands and its instructions for an agent.")
 	ProjectEmpty = M(
-		"Це проєкт. Для агента в ньому нічого не знайдено.",
-		"This is a project. Nothing for an agent found in it.")
+		"Це проєкт. Нічого, що запускалося б саме, і жодних вказівок для агента в ньому не знайдено.",
+		"This is a project. Nothing that runs by itself and no instructions for an agent found in it.")
 	ProjectEmptyWhy = M(
-		"purrmit шукав команди, сервери й вказівки, які агент бере з проєкту сам.",
-		"purrmit looked for commands, servers and instructions an agent takes from a project by itself.")
+		"purrmit шукав команди, сервери й вказівки для агента, автозапуск у редакторі, dev container і скрипти встановлення.",
+		"purrmit looked for commands, servers and instructions for an agent, automatic tasks of the editor, a dev container and install scripts.")
 	ProjectLook = M(
-		"Не відкривай в агенті, поки не прочитаєш знахідки.",
-		"Do not open this in an agent until you have read the findings.")
-	ProjectBad = M("Не відкривай цей проєкт в агенті.", "Do not open this project in an agent.")
+		"Не відкривай і не встановлюй, поки не прочитаєш знахідки.",
+		"Do not open or install this until you have read the findings.")
+	ProjectBad = M("Не відкривай і не встановлюй цей проєкт.", "Do not open or install this project.")
 
-	ProjectWhat     = M("Що буде, коли відкриєш його в агенті", "What happens when you open it in an agent")
-	ProjectWhatElse = M("Що ще буде, коли відкриєш його в агенті", "What else happens when you open it in an agent")
+	ProjectWhat     = M("Що буде, коли відкриєш або встановиш його", "What happens when you open or install it")
+	ProjectWhatElse = M("Що ще буде, коли відкриєш або встановиш його", "What else happens when you open or install it")
 	// ProjectTrust is said for the apps whose documentation says that they ask first.
 	ProjectTrust = M(
 		"{app} спершу спитає, чи довіряєш ти папці. Після твого «так» ці налаштування почнуть у ньому діяти.",
@@ -40,7 +40,7 @@ var (
 		})
 	// ProjectBeside is the title of the block under the check of a thing whose repository also has
 	// settings for an agent, ProjectBesideOK its line when nothing suspicious was found.
-	ProjectBeside   = M("Якщо відкриєш в агенті сам репозиторій", "If you open the repository itself in an agent")
+	ProjectBeside   = M("Якщо відкриєш або встановиш сам репозиторій", "If you open or install the repository itself")
 	ProjectBesideOK = M("Підозрілого не знайдено. {facts}", "Nothing suspicious found. {facts}")
 )
 
@@ -175,6 +175,8 @@ var (
 	}
 	ProjectWhen = map[string]*Msg{
 		"SessionStart":        M("при старті", "at start"),
+		"SkillUsed":           M("щойно скіл спрацює", "as soon as the skill is used"),
+		"CommandUsed":         M("щойно скористаєшся командою", "as soon as you use the command"),
 		"SessionEnd":          M("при завершенні", "at the end"),
 		"UserPromptSubmit":    M("на кожне твоє повідомлення", "on each message of yours"),
 		"Stop":                M("після відповіді агента", "after an answer of the agent"),

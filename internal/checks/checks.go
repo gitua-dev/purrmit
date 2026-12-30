@@ -52,7 +52,7 @@ const (
 
 // Guesses are the findings that rest on a heuristic; they carry a "this may be fine" line and
 // are counted against the false-positive budget of the benign corpus.
-var Guesses = map[string]bool{InstructionLike: true, DownloadAndRunID: true, SecretLooksLike: true, LaunchHiddenPath: true, SendsSecrets: true, HiddenComment: true}
+var Guesses = map[string]bool{InstructionLike: true, DownloadAndRunID: true, SecretLooksLike: true, LaunchHiddenPath: true, SendsSecrets: true, HiddenComment: true, OrdersRun: true}
 
 // Parameter names of findings.
 const (
@@ -153,6 +153,7 @@ func Run(ext *model.Extension, ctx Context) []model.Finding {
 		checkBundleViews(ext, add)
 	}
 	checkUnread(ext, &out)
+	checkStarts(ext, ctx, &out)
 	if ext.AutoApprove {
 		add(AutoApprove, model.OutcomeWorthALook, "", nil)
 	}
@@ -210,6 +211,7 @@ func keyParams(ext *model.Extension, name string) map[string]string {
 var derivedParams = map[string]bool{
 	ParamWhat: true, ParamCount: true, ParamID: true, ParamIDs: true, ParamMore: true,
 	ParamHours: true, ParamPreviousDate: true, ParamYanked: true,
+	ParamStarts: true,
 }
 
 // flagAlone reports a flag written without a value of its own, so the next argument is its value
@@ -303,7 +305,7 @@ func checkLaunch(ext *model.Extension, ctx Context, add adder) {
 // explainedBy are the findings that already say why a launch could not be read: a download piped
 // into a shell, an encoded command, a shell handed to the network. Next to one of them,
 // launch-not-read repeats the same line in vaguer words.
-var explainedBy = map[string]bool{DownloadAndRunID: true, EncodedCommand: true, LaunchRemoteShell: true}
+var explainedBy = map[string]bool{DownloadAndRunID: true, EncodedCommand: true, LaunchRemoteShell: true, DisguisedProgram: true}
 
 // explained holds the findings of one launch until flush, which passes them on in order without
 // launch-not-read when a finding of explainedBy says more.
@@ -369,6 +371,7 @@ func checkLaunchDepth(ext *model.Extension, ctx Context, add adder, depth int) {
 
 	// Check both discovered paths and the program used to identify the hook.
 	places := append([]string{ext.Launch.Command, info.Script}, info.Preloads...)
+	checkDisguised(places, add)
 	if ext.Kind == model.KindHook && !strings.HasPrefix(ext.Program, "cmd:") {
 		places = append(places, ext.Program)
 	}
@@ -447,6 +450,7 @@ func scriptRead(ext *model.Extension, script string) bool {
 // shell handed to the network, in what a shell is asked to do.
 func checkLine(command string, args []string, encoded bool, code string, add adder) {
 	whole := launchText(command, args)
+	checkHiddenRest(whole, add)
 	if decoded, found := DecodeCommand(whole, encoded); found {
 		outcome := model.OutcomeBad
 		if calmEncoded(whole) {
@@ -488,6 +492,10 @@ func checkRemote(ext *model.Extension, add adder) {
 		add(PlainHTTP, model.OutcomeWorthALook, "", map[string]string{ParamHost: host})
 	}
 }
+
+// onOff are the values of a switch: no key, whatever the variable is called
+// (`MANAGED_SESSION_HOOK=1`).
+var onOff = map[string]bool{"0": true, "1": true, "true": true, "false": true, "yes": true, "no": true, "on": true, "off": true}
 
 // checkSecrets looks at the values passed to the extension. The values themselves never leave
 // this function: findings carry the name of the variable only.
@@ -549,7 +557,7 @@ func checkSecrets(ext *model.Extension, ctx Context, add adder) {
 		if n, v, ok := strings.Cut(value, ": "); ok && !strings.ContainsAny(n, " \t/") && access.IsKeyName(n) {
 			name, value = n, strings.TrimSpace(v)
 		}
-		if HasReferenceSyntax(value) || IsPlaceholder(value) {
+		if HasReferenceSyntax(value) || IsPlaceholder(value) || onOff[strings.ToLower(value)] {
 			continue
 		}
 		label := strings.TrimLeft(name, "-")
@@ -597,7 +605,7 @@ func checkBundle(ext *model.Extension, add adder) {
 				}
 			}()
 			for n := int(next.Add(1)) - 1; n < len(texts); n = int(next.Add(1)) - 1 {
-				checkFile(ext.Bundle.Files[n], texts[n], found[n], func(id string, outcome model.Outcome, evidence string, params map[string]string) {
+				checkFile(ext.Bundle.Files[n], texts[n], found[n], givesOrders(ext.Kind), func(id string, outcome model.Outcome, evidence string, params map[string]string) {
 					kept[n] = append(kept[n], model.Finding{ID: id, Outcome: outcome, Evidence: evidence, Params: params})
 				})
 			}
@@ -614,8 +622,9 @@ func checkBundle(ext *model.Extension, add adder) {
 	}
 }
 
-// checkFile runs the rules of one text file; h is what is hidden in it.
-func checkFile(f model.BundleFile, text string, h Hidden, add adder) {
+// checkFile runs the rules of one text file; h is what is hidden in it, orders says that an agent
+// follows its texts.
+func checkFile(f model.BundleFile, text string, h Hidden, orders bool, add adder) {
 	file := map[string]string{ParamFile: sanitize.Line(f.Path)}
 
 	hiddenText := h.Tags
@@ -645,7 +654,7 @@ func checkFile(f model.BundleFile, text string, h Hidden, add adder) {
 				checkScriptFlow(text, file[ParamFile], add)
 			}
 		},
-		func(add adder) { checkFileText(f, text, isScript, file, add) })
+		func(add adder) { checkFileText(f, text, isScript, orders, file, add) })
 }
 
 // largeFile is the size of a text (bytes) from which its rules run side by side.
@@ -696,7 +705,7 @@ func checkFileCommands(f model.BundleFile, text string, isScript bool, file map[
 }
 
 // checkFileText looks at what a text file asks for.
-func checkFileText(f model.BundleFile, text string, isScript bool, file map[string]string, add adder) {
+func checkFileText(f model.BundleFile, text string, isScript, orders bool, file map[string]string, add adder) {
 	prose := cleanLetters(text)
 	if markdown(f.Path) {
 		prose = prose.asks(file[ParamFile], add)
@@ -717,5 +726,8 @@ func checkFileText(f model.BundleFile, text string, isScript bool, file map[stri
 	}
 	if found {
 		add(InstructionLike, model.OutcomeWorthALook, quoted, file)
+	}
+	if orders && markdown(f.Path) {
+		prose.checkOrder(file[ParamFile], found, add)
 	}
 }

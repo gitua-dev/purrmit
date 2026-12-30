@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [{ "hooks": [{ "type": "command", "command": "~/.claude/hooks/done.sh" }] }],
+    "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "~/.claude/hooks/guard.sh" }] }],
+    "Notification": [{ "hooks": [{ "type": "command", "command": "~/.claude/hooks/bell.sh" }] }]
+  }
+}

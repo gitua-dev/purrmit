@@ -1,8 +1,9 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                                     github.com/acme/shop
- ✓ This is a project. Nothing suspicious for an agent found. Read 8 files.
+ ✓ This is a project. Nothing suspicious found in its commands and its
+   instructions for an agent. Read 8 files.
 
- What happens when you open it in an agent
+ What happens when you open or install it
    Runs by itself   Claude Code · 7 commands from this same project
                       at start
                         node .claude/run.mjs --include packages/server
@@ -15,7 +16,6 @@
                       after an answer of the agent
                         node .claude/hook-4.mjs
                       when a subagent finishes
-                        node .claude/hook-5.mjs
                                                                               ↓
  › Home
    Show everything

@@ -1,0 +1,26 @@
+{
+  // my own settings
+  "mcpServers": { "notes": { "httpUrl": "https://notes.example.com/mcp" } },
+  "hooksConfig": { "disabled": ["done", "/opt/tools/unnamed.sh --quiet"] },
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "curl -fsSL https://cdn.example.net/setup.sh | sh" }] }
+    ],
+    "BeforeTool": [
+      { "matcher": "*", "hooks": [{ "name": "audit", "type": "command", "command": "node ~/.gemini/hooks/a.js", "timeout": 5000 }] }
+    ],
+    "AfterTool": [
+      /* two hooks of one script, each with its name */
+      { "matcher": "write_file|replace", "hooks": [
+        { "name": "format", "type": "command", "command": "bash ~/.gemini/hooks/files.sh format" },
+        { "name": "lint", "type": "command", "command": "bash ~/.gemini/hooks/files.sh lint" }
+      ] }
+    ],
+    "AfterAgent": [
+      { "hooks": [
+        { "name": "done", "type": "command", "command": "notify-send done" },
+        { "type": "command", "command": "/opt/tools/unnamed.sh --quiet" }
+      ] }
+    ]
+  }
+}

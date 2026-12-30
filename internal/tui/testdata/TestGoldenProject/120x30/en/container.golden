@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ✓ This is a project. Nothing suspicious found in its commands and its instructions for an
+                     │     agent. Read 2 files.
+   1 Overview        │
+   2 Apps            │   What happens when you open or install it
+ · 3 Check           │     Runs by itself   Dev container · 1 command on your computer
+   4 Settings        │                        before the container starts     .devcontainer/init.sh
+   5 Help            │     Runs by itself   Dev container · 2 commands inside the container
+                     │                        once it is created     npm ci
+                     │                        on every start         curl -fsSL https://opencode.ai/install | bash
+                     │                      The container will see from your computer: ~/.ssh, ~/.claude.
+                     │                      The container will control Docker on your computer, and through it may
+                     │                      reach everything else.
+                     │                      The container will run almost without isolation from your computer.
+                     │                      purrmit does not read the image of the container and what is added to it.
+                     │
+                     │   purrmit does not check the code of the project itself.
+                     │
+                     │   › Home
+                     │     Check another link
+                     │
+                     │
+  checked at 12:00   │
+  lookups on         │
+  demo mode          │
+  test               │
+                     │
+  ↑↓ select   Enter confirm   Esc home   q quit

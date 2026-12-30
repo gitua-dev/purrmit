@@ -112,6 +112,9 @@ func runList(inv *invocation) int {
 		if !app.Spec.Writable {
 			inv.println("  ", loc.T(i18n.ListReadOnlyApp, i18n.Args{"app": app.Spec.Name}))
 		}
+		if text := present.ClaudeHooksToo(loc, inv.env, apps, app); text != "" {
+			inv.println("  ", text)
+		}
 		if len(app.Extensions) == 0 {
 			if len(app.Problems) == 0 {
 				inv.println("  ", loc.T(i18n.ListAppEmpty, i18n.Args{"app": app.Spec.Name}))
@@ -401,6 +404,26 @@ type listExt struct {
 	// Unread are the entries of the extension's own files that were not read, or not read in
 	// full, with why; any of them makes what its files say incomplete.
 	Unread []listUnread `json:"unread,omitempty"`
+	// Starts is what Claude Code runs by itself from a skill, or from the commands of a plugin.
+	Starts *listStarts `json:"starts,omitempty"`
+}
+
+type listStarts struct {
+	// Commands run as the text is loaded, Hooks from then on until the conversation ends.
+	Commands []listStart     `json:"commands,omitempty"`
+	Hooks    []listStartHook `json:"hooks,omitempty"`
+	// Allowed are the rules that let the agent run commands without a question meanwhile.
+	Allowed []string `json:"allowed,omitempty"`
+}
+
+type listStart struct {
+	File    string `json:"file"`
+	Command string `json:"command"`
+}
+
+type listStartHook struct {
+	Name   string      `json:"name"`
+	Events []listEvent `json:"events"`
 }
 
 type listFinding struct {
@@ -449,6 +472,27 @@ func listJSON(inv *invocation, found inventory.Inventory, lookups *check.Lookups
 	}
 	inv.println(string(out))
 	return ExitOK
+}
+
+func startsJSON(s *model.Starts) *listStarts {
+	if s.Empty() {
+		return nil
+	}
+	out := &listStarts{}
+	for _, c := range s.Commands {
+		out.Commands = append(out.Commands, listStart{File: checks.SpelledName(c.File), Command: env.Redact(checks.MaskHookLine(c.Command, nil))})
+	}
+	for i := range s.Hooks {
+		h := listStartHook{Name: checks.MaskValue(s.Hooks[i].Name), Events: []listEvent{}}
+		for _, ev := range s.Hooks[i].Events {
+			h.Events = append(h.Events, listEvent{Event: ev.Name, Matcher: ev.Matcher})
+		}
+		out.Hooks = append(out.Hooks, h)
+	}
+	for _, rule := range s.Allowed {
+		out.Allowed = append(out.Allowed, checks.MaskText(rule))
+	}
+	return out
 }
 
 // extJSON is the JSON record of one extension: the same for `list --json` and `check --json`.
@@ -527,6 +571,7 @@ func extJSON(ev *env.Env, ext *model.Extension) listExt {
 	for _, ev := range ext.Events {
 		e.Events = append(e.Events, listEvent{Event: ev.Name, Matcher: ev.Matcher})
 	}
+	e.Starts = startsJSON(ext.Starts)
 	e.Handler, e.Server, e.Tool = ext.Handler, ext.HookServer, ext.HookTool
 	if ext.Kind == model.KindHook && e.Handler == "" {
 		// Every hook names its handler, a command one too; a plugin's hooks

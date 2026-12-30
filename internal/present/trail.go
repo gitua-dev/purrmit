@@ -133,7 +133,7 @@ func trailSeen(loc i18n.Loc, rec *model.Extension, r model.Reason) []string {
 		return paramLine(f, checks.ParamHost)
 	case checks.SecretPlaintext, checks.SecretLooksLike, checks.HiddenName:
 		return paramLine(f, checks.ParamName)
-	case checks.ProgramNotRead, checks.ReadCut, checks.InstructionsNotRead, checks.FileNotRead:
+	case checks.DisguisedProgram, checks.ProgramNotRead, checks.ReadCut, checks.InstructionsNotRead, checks.FileNotRead:
 		return paramLine(f, checks.ParamFile)
 	}
 	return nil

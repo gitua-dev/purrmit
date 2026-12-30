@@ -59,10 +59,16 @@ type projectSign struct {
 type projectStart struct {
 	App string `json:"app"`
 	// Also are the other apps that start the same.
-	Also    []string `json:"also,omitempty"`
-	File    string   `json:"file"`
-	Of      string   `json:"of,omitempty"`
-	Events  []string `json:"events"`
+	Also   []string `json:"also,omitempty"`
+	File   string   `json:"file"`
+	Of     string   `json:"of,omitempty"`
+	Events []string `json:"events"`
+	// When is set for what no agent starts: "folder-open", "worktree", "install", "container-host",
+	// "container". Place is the package, the container or the workspace file it is of, System the
+	// system it is for.
+	When    string   `json:"when,omitempty"`
+	Place   string   `json:"place,omitempty"`
+	System  string   `json:"system,omitempty"`
 	Command string   `json:"command,omitempty"`
 	Host    string   `json:"host,omitempty"`
 	Scripts []string `json:"scripts,omitempty"`
@@ -150,6 +156,9 @@ func projectJSON(e *env.Env, loc i18n.Loc, p *check.Project) *checkProject {
 		command, host := "", ""
 		if l := part.Ext.Launch; l != nil {
 			command = env.Redact(checks.MaskLaunch(l))
+			if part.Stage != project.InAgent {
+				l = &part.Written
+			}
 			if part.Kind != project.Server {
 				command = env.Redact(checks.MaskHookLine(l.Command, l.Args))
 			}
@@ -163,7 +172,8 @@ func projectJSON(e *env.Env, loc i18n.Loc, p *check.Project) *checkProject {
 			continue
 		}
 		start := projectStart{App: part.App, Also: part.Also, File: checks.SpelledName(part.File), Of: checks.MaskValue(part.Of), Events: []string{}, Command: command, Host: host, Scripts: scripts, Missing: missing, Unread: unread,
-			Handler: part.Ext.Handler, Server: checks.MaskValue(part.Ext.HookServer), Tool: checks.MaskValue(part.Ext.HookTool), MayAlso: part.May}
+			Handler: part.Ext.Handler, Server: checks.MaskValue(part.Ext.HookServer), Tool: checks.MaskValue(part.Ext.HookTool), MayAlso: part.May,
+			When: startWhen(part), Place: checks.SpelledName(part.Place), System: part.System}
 		for _, ev := range part.Ext.Events {
 			start.Events = append(start.Events, checks.MaskText(ev.Name))
 		}
@@ -207,6 +217,14 @@ func projectJSON(e *env.Env, loc i18n.Loc, p *check.Project) *checkProject {
 	}
 	doc.AllServers = p.AllServers && len(doc.Approved) > 0
 	return doc
+}
+
+// startWhen is what starts a part that no agent does.
+func startWhen(part *project.Part) string {
+	if part.Stage == project.OnOpen && len(part.Ext.Events) > 0 && part.Ext.Events[0].Name == "worktreeCreated" {
+		return "worktree"
+	}
+	return map[project.Stage]string{project.OnOpen: "folder-open", project.OnInstall: "install", project.OnHost: "container-host", project.InContainer: "container"}[part.Stage]
 }
 
 func spelled(paths []string) []string {

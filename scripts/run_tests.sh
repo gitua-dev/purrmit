@@ -102,14 +102,14 @@ shard() {
   local bin="$logs/$1.test" tests
   tests=$("$bin" -test.list . | grep -E '^(Test|Example|Fuzz)' | grep -vxE "$timed" | awk -v n="$2" -v i="$3" 'NR % n == i { printf "%s%s", s, $0; s = "|" }') || return 1
   [[ -n $tests ]] || return 0
-  cd "internal/$1" && "$bin" -test.timeout=25m -test.run "^($tests)\$"
+  cd "internal/$1" && "$bin" -test.timeout=45m -test.run "^($tests)\$"
 }
 
 # These packages have long tests that run one after another: several processes share them.
-declare -A shards=([tui]=3 [actions]=3)
-# These tests of internal/tui hold the clock against a bound of a second: they run
+declare -A shards=([tui]=3 [actions]=3 [cli]=3)
+# These tests hold the clock against a bound of a second: they run
 # after the rest, on a quiet machine.
-timed="TestFirstFrame200"
+timed="TestFirstFrame200|TestTwoHundredServers"
 cores=$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
 echo "== gofmt, go vet, licences, golangci-lint"
@@ -127,14 +127,14 @@ sweeps=$(sed -n 's/^const HeavySweeps = "\(.*\)"$/\1/p' internal/env/envtest/rac
 for pkg in "${!shards[@]}"; do go test -race -c -o "$logs/$pkg.test" "./internal/$pkg"; done
 mapfile -t others < <(go list ./... | grep -vE "/internal/($(IFS='|'; echo "${!shards[*]}"))\$")
 export GOMAXPROCS=$((cores > 4 ? 2 : 1))
-part race-others go test -race -timeout=25m -p $((cores > 4 ? 3 : 2)) "${others[@]}"
+part race-others go test -race -timeout=45m -p $((cores > 4 ? 3 : 2)) "${others[@]}"
 for pkg in "${!shards[@]}"; do
   for ((i = 0; i < shards[$pkg]; i++)); do part "race-$pkg-$i" shard "$pkg" "${shards[$pkg]}" "$i"; done
 done
-part sweeps go test -count=1 -run "$sweeps" ./internal/tui/ ./internal/checks/ ./internal/check/
+part sweeps go test -count=1 -timeout=45m -run "$sweeps" ./internal/tui/ ./internal/checks/ ./internal/check/ ./internal/cli/
 finish
 unset GOMAXPROCS
-part timed go test -race -count=1 -run "^($timed)\$" ./internal/tui/
+part timed go test -race -count=1 -run "^($timed)\$" ./internal/tui/ ./internal/cli/
 finish
 rm -rf -- "${logs:?}"
 

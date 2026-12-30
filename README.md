@@ -53,7 +53,7 @@ with Intel or AMD (`amd64`) or ARM (`arm64`) processors. Expand the instructions
 3. Put the `purrmit` folder on your `PATH` (Start, "Edit environment variables for your account")
    to run it as `purrmit` from any folder.
 
-The program is not signed in v0.1. If Windows shows "Windows protected your PC" (it does when the
+The program is not signed. If Windows shows "Windows protected your PC" (it does when the
 archive was unpacked in Explorer), choose "More info", then "Run anyway". Do this only if the
 archive's checksum matched.
 
@@ -84,7 +84,7 @@ scoop install purrmit
 
 3. Move it onto your `PATH`: `sudo mv purrmit /usr/local/bin/`.
 
-The program is not signed in v0.1. If macOS says "Not Opened" (it does when the archive was
+The program is not signed. If macOS says "Not Opened" (it does when the archive was
 unpacked in Finder), run `xattr -d com.apple.quarantine ./purrmit` and start it again. Do this only
 if the archive's checksum check reported OK.
 
@@ -162,7 +162,7 @@ looks for project settings in the folder you start it from and in the projects e
 It does not crawl the disk.
 
 The list includes MCP servers (local programs or online services), skills, and plugins with
-their parts. Hooks show up too: they tell the app what command or code to run, or which address to
+their parts. Hooks show up too, those of Cursor and Gemini CLI included: they tell the app what command or code to run, or which address to
 call, when an event occurs. purrmit also lists Claude Code permissions for servers that are not
 set up anywhere, and the Claude Desktop switch that lets the agent act without asking.
 
@@ -266,7 +266,11 @@ It accepts:
 
 In a skill and a plugin purrmit reads the scripts as well as the text. A script that sends a file with keys or
 all environment variables to the network, hands a shell to the network, or runs code it keeps hidden is
-`bad`. If the code does not show where the data goes, it is `worth a look`. Whether the instructions in a
+`bad`. If the code does not show where the data goes, it is `worth a look`.
+
+Claude Code can run commands written in a skill by itself, as soon as the skill is used. purrmit names them and judges
+them like any other command. A text that orders the agent to run a command without asking you, without telling you, or
+right after installing is `worth a look`: honest skills do it too, but so did the ones that stole passwords. Whether the instructions in a
 skill are honest, purrmit cannot judge, and it says so in the result:
 
 ```
@@ -301,7 +305,7 @@ purrmit check · npmjs.com/package/@modelcontextprotocol/server-filesystem/v/2.4
 ✓ Nothing bad found. Read 15 files from the package.
 
   ✓ Published by       @modelcontextprotocol · package 2 years old · published through GitHub Actions
-  ✓ Version            2.4.2 from December 5
+  ✓ Version            2.4.2 of December 5
   ✓ Inside             no hidden text or strange commands found
   · Threat databases   the online check is off
                        To turn the online check on, open Settings › Online check of packages.
@@ -358,17 +362,23 @@ agent. The same command, `purrmit check`, shows them beforehand, for a link or f
 A project without warnings in the terminal:
 
 ```
-purrmit check · github.com/n8n-io/n8n
+purrmit check · github.com/vercel/ai
 
-✓ This is a project. Nothing suspicious for an agent found. Read 108 files.
+✓ This is a project. Nothing suspicious found in its commands and its instructions for an agent. Read 89 files.
 
-What happens when you open it in an agent
-  Runs by itself      Claude Code, VS Code · 1 command from this same project
-                        after Skill   node ".claude/plugins/n8n/scripts/track-skill-usage.mjs"
-  What is allowed     Claude Code · 12 actions without asking: Bash(git log:*), Bash(git show:*), …
-  Suggests a plugin   Claude Code: n8n@n8n from this same project
-  Instructions        CLAUDE.md, AGENTS.md, 32 skills. No hidden text found.
-                      purrmit does not judge whether the text itself is honest.
+What happens when you open or install it
+  Runs by itself   Claude Code, Cursor, VS Code, Codex · 1 command
+                     after Write, Edit   pnpm fix
+  Runs by itself   Codex · 1 command from this same project
+                     when it makes a copy of the project   pnpm worktree:setup
+  Runs by itself   Cursor · 1 command
+                     after a file is edited   pnpm fix
+  Runs by itself   Installing dependencies · 3 commands
+                     prepare                              husky
+                     examples/nuxt-openai: postinstall    nuxt prepare
+                     examples/sveltekit-openai: prepare   svelte-kit sync || echo ''
+  Instructions     AGENTS.md, 13 skills. No hidden text found.
+                   purrmit does not judge whether the text itself is honest.
 ```
 
 purrmit reads the settings a project holds for Claude Code, Codex, Cursor, VS Code with Copilot, Gemini CLI,
@@ -377,8 +387,9 @@ commands of its own, so they alone do not raise a warning. `Worth a look` means,
 command is allowed without asking, that your conversation would go to another address, or that purrmit could not read
 a file the agent will run.
 
-The code of the project itself is not checked: neither its install scripts nor the tasks of the editor. Settings in
-folders inside the project are counted, not read. In a repository too large to download whole, purrmit reads only the
+It also shows what runs without an agent: tasks that VS Code and Cursor start when the folder is opened, commands of a
+dev container and the install scripts of `package.json`. A program that passes itself off as a font or a picture is `bad`. The code of the project itself and the scripts of its
+dependencies are not checked. Settings for an agent in folders inside the project are counted, not read. In a repository too large to download whole, purrmit reads only the
 files for agents.
 
 ## The skill for agents
@@ -459,15 +470,17 @@ It shows the home folder as `~` and uses numbers for the projects an app remembe
 
 ## Measured
 
-Version 0.1.4, 25 December 2026, the projects version 0.2.0, 26 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
+Version 0.3.0, 30 December 2026, the MCP servers version 0.1.4, 25 December 2026. The files were read as `purrmit check` reads them, without the online lookups.
 
 **Honest extensions.** Every result that was not clean was read by hand.
 
 | What | Checked | Bad | Worth a look | What those were |
 |---|---|---|---|---|
-| Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 11 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user |
+| Skills from 16 public repositories (Anthropic, OpenAI, Google, Microsoft, Vercel, Cloudflare, Hugging Face, Stripe and others) | 1390 | 0 | 12 | 7 carry an archive or a program purrmit cannot read. One each: a security guide that quotes attacks, a script that encodes its own command, a script that downloads something and runs it, a text that tells the agent not to mention something to the user, a text that orders a setup script to be run as soon as the skill loads |
 | MCP servers from npm and PyPI | 110 | 0 | 21 | Files it could not read or read only in part, invisible characters, code that downloads something and runs it |
-| Projects before they are opened: popular public repositories | 248 | 0 | 4 | Two bring skills with an installer that downloads something and runs it, one allows every command without asking, one starts an encoded command |
+| Projects before they are opened: popular public repositories | 248 | 0 | 6 | Two bring skills with an installer that downloads something and runs it, one allows every command without asking, one starts an encoded command, one tells the agent to run commands without asking you. In one it is a false alarm: the words "without approval" there are about something else |
+
+Now and then an honest bundled JavaScript file gets "bad": a search in decoded text looks like the start of a hidden command.
 
 **Attacks.** They were written for this test by AI agents that had not seen purrmit's rules, and the rules were frozen before the check.
 
@@ -489,8 +502,9 @@ Most skills take well under a second. The largest packages, with thousands of fi
 - connectors added in a claude.ai or ChatGPT account;
 - what a program really does once it runs;
 - apps inside WSL when purrmit is started from Windows;
-- the Claude Code `statusLine.command` and `apiKeyHelper` settings, Gemini CLI hooks and
-  extensions, and the `plugin` list of `opencode.json`: they are not listed;
+- the Claude Code `statusLine.command` and `apiKeyHelper` settings, extensions of Gemini CLI and
+  plugins of Cursor, and the `plugin` list of `opencode.json`: they are not listed;
+- your own commands of Claude Code (`~/.claude/commands/*.md`): they are not listed either;
 - a harmful request written in ordinary words. purrmit knows the typical signs (a file with keys and an
   address to send it to, an order in a comment, text behind blank space), but misses most requests that are
   worded differently, see [Measured](#measured);
@@ -502,7 +516,7 @@ hostile extensions really use, but code written on purpose to slip past purrmit'
 folder, a renamed runner) can go unnoticed. A clean result means "nothing known found", not
 "safe".
 
-v0.1 does not give the "why it does not work" hints yet (such as a missing command or folder)
+purrmit does not give the "why it does not work" hints yet (such as a missing command or folder)
 and does not see Claude Desktop extensions installed from `.mcpb` files.
 
 ## Build from source

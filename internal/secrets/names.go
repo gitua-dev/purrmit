@@ -22,7 +22,12 @@ var keySuffixes = []string{"PASSWORD", "PASSWD", "PASSPHRASE", "SECRET", "TOKEN"
 // (GITHUB_TOKEN, X-Api-Key, Authorization, accessToken, clientSecret, PGPASSWORD) rather than a
 // plain setting (LOG_LEVEL) or a word that only contains one (keyboard, tokenizer).
 func IsKeyName(name string) bool {
-	for _, w := range keyNameParts(name) {
+	parts := keyNameParts(name)
+	if len(parts) == 2 && parts[0] == "SESSION" && (parts[1] == "START" || parts[1] == "END") {
+		// The events of a hook, given to its script as a word: `node hook.js sessionStart cursor`.
+		return false
+	}
+	for _, w := range parts {
 		if keyWords[w] {
 			return true
 		}

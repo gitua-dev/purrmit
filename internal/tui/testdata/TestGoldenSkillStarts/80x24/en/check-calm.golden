@@ -1,0 +1,48 @@
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK                                        github.com/acme/shop  step 1 of 2
+ ✓ No dangerous commands and no hidden text found. Read 2 files.
+
+   ✓ Published by          acme · repository 2 years old
+   ✓ Version               commit 4f2a91c
+   · Text for the agent    purrmit does not judge whether the text itself is
+                           honest: the agent does what it says. It is the file
+                           SKILL.md.
+   · Threat databases      there are none for skills
+
+ What it will be able to do if you install it
+   The author says: "Shows what is trending on GitHub."
+   This is a skill: text instructions for the agent and 1 script
+   (scripts/a.mjs) the agent can run.
+   No internet links found, but a script can go online without them.
+   As soon as the skill is used, Claude Code itself runs 2 commands:
+     git status --short
+                                                                              ↓
+ › Allow only one folder
+   Allow the whole home folder
+   Do not install
+
+  ↑↓ select   PgDn scroll   Enter confirm   Esc cancel   q quit
+ ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
+ CHECK                                        github.com/acme/shop  step 1 of 2
+   · Threat databases      there are none for skills
+
+ What it will be able to do if you install it
+   The author says: "Shows what is trending on GitHub."
+   This is a skill: text instructions for the agent and 1 script
+   (scripts/a.mjs) the agent can run.
+   No internet links found, but a script can go online without them.
+   As soon as the skill is used, Claude Code itself runs 2 commands:
+     git status --short
+     git log --oneline -5
+   You will not be asked: whatever your settings or the skill itself allow will
+   run.
+   The skill lets the agent do this without asking: Bash(git log *), Bash(git
+   status *). It holds in Claude Code while the skill is in use.
+
+ purrmit ran nothing, it only read.
+
+ › Allow only one folder
+   Allow the whole home folder
+   Do not install
+
+  ↑↓ select   PgDn scroll   Enter confirm   Esc cancel   q quit

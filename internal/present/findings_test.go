@@ -21,6 +21,7 @@ var allFindingIDs = []string{
 	checks.ProgramNotRead, checks.HiddenName, checks.ReadCut, checks.InstructionsNotRead, checks.FileNotRead,
 	checks.PartsNotRead,
 	checks.SecretToNetwork, checks.EnvToNetwork, checks.FileRemoteShell, checks.SendsSecrets, checks.HiddenComment, checks.PushedText,
+	checks.OrdersRun, checks.StartsNotRead,
 }
 
 // Every built-in finding has text in both languages; guesses carry the "may be fine"

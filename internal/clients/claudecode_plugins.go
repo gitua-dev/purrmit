@@ -26,7 +26,9 @@ import (
 // The docs do not show the layout of installed_plugins.json itself. Public issue reports of the app
 // show {"version": 2, "plugins": {"<id>": [ {"scope", "installPath", "version", "projectPath"...} ]}}
 // (github.com/anthropics/claude-code issues 110633 and 111282, read 2026-12-04); the reader also
-// accepts a single object instead of the array and a file without the "plugins" wrapper.
+// accepts a single object instead of the array and a file without the "plugins" wrapper. What the
+// catalog entry of the plugin declares stands in "entryDeclarations" of the record, and nowhere in the
+// folder of the plugin (seen with version 2.1.358).
 
 // pluginInstall is one install record of installed_plugins.json.
 type pluginInstall struct {
@@ -35,6 +37,8 @@ type pluginInstall struct {
 	InstallPath string
 	ProjectPath string
 	Version     string
+	// Entry is what the catalog entry adds to the manifest.
+	Entry *formats.Node
 }
 
 // installRecords reads installed_plugins.json in file order. Records the reader cannot make sense
@@ -62,6 +66,7 @@ func installRecords(root *formats.Node) []pluginInstall {
 			in.InstallPath, _ = r.Get("installPath").Str()
 			in.ProjectPath, _ = r.Get("projectPath").Str()
 			in.Version, _ = r.Get("version").Str()
+			in.Entry = r.Get("entryDeclarations")
 			out = append(out, in)
 		}
 	})
@@ -195,6 +200,8 @@ func (d *ccDiscovery) plugin(in pluginInstall, recordsFile string) {
 				p.enabled = false
 			}
 		}
+		p.manifest = PluginWithEntry(p.manifest, in.Entry)
+		ext.Declares = DeclaresOf(p.manifest)
 	}
 	if !p.enabled {
 		ext.State = model.StateDisabled

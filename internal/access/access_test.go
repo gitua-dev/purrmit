@@ -26,6 +26,7 @@ func TestIsKeyNameAndService(t *testing.T) {
 		"accessToken": true, "apiKey": true, "APIKey": true, "x-api-key": true, "clientSecret": true,
 		"OAuthToken": true, "PGPASSWORD": true, "MYSQL_ROOTPASSWORD": true, "ghToken": true,
 		"keyboard": false, "monkey": false, "passthrough": false, "tokenizer": false,
+		"sessionStart": false, "SessionEnd": false, "session_start": false, "sessionToken": true, "SESSION": true,
 		"keyboardLayout": false, "authorName": false, "bypass": false, "secretary": false,
 	} {
 		if got := IsKeyName(name); got != want {

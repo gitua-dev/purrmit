@@ -2,6 +2,7 @@ package inventory
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/gitua-dev/purrmit/internal/clients"
@@ -102,8 +103,13 @@ func (w *work) pluginBundles(exts []model.Extension) {
 			continue
 		}
 		var dirs []string
+		var skills []*model.Extension
+		var hooks []model.Extension
 		for j := range exts {
 			part := &exts[j]
+			if part.Parent == plugin.ID && part.Kind == model.KindHook {
+				hooks = append(hooks, *part)
+			}
 			if part.Parent != plugin.ID || part.Kind != model.KindSkill {
 				continue
 			}
@@ -114,10 +120,36 @@ func (w *work) pluginBundles(exts []model.Extension) {
 			if rel = filepath.ToSlash(rel); rel == "." {
 				rel = ""
 			}
-			dirs = append(dirs, rel)
+			dirs, skills = append(dirs, rel), append(skills, part)
 		}
 		b := w.bundle(plugin.File)
-		own := PluginFiles(b, dirs, clients.PluginDeclaredParts(pluginManifest(b)))
+		if b == nil {
+			continue
+		}
+		parts := clients.PluginDeclaredParts(pluginManifest(b))
+		if plugin.Client == clients.ClaudeCodeID {
+			d := plugin.Declares
+			if d == nil {
+				d = clients.BundleDeclares(b, nil)
+			}
+			parts = d.Parts
+			whole := *b
+			whole.Files = slices.Clone(b.Files)
+			b = &whole
+			if plugin.Starts = clients.MarkPluginStarts(b, d, dirs, hooks); plugin.Starts == nil {
+				plugin.Starts = &model.Starts{}
+			}
+			for j, skill := range skills {
+				if skill.Bundle != nil {
+					continue
+				}
+				alone := w.bundle(skill.File)
+				if marked := clients.CarryMarks(b, alone, dirs[j]); marked != alone {
+					skill.Bundle = w.settle(bundleKey{dir: skill.File, plugin: plugin.ID}, marked)
+				}
+			}
+		}
+		own := PluginFiles(b, dirs, parts)
 		plugin.Bundle = w.settle(bundleKey{dir: plugin.File, plugin: plugin.ID}, own)
 	}
 }

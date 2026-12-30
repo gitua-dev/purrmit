@@ -143,7 +143,7 @@ func fixtureEpochDigest(t *testing.T, home, goos string) string {
 			func(o *env.Options) { o.SysRoot = filepath.Join(o.Home, "sysroot") })
 	}
 	switch home {
-	case "agents-skills", "antigravity-hooks", "readonly-apps":
+	case "agents-skills", "antigravity-hooks", "hooks-cursor-gemini", "readonly-apps":
 		opts = append(opts, envtest.InProject("proj"))
 	case "claude-code-approvals", "claude-code-broken-settings", "claude-code-plugin", "claude-code-relocated", "claude-code-scopes", "claude-code-skills", "claude-code-synced":
 		opts = append(opts, envtest.InProject("work/app"))

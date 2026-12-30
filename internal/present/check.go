@@ -481,6 +481,7 @@ func pluginWhat(loc i18n.Loc, r *check.Report) []string {
 			out = append(out, "  "+loc.T(i18n.CheckPluginPart, i18n.Args{"name": part.Name, "what": what})+onlyIn(loc, p, part.ID))
 		}
 	}
+	out = append(out, startSentences(loc, &r.Ext)...)
 	if r.Verdict() == model.VerdictBad {
 		// No recipe for installing what is advised against.
 		return out

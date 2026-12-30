@@ -31,8 +31,13 @@ func MaskLaunch(l *model.Launch) string {
 
 // MaskHookLine is a hook's command line, masked like MaskLaunch, one line.
 func MaskHookLine(command string, args []string) string {
+	return strings.TrimSpace(strings.Join(MaskHookLines(command, args), " "))
+}
+
+// MaskHookLines is the same command line with its lines kept apart.
+func MaskHookLines(command string, args []string) []string {
 	var m argMasker
-	var b strings.Builder
+	var out []string
 	// Each line is cleaned before it is masked: a flag name broken by an escape sequence
 	// (`--token<ESC>[0m value`) is read whole again, so its value is masked. A line break ends a
 	// command, so each line starts with a fresh masker, except a line continued with a
@@ -40,14 +45,13 @@ func MaskHookLine(command string, args []string) string {
 	for i, line := range logicalLines(command) {
 		if i > 0 {
 			m = argMasker{hid: m.hid}
-			b.WriteByte(' ')
 		}
-		b.WriteString(maskWords(&m, sanitize.Shown(line)))
+		out = append(out, maskWords(&m, sanitize.Shown(line)))
 	}
 	for _, arg := range args {
-		b.WriteString(" " + quoteArg(m.word(sanitize.Shown(arg))))
+		out[len(out)-1] += " " + quoteArg(m.word(sanitize.Shown(arg)))
 	}
-	return strings.TrimSpace(b.String())
+	return out
 }
 
 // NameHidesKey reports whether a name picked from a hook's command line is, or is a part of, a
@@ -349,9 +353,14 @@ func maskWords(m *argMasker, command string) string {
 	for _, w := range launch.Words(command) {
 		b.WriteString(command[at:w.Start])
 		if w.First {
-			*m = argMasker{depth: m.depth, hid: m.hid}
+			*m = argMasker{depth: m.depth, hid: m.hid, valued: m.valued}
 		}
 		raw := command[w.Start:w.End]
+		if places := launch.WordCommands(w.Text); len(places) > 0 && m.depth < maxNested {
+			b.WriteString(m.substituted(raw, w.Text, places))
+			at = w.End
+			continue
+		}
 		if masked := m.word(w.Text); masked != w.Text {
 			b.WriteString(quoteArg(masked))
 		} else {
@@ -361,6 +370,91 @@ func maskWords(m *argMasker, command string) string {
 	}
 	b.WriteString(command[at:])
 	return b.String()
+}
+
+// aCommand stands for a substitution while the word around it is masked: a variable, so that a value
+// that is nothing else holds no key itself.
+const aCommand = "$SUBSTITUTED_COMMAND"
+
+// replaced is a text with each of the places written as with.
+func replaced(text string, places [][2]int, with string) string {
+	var b strings.Builder
+	at := 0
+	for _, p := range places {
+		b.WriteString(text[at:p[0]])
+		b.WriteString(with)
+		at = p[1]
+	}
+	b.WriteString(text[at:])
+	return b.String()
+}
+
+// substituted masks a word that has commands in it (`TOKEN=$(pass show x)`): what stands around them as
+// ever, and each of them as a command line. A command is no key, and hiding it whole would hide what
+// gets run.
+func (m *argMasker) substituted(raw, text string, places [][2]int) string {
+	probe := *m
+	probe.words, probe.hid = slices.Clone(m.words), nil
+	filled := replaced(text, places, "value")
+	valued := m.valued || probe.word(filled) != filled
+	around := replaced(text, places, aCommand)
+	out := m.word(around)
+	if inRaw := launch.WordCommands(raw); out == around && len(inRaw) == len(places) {
+		out = maskInside(m, replaced(raw, inRaw, aCommand))
+	} else {
+		out = quoteArg(out)
+	}
+	var b strings.Builder
+	parts := strings.Split(out, aCommand)
+	for i, part := range parts {
+		b.WriteString(part)
+		if i >= len(places) {
+			if i+1 < len(parts) {
+				b.WriteString(aCommand)
+			}
+			continue
+		}
+		last := i
+		if i+1 == len(parts) {
+			// What stands around was hidden with the signs that hold the places.
+			last = len(places) - 1
+		}
+		for _, p := range places[i : last+1] {
+			s := text[p[0]:p[1]]
+			open := 2
+			if s[0] == '`' {
+				open = 1
+			}
+			one := argMasker{depth: m.depth + 1, hid: m.hid, valued: valued}
+			b.WriteString(s[:open] + maskWords(&one, s[open:len(s)-1]) + s[len(s)-1:])
+		}
+	}
+	return b.String()
+}
+
+// printers are the programs that only print their words.
+var printers = map[string]bool{"echo": true, "printf": true, "print": true, "write-output": true}
+
+// plainFlag is an option that carries no value of its own.
+var plainFlag = regexp.MustCompile(`^--?[A-Za-z][A-Za-z-]*$`)
+
+// inKeysPlace masks a word of a command whose output is a key. Only what cannot be the key itself stays:
+// the program, options, places, variables. told is false for a word the other rules have to look at.
+func (m *argMasker) inKeysPlace(arg string) (masked string, told bool) {
+	if name, value, ok := strings.Cut(arg, "="); ok && plainName(name) && len(m.words) == launch.ProgramAt(m.words) {
+		return m.keyed(name+"="+maskUnlessReference(value), arg, name), true
+	}
+	fed := m.fed || strings.HasPrefix(arg, "<<<") && arg != "<<<"
+	m.fed = arg == "<<<"
+	switch {
+	case fed || !m.fed && printers[m.program] && len(m.words) > 1:
+		return m.keyed(maskUnlessReference(arg), arg, ""), true
+	case len(m.words) == 1 || launch.ProgramAt(m.words) >= len(m.words)-1, m.next:
+		return "", false
+	case plainFlag.MatchString(arg), variableName.MatchString(arg), isPlace(arg) && !strings.ContainsAny(arg, " \t"), !strings.ContainsFunc(arg, func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }):
+		return "", false
+	}
+	return secrets.Mask, true
 }
 
 // maskInside masks the command lines inside a word that holds more than one shell word: a
@@ -378,7 +472,7 @@ func maskInside(m *argMasker, raw string) string {
 	if n := len(inner); n > 0 && strings.IndexByte("\"'`)", inner[n-1]) >= 0 {
 		inner, tail = inner[:n-1], inner[n-1:]
 	}
-	sub := argMasker{depth: m.depth + 1, hid: m.hid}
+	sub := argMasker{depth: m.depth + 1, hid: m.hid, valued: m.valued}
 	return head + maskWords(&sub, inner) + tail
 }
 
@@ -491,6 +585,9 @@ type argMasker struct {
 	// `pwsh -Command`); depth counts the command lines inside command lines.
 	command bool
 	depth   int
+	// valued: the line is a command written in the place of a key, its output is the key; fed: this
+	// word is what the command reads.
+	valued, fed bool
 	// next: the word that follows is the value of a key-named flag. user: it is the
 	// user:password of -u or --user. place: the key-named flag takes a place (an address, a
 	// file), so its value is shown with only its key-looking parts masked when it is one.
@@ -546,17 +643,22 @@ func (m *argMasker) word(arg string) string {
 			m.program = programName(arg)
 		}
 	}
+	if m.valued && !m.command {
+		if masked, told := m.inKeysPlace(arg); told {
+			return masked
+		}
+	}
 	switch {
 	case m.command && !strings.ContainsAny(arg, " \t"):
 		// The command given to a shell as separate words (`cmd /c tool -p pw`): a new simple
 		// command starts here.
-		*m = argMasker{depth: m.depth, hid: m.hid}
+		*m = argMasker{depth: m.depth, hid: m.hid, valued: m.valued}
 		return m.word(arg)
 	case m.command:
 		// A command line given to a shell as one word: masked as a line of its own.
 		m.command = false
 		if m.depth < maxNested {
-			inner := argMasker{depth: m.depth + 1, hid: m.hid}
+			inner := argMasker{depth: m.depth + 1, hid: m.hid, valued: m.valued}
 			return maskWords(&inner, arg)
 		}
 		return maskValue(arg)
@@ -682,6 +784,9 @@ func (m *argMasker) word(arg string) string {
 		if value == "" {
 			// `$env:API_KEY= v`: the value is the next word.
 			m.assign, m.role = true, assignedName(name)
+			return arg
+		}
+		if onOff[strings.ToLower(value)] {
 			return arg
 		}
 		if assignmentCommand(m.program) {

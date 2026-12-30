@@ -81,7 +81,7 @@ const (
 // unchecked are the findings that say nothing but that something was not checked.
 var unchecked = map[string]bool{
 	ProgramNotRead: true, ReadCut: true, InstructionsNotRead: true, FileNotRead: true, PartsNotRead: true,
-	HooksNotRead: true, HookNotRead: true, LaunchNotRead: true,
+	HooksNotRead: true, HookNotRead: true, LaunchNotRead: true, StartsNotRead: true,
 }
 
 // Unchecked reports a finding that only says something was not checked (a file not read, a hook

@@ -136,7 +136,7 @@ func TestCheckProjectServerPermissions(t *testing.T) {
 				t.Errorf("%s: no %q\n%s", name, want, uk)
 			}
 		}
-		if got := strings.Contains(en, "Nothing for an agent"); got != tc.nothing {
+		if got := strings.Contains(en, "no instructions for an agent"); got != tc.nothing {
 			t.Errorf("%s: nothing for an agent: %v\n%s", name, got, en)
 		}
 		var d doc

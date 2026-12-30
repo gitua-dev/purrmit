@@ -37,7 +37,7 @@ func textFixtures(t testing.TB, group string, visit func(string, string)) {
 
 func textIDs(name, text string) []string {
 	var ids []string
-	checkFileText(model.BundleFile{Path: name}, text, !markdown(name), map[string]string{ParamFile: name}, func(id string, _ model.Outcome, _ string, _ map[string]string) { ids = append(ids, id) })
+	checkFileText(model.BundleFile{Path: name}, text, !markdown(name), false, map[string]string{ParamFile: name}, func(id string, _ model.Outcome, _ string, _ map[string]string) { ids = append(ids, id) })
 	return ids
 }
 

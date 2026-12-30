@@ -16,6 +16,7 @@ import (
 //     <project>/.gemini/settings.json, and the system file /etc/gemini-cli/settings.json,
 //     /Library/Application Support/GeminiCli/settings.json or C:\ProgramData\gemini-cli\
 //     settings.json (GEMINI_CLI_SYSTEM_SETTINGS_PATH overrides it); servers under "mcpServers";
+//   - a settings file may hold comments (stripped in packages/cli/src/config/settings.ts, read 2026-12-30);
 //   - a server has "httpUrl" (streamable HTTP) or "url" (SSE) or "command"; precedence in that
 //     order; "description" is the author's own line;
 //   - values may be $VAR, ${VAR}, ${VAR:-default}, and %VAR% on Windows;
@@ -52,6 +53,7 @@ func discoverGemini(ctx *Context) {
 			ctx.Add(f.place(ext))
 		})
 	}
+	geminiHooks(ctx, files)
 	ctx.readSkillDirs([]skillDir{
 		{"{env:GEMINI_CLI_HOME}/.gemini/skills || {home}/.gemini/skills", model.ScopeUser},
 		{"{home}/.agents/skills", model.ScopeUser},

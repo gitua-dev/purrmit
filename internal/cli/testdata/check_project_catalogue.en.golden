@@ -1,8 +1,8 @@
 purrmit check · github.com/acme/shop
 
-✓ This is a project. Nothing suspicious for an agent found. Read 1 file.
+✓ This is a project. Nothing suspicious found in its commands and its instructions for an agent. Read 1 file.
 
-What happens when you open it in an agent
+What happens when you open or install it
   Instructions   AGENTS.md. No hidden text found.
                  purrmit does not judge whether the text itself is honest.
 

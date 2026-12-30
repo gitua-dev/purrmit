@@ -11,7 +11,7 @@
     {
       "role": "mcp",
       "scope": "user",
-      "format": "json",
+      "format": "jsonc",
       "serversKey": "mcpServers",
       "paths": {
         "all": ["{env:GEMINI_CLI_HOME}/.gemini/settings.json || {home}/.gemini/settings.json"]
@@ -20,7 +20,7 @@
     {
       "role": "mcp",
       "scope": "project",
-      "format": "json",
+      "format": "jsonc",
       "serversKey": "mcpServers",
       "paths": {
         "all": ["{cwd}/.gemini/settings.json"]
@@ -29,7 +29,7 @@
     {
       "role": "mcp",
       "scope": "managed",
-      "format": "json",
+      "format": "jsonc",
       "serversKey": "mcpServers",
       "paths": {
         "linux": ["{env:GEMINI_CLI_SYSTEM_SETTINGS_PATH} || {sysroot}/etc/gemini-cli/settings.json"],

@@ -1,13 +1,14 @@
                      │
   ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
   GitUA              │
-                     │   ✓ This is a project. Nothing suspicious for an agent found. Read 20 files.
-                     │
-   1 Overview        │   What happens when you open it in an agent
-   2 Apps            │     Runs by itself    Claude Code · 3 commands from this same project
- · 3 Check           │                         before every action
-   4 Settings        │                           node .claude/scripts/enforce-tools.mjs
-   5 Help            │                         after every action
+                     │   ✓ This is a project. Nothing suspicious found in its commands and its instructions for an
+                     │     agent. Read 20 files.
+   1 Overview        │
+   2 Apps            │   What happens when you open or install it
+ · 3 Check           │     Runs by itself    Claude Code · 3 commands from this same project
+   4 Settings        │                         before every action
+   5 Help            │                           node .claude/scripts/enforce-tools.mjs
+                     │                         after every action
                      │                           node .claude/scripts/format-ts.mjs
                      │                         when it makes a copy of the project
                      │                           node .claude/scripts/worktree-create.mjs
@@ -21,10 +22,9 @@
                      │   Cursor and VS Code may also run the commands meant for Claude Code: they read the same
                      │   settings.
                      │   purrmit does not check the code of the project itself.
-                     │
-  checked at 12:00   │   › Home
-  lookups on         │     Show everything
-  demo mode          │     Check another link
-  test               │
+  checked at 12:00   │
+  lookups on         │   › Home
+  demo mode          │     Show everything
+  test               │     Check another link
                      │
   ↑↓ select   Enter confirm   Esc home   q quit

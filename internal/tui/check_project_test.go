@@ -95,6 +95,16 @@ func catalogue() map[string]string {
 	return files
 }
 
+// The projects that start something without an agent: in the editor, while they are installed, around
+// a dev container.
+const (
+	openTasks    = `{"version": "2.0.0", "tasks": [{"label": "a", "type": "shell", "command": %q, "runOptions": {"runOn": "folderOpen"}}]}`
+	installHusky = `{"scripts": {"preinstall": "node scripts/check-node.js", "prepare": "husky", "watch": "tsc -w"}}`
+	devContainer = `{"image": "x", "initializeCommand": ".devcontainer/init.sh", "postCreateCommand": "npm ci",
+  "postStartCommand": "curl -fsSL https://opencode.ai/install | bash", "privileged": true,
+  "mounts": ["source=${localEnv:HOME}/.ssh,target=/root/.ssh,type=bind", "source=${localEnv:HOME}/.claude,target=/root/.claude,type=bind", "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"]}`
+)
+
 type projectCase struct {
 	name   string
 	files  map[string]string
@@ -114,6 +124,15 @@ var projectCases = []projectCase{
 	{name: "choices-list", files: catalogue(), keys: []string{"enter"}, screen: "check:several"},
 	{name: "many", files: manyCommands()},
 	{name: "whole", files: manyCommands(), keys: []string{"down", "enter"}, screen: "check:whole"},
+	{name: "open-calm", files: map[string]string{".vscode/tasks.json": fmt.Sprintf(openTasks, "npm run watch"), "package.json": installHusky, "scripts/check-node.js": "console.log(1)\n", "AGENTS.md": "Run the tests.\n"}},
+	{name: "open-look", files: map[string]string{
+		".vscode/tasks.json": fmt.Sprintf(openTasks, "echo ok "+strings.Repeat(" ", 311)+"; node server/server.js"), "server/server.js": "console.log(1)\n",
+		"package.json": `{"scripts": {"postinstall": "` + downloadRun + `"}}`}},
+	{name: "open-bad", files: map[string]string{".vscode/tasks.json": fmt.Sprintf(openTasks, "node ./public/fonts/fa-solid-400.woff2"), "package.json": installHusky, "scripts/check-node.js": "console.log(1)\n"}},
+	{name: "container", files: map[string]string{".devcontainer/devcontainer.json": devContainer, ".devcontainer/init.sh": "echo ok\n"}},
+	{name: "inner", files: map[string]string{
+		"package.json": `{"workspaces": ["packages/*"]}`, "packages/app/package.json": `{"scripts": {"postinstall": "patch-package"}}`,
+		".yarnrc.yml": "yarnPath: .yarn/releases/yarn-4.9.2.cjs\n", ".yarn/releases/yarn-4.9.2.cjs": "x\n"}},
 	{name: "beside-calm", files: map[string]string{"package.json": srvManifest, "index.ts": srvIndex, "CLAUDE.md": "Be short.\n",
 		".claude/settings.json": hooksOf("", "Stop|node .claude/format.mjs"), ".claude/format.mjs": "console.log(1)\n"}, keys: []string{"end"}},
 	{name: "beside-signs", files: with(hostileProject(), "package.json", srvManifest, "index.ts", srvIndex)},

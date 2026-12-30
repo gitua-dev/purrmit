@@ -1,8 +1,8 @@
 purrmit check · github.com/acme/shop
 
-✓ This is a project. Nothing for an agent found in it.
+✓ This is a project. Nothing that runs by itself and no instructions for an agent found in it.
 
-purrmit looked for commands, servers and instructions an agent takes from a project by itself.
+purrmit looked for commands, servers and instructions for an agent, automatic tasks of the editor, a dev container and install scripts.
 purrmit does not check the code of the project itself.
 
 purrmit: outcome=nothing-bad exit=0

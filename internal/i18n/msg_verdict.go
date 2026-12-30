@@ -145,6 +145,22 @@ var HookEvents = map[string]*Msg{
 	"PreInvocation":      M("перед відповіддю агента", "before the agent answers"),
 	"PostInvocation":     M("після відповіді агента", "after the agent answers"),
 	"Interrupt":          M("переривання роботи агента", "the agent is interrupted"),
+	// Cursor's own.
+	"beforeShellExecution": M("перед командою в терміналі", "before a terminal command"),
+	"afterShellExecution":  M("після команди в терміналі", "after a terminal command"),
+	"beforeMCPExecution":   M("перед дією MCP-сервера", "before an action of an MCP server"),
+	"afterMCPExecution":    M("після дії MCP-сервера", "after an action of an MCP server"),
+	"beforeReadFile":       M("перед читанням файла", "before a file is read"),
+	"afterFileEdit":        M("після зміни файла", "after a file is changed"),
+	"afterAgentResponse":   M("після відповіді агента", "after the agent answers"),
+	"afterAgentThought":    M("після роздумів агента", "after the agent thinks"),
+	"beforeTabFileRead":    M("перед читанням файла для автодоповнення", "before autocomplete reads a file"),
+	"afterTabFileEdit":     M("після автодоповнення у файлі", "after autocomplete changes a file"),
+	"workspaceOpen":        M("відкриття проєкту", "a project is opened"),
+	// Gemini CLI's own.
+	"BeforeModel":         M("перед запитом до моделі", "before a request to the model"),
+	"AfterModel":          M("після відповіді моделі", "after the model answers"),
+	"BeforeToolSelection": M("перед вибором інструмента", "before a tool is chosen"),
 	// Codex "notify": the program started after every turn of the agent.
 	"Notify": M("після кожної відповіді агента", "after every answer of the agent"),
 }
@@ -153,6 +169,23 @@ var HookEvents = map[string]*Msg{
 var HookEventEvery = map[string]*Msg{
 	"PreToolUse":  M("перед кожною дією агента", "before every action of the agent"),
 	"PostToolUse": M("після кожної дії агента", "after every action of the agent"),
+}
+
+// The same moments under the names of Cursor (docs.grok.com/build/agents-window/hooks) and Gemini
+// CLI (docs/hooks/reference.md), both read 2026-12-30.
+func init() {
+	for name, same := range map[string]string{
+		"sessionStart": "SessionStart", "sessionEnd": "SessionEnd", "beforeSubmitPrompt": "UserPromptSubmit",
+		"preToolUse": "PreToolUse", "postToolUse": "PostToolUse", "postToolUseFailure": "PostToolUseFailure",
+		"subagentStart": "SubagentStart", "subagentStop": "SubagentStop", "preCompact": "PreCompact", "stop": "Stop",
+		"BeforeTool": "PreToolUse", "AfterTool": "PostToolUse", "BeforeAgent": "UserPromptSubmit",
+		"AfterAgent": "Stop", "PreCompress": "PreCompact",
+	} {
+		HookEvents[name] = HookEvents[same]
+		if every := HookEventEvery[same]; every != nil {
+			HookEventEvery[name] = every
+		}
+	}
 }
 
 // The short form of a reason: a phrase that follows the name in a list row and on home
@@ -256,6 +289,10 @@ var (
 	NextLookInApp = M(
 		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: purrmit більше не питатиме, поки воно не зміниться. Якщо ні, вимкни це в самому застосунку.",
 		"If you know what this is and you need it, confirm it: purrmit will not ask again until it changes. If not, turn it off in the app itself.")
+	// NextLookBelow is NextLook for a thing whose card says how to turn it off by hand.
+	NextLookBelow = M(
+		"Якщо знаєш, що це, і воно тобі потрібне, підтвердь: purrmit більше не питатиме, поки воно не зміниться. Якщо ні, вимкни його: як саме, написано нижче.",
+		"If you know what this is and you need it, confirm it: purrmit will not ask again until it changes. If not, turn it off: how is written below.")
 	NextBad = M("Краще вимкнути.", "Better to turn it off.")
 )
 

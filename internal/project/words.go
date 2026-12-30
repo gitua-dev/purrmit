@@ -11,7 +11,7 @@ import (
 )
 
 // rootNames are the variables that hold the root of the project a command stands in.
-const rootNames = `(CLAUDE_PROJECT_DIR|CURSOR_PROJECT_DIR|GEMINI_PROJECT_DIR|CODEX_PROJECT_DIR|workspaceFolder|workspaceRoot)`
+const rootNames = `(CLAUDE_PROJECT_DIR|CURSOR_PROJECT_DIR|GEMINI_PROJECT_DIR|CODEX_PROJECT_DIR|workspaceFolder|workspaceRoot|localWorkspaceFolder|containerWorkspaceFolder)`
 
 // rootRef are the ways a command line names the root of its project, up to the slash after it; the
 // quotes may stand around the name alone ("$CLAUDE_PROJECT_DIR"/x).

@@ -1,0 +1,38 @@
+purrmit · 14 extensions · 3 apps
+
+▲ Nothing bad found. There are 2 things worth a look.
+
+  ▲ curl: asks to download and run something from the internet
+    hook · Gemini CLI, Cursor
+    It asks to download and run something from https://cdn.example.net/setup.sh.
+    This may be fine: ordinary programs are often installed this way.
+
+  ▲ webhook: hook could not be read
+    hook · Cursor
+    Could not read the hook: the type is unsupported or a required field is missing. What it does is unknown, and it can fire on every agent action.
+
+✓ Also fine: 10. Off: 2.
+
+Claude Code · 3 extensions · ✓ fine
+    done    hook   1 event: the agent finished
+    guard   hook   1 event: before an action of the agent (Bash)
+    bell    hook   1 event: the agent waits for you
+
+Gemini CLI · 6 extensions · ▲ worth a look: 1
+  purrmit only shows the settings of Gemini CLI for now.
+    notes     MCP server   notes.example.com
+  ▲ curl      hook         asks to download and run something from the internet         also in: Cursor
+    audit     hook         1 event: before every action of the agent
+    files     hook         1 event: after an action of the agent (write_file|replace)
+    done      hook         1 event: the agent finished                                  off
+    unnamed   hook         1 event: the agent finished                                  off
+
+Cursor · 6 extensions · ▲ worth a look: 2
+  purrmit only shows the settings of Cursor for now.
+  Cursor also runs the hooks of Claude Code (2), unless that is turned off in its settings.
+    docs      MCP server   docs.example.com
+  ▲ curl      hook         asks to download and run something from the internet                       also in: Gemini CLI
+    audit     hook         2 events: before every action of the agent, after every action of the a…
+    format    hook         1 event: after a file is changed (Write)
+    prompt    hook         asks the model · 1 event: before a terminal command
+  ▲ webhook   hook         hook could not be read

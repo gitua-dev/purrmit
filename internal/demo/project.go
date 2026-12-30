@@ -26,6 +26,7 @@ var projectFiles = map[string]string{
 	".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Prepares a release.\n---\nUpdate the change log.\n",
 	".mcp.json":                       `{"mcpServers": {"notes-db": {"command": "node", "args": ["tools/notes-db.js"]}}}`,
 	"tools/notes-db.js":               "console.log('notes');\n",
+	"package.json":                    `{"name": "notes-app", "scripts": {"prepare": "husky"}}`,
 	"CLAUDE.md":                       "Run the tests before you finish.\n",
 	"packages/web/CLAUDE.md":          "Use tabs.\n",
 }

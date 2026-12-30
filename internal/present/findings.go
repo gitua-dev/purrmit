@@ -177,6 +177,15 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		t.Text, t.Short = loc.T(i18n.FindConfigReadable), loc.T(i18n.ShortConfigReadable)
 	case checks.AutoApprove:
 		t.Text, t.Short = loc.T(i18n.FindAutoApprove, args), loc.T(i18n.ShortAutoApprove)
+	case checks.DisguisedProgram:
+		as := i18n.DisguisedAs[f.Params[checks.ParamWhat]]
+		if as == nil {
+			as = i18n.DisguisedAs[checks.DisguiseDocument]
+		}
+		args["as"] = loc.T(as)
+		t.Text, t.Why, t.Short = loc.T(i18n.FindDisguisedProgram, args), loc.T(i18n.WhyDisguisedProgram), loc.T(i18n.ShortDisguisedProgram)
+	case checks.PaddedCommand:
+		t.Text, t.Short = loc.T(i18n.FindPaddedCommand), loc.T(i18n.ShortPaddedCommand)
 	case checks.RunsOnEveryAction:
 		t.Text, t.Short = loc.T(i18n.FindRunsOnEveryAction), loc.T(i18n.ShortRunsOnEveryAction)
 	case checks.AllowWithoutServer:
@@ -206,6 +215,10 @@ func Finding(loc i18n.Loc, f model.Finding, app string) FindingText {
 		if n, err := strconv.Atoi(f.Params[checks.ParamCount]); err == nil && n > 0 {
 			t.Short = loc.N(i18n.ShortSyncedRemote, n)
 		}
+	case checks.OrdersRun:
+		t = orderText(loc, f, args, app)
+	case checks.StartsNotRead:
+		t.Text, t.Short = startsUnread(loc, f, args), loc.T(i18n.ShortStartsNotRead)
 	}
-	return t
+	return startsText(loc, f, t)
 }

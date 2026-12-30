@@ -206,11 +206,12 @@ func Reason(loc i18n.Loc, r model.Reason, app string, now time.Time) ReasonText 
 type NextStep uint8
 
 // NextNone adds no step: a trail says it. NextHere is for a thing purrmit can turn off, NextInApp
-// for one it cannot.
+// for one it cannot, NextBelow for one whose card says how to do it by hand (HowOffHook).
 const (
 	NextNone NextStep = iota
 	NextHere
 	NextInApp
+	NextBelow
 )
 
 // Next says what to do about a verdict; "" for "fine" and for NextNone.
@@ -222,8 +223,11 @@ func Next(loc i18n.Loc, v model.Verdict, step NextStep) string {
 	case model.VerdictBad:
 		return loc.T(i18n.NextBad)
 	case model.VerdictLook:
-		if step == NextInApp {
+		switch step {
+		case NextInApp:
 			return loc.T(i18n.NextLookInApp)
+		case NextBelow:
+			return loc.T(i18n.NextLookBelow)
 		}
 		return loc.T(i18n.NextLook)
 	}
@@ -302,12 +306,12 @@ func What(loc i18n.Loc, e *env.Env, app *clients.AppResult, ext *model.Extension
 			}
 		}
 		if s := skillUnreadWhat(loc, ext.Bundle, n); s != "" {
-			return s
+			return skillStartsWhat(loc, ext.Starts, s)
 		}
 		if n == 0 {
-			return loc.T(i18n.RowSkillText)
+			return skillStartsWhat(loc, ext.Starts, loc.T(i18n.RowSkillText))
 		}
-		return loc.N(i18n.RowSkillScripts, n)
+		return skillStartsWhat(loc, ext.Starts, loc.N(i18n.RowSkillScripts, n))
 	case model.KindLocalServer, model.KindDesktopExtension:
 		if s := ReferenceSentence(loc, ext); s != "" {
 			return strings.TrimSuffix(s, ".")

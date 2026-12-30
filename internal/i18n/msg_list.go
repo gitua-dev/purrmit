@@ -14,6 +14,10 @@ var (
 	ListReadOnlyApp = M(
 		"purrmit поки лише показує налаштування {app}.",
 		"purrmit only shows the settings of {app} for now.")
+	// Cursor runs the hooks of Claude Code's settings as well, unless its own setting says no.
+	ListClaudeHooksToo = M(
+		"{app} запускає й хуки Claude Code ({n}), якщо це не вимкнено в його налаштуваннях.",
+		"{app} also runs the hooks of Claude Code ({n}), unless that is turned off in its settings.")
 	ConfigBroken = M(
 		"Не вдалося прочитати налаштування {app}: помилка в рядку {line}.",
 		"Could not read the settings of {app}: error on line {line}.")

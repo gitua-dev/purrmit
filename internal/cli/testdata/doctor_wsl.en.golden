@@ -124,7 +124,12 @@ OpenCode
 Cursor
   found        ~/.cursor/mcp.json
   found        ~/proj/.cursor/mcp.json
+  missing      ~/.cursor/hooks.json
+  missing      ~/proj/.cursor/hooks.json
+  missing      /etc/cursor/hooks.json
   found        /mnt/c/Users/<user>/.cursor/mcp.json
+  missing      /mnt/c/Users/<user>/.cursor/hooks.json
+  missing      /mnt/c/ProgramData/Cursor/hooks.json
 
 Devin Desktop
   found        ~/.config/devin/mcp_config.json

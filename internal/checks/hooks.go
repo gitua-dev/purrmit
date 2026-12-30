@@ -60,8 +60,13 @@ func checkHTTPHook(ext *model.Extension, out *[]model.Finding) {
 }
 
 // toolEvents are the events an app fires around every tool call of the agent. The names are the
-// same in Claude Code, Codex and Antigravity (their hook files, read 2026-12-04).
-var toolEvents = map[string]bool{"PreToolUse": true, "PostToolUse": true}
+// same in Claude Code, Codex and Antigravity (their hook files, read 2026-12-04); Cursor writes
+// them with a small letter and Gemini CLI has its own (read 2026-12-30).
+var toolEvents = map[string]bool{
+	"PreToolUse": true, "PostToolUse": true,
+	"preToolUse": true, "postToolUse": true,
+	"BeforeTool": true, "AfterTool": true,
+}
 
 // EveryAction reports whether a hook fires on every action of the agent: an event around tool
 // calls whose matcher is absent or matches everything.

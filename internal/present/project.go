@@ -1,11 +1,16 @@
 package present
 
 import (
+	"maps"
+	"path"
+	"regexp"
 	"slices"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/gitua-dev/purrmit/internal/check"
 	"github.com/gitua-dev/purrmit/internal/checks"
+	"github.com/gitua-dev/purrmit/internal/clients"
 	"github.com/gitua-dev/purrmit/internal/env"
 	"github.com/gitua-dev/purrmit/internal/i18n"
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -95,6 +100,16 @@ func Project(loc i18n.Loc, r *check.Report, full bool) ProjectView {
 	case 1:
 		v.Notes = append(v.Notes, loc.T(i18n.ProjectMayRunOne, i18n.Args{"app": apps[0]}))
 	}
+	// Whoever is told not to open it needs no word on what the editor asks.
+	if p.Starts(project.OnOpen) && p.Verdict() != model.VerdictBad {
+		v.Notes = append(v.Notes, loc.T(i18n.ProjectEditorAsks))
+	}
+	if p.Starts(project.OnInstall) {
+		v.Notes = append(v.Notes, loc.T(i18n.ProjectInstallAsksNot))
+	}
+	if p.MorePackages > 0 {
+		v.Notes = append(v.Notes, loc.N(i18n.ProjectMorePackages, p.MorePackages))
+	}
 	if p.Nested > 0 {
 		v.Notes = append(v.Notes, loc.N(i18n.ProjectNested, p.Nested))
 	}
@@ -112,7 +127,9 @@ func Project(loc i18n.Loc, r *check.Report, full bool) ProjectView {
 func asksFirst(p *check.Project) string {
 	var all [][]string
 	for i := range p.Parts {
-		all = append(all, p.Parts[i].Apps())
+		if p.Parts[i].Stage == project.InAgent {
+			all = append(all, p.Parts[i].Apps())
+		}
 	}
 	for _, a := range p.Allows {
 		all = append(all, []string{a.App})
@@ -136,6 +153,14 @@ func asksFirst(p *check.Project) string {
 
 // appsOf names the apps that start or connect a part.
 func appsOf(part *project.Part) string { return strings.Join(part.Apps(), ", ") }
+
+// starterOf names what starts a part, in words.
+func starterOf(loc i18n.Loc, part *project.Part) string {
+	if part.App == project.Installing {
+		return loc.T(i18n.ProjectInstalling)
+	}
+	return appsOf(part)
+}
 
 func projectChoices(loc i18n.Loc, choices []check.Choice) string {
 	if len(choices) == 0 {
@@ -192,6 +217,9 @@ func sentence(s string) string {
 // out.
 func commandLine(part *project.Part) string {
 	l := part.Ext.Launch
+	if part.Stage != project.InAgent && l != nil {
+		l = &part.Written
+	}
 	switch {
 	case l == nil:
 		return ""
@@ -203,6 +231,9 @@ func commandLine(part *project.Part) string {
 
 // projectWhen says when a command runs.
 func projectWhen(loc i18n.Loc, part *project.Part) string {
+	if part.Stage != project.InAgent {
+		return outsideWhen(loc, part)
+	}
 	when := ""
 	words := map[string]bool{}
 	for _, ev := range part.Ext.Events {
@@ -222,6 +253,38 @@ func projectWhen(loc i18n.Loc, part *project.Part) string {
 		return loc.T(i18n.ProjectOfPlugin, i18n.Args{"name": checks.MaskValue(part.Of), "when": when})
 	}
 	return checks.MaskValue(part.Of) + ": " + when
+}
+
+// outsideWhen says when a command no agent starts runs: with the package or the container it is of,
+// and the system it is for.
+func outsideWhen(loc i18n.Loc, part *project.Part) string {
+	when := ""
+	if len(part.Ext.Events) > 0 {
+		when = part.Ext.Events[0].Name
+		if m := i18n.ProjectWhenOutside[when]; m != nil {
+			when = loc.T(m)
+		}
+	}
+	switch {
+	case part.Place == "":
+	case part.Stage == project.OnOpen:
+		when = loc.T(i18n.ProjectWhenOpenFile, i18n.Args{"file": checks.SpelledName(part.Place)})
+	default:
+		when = checks.SpelledName(part.Place) + ": " + when
+	}
+	if part.System != "" {
+		when += " (" + part.System + ")"
+	}
+	return when
+}
+
+var longBlank = regexp.MustCompile(`[ \t\x{00a0}\x{2000}-\x{200a}\x{3000}]{40,}`)
+
+// blanksTold puts the number of blanks in place of a long run of them, so that what follows is seen.
+func blanksTold(loc i18n.Loc, line string) string {
+	return longBlank.ReplaceAllStringFunc(line, func(run string) string {
+		return " " + loc.N(i18n.ProjectBlanks, utf8.RuneCountInString(run)) + " "
+	})
 }
 
 func eventWhen(loc i18n.Loc, ev model.HookEvent) string {
@@ -253,27 +316,43 @@ func projectSign(loc i18n.Loc, s *check.Sign) ProjectRow {
 	// A program an app loads by itself is named by its file.
 	program := s.Part != nil && s.Part.Ext.Module && s.Part.Of == ""
 	if s.Part != nil {
+		if s.Part.Stage == project.OnInstall && len(s.Part.Ext.Events) > 0 && !s.Part.Ext.Module {
+			// Which of the scripts of the file it is.
+			row.File += ", " + s.Part.Ext.Events[0].Name
+		}
 		row.Label = loc.T(i18n.ProjectLabelStarts)
 		if s.Part.Kind == project.Server {
 			row.Label = loc.T(i18n.ProjectLabelServers)
 		}
-		row.Command = commandLine(s.Part)
+		row.Command = blanksTold(loc, commandLine(s.Part))
 		if program {
 			row.Command = checks.SpelledName(s.Part.File)
 		}
-		if len(s.Part.Also) > 0 {
+		if len(s.Part.Also) > 0 && s.Part.Stage == project.InAgent {
 			row.Notes = append(row.Notes, loc.T(i18n.ProjectSignApps, i18n.Args{"apps": appsOf(s.Part)}))
 		}
 	}
 	switch s.Kind {
 	case check.SignPart:
 		row.Text = partSign(loc, s)
+		if s.Finding.ID == checks.DisguisedProgram {
+			row.Text += " " + Finding(loc, *s.Finding, "").Why
+		}
 	case check.SignText:
 		row.Label = loc.T(i18n.ProjectLabelTexts)
-		t := Finding(loc, *s.Finding, "")
+		f := *s.Finding
+		if f.ID == checks.OrdersRun && f.Params[checks.ParamWhat] == checks.OrderAtLoad && !strings.EqualFold(path.Base(f.Params[checks.ParamFile]), clients.SkillFile) {
+			// Nothing is installed or loaded here but the text itself, at the start.
+			f.Params = maps.Clone(f.Params)
+			f.Params[checks.ParamWhat] = checks.OrderAtStart
+		}
+		t := Finding(loc, f, "")
 		row.Text, row.File = t.Text, ""
 		if t.Why != "" {
 			row.Notes = append(row.Notes, t.Why)
+		}
+		if s.Finding.ID == checks.OrdersRun {
+			row.Notes = append(row.Notes, orderAdvice(loc, *s.Finding))
 		}
 	case check.SignPackage:
 		row.Label = loc.T(i18n.ProjectLabelServers)
@@ -339,11 +418,24 @@ func projectSign(loc i18n.Loc, s *check.Sign) ProjectRow {
 // partSign words a finding about a command or a server.
 func partSign(loc i18n.Loc, s *check.Sign) string {
 	f, part := s.Finding, s.Part
-	args := i18n.Args{"app": part.App, "when": projectWhen(loc, part), "name": checks.MaskValue(part.Ext.Name)}
+	if f.ID == checks.DownloadAndRunID && f.Params[checks.ParamFile] == "" && len(part.Ext.Events) == 1 {
+		if name := part.Ext.Events[0].Name; name == project.SkillUsed || name == project.CommandUsed {
+			return startsDownload(loc, part.File, f.Params[checks.ParamAddress])
+		}
+	}
+	args := i18n.Args{"app": starterOf(loc, part), "when": projectWhen(loc, part), "name": checks.MaskValue(part.Ext.Name)}
 	switch {
 	case f.ID == checks.DownloadAndRunID && f.Params[checks.ParamFile] == "" && f.Params[checks.ParamScript] == "" &&
 		f.Params[checks.ParamAddress] != "" && part.Kind == project.Hook && part.Of == "":
 		args["address"] = Truncate(model.Remote{URL: f.Params[checks.ParamAddress]}.Authority(), 60)
+		switch part.Stage {
+		case project.OnInstall:
+			return loc.T(i18n.ProjectSignDownloadInstall, args)
+		case project.OnOpen:
+			return loc.T(i18n.ProjectSignDownloadFolder, args)
+		case project.OnHost:
+			return loc.T(i18n.ProjectSignDownloadHost, args)
+		}
 		if args["when"] == loc.T(i18n.ProjectWhen["SessionStart"]) {
 			return loc.T(i18n.ProjectSignDownloadOpen, args)
 		}
@@ -380,8 +472,12 @@ func projectFacts(loc i18n.Loc, p *check.Project, full bool) []ProjectRow {
 			signed[s.Part] = true
 		}
 	}
-	apps := map[string][]*project.Part{}
-	var order []string
+	type starter struct {
+		app   string
+		stage project.Stage
+	}
+	apps := map[starter][]*project.Part{}
+	var order []starter
 	var servers []*project.Part
 	for i := range p.Parts {
 		part := &p.Parts[i]
@@ -390,15 +486,31 @@ func projectFacts(loc i18n.Loc, p *check.Project, full bool) []ProjectRow {
 		case part.Kind == project.Server:
 			servers = append(servers, part)
 		default:
-			app := appsOf(part)
+			app := starter{starterOf(loc, part), part.Stage}
 			if apps[app] == nil {
 				order = append(order, app)
 			}
 			apps[app] = append(apps[app], part)
 		}
 	}
-	for _, app := range order {
-		out = append(out, startsRow(loc, app, apps[app], full))
+	inContainer := func(s project.Stage) bool { return s == project.OnHost || s == project.InContainer }
+	reached := false
+	for i, app := range order {
+		row := startsRow(loc, app.app, apps[app], full)
+		if inContainer(app.stage) && !slices.ContainsFunc(order[i+1:], func(a starter) bool { return inContainer(a.stage) }) {
+			row.Notes = append(row.Notes, reachNotes(loc, &p.Reach)...)
+			reached = true
+		}
+		out = append(out, row)
+	}
+	contained := slices.ContainsFunc(p.Parts, func(part project.Part) bool { return inContainer(part.Stage) })
+	if r := &p.Reach; contained && !reached && (r.Docker || r.Open || len(r.Paths) > 0) {
+		// All its commands are among the signs; what it gets of the computer is told all the same.
+		notes := reachNotes(loc, r)
+		out = append(out, ProjectRow{Label: project.DevContainer, Text: notes[0], Notes: notes[1:]})
+	}
+	if p.YarnFile != "" {
+		out = append(out, ProjectRow{Label: loc.T(i18n.ProjectLabelStarts), Text: loc.T(i18n.ProjectYarn, i18n.Args{"file": checks.SpelledName(p.YarnFile)})})
 	}
 	if len(servers) > 0 {
 		out = append(out, serversRow(loc, p, servers, full))
@@ -504,14 +616,39 @@ func listOf(loc i18n.Loc, names []string, n int) string {
 	return loc.T(i18n.ProjectAllowedMore, i18n.Args{"rules": strings.Join(names[:n], ", "), "n": len(names) - n})
 }
 
+// reachNotes say what a dev container gets of the computer.
+func reachNotes(loc i18n.Loc, r *project.Reach) (out []string) {
+	if len(r.Paths) > 0 {
+		paths := make([]string, len(r.Paths))
+		for i, at := range r.Paths {
+			paths[i] = checks.MaskText(at)
+		}
+		out = append(out, loc.T(i18n.ProjectReachPaths, i18n.Args{"paths": listOf(loc, paths, projectShown)}))
+	}
+	if r.Docker {
+		out = append(out, loc.T(i18n.ProjectReachDocker))
+	}
+	if r.Open {
+		out = append(out, loc.T(i18n.ProjectReachOpen))
+	}
+	return append(out, loc.T(i18n.ProjectReachNotRead))
+}
+
 func startsRow(loc i18n.Loc, app string, parts []*project.Part, full bool) ProjectRow {
 	own := true
 	for _, part := range parts {
 		own = own && (len(part.Scripts) > 0 || len(part.Missing) > 0)
 	}
 	msg := i18n.ProjectCommands
-	if own {
-		msg = i18n.ProjectCommandsOwn
+	switch parts[0].Stage {
+	case project.InAgent:
+		if own {
+			msg = i18n.ProjectCommandsOwn
+		}
+	case project.OnHost:
+		msg = i18n.ProjectCommandsHost
+	case project.InContainer:
+		msg = i18n.ProjectCommandsInside
 	}
 	row := ProjectRow{Label: loc.T(i18n.ProjectLabelStarts), Text: loc.N(msg, len(parts), i18n.Args{"app": app})}
 	for i, part := range parts {
@@ -519,8 +656,10 @@ func startsRow(loc i18n.Loc, app string, parts []*project.Part, full bool) Proje
 			row.Rest = loc.T(i18n.ProjectMore, i18n.Args{"n": len(parts) - projectShown})
 			break
 		}
-		item := ProjectItem{Left: projectWhen(loc, part), Right: commandLine(part), Notes: missingNotes(loc, part)}
+		item := ProjectItem{Left: projectWhen(loc, part), Right: blanksTold(loc, commandLine(part)), Notes: missingNotes(loc, part)}
 		switch {
+		case part.Ext.Module && part.Stage != project.InAgent:
+			item.Right = checks.SpelledName(part.File)
 		case part.Ext.Module && part.Of == "":
 			// An app loads it when it starts.
 			item.Left, item.Right = loc.T(i18n.ProjectWhen["SessionStart"]), checks.SpelledName(part.File)

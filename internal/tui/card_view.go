@@ -396,6 +396,28 @@ func (c *card) what(m *Model, app *clients.AppResult, ext *model.Extension, w in
 	for _, p := range paras {
 		out = append(out, wrap(p, w)...)
 	}
+	if how := c.howOffHook(m, app, ext); len(how) > 0 {
+		out = append(append(out, ""), m.titled(i18n.CardHowOff, "", w)...)
+		for _, s := range how {
+			out = append(out, wrap(s, w)...)
+		}
+	}
+	return out
+}
+
+// howOffHook is how to turn a hook off by hand, in every app that starts it when the card is about
+// several: what is done in one of them leaves it on in the other.
+func (c *card) howOffHook(m *Model, app *clients.AppResult, ext *model.Extension) []string {
+	out := present.HowOffHook(m.loc, m.in.Env, app, ext)
+	if out == nil {
+		return nil
+	}
+	for _, r := range c.refs(m) {
+		other := &m.inv.Apps[r.App]
+		for _, s := range present.HowOffHook(m.loc, m.in.Env, other, &other.Extensions[r.Ext]) {
+			out = appendNew(out, s)
+		}
+	}
 	return out
 }
 
@@ -524,11 +546,10 @@ func (m *Model) reasonTrail(app *clients.AppResult, ext *model.Extension, refs [
 }
 
 // nextStep is where a thing is turned off: here when purrmit has a way for one of its records (for
-// a part of a plugin the plugin's), else in its app.
+// a part of a plugin the plugin's), by hand as its card says, else in its app.
 func (m *Model) nextStep(refs []verdict.Ref) present.NextStep {
-	if m.in.Write == nil || m.in.Write.TurnsOff == nil {
-		return present.NextInApp
-	}
+	canWrite := m.in.Write != nil && m.in.Write.TurnsOff != nil
+	byHand := 0
 	for _, ref := range refs {
 		app := &m.inv.Apps[ref.App]
 		ext := &app.Extensions[ref.Ext]
@@ -537,9 +558,15 @@ func (m *Model) nextStep(refs []verdict.Ref) present.NextStep {
 				ext = owner
 			}
 		}
-		if app.Spec.Writable && ext.Scope != model.ScopeManaged && m.in.Write.TurnsOff(ext) {
+		if canWrite && app.Spec.Writable && ext.Scope != model.ScopeManaged && m.in.Write.TurnsOff(ext) {
 			return present.NextHere
 		}
+		if present.HowOffHook(m.loc, m.in.Env, app, &app.Extensions[ref.Ext]) != nil {
+			byHand++
+		}
+	}
+	if byHand > 0 && byHand == len(refs) {
+		return present.NextBelow
 	}
 	return present.NextInApp
 }
@@ -774,6 +801,7 @@ func (c *card) notes(m *Model, pg *page, app *clients.AppResult, ext *model.Exte
 	var notes []string
 	switch {
 	case ext.Kind == model.KindSetting:
+	case present.HowOffHook(loc, m.in.Env, app, ext) != nil:
 	case !owner.Spec.Writable:
 		notes = append(notes, loc.T(i18n.CardReadOnly, i18n.Args{"app": app.Spec.Name}))
 	case ownerExt.Scope == model.ScopeManaged:

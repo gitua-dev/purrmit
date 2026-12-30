@@ -1,0 +1,16 @@
+ ◢●●◣ PURRMIT    1  2 ·3 Check  4  5
+ CHECK                                 github.com/acme/shop
+ ▲ Do not open or install this until you have read the
+   findings. Read 3 files.
+
+   ▲ Runs by itself   The command holds a long run of
+                      blanks, and after it a part that an
+                      editor does not show.
+                        echo ok [312 blanks] ; node
+                        server/server.js
+                        .vscode/tasks.json
+                                                          ↓
+ › Home
+   Check another link
+
+  ↑↓ select  PgDn scroll  Enter confirm  Esc home  q quit

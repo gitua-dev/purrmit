@@ -525,6 +525,15 @@ const maxDeclaredParts = 256
 // "source". What it names is text the app reads as the plugin's, wherever it lies in the folder.
 func PluginDeclaredParts(manifest *formats.Node) []string {
 	var out []string
+	for _, key := range declaredPartKeys {
+		out = append(out, namedPaths(manifest.Get(key))...)
+	}
+	out = append(out, namedPaths(manifest.Path("experimental", "monitors"))...)
+	return out[:min(len(out), maxDeclaredParts)]
+}
+
+// namedPaths are the paths one key of a manifest names.
+func namedPaths(n *formats.Node) (out []string) {
 	add := func(n *formats.Node) {
 		s, ok := n.Str()
 		if !ok || len(out) >= maxDeclaredParts {
@@ -534,22 +543,16 @@ func PluginDeclaredParts(manifest *formats.Node) []string {
 			out = append(out, rel)
 		}
 	}
-	collect := func(n *formats.Node) {
-		for _, item := range declared(n) {
-			switch item.Kind {
-			case formats.String:
-				add(item)
-			case formats.Object:
-				item.Each(func(_ string, v *formats.Node) {
-					add(v)
-					add(v.Get("source"))
-				})
-			}
+	for _, item := range declared(n) {
+		switch item.Kind {
+		case formats.String:
+			add(item)
+		case formats.Object:
+			item.Each(func(_ string, v *formats.Node) {
+				add(v)
+				add(v.Get("source"))
+			})
 		}
 	}
-	for _, key := range declaredPartKeys {
-		collect(manifest.Get(key))
-	}
-	collect(manifest.Path("experimental", "monitors"))
 	return out
 }

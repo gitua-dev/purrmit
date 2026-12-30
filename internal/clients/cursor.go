@@ -32,4 +32,5 @@ func discoverCursor(ctx *Context) {
 			}
 		})
 	}
+	cursorHooks(ctx)
 }

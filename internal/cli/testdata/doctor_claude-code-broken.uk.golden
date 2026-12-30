@@ -70,6 +70,8 @@ OpenCode
 
 Cursor
   немає          ~/.cursor/mcp.json
+  немає          ~/.cursor/hooks.json
+  немає          /etc/cursor/hooks.json
 
 Devin Desktop
   немає          ~/.config/devin/mcp_config.json

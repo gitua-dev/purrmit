@@ -82,6 +82,9 @@ OpenCode
 Cursor
   знайдено       ~/.cursor/mcp.json
   знайдено       ~/proj/.cursor/mcp.json
+  немає          ~/.cursor/hooks.json
+  немає          ~/proj/.cursor/hooks.json
+  немає          /etc/cursor/hooks.json
 
 Devin Desktop
   знайдено       ~/.config/devin/mcp_config.json

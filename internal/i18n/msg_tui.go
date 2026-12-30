@@ -118,7 +118,20 @@ var (
 	CardCan    = M("Що може", "What it can do")
 	CardMeans  = M("Що це означає", "What it means")
 	CardHowOff = M("Як вимкнути", "How to turn it off")
-	CardFiles  = M("Файли", "Files")
+	// How to turn off a hook of an app purrmit only shows.
+	HowOffHookFile = M(
+		"Прибери цей хук із файла {file}. Окремого вимикача для хуків {app} не описує.",
+		"Remove this hook from the file {file}. {app} describes no switch for a single hook.")
+	HowOffHookCommand = M(
+		"У {app} набери /hooks disable {name}. Це вимкне хук лише в папці, де ти запустив {app}.",
+		"In {app}, type /hooks disable {name}. This turns the hook off only in the folder where you started {app}.")
+	HowOffHookEverywhere = M(
+		"Щоб вимкнути всюди, додай {name} до списку hooksConfig.disabled у файлі {file}.",
+		"To turn it off everywhere, add {name} to the list hooksConfig.disabled in {file}.")
+	HowOffHookNoName = M(
+		"Хук не має назви, тож додай його команду до списку hooksConfig.disabled у файлі {file}.",
+		"The hook has no name, so add its command to the list hooksConfig.disabled in {file}.")
+	CardFiles = M("Файли", "Files")
 
 	KeyShowAll   = M("показати всі", "show all")
 	KeyShowFewer = M("згорнути", "show fewer")

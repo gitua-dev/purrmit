@@ -57,12 +57,16 @@ import (
 //     manager writes on Windows (launch: guardedCall) is known by the script it calls, not by
 //     its line: its key is new, and as a key first found on the upgrade it is accepted as
 //     known, so an answer given about its line is not carried over.
+//  24. The hooks of Cursor and Gemini CLI are read, and settings of Gemini CLI with comments.
+//     Identities and fingerprints of the rest stay the same.
+//  25. What Claude Code runs by itself from the text of a skill is read. Identities and
+//     fingerprints stay the same.
 //
 // Raise it when discovery identities or fingerprint fields change. TestEpochSignature
 // tracks both. Field format changes need a baseline migration, and identity changes need
 // a key migration (see legacyHookKey). A key first found on upgrade is accepted as known,
 // so without migration what was seen and answered about it is lost.
-const Epoch = 23
+const Epoch = 25
 
 // A fingerprint covers the meaningful parts of an extension. A change of one of
 // them is a reason to look; a rewrite of a settings file that changes none is not.

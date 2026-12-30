@@ -1,0 +1,60 @@
+                     │
+  ◢●●◣ PURRMIT       │   OVERVIEW › SKILL                                                                       ✓ FINE
+  GitUA              │
+                     │   trends
+                     │   skill · Claude Code
+ · 1 Overview        │
+   2 Apps            │   Summary    Source                                                               Tab other tab
+   3 Check           │   ━━━━━━━──────────────────────────────────────────────────────────────────────────────────────
+   4 Settings        │
+   5 Help            │   ▌
+                     │   ▌ ✓ FINE
+                     │   ▌ No dangerous commands and no hidden text found.
+                     │   ▌
+                     │
+                     │   WHAT IT IS                        ✦ PURRPRINT                                  what it can do
+                     │   ──────────────────────────────    ───────────────────────────────────────────────────────────
+                     │   Instructions for the agent:       Files      ◐ limited                             from files
+                     │   what to do and how.               Commands   ● wide      1 script: scripts/a.mjs   from files
+                     │   The author says: "Shows what
+                     │   is trending on GitHub."
+                     │
+                     │   This is a skill: text
+                     │   instructions for the agent and
+                     │   1 script (scripts/a.mjs) the
+                     │   agent can run.
+                     │   No internet links found, but a
+                     │   script can go online without
+                     │   them.
+                     │   As soon as the skill is used,
+                     │   Claude Code itself runs 2
+                     │   commands:
+                     │     git status --short
+                     │     git log --oneline -5
+                     │   You will not be asked:
+                     │   whatever your settings or the
+                     │   skill itself allow will run.
+                     │   The skill lets the agent do
+                     │   this without asking: Bash(git
+                     │   log *), Bash(git status *). It
+                     │   holds in Claude Code while the
+                     │   skill is in use.
+                     │   purrmit does not judge whether
+                     │   the text itself is honest: the
+                     │   agent does what it says.
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+                     │
+  checked at 12:00   │
+  lookups off        │
+  test               │
+                     │
+  Tab tab   Esc back   ? help

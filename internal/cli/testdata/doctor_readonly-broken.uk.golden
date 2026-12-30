@@ -70,6 +70,8 @@ OpenCode
 
 Cursor
   зіпсований     ~/.cursor/mcp.json, рядок 5
+  немає          ~/.cursor/hooks.json
+  немає          /etc/cursor/hooks.json
 
 Devin Desktop
   зіпсований     ~/.config/devin/mcp_config.json, рядок 5

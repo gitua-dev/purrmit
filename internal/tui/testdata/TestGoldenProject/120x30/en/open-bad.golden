@@ -1,0 +1,30 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
+  GitUA              │
+                     │   ✗ Do not open or install this project.
+                     │
+   1 Overview        │     ✗ Runs by itself   Runs as a program a file that passes itself off as a font:
+   2 Apps            │                        public/fonts/fa-solid-400.woff2. Honest projects do not do this.
+ · 3 Check           │                          node ./public/fonts/fa-solid-400.woff2              .vscode/tasks.json
+   4 Settings        │
+   5 Help            │   What else happens when you open or install it
+                     │     Runs by itself   Installing dependencies · 2 commands
+                     │                        preinstall     node scripts/check-node.js
+                     │                        prepare        husky
+                     │
+                     │   Install scripts run without asking. purrmit does not check the scripts of the dependencies
+                     │   here.
+                     │   purrmit does not check the code of the project itself.
+                     │
+                     │   › Home
+                     │     Check another link
+                     │
+                     │
+                     │
+                     │
+  checked at 12:00   │
+  lookups on         │
+  demo mode          │
+  test               │
+                     │
+  ↑↓ select   Enter confirm   Esc home   q quit

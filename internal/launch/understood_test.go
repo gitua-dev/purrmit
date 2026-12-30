@@ -29,6 +29,8 @@ func TestUnderstoodShapes(t *testing.T) {
 		`if [ -x /opt/t ]; then /opt/t; fi`, `case "$X" in a) /opt/a ;; *) /opt/b ;; esac`,
 		`{ /opt/tool/run; } 2>/dev/null`, `bash -c '/opt/tool/run'`, `echo $(date)`,
 		`cmd /c npx -y pkg@1.0.0`, `$env:MODE='quiet'`, `${CLAUDE_PLUGIN_ROOT}/scripts/x.sh`,
+		`$GEMINI_PROJECT_DIR/.gemini/hooks/x.sh`, `node "$CURSOR_PROJECT_DIR"/x.js`, `"${GEMINI_CWD}/x.sh" --quiet`,
+		`cd "${GEMINI_PROJECT_DIR:-.}" && bash .claude/x.sh`, `${CURSOR_PLUGIN_ROOT:-.}/x.sh`,
 	} {
 		if !Understood(line) {
 			t.Errorf("%s: not understood", line)

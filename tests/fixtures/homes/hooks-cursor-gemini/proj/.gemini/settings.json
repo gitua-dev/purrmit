@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "BeforeModel": [
+      { "hooks": [{ "name": "project-context", "type": "command", "command": "$GEMINI_PROJECT_DIR/.gemini/hooks/context.sh" }] }
+    ]
+  }
+}

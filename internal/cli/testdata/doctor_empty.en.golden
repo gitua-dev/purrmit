@@ -70,6 +70,8 @@ OpenCode
 
 Cursor
   missing      ~/.cursor/mcp.json
+  missing      ~/.cursor/hooks.json
+  missing      /etc/cursor/hooks.json
 
 Devin Desktop
   missing      ~/.config/devin/mcp_config.json

@@ -200,8 +200,20 @@ func unwrapUtilities(words []string, vars *[]model.EnvVar) ([]string, bool) {
 // server: the plugin's own folder, the project's, the user's home.
 var appFolders = map[string]bool{
 	"CLAUDE_PLUGIN_ROOT": true, "CLAUDE_PROJECT_DIR": true, "HOME": true,
+	// Written into the commands of a skill (code.claude.com/docs/en/skills, read 2026-12-30).
+	"CLAUDE_SKILL_DIR": true,
+	// Set for a hook by Cursor (docs.grok.com/build/agents-window/hooks) and Gemini CLI
+	// (docs/hooks/index.md), read 2026-12-30.
+	"CURSOR_PROJECT_DIR": true, "CURSOR_PLUGIN_ROOT": true, "GEMINI_PROJECT_DIR": true, "GEMINI_CWD": true,
 	// VS Code and Cursor fill these in a launch before they start it.
 	"workspaceFolder": true, "workspaceRoot": true, "userHome": true,
+}
+
+// withoutDefault is the name in `${HOME-}`, `${HOME:-}` and `${HOME:-.}`: an empty default, or the
+// folder the line runs in, changes nothing for a folder the app sets.
+func withoutDefault(name string) string {
+	name = strings.TrimSuffix(name, "-.")
+	return strings.TrimSuffix(strings.TrimSuffix(name, "-"), ":")
 }
 
 // underAppFolder reports whether a program word is a literal path under one of appFolders
@@ -219,8 +231,7 @@ func underAppFolder(word string) bool {
 			return false
 		}
 		name, rest = name[1:end], name[end+1:]
-		// An empty default (`${HOME-}`, `${HOME:-}`) changes nothing for a folder the app sets.
-		name = strings.TrimSuffix(strings.TrimSuffix(name, "-"), ":")
+		name = withoutDefault(name)
 	} else {
 		end := strings.IndexByte(name, '/')
 		if end < 0 {

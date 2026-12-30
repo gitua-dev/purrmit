@@ -1,13 +1,14 @@
                      │
   ◢●●◣ PURRMIT       │   CHECK                                                                    github.com/acme/shop
   GitUA              │
-                     │   ✓ This is a project. Nothing suspicious for an agent found. Read 8 files.
-                     │
-   1 Overview        │   What happens when you open it in an agent
-   2 Apps            │     Runs by itself   Claude Code · 7 commands from this same project
- · 3 Check           │                        at start
-   4 Settings        │                          node .claude/run.mjs --include packages/server --include
-   5 Help            │                          packages/server --include packages/server --include packages/s…
+                     │   ✓ This is a project. Nothing suspicious found in its commands and its instructions for an
+                     │     agent. Read 8 files.
+   1 Overview        │
+   2 Apps            │   What happens when you open or install it
+ · 3 Check           │     Runs by itself   Claude Code · 7 commands from this same project
+   4 Settings        │                        at start
+   5 Help            │                          node .claude/run.mjs --include packages/server --include
+                     │                          packages/server --include packages/server --include packages/s…
                      │                        at the end
                      │                          node .claude/hook-2.mjs
                      │                        on each message of yours
@@ -21,7 +22,6 @@
                      │   Claude Code first asks whether you trust the folder. Once you say yes, these settings take
                      │   effect in it.
                      │   Cursor and VS Code may also run the commands meant for Claude Code: they read the same
-                     │   settings.
   checked at 12:00   │                                                                                               ↓
   lookups on         │   › Home
   demo mode          │     Show everything

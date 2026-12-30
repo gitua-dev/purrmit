@@ -1,8 +1,8 @@
 purrmit check · github.com/acme/shop
 
-✓ This is a project. Nothing suspicious for an agent found. Read 6 files.
+✓ This is a project. Nothing suspicious found in its commands and its instructions for an agent. Read 6 files.
 
-What happens when you open it in an agent
+What happens when you open or install it
   Runs by itself    Claude Code · 1 command from this same project
                       after an answer of the agent   node .claude/format.mjs
   Connects          server db: node dist/server.js --token ••••

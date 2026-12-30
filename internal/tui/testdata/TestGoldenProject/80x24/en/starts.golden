@@ -1,8 +1,9 @@
  ◢●●◣ PURRMIT    1 Overview  2 Apps ·3 Check  4 Settings  5 Help
  CHECK                                                     github.com/acme/shop
- ✓ This is a project. Nothing suspicious for an agent found. Read 20 files.
+ ✓ This is a project. Nothing suspicious found in its commands and its
+   instructions for an agent. Read 20 files.
 
- What happens when you open it in an agent
+ What happens when you open or install it
    Runs by itself    Claude Code · 3 commands from this same project
                        before every action
                          node .claude/scripts/enforce-tools.mjs
@@ -15,7 +16,6 @@
    Instructions      CLAUDE.md, AGENTS.md, 14 skills. No hidden text found.
                      purrmit does not judge whether the text itself is honest.
 
- Claude Code first asks whether you trust the folder. Once you say yes, these
                                                                               ↓
  › Home
    Show everything

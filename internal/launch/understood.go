@@ -336,6 +336,10 @@ func shellOperand(name string, args []string) (code, file string, ok bool) {
 // stdinInterpreter reports an interpreter told to read its program from standard input (`-`) or
 // given no program at all.
 func stdinInterpreter(args []string) bool {
+	if len(args) > 0 && args[0] == "--version" {
+		// It says its version and stops.
+		return false
+	}
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		switch {
@@ -428,7 +432,7 @@ func literalPath(word string, set map[string]bool) bool {
 		return !globWord(word)
 	}
 	name, ok := appFolderName(word)
-	if ok && !set[name] && (word == "$"+name || word == "${"+name+"}") {
+	if ok && !set[name] && (word == "$"+name || strings.HasPrefix(word, "${") && strings.IndexByte(word, '}') == len(word)-1) {
 		// The folder itself (`cd "$CLAUDE_PROJECT_DIR"`).
 		return true
 	}
@@ -446,7 +450,7 @@ func appFolderName(word string) (string, bool) {
 		if end < 0 {
 			return "", false
 		}
-		n = strings.TrimSuffix(strings.TrimSuffix(n[1:end], "-"), ":")
+		n = withoutDefault(n[1:end])
 	} else if end := strings.IndexByte(n, '/'); end >= 0 {
 		n = n[:end]
 	}

@@ -1,0 +1,60 @@
+ ◢●●◣ PURRMIT   ·1 Overview  2 Apps  3 Check  4 Settings  5 Help
+ OVERVIEW › SKILL                                                        ✓ FINE
+ trends
+ skill · Claude Code
+
+ Summary    Source                                                Tab other tab
+ ━━━━━━━───────────────────────────────────────────────────────────────────────
+
+ ▌
+ ▌ ✓ FINE
+ ▌ No dangerous commands and no hidden text found.
+ ▌
+
+ WHAT IT IS
+ ──────────────────────────────────────────────────────────────────────────────
+ Instructions for the agent: what to do and how.
+ The author says: "Shows what is trending on GitHub."
+
+ ✦ PURRPRINT                                                     what it can do
+ ──────────────────────────────────────────────────────────────────────────────
+ This is a skill: text instructions for the agent and 1 script (scripts/a.mjs)
+ the agent can run.
+ No internet links found, but a script can go online without them.
+ As soon as the skill is used, Claude Code itself runs 2 commands:
+   git status --short
+   git log --oneline -5
+ You will not be asked: whatever your settings or the skill itself allow will
+ run.
+ The skill lets the agent do this without asking: Bash(git log *), Bash(git
+ status *). It holds in Claude Code while the skill is in use.
+ purrmit does not judge whether the text itself is honest: the agent does what
+ it says.
+
+ Files      ◐ limited                                              from files
+ Commands   ● wide      1 script: scripts/a.mjs                    from files
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  Tab tab   Esc back   ? help

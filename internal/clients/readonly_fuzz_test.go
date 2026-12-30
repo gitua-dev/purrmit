@@ -54,6 +54,18 @@ func FuzzReadonlyEntries(f *testing.F) {
 		}
 		forEachOpenCodeServer(doc.Root.Get("mcp"), visit)
 		forEachOpenCodeServer(doc.Root, visit)
+		events := doc.Root.Get("hooks")
+		hooks, _ := hookRecordsAt(cursorDefaultTypes(events), model.Extension{}, true, nil, true, nil)
+		all, live := geminiEventViews(events, false, map[string]bool{"done": true})
+		gemini, _ := liveNamedHookRecordsCapped(all, live, model.Extension{}, false, geminiHookNames(all), true)
+		for _, ext := range append(hooks, gemini...) {
+			assertClean(t, ext)
+			for _, ev := range ext.Events {
+				if ev.Label != sanitize.Line(ev.Label) || ev.Name != sanitize.Line(ev.Name) {
+					t.Fatalf("an event with control characters: %q %q", ev.Label, ev.Name)
+				}
+			}
+		}
 	})
 }
 

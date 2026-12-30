@@ -97,6 +97,7 @@ var projectSigns = map[string]bool{
 	checks.EncodedCommand: true, checks.DownloadAndRunID: true, checks.LaunchSuspiciousPath: true, checks.KnownMalicious: true,
 	checks.HookSendsOnline: true, checks.HookNotRead: true, checks.LaunchNotRead: true, checks.LaunchSteering: true,
 	checks.LaunchOtherSource: true, checks.ProgramNotRead: true, checks.InstructionsNotRead: true, checks.ReadCut: true,
+	checks.DisguisedProgram: true, checks.PaddedCommand: true, checks.OrdersRun: true,
 }
 
 // signsOf keeps the findings that are signs.
@@ -116,7 +117,7 @@ func verdictOf(o model.Outcome) model.Verdict {
 // judgeProject runs the rules over a project that was read.
 func judgeProject(ctx context.Context, e *env.Env, c *fetch.Client, read *project.Project, local bool, progress func(Step)) (*Project, error) {
 	p := &Project{Project: read}
-	told := map[string]bool{}
+	told, once := map[string]bool{}, map[string]bool{}
 	add := func(s Sign) {
 		if s.Finding != nil {
 			// Several commands start one script: what is in it is told once.
@@ -131,7 +132,26 @@ func judgeProject(ctx context.Context, e *env.Env, c *fetch.Client, read *projec
 	}
 	for i := range read.Parts {
 		part := &read.Parts[i]
+		if part.Stage != project.InAgent {
+			findings := outsideFindings(e, read, part)
+			part.Ext.Findings = findings
+			for j := range findings {
+				add(Sign{Kind: SignPart, Verdict: verdictOf(findings[j].Outcome), File: part.File, Part: part, Finding: &part.Ext.Findings[j]})
+			}
+			part.Ext.Judgement = verdict.Check(&part.Ext)
+			for _, u := range part.Unread {
+				if part.Stage != project.InContainer && !disguised(findings, u) {
+					add(Sign{Kind: SignPartUnread, Verdict: model.VerdictLook, File: checks.SpelledName(u), Part: part})
+				}
+			}
+			continue
+		}
 		judged := judgedPart(read, part)
+		if judged.Bundle != nil {
+			for j := range judged.Bundle.Files {
+				judged.Bundle.Files[j] = checks.JudgedOnce(judged.Bundle.Files[j], once)
+			}
+		}
 		inventory.Examine(e, &judged)
 		judged.Findings = append(judged.Findings, scriptFindings(e, part)...)
 		part.Ext.Access = judged.Access
@@ -139,12 +159,29 @@ func judgeProject(ctx context.Context, e *env.Env, c *fetch.Client, read *projec
 			// A line that is hard to read and starts files that were read: what it starts is known.
 			return f.ID == checks.LaunchNotRead && len(part.Scripts) > 0 && len(part.Unread) == 0 || escapesOnly(judged.Bundle, f)
 		})
+		// The command of a text is read as a line and as a script: what both show is told once.
+		line := map[string]bool{}
+		for _, f := range part.Ext.Findings {
+			if f.Params[checks.ParamFile] != checks.StartScript {
+				line[f.ID] = true
+			}
+		}
+		part.Ext.Findings = slices.DeleteFunc(part.Ext.Findings, func(f model.Finding) bool {
+			return f.Params[checks.ParamFile] == checks.StartScript && (line[f.ID] || f.ID == checks.FileRemoteShell && line[checks.LaunchRemoteShell])
+		})
 		for j := range part.Ext.Findings {
 			f := &part.Ext.Findings[j]
+			if f.Params[checks.ParamFile] == checks.StartScript {
+				f.Params = maps.Clone(f.Params)
+				f.Params[checks.ParamFile] = checks.SpelledName(part.File)
+			}
 			add(Sign{Kind: SignPart, Verdict: verdictOf(f.Outcome), File: part.File, Part: part, Finding: f})
 		}
 		part.Ext.Judgement = verdict.Check(&part.Ext)
 		for _, u := range part.Unread {
+			if disguised(part.Ext.Findings, u) {
+				continue
+			}
 			add(Sign{Kind: SignPartUnread, Verdict: model.VerdictLook, File: checks.SpelledName(u), Part: part})
 		}
 	}
@@ -199,6 +236,69 @@ func judgeProject(ctx context.Context, e *env.Env, c *fetch.Client, read *projec
 	}
 	slices.SortStableFunc(p.Signs, func(a, b Sign) int { return int(b.Verdict) - int(a.Verdict) })
 	return p, nil
+}
+
+// disguised reports a file that is told already as one that passes itself off as something else.
+func disguised(findings []model.Finding, file string) bool {
+	return slices.ContainsFunc(findings, func(f model.Finding) bool {
+		return f.ID == checks.DisguisedProgram && strings.EqualFold(f.Params[checks.ParamFile], file)
+	})
+}
+
+// outsideFindings are the signs in a command no agent starts: the line as it is, and the line put
+// plainly. Only the second one says what could not be read. In a container only what is bad anywhere
+// counts: to download and run something there is how such containers are made.
+func outsideFindings(e *env.Env, p *project.Project, part *project.Part) (out []model.Finding) {
+	seen, inline := map[string]bool{}, map[string]bool{}
+	take := func(ext model.Extension, unread bool) {
+		inventory.Examine(e, &ext)
+		for _, f := range signsOf(ext.Findings) {
+			name := f.Params[checks.ParamFile]
+			if inline[name] {
+				// The code stands in the line itself.
+				f.Params = maps.Clone(f.Params)
+				delete(f.Params, checks.ParamFile)
+			}
+			key := f.ID + "\x00" + f.Params[checks.ParamFile] + "\x00" + f.Params[checks.ParamAddress]
+			switch {
+			case seen[key], escapesOnly(ext.Bundle, f):
+				continue
+			case f.ID == checks.LaunchNotRead && (!unread || len(part.Scripts) > 0 && len(part.Unread) == 0):
+				continue
+			case part.Stage == project.InContainer && (f.Outcome != model.OutcomeBad || f.ID == checks.LaunchSuspiciousPath):
+				continue
+			}
+			seen[key] = true
+			out = append(out, f)
+		}
+	}
+	judged := judgedPart(p, part)
+	take(judged, false)
+	if len(judged.Events) == 0 || part.Ext.Module {
+		return out
+	}
+	ext := judged
+	ext.Events = slices.Clone(judged.Events)
+	b := model.Bundle{}
+	if judged.Bundle != nil {
+		b = *judged.Bundle
+		b.Files = slices.Clone(b.Files)
+	}
+	for i := range ext.Events {
+		ev := &ext.Events[i]
+		line, code := project.PlainLine(ev.Command, ev.Args, len(inline))
+		ev.Command, ev.Args = line, nil
+		for _, c := range code {
+			inline[c.Name] = true
+			b.Files = append(b.Files, model.BundleFile{Path: c.Name, Data: []byte(c.Code), Runs: true})
+		}
+	}
+	ext.Launch = &model.Launch{Command: ext.Events[0].Command}
+	if len(b.Files) > 0 {
+		ext.Bundle = &b
+	}
+	take(ext, true)
+	return out
 }
 
 // packageSign is what the check of a package says against a project that starts it. A name the
@@ -260,6 +360,12 @@ func judgedPart(p *project.Project, part *project.Part) model.Extension {
 		}
 		ext.Bundle = b
 	}
+	if part.Text && len(ext.Events) > 0 {
+		if ext.Bundle == nil {
+			ext.Bundle = &model.Bundle{}
+		}
+		ext.Bundle.Files = append(ext.Bundle.Files, checks.ScriptOfHook(ext.Events[0]))
+	}
 	return ext
 }
 
@@ -303,7 +409,8 @@ func textFindings(e *env.Env, p *project.Project) []model.Finding {
 			}
 			continue
 		}
-		ext := model.Extension{Kind: model.KindSkill, Name: sanitize.Line(t.Path), Bundle: p.Folder(t.Real)}
+		// What it starts by itself is among the parts of the project.
+		ext := model.Extension{Kind: model.KindSkill, Name: sanitize.Line(t.Path), Bundle: p.Folder(t.Real), Starts: &model.Starts{}}
 		inventory.Examine(e, &ext)
 		for _, f := range signsOf(ext.Findings) {
 			if unclear(ext.Bundle, f) || escapesOnly(ext.Bundle, f) {

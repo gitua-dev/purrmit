@@ -1,0 +1,60 @@
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                       github.com/acme/shop  step 1 of 2
+  GitUA              │
+                     │   ✓ No dangerous commands and no hidden text found. Read 2 files.
+                     │
+   1 Overview        │     ✓ Published by          acme · repository 2 years old
+   2 Apps            │     ✓ Version               commit 4f2a91c
+ · 3 Check           │     · Text for the agent    purrmit does not judge whether the text itself is honest: the agent
+   4 Settings        │                             does what it says. It is the file SKILL.md.
+   5 Help            │     · Threat databases      there are none for skills
+                     │
+                     │   What it will be able to do if you install it
+                     │     The author says: "Shows what is trending on GitHub."
+                     │     This is a skill: text instructions for the agent and 1 script (scripts/a.mjs) the agent can
+                     │     run.
+                     │     No internet links found, but a script can go online without them.
+                     │     As soon as the skill is used, Claude Code itself runs 2 commands:
+                     │       git status --short
+                     │       git log --oneline -5
+                     │     You will not be asked: whatever your settings or the skill itself allow will run.
+                     │     The skill lets the agent do this without asking: Bash(git log *), Bash(git status *). It
+                     │     holds in Claude Code while the skill is in use.
+                     │
+                     │   purrmit ran nothing, it only read.
+  checked at 12:00   │
+  lookups on         │   › Allow only one folder
+  demo mode          │     Allow the whole home folder
+  test               │     Do not install
+                     │
+  ↑↓ select   Enter confirm   Esc cancel   q quit
+                     │
+  ◢●●◣ PURRMIT       │   CHECK                                                       github.com/acme/shop  step 1 of 2
+  GitUA              │
+                     │   ✓ No dangerous commands and no hidden text found. Read 2 files.
+                     │
+   1 Overview        │     ✓ Published by          acme · repository 2 years old
+   2 Apps            │     ✓ Version               commit 4f2a91c
+ · 3 Check           │     · Text for the agent    purrmit does not judge whether the text itself is honest: the agent
+   4 Settings        │                             does what it says. It is the file SKILL.md.
+   5 Help            │     · Threat databases      there are none for skills
+                     │
+                     │   What it will be able to do if you install it
+                     │     The author says: "Shows what is trending on GitHub."
+                     │     This is a skill: text instructions for the agent and 1 script (scripts/a.mjs) the agent can
+                     │     run.
+                     │     No internet links found, but a script can go online without them.
+                     │     As soon as the skill is used, Claude Code itself runs 2 commands:
+                     │       git status --short
+                     │       git log --oneline -5
+                     │     You will not be asked: whatever your settings or the skill itself allow will run.
+                     │     The skill lets the agent do this without asking: Bash(git log *), Bash(git status *). It
+                     │     holds in Claude Code while the skill is in use.
+                     │
+                     │   purrmit ran nothing, it only read.
+  checked at 12:00   │
+  lookups on         │     Allow only one folder
+  demo mode          │     Allow the whole home folder
+  test               │   › Do not install
+                     │
+  ↑↓ select   Enter confirm   Esc cancel   q quit

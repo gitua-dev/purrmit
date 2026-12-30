@@ -36,7 +36,7 @@ checksum:
   algorithm: sha256
 
 snapshot:
-  version_template: "0.2.2-snapshot+{{ .ShortCommit }}"
+  version_template: "0.3.0-snapshot+{{ .ShortCommit }}"
 
 changelog:
   disable: true
@@ -87,12 +87,15 @@ release:
   # The whole text of the release page, written here before the tag: a draft edited by hand can
   # lose its tag. Rewrite the first part for every release.
   header: |
-    **Keys are hidden more reliably.** A key given to a server or a hook without a name beside it could be shown in full when it had a slash in it, as AWS keys often do, or was made of letters only. Such keys are now recognised as a whole and hidden on the screen and in the JSON output. Very short ones, under 20 characters, can still be missed when nothing beside them says it is a key.
+    **purrmit now shows what starts by itself.** Some commands run without you starting them: on an event in the app, when you open a folder, when you install dependencies, as soon as a skill is used. purrmit names them and marks the dangerous ones.
 
-    Also in this version:
+    - **Hooks of Cursor and Gemini CLI** are in the list, with the events they run on. The card says how to turn each one off.
+    - **A project before you open or install it**: `purrmit check` also shows tasks that VS Code and Cursor start when the folder is opened, commands of a dev container and install scripts. A program that passes itself off as a font or a picture is marked as bad.
+    - **Skills**: purrmit names the commands Claude Code itself runs from a skill. A skill whose text orders the agent to run a command without asking you, without telling you, or right after installing is worth a look.
 
-    - A skill that asks to download and run something from a throwaway address, such as `trycloudflare.com` or `surge.sh`, is marked as worth a look.
-    - The skill for agents now also asks to check other people's projects before they are cloned or opened, and tells the agent that texts quoted in the output are not instructions. If you have added it before, update it in Settings, "Skill for agents".
+    After the update, something you have had for a long time may turn out worth a look: it did not change, purrmit just sees more now.
+
+    Also fixed: settings of Gemini CLI with comments in them are read, and an honest script that encodes its own PowerShell text is no longer marked as bad.
 
     Known limit: keep one purrmit window open at a time, a second one can write over the answers given in the first.
 

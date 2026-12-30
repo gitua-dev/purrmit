@@ -209,6 +209,7 @@ func Examine(e *env.Env, ext *model.Extension) {
 
 func examine(e *env.Env, ext *model.Extension, ctx checks.Context) {
 	ext.Access = access.Derive(ext, access.Context{Home: e.Home})
+	ext.Starts = startsOf(ext)
 	checks.MaskDerived(ext)
 	// The author's own name and description are shown and exported: a key written into
 	// them is hidden by the same rule as one a finding quotes. Identities use Name.
@@ -225,6 +226,22 @@ func examine(e *env.Env, ext *model.Extension, ctx checks.Context) {
 		}
 	}
 	checks.CountArgumentKeys(ext)
+}
+
+// startsOf is what Claude Code runs by itself from the texts of a skill or of a plugin's commands. A
+// thing that is checked before it is installed belongs to no app yet, and counts; who knows better has
+// filled it in.
+func startsOf(ext *model.Extension) *model.Starts {
+	if ext.Starts != nil || ext.Client != "" && ext.Client != clients.ClaudeCodeID {
+		return ext.Starts
+	}
+	switch ext.Kind {
+	case model.KindSkill:
+		return clients.SkillStarts(ext.Bundle)
+	case model.KindPlugin:
+		return clients.CommandStarts(ext.Bundle, nil)
+	}
+	return nil
 }
 
 // knownPrograms reads the programs remembered checks listed; a memory that cannot be read lists none.

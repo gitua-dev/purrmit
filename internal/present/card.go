@@ -77,7 +77,7 @@ func ReferenceSentence(loc i18n.Loc, ext *model.Extension) string {
 func FindingLines(loc i18n.Loc, f model.Finding, app string) []string {
 	t := Finding(loc, f, app)
 	var out []string
-	for _, l := range []string{t.Text, t.Why, t.MayBeFine} {
+	for _, l := range []string{t.Text, startsLine(loc, f), t.Why, t.MayBeFine} {
 		if l != "" {
 			out = append(out, l)
 		}

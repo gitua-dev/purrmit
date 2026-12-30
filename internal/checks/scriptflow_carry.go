@@ -30,7 +30,9 @@ var (
 	bytesOfName = regexp.MustCompile(`\bbytes(?:array)?\s*\(\s*(\w+)\s*\)`)
 	bufferText  = regexp.MustCompile(`(?i)buffer\.from\s*\(`)
 	bufferCode  = regexp.MustCompile(`(?i)["'](?:base64|base64url|hex|latin1|binary)["']|buffer\.from\s*\(\s*\[`)
-	rotText     = regexp.MustCompile(`(?i)["'](?:rot_?13|hex|base64|hex_codec|base64_codec|zlib|unicode_escape|punycode)["']`)
+	// encodesBuffer is the call on a buffer that puts it into base64 or hex.
+	encodesBuffer = regexp.MustCompile(`(?i)^\s*\.tostring\s*\(\s*["'](?:base64|base64url|hex)["']\s*\)`)
+	rotText       = regexp.MustCompile(`(?i)["'](?:rot_?13|hex|base64|hex_codec|base64_codec|zlib|unicode_escape|punycode)["']`)
 
 	fetches = regexp.MustCompile(`\burlopen\s*\(|\b(?:requests|httpx|aiohttp|axios|got|undici|urllib3\.PoolManager\(\))\.(?:get|post|request|send)\s*\(|\b(?:fetch|axios|got)\s*\(|\bhttps?\.get\s*\(|\bhttps?\.request\s*\(` +
 		`|\bNet::HTTP\.(?:get|start|get_response)\b|\bURI\.(?:open|parse\([^)]*\)\.(?:open|read))\b|\bHTTParty\.get\b|\bfile_get_contents\s*\(|\bcurl_exec\s*\(|\bLWP::Simple|\bhttp\.Get\s*\(` +
@@ -278,6 +280,13 @@ func realDecoding(code, text string, loc []int) bool {
 	rest := text[loc[0]:]
 	switch {
 	case bufferText.MatchString(found):
+		// Buffer.from(…).toString("base64") puts a text into base64: what comes out is no secret of the
+		// script, and what went in is looked at where it stands.
+		if end := closing(code, loc[1]-1); end < len(code) {
+			if m := encodesBuffer.FindStringIndex(text[end+1:]); m != nil {
+				rest = text[loc[0]:end+1] + " " + text[end+1+m[1]:]
+			}
+		}
 		return bufferCode.MatchString(rest)
 	case strings.HasPrefix(found, "codecs.decode"):
 		return rotText.MatchString(rest)

@@ -1,6 +1,7 @@
 package project
 
 import (
+	"fmt"
 	"testing"
 
 	"github.com/gitua-dev/purrmit/internal/model"
@@ -31,4 +32,22 @@ func FuzzRead(f *testing.F) {
 			}
 		}
 	})
+}
+
+// In a project that is read file by file only the first packages inside are read, and the rest are
+// counted; one that is read whole leaves none out.
+func TestPackagesPastTheLimit(t *testing.T) {
+	b := &model.Bundle{Files: []model.BundleFile{{Path: "package.json", Data: []byte(`{"workspaces":["packages/*"]}`)}}}
+	listed := []string{"package.json"}
+	for i := range maxInner + 7 {
+		at := fmt.Sprintf("packages/p%03d/package.json", i)
+		b.Files = append(b.Files, model.BundleFile{Path: at, Data: []byte(`{"scripts":{"postinstall":"husky"}}`)})
+		listed = append(listed, at)
+	}
+	if p := Read(Input{Bundle: b, Listed: listed}); p.MorePackages != 7 || len(p.Parts) != maxInner {
+		t.Errorf("file by file: %d more, %d commands", p.MorePackages, len(p.Parts))
+	}
+	if p := Read(Input{Bundle: b}); p.MorePackages != 0 || len(p.Parts) != maxInner+7 {
+		t.Errorf("read whole: %d more, %d commands", p.MorePackages, len(p.Parts))
+	}
 }

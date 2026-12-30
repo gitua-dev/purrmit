@@ -223,7 +223,7 @@ func readMarketplace(data []byte, app, at string, out pluginRefs) {
 // pluginCheck checks a plugin with its parts.
 func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bundle *model.Bundle, t thing, progress func(Step)) (*Report, error) {
 	full := o.full(t.dir)
-	sub := Narrow(bundle, t.dir)
+	sub := partOf(bundle, t.dir)
 	ref := t.plugin
 	read := func(rel string) *formats.Node {
 		f := sub.File(rel)
@@ -370,6 +370,17 @@ func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bu
 			plugin.PartsNotRead = plugin.PartsNotRead || clients.PluginServersElsewhere(m.manifest)
 		}
 	}
+	// Another app starts nothing by itself from the texts of a plugin.
+	starts := &model.Starts{}
+	commandStarts := starts
+	if at := slices.IndexFunc(made, func(m pluginMade) bool { return m.app == PluginClaudeCode }); at >= 0 {
+		starts, commandStarts = nil, clients.MarkPluginStarts(sub, clients.DeclaresOf(made[at].manifest), skillDirs, hooksOf(parts))
+	} else {
+		clients.MarkPluginStarts(sub, &model.PluginDeclares{}, nil, hooksOf(parts))
+	}
+	for i, dir := range skillDirs {
+		parts[i].Bundle = clients.CarryMarks(sub, parts[i].Bundle, dir)
+	}
 	if len(made) > 1 {
 		for i, app := range of {
 			if !both[i] {
@@ -390,6 +401,7 @@ func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bu
 	markPluginEntries(sub, own, partEntries(parts))
 	markUnreadPluginParts(bundle, t.dir, sub, own, declaredParts, o.cut)
 	for i := range parts {
+		parts[i].Starts = starts
 		inventory.Examine(e, &parts[i])
 	}
 	for _, idx := range hiddenSkillParts {
@@ -401,7 +413,7 @@ func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bu
 
 	r := o.report(e, full, model.Extension{
 		Kind: model.KindPlugin, Name: sanitize.Line(name), Description: clients.PluginDescription(manifest), Bundle: own,
-		HooksNotRead: plugin.HooksNotRead,
+		HooksNotRead: plugin.HooksNotRead, Starts: commandStarts,
 	})
 	if sanitize.HasHidden(rawName) {
 		hiddenNames = append([]string{rawName}, hiddenNames...)
@@ -431,6 +443,15 @@ func pluginCheck(ctx context.Context, e *env.Env, c *fetch.Client, o *origin, bu
 	return o.finish(ctx, e, c, r, progress)
 }
 
+func hooksOf(parts []model.Extension) (hooks []model.Extension) {
+	for _, p := range parts {
+		if p.Kind == model.KindHook {
+			hooks = append(hooks, p)
+		}
+	}
+	return hooks
+}
+
 // pluginMade is a plugin as one app reads it: its manifest and the file that is.
 type pluginMade struct {
 	app      string
@@ -440,8 +461,8 @@ type pluginMade struct {
 	unread bool
 }
 
-// madeFor finds the manifest an app takes: the first of its files that is there, else the entry of
-// the catalog that lists the plugin.
+// madeFor finds the manifest an app takes: the first of its files that is there, with what the entry of
+// the catalog adds to it in Claude Code, else that entry.
 func madeFor(sub *model.Bundle, ref *pluginRef, read func(rel string) *formats.Node) pluginMade {
 	files, catalog := []string{clients.PluginManifest}, claudeMarketplace
 	if ref.app == PluginCodex {
@@ -452,6 +473,9 @@ func madeFor(sub *model.Bundle, ref *pluginRef, read func(rel string) *formats.N
 			continue
 		}
 		if m := read(rel); m != nil {
+			if ref.app == PluginClaudeCode {
+				m = clients.PluginWithEntry(m, ref.entryNode)
+			}
 			return pluginMade{app: ref.app, manifest: m, rel: rel}
 		}
 		return pluginMade{app: ref.app, manifest: ref.entryNode, rel: rel, unread: true}
@@ -466,40 +490,18 @@ func samePart(a, b *model.Extension) bool {
 		reflect.DeepEqual(a.Launch, b.Launch) && reflect.DeepEqual(a.Remote, b.Remote) && reflect.DeepEqual(a.Events, b.Events)
 }
 
-// pluginSkillDirs lists the skill folders of a plugin, relative to its root, as the app reads them:
-// the skill folders under skills/ and every folder plugin.json names (a named folder may be one
-// skill itself), and a SKILL.md at the root when there is neither a skills/ folder nor a "skills"
-// key. Each folder once, outermost only. unread is true when the manifest names a place purrmit
-// does not read.
+// pluginSkillDirs lists the skill folders of a plugin, relative to its root (clients.PluginSkills).
+// unread is true when the manifest names a place purrmit does not read.
 func pluginSkillDirs(sub *model.Bundle, manifest *formats.Node) (dirs []string, unread bool) {
-	seen := map[string]bool{}
-	var out []string
-	add := func(dir string) {
-		for _, d := range out {
-			if d == dir || d != "" && strings.HasPrefix(dir, d+"/") {
-				return
-			}
-		}
-		if !seen[dir] {
-			seen[dir] = true
-			out = append(out, dir)
+	d := clients.DeclaresOf(manifest)
+	var files []string
+	for _, f := range sub.Files {
+		// The rest of the check takes the file by its usual name.
+		if name := path.Base(f.Path); name == clients.SkillFile || !strings.EqualFold(name, clients.SkillFile) {
+			files = append(files, f.Path)
 		}
 	}
-	hasSkillsDir := false
-	bases, unread := clients.CheckedSkillDirs(manifest)
-	for _, base := range bases {
-		in := Narrow(sub, base)
-		if base == "skills" && len(in.Files) > 0 {
-			hasSkillsDir = true
-		}
-		for _, dir := range SkillFolders(in) {
-			add(joinPath(base, dir))
-		}
-	}
-	if manifest.Get("skills") == nil && !hasSkillsDir && sub.File(clients.SkillFile) != nil {
-		add("")
-	}
-	return out, unread
+	return clients.PluginSkills(d, files), d.Elsewhere
 }
 
 // unreadAt reports a path of a bundle that is there and was not read, or lies in a folder that

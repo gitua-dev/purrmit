@@ -25,6 +25,32 @@
       "paths": {
         "all": ["{cwd}/.cursor/mcp.json"]
       }
+    },
+    {
+      "role": "hooks",
+      "scope": "user",
+      "format": "jsonc",
+      "paths": {
+        "all": ["{home}/.cursor/hooks.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "project",
+      "format": "jsonc",
+      "paths": {
+        "all": ["{cwd}/.cursor/hooks.json"]
+      }
+    },
+    {
+      "role": "hooks",
+      "scope": "managed",
+      "format": "jsonc",
+      "paths": {
+        "linux": ["{sysroot}/etc/cursor/hooks.json"],
+        "darwin": ["{sysroot}/Library/Application Support/Cursor/hooks.json"],
+        "windows": ["{env:ProgramData}/Cursor/hooks.json || C:/ProgramData/Cursor/hooks.json"]
+      }
     }
   ]
 }

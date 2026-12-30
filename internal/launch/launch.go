@@ -994,6 +994,10 @@ func parseShell(info Info, args []string) Info {
 func parseInterpreter(info Info, args []string) Info {
 	info.Runner = RunnerInterpreter
 	info.Script = ""
+	if len(args) > 0 && args[0] == "--version" {
+		// It says its version and stops.
+		return info
+	}
 	for i := 0; i < len(args); i++ {
 		a := args[i]
 		if info.Program == "java" && strings.HasPrefix(a, "-javaagent:") {
@@ -1043,12 +1047,18 @@ func parseInterpreter(info Info, args []string) Info {
 	return info
 }
 
+// uvSwitches are the options of `uv run` that take no value and leave the script as it is.
+var uvSwitches = map[string]bool{
+	"--no-cache": true, "--no-project": true, "--no-sync": true, "--frozen": true, "--locked": true,
+	"--offline": true, "--isolated": true, "--quiet": true, "-q": true,
+}
+
 // interpreterSwitches are the options of interpreters that take no value and change neither
 // which file runs nor what it loads first.
 var interpreterSwitches = map[string]bool{
 	"-u": true, "-B": true, "-O": true, "-OO": true, "-I": true, "-E": true, "-s": true, "-S": true,
 	"-q": true, "-b": true, "-bb": true, "-v": true, "-w": true,
-	"--no-warnings": true, "--enable-source-maps": true, "--no-deprecation": true, "--trace-warnings": true,
+	"--no-warnings": true, "--experimental-strip-types": true, "--enable-source-maps": true, "--no-deprecation": true, "--trace-warnings": true,
 	"--trace-uncaught": true, "--unhandled-rejections": true, "--preserve-symlinks": true,
 	"--allow-all": true, "-A": true, "--quiet": true, "--no-check": true,
 	"--expose-gc": true, "--abort-on-uncaught-exception": true,
@@ -1061,6 +1071,11 @@ func interpreterSwitch(program, a string) bool {
 	switch {
 	case interpreterSwitches[name]:
 		return true
+	case program == "uv":
+		return uvSwitches[name]
+	case name == "--disable-warning":
+		// Its value may also be the next word, which would then be taken for the script.
+		return name != a
 	case strings.HasPrefix(name, "--allow-") || strings.HasPrefix(name, "--deny-"):
 		return program == "deno"
 	case strings.HasPrefix(name, "--max-old-space-size") || strings.HasPrefix(name, "--stack-size") ||

@@ -40,7 +40,7 @@ const (
 // or the computer.
 var ReadFirst = map[string]bool{
 	InstructionLike: true, SendsSecrets: true, HiddenComment: true, PushedText: true,
-	SecretToNetwork: true, EnvToNetwork: true, FileRemoteShell: true,
+	SecretToNetwork: true, EnvToNetwork: true, FileRemoteShell: true, OrdersRun: true,
 }
 
 // checkTextAsks looks in a Markdown text for a request to send keys elsewhere and for text that

@@ -154,6 +154,9 @@ func hookRecordsAt(events *formats.Node, base model.Extension, flat bool, names 
 				}
 				handlers++
 				ev.Name, ev.Matcher = sanitize.Line(event), sanitize.Line(matcher)
+				if label, ok := handler.Get("name").Str(); ok {
+					ev.Label = checks.MaskText(sanitize.Line(label))
+				}
 				i, seen := byKey[key]
 				if !seen {
 					ext := model.Extension{Kind: model.KindHook, Name: sanitize.Line(name), Program: key}
